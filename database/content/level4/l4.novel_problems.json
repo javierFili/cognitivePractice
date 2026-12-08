@@ -1,0 +1,919 @@
+{
+    "topic": "l4.novel_problems",
+    "exercises": [
+        {
+            "code": "l4-novel-01",
+            "family": "l4.novel-problems-f01",
+            "context": "everyday",
+            "type": "schedule_plan",
+            "format": "plan",
+            "difficulty": 2,
+            "estimated_seconds": 180,
+            "learning_objective": "Ordenar tareas con dependencias para que dos personas terminen en el tiempo mínimo, empezando por la ruta crítica.",
+            "instructions": "Ordena las tareas. Cada tarea, en el orden que elijas, empieza en la primera persona libre en cuanto sus dependencias han terminado. Busca un orden que termine dentro del plazo.",
+            "prompt": "Dos personas preparan un concierto. Plazo: 6 horas. Ordena las tareas para cumplirlo.",
+            "payload": {
+                "workers": 2,
+                "target": 6,
+                "tasks": [
+                    {
+                        "id": "a",
+                        "label": "Reservar la sala",
+                        "duration": 1
+                    },
+                    {
+                        "id": "b",
+                        "label": "Diseñar el cartel",
+                        "duration": 3
+                    },
+                    {
+                        "id": "c",
+                        "label": "Imprimir carteles",
+                        "duration": 1,
+                        "deps": ["b"]
+                    },
+                    {
+                        "id": "d",
+                        "label": "Contratar sonido",
+                        "duration": 2
+                    },
+                    {
+                        "id": "e",
+                        "label": "Montar el escenario",
+                        "duration": 3,
+                        "deps": ["a", "d"]
+                    },
+                    {
+                        "id": "f",
+                        "label": "Prueba de sonido",
+                        "duration": 1,
+                        "deps": ["e"]
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Busca la cadena de dependencias más larga.",
+                "Las tareas de esa cadena deben empezar cuanto antes."
+            ],
+            "explanation": "La cadena más larga es Contratar sonido (2) → Montar el escenario (3) → Prueba de sonido (1) = 6 horas: es la ruta crítica y fija el mínimo. Hay que empezar a la vez por Contratar sonido y Reservar la sala (ambas dependencias del montaje); mientras una persona monta, la otra diseña e imprime carteles. Por ejemplo: Contratar sonido, Reservar la sala, Diseñar el cartel, Montar el escenario, Imprimir carteles, Prueba de sonido → 6 horas. El orden de la lista tal como aparece (empezando por la sala y el cartel) llega a 9.",
+            "solution_steps": [
+                "Ruta crítica: sonido (2) → escenario (3) → prueba (1) = 6.",
+                "Empieza a la vez sonido y sala.",
+                "Rellena huecos con cartel e impresión."
+            ],
+            "common_mistakes": [
+                "Empezar por las tareas cortas e independientes y retrasar la cadena larga.",
+                "Colocar una tarea antes que una de sus dependencias."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algorithmic_thinking",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra resolución de problemas (planificar con recursos limitados), pensamiento algorítmico (la regla de asignación es un algoritmo de lista) y razonamiento lógico sobre dependencias y ruta crítica.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-02",
+            "family": "l4.novel-problems-f01",
+            "context": "everyday",
+            "type": "schedule_plan",
+            "format": "plan",
+            "difficulty": 3,
+            "estimated_seconds": 240,
+            "learning_objective": "Planificar un proyecto con dos ramas que convergen, priorizando la rama crítica.",
+            "instructions": "Ordena las tareas. Cada tarea, en el orden que elijas, empieza en la primera persona libre en cuanto sus dependencias han terminado. Busca un orden que termine dentro del plazo.",
+            "prompt": "Dos personas producen un vídeo. Plazo: 11 horas. Ordena las tareas para cumplirlo.",
+            "payload": {
+                "workers": 2,
+                "target": 11,
+                "tasks": [
+                    {
+                        "id": "a",
+                        "label": "Escribir el guion",
+                        "duration": 2
+                    },
+                    {
+                        "id": "b",
+                        "label": "Grabar la voz",
+                        "duration": 3,
+                        "deps": ["a"]
+                    },
+                    {
+                        "id": "c",
+                        "label": "Buscar imágenes",
+                        "duration": 4
+                    },
+                    {
+                        "id": "d",
+                        "label": "Montar el vídeo",
+                        "duration": 3,
+                        "deps": ["b", "c"]
+                    },
+                    {
+                        "id": "e",
+                        "label": "Diseñar la miniatura",
+                        "duration": 1,
+                        "deps": ["c"]
+                    },
+                    {
+                        "id": "f",
+                        "label": "Subtitular",
+                        "duration": 2,
+                        "deps": ["d"]
+                    },
+                    {
+                        "id": "g",
+                        "label": "Publicar",
+                        "duration": 1,
+                        "deps": ["e", "f"]
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "¿Qué tareas necesita el montaje y cuándo pueden estar listas?"
+            ],
+            "explanation": "Ruta crítica: Escribir el guion (2) → Grabar la voz (3) → Montar (3) → Subtitular (2) → Publicar (1) = 11 horas. Buscar imágenes (4) debe empezar desde el principio en paralelo, para que el montaje no espere; la miniatura (1) se hace en un hueco. Un orden válido: guion, imágenes, voz, miniatura, montaje, subtítulos, publicar → 11 horas. Si se retrasa Buscar imágenes, el montaje empieza tarde y se pasa del plazo.",
+            "solution_steps": [
+                "Ruta crítica: guion → voz → montaje → subtítulos → publicar = 11.",
+                "Buscar imágenes en paralelo desde la hora 0.",
+                "La miniatura va en un hueco libre."
+            ],
+            "common_mistakes": [
+                "Empezar por las tareas cortas e independientes y retrasar la cadena larga.",
+                "Colocar una tarea antes que una de sus dependencias."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algorithmic_thinking",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra resolución de problemas (planificar con recursos limitados), pensamiento algorítmico (la regla de asignación es un algoritmo de lista) y razonamiento lógico sobre dependencias y ruta crítica.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-03",
+            "family": "l4.novel-problems-f01",
+            "context": "everyday",
+            "type": "schedule_plan",
+            "format": "plan",
+            "difficulty": 4,
+            "estimated_seconds": 300,
+            "learning_objective": "Encajar ocho tareas con dependencias múltiples en dos personas sin retrasar la ruta crítica.",
+            "instructions": "Ordena las tareas. Cada tarea, en el orden que elijas, empieza en la primera persona libre en cuanto sus dependencias han terminado. Busca un orden que termine dentro del plazo.",
+            "prompt": "Dos personas reforman una cocina. Plazo: 13 días. Ordena las tareas para cumplirlo.",
+            "payload": {
+                "workers": 2,
+                "target": 13,
+                "tasks": [
+                    {
+                        "id": "a",
+                        "label": "Vaciar la cocina",
+                        "duration": 2
+                    },
+                    {
+                        "id": "b",
+                        "label": "Desmontar muebles",
+                        "duration": 3,
+                        "deps": ["a"]
+                    },
+                    {
+                        "id": "f",
+                        "label": "Pintar techo",
+                        "duration": 2,
+                        "deps": ["b"]
+                    },
+                    {
+                        "id": "c",
+                        "label": "Revisar fontanería",
+                        "duration": 2,
+                        "deps": ["a"]
+                    },
+                    {
+                        "id": "d",
+                        "label": "Pedir azulejos",
+                        "duration": 1
+                    },
+                    {
+                        "id": "e",
+                        "label": "Alicatar",
+                        "duration": 4,
+                        "deps": ["b", "c", "d"]
+                    },
+                    {
+                        "id": "g",
+                        "label": "Instalar muebles",
+                        "duration": 3,
+                        "deps": ["e", "f"]
+                    },
+                    {
+                        "id": "h",
+                        "label": "Limpieza final",
+                        "duration": 1,
+                        "deps": ["g"]
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Calcula la ruta crítica y comprueba qué tareas pueden ir en paralelo con ella.",
+                "Si una tarea corta ocupa a una persona en el momento equivocado, retrasa la cadena."
+            ],
+            "explanation": "Ruta crítica: Vaciar la cocina (2) → Desmontar muebles (3) → Alicatar (4) → Instalar muebles (3) → Limpieza (1) = 13 días. Todo lo demás debe caber en los huecos sin retrasarla: Pedir azulejos (1) al principio, Revisar fontanería (2) mientras se desmonta, y Pintar techo (2) mientras se alicata. Un orden válido: Pedir azulejos, Vaciar, Revisar fontanería, Desmontar, Pintar techo, Alicatar, Instalar, Limpieza → 13 días.",
+            "solution_steps": [
+                "Ruta crítica: vaciar → desmontar → alicatar → instalar → limpiar = 13.",
+                "Fontanería en paralelo con el desmontaje; azulejos al principio.",
+                "Pintar techo en paralelo con el alicatado."
+            ],
+            "common_mistakes": [
+                "Empezar por las tareas cortas e independientes y retrasar la cadena larga.",
+                "Colocar una tarea antes que una de sus dependencias."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algorithmic_thinking",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra resolución de problemas (planificar con recursos limitados), pensamiento algorítmico (la regla de asignación es un algoritmo de lista) y razonamiento lógico sobre dependencias y ruta crítica.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-04",
+            "family": "l4.novel-problems-f02",
+            "context": "abstract",
+            "type": "numeric",
+            "format": "constraints",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Encontrar el número mínimo de operaciones combinando una cota (con menos no se llega) y una solución concreta.",
+            "instructions": "Busca una secuencia y comprueba que no existe otra más corta. Responde con un número.",
+            "prompt": "Una máquina muestra el número 1. Tiene dos botones: A suma 3 y B multiplica por 2. ¿Cuál es el número mínimo de pulsaciones para que muestre exactamente 22?",
+            "payload": {},
+            "answer_key": {
+                "value": 4
+            },
+            "options": [],
+            "hints": [
+                "Trabaja hacia atrás: ¿de qué número puede venir 22?",
+                "¿Cuál es el mayor valor alcanzable con 3 pulsaciones?"
+            ],
+            "explanation": "Con 3 pulsaciones el valor más alto posible es 16 (A, B, B: 4, 8, 16), así que hacen falta al menos 4. Trabajando hacia atrás desde 22: 22 = 11 × 2, 11 = 8 + 3, 8 = 4 × 2, 4 = 1 + 3. Secuencia: A, B, A, B → 4, 8, 11, 22. Mínimo: 4.",
+            "solution_steps": [
+                "Cota: con 3 pulsaciones el máximo es 16 < 22.",
+                "Hacia atrás: 22 ← 11 ← 8 ← 4 ← 1.",
+                "Secuencia A, B, A, B: 4 pulsaciones."
+            ],
+            "common_mistakes": [
+                "Dar una secuencia válida sin comprobar si hay otra más corta."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra resolución de problemas nuevos (trabajar hacia atrás), razonamiento lógico (demostrar que no hay solución más corta) y cálculo mental.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-05",
+            "family": "l4.novel-problems-f02",
+            "context": "abstract",
+            "type": "numeric",
+            "format": "constraints",
+            "difficulty": 4,
+            "estimated_seconds": 240,
+            "learning_objective": "Razonar hacia atrás y acotar para hallar la secuencia mínima de operaciones de una máquina nueva.",
+            "instructions": "Busca una secuencia y argumenta que no hay otra más corta. Responde con un número.",
+            "prompt": "Una máquina muestra el número 7. El botón A multiplica por 2 y el botón B resta 3. ¿Cuál es el número mínimo de pulsaciones para que muestre exactamente 100?",
+            "payload": {},
+            "answer_key": {
+                "value": 5
+            },
+            "options": [],
+            "hints": [
+                "Si el número es impar, no puede venir de una duplicación.",
+                "7 × 2 × 2 × 2 × 2 = 112: ¿cuánto sobra y dónde restarlo?"
+            ],
+            "explanation": "Hacia atrás: 100 = 50 × 2, 50 = 25 × 2; 25 es impar, así que viene de 28 restando 3; 28 = 14 × 2 y 14 = 7 × 2. Secuencia: A, A, B, A, A → 14, 28, 25, 50, 100 (5 pulsaciones). Con 4 no se puede: cuatro duplicaciones dan 112, y con tres duplicaciones y una resta los valores posibles son 53, 50, 44 o 32. Mínimo: 5.",
+            "solution_steps": [
+                "Hacia atrás: 100 ← 50 ← 25 ← 28 ← 14 ← 7.",
+                "Secuencia A, A, B, A, A.",
+                "Con 4 pulsaciones solo se obtiene 112, 53, 50, 44, 32 o menos → mínimo 5."
+            ],
+            "common_mistakes": [
+                "Restar al principio y luego duplicar demasiadas veces."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina resolución de problemas (búsqueda hacia atrás), razonamiento lógico para descartar soluciones más cortas y aritmética con potencias de 2.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-06",
+            "family": "l4.novel-problems-f02",
+            "context": "abstract",
+            "type": "numeric",
+            "format": "constraints",
+            "difficulty": 5,
+            "estimated_seconds": 300,
+            "learning_objective": "Determinar el mínimo de acciones en un sistema de interruptores acoplados con una cota inferior y una construcción.",
+            "instructions": "Piensa en cuántas lámparas puede cambiar cada pulsación. Responde con un número.",
+            "prompt": "Siete lámparas están en fila, todas apagadas. Al pulsar una lámpara, cambian de estado (encendida/apagada) ella y sus vecinas inmediatas; las de los extremos solo tienen una vecina. ¿Cuál es el número mínimo de pulsaciones para encenderlas todas?",
+            "payload": {},
+            "answer_key": {
+                "value": 3
+            },
+            "options": [],
+            "hints": [
+                "¿Cuántas lámparas como máximo cambia una pulsación?",
+                "Busca pulsaciones que no se solapen."
+            ],
+            "explanation": "Cada pulsación cambia como mucho 3 lámparas, así que 2 pulsaciones cambian como mucho 6: no bastan para 7. Con 3 sí: pulsando la 1.ª (cambia 1 y 2), la 4.ª (3, 4 y 5) y la 7.ª (6 y 7), cada lámpara cambia exactamente una vez y todas quedan encendidas. Mínimo: 3.",
+            "solution_steps": [
+                "Cota: cada pulsación cambia ≤ 3 lámparas → hacen falta ≥ 3.",
+                "Construcción: pulsar 1.ª, 4.ª y 7.ª.",
+                "Cada lámpara cambia una sola vez → todas encendidas."
+            ],
+            "common_mistakes": [
+                "Pulsar lámparas cuyas zonas se solapan, que se vuelven a apagar."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Exige resolver un problema nuevo con dos razonamientos complementarios: una cota inferior (lógica) y una construcción que la alcanza, controlando el estado de siete elementos.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-07",
+            "family": "l4.novel-problems-f03",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 3,
+            "estimated_seconds": 300,
+            "learning_objective": "Resolver un problema de reparto con una cota inferior y adaptarlo cuando aparecen restricciones nuevas.",
+            "instructions": "Responde en orden. Un paso añade restricciones: vuelve a plantear el reparto.",
+            "prompt": "Reparte cajas en furgonetas con carga limitada.",
+            "payload": {
+                "context": "Hay siete cajas de 7, 5, 4, 4, 3, 3 y 2 kg. Cada furgoneta puede llevar como máximo 10 kg.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "Solo mirando el peso total, ¿cuántas furgonetas hacen falta como mínimo?",
+                        "unit": "furgonetas"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "choice",
+                        "prompt": "¿Se pueden repartir de verdad las cajas en ese número de furgonetas?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Sí"
+                            },
+                            {
+                                "key": "b",
+                                "label": "No"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántas furgonetas hacen falta ahora como mínimo?",
+                        "unit": "furgonetas",
+                        "constraint_change": "Nuevas restricciones: la caja de 7 kg y la de 5 kg no pueden ir juntas, y cada furgoneta lleva como máximo 2 cajas."
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "choice",
+                        "prompt": "¿Qué restricción obliga a usar más furgonetas que antes?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "El máximo de 2 cajas por furgoneta"
+                            },
+                            {
+                                "key": "b",
+                                "label": "Separar la caja de 7 kg de la de 5 kg"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Las dos por igual"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 3
+                    },
+                    "s2": {
+                        "choice": "a"
+                    },
+                    "s3": {
+                        "value": 4
+                    },
+                    "s4": {
+                        "choice": "a"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Divide el peso total entre la capacidad y redondea hacia arriba.",
+                "¿El reparto con 3 furgonetas ya separaba la caja de 7 de la de 5?"
+            ],
+            "explanation": "Las cajas suman 28 kg, así que hacen falta al menos ⌈28 / 10⌉ = 3 furgonetas, y 3 bastan: {7, 3}, {5, 3, 2}, {4, 4}. Con un máximo de 2 cajas por furgoneta, 7 cajas exigen al menos 4 furgonetas, y 4 bastan: {7, 3}, {5, 4}, {4, 3}, {2}. La restricción que obliga a usar una furgoneta más es el límite de 2 cajas: el 7 y el 5 ya iban separados.",
+            "solution_steps": [
+                "Cota por peso: 28 / 10 → 3; reparto con 3 posible.",
+                "Con ≤ 2 cajas: 7 cajas → al menos 4; reparto con 4 posible.",
+                "La restricción decisiva es la de 2 cajas por furgoneta."
+            ],
+            "common_mistakes": [
+                "Confundir la cota inferior con la solución sin comprobar que existe un reparto."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra resolución de problemas (reparto con capacidad), razonamiento lógico (cotas y contraejemplos) y aritmética, con adaptación a restricciones nuevas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-08",
+            "family": "l4.novel-problems-f03",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 4,
+            "estimated_seconds": 360,
+            "learning_objective": "Descubrir que la mediana minimiza la suma de distancias y extenderlo a una versión ponderada.",
+            "instructions": "Responde en orden. Un paso cambia cuántas veces se recorre cada distancia.",
+            "prompt": "Elige dónde poner un almacén en una carretera recta.",
+            "payload": {
+                "context": "Una empresa quiere poner un almacén en una carretera recta. Sus cinco tiendas están en los km 2, 3, 7, 12 y 16. Cada día se hace una entrega a cada tienda, y el coste depende de la suma de distancias del almacén a las tiendas.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿En qué kilómetro conviene poner el almacén?",
+                        "unit": "km"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Cuál es la suma de distancias desde ese punto?",
+                        "unit": "km"
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "Con este cambio, ¿en qué kilómetro conviene ahora poner el almacén?",
+                        "unit": "km",
+                        "constraint_change": "La tienda del km 16 pasa a recibir 3 entregas al día; las demás siguen con 1. La distancia se cuenta por cada entrega."
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "numeric",
+                        "prompt": "¿Cuál es la suma de distancias por día desde ese nuevo punto?",
+                        "unit": "km"
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 7
+                    },
+                    "s2": {
+                        "value": 23
+                    },
+                    "s3": {
+                        "value": 12
+                    },
+                    "s4": {
+                        "value": 36
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Si mueves el almacén un poco a la derecha, ¿cuántas tiendas quedan más cerca y cuántas más lejos?",
+                "Cuenta la tienda de 3 entregas como tres tiendas en el mismo sitio."
+            ],
+            "explanation": "Para minimizar la suma de distancias en una línea, el punto óptimo es la mediana: con tiendas en 2, 3, 7, 12 y 16, la mediana es 7, y la suma es 5 + 4 + 0 + 5 + 9 = 23. Si la tienda del km 16 cuenta por 3, hay 7 «entregas»: la mediana ponderada es la 4.ª, que cae en el km 12. Allí la suma es 10 + 9 + 5 + 0 + 3 × 4 = 36. Moverse a un lado u otro de 12 la aumenta (en 11 o en 13 vale 37).",
+            "solution_steps": [
+                "Mediana de 2, 3, 7, 12, 16 → km 7; suma 23.",
+                "Con pesos (1, 1, 1, 1, 3): 7 entregas, la 4.ª está en el km 12.",
+                "Suma en 12: 10 + 9 + 5 + 0 + 12 = 36."
+            ],
+            "common_mistakes": [
+                "Usar la media (8 km) en lugar de la mediana.",
+                "Situarse en el km 16 por tener más entregas."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina resolución de problemas nuevos (descubrir la propiedad de la mediana), razonamiento lógico (por qué moverse empeora) y aritmética de distancias.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-09",
+            "family": "l4.novel-problems-f03",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 5,
+            "estimated_seconds": 420,
+            "learning_objective": "Aplicar y justificar una estrategia voraz de paradas y recalcular cuando cambian la autonomía y las estaciones disponibles.",
+            "instructions": "Responde en orden. Hay dos cambios de condiciones: recalcula desde el principio en cada uno.",
+            "prompt": "Planifica las paradas de carga de un viaje en coche eléctrico.",
+            "payload": {
+                "context": "Un coche eléctrico sale con autonomía para 200 km y debe recorrer 520 km. Hay estaciones de carga en los km 90, 170, 260, 350, 410 y 480. Al cargar, la batería vuelve a dar 200 km.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Cuál es el mínimo de paradas de carga?",
+                        "unit": "paradas"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Cuál es ahora el mínimo de paradas?",
+                        "unit": "paradas",
+                        "constraint_change": "Cambio: cada carga solo da 150 km de autonomía (la salida sigue siendo con 200 km)."
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "choice",
+                        "prompt": "¿Qué estrategia garantiza el mínimo de paradas?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Parar siempre en la estación más lejana que se pueda alcanzar"
+                            },
+                            {
+                                "key": "b",
+                                "label": "Parar en todas las estaciones"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Parar cuando quede menos de la mitad de batería"
+                            },
+                            {
+                                "key": "d",
+                                "label": "Parar en la estación más cercana"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "numeric",
+                        "prompt": "Con cargas de 150 km y sin esa estación, ¿cuál es el mínimo de paradas?",
+                        "unit": "paradas",
+                        "constraint_change": "Cambio: la estación del km 410 está cerrada."
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 2
+                    },
+                    "s2": {
+                        "value": 3
+                    },
+                    "s3": {
+                        "choice": "a"
+                    },
+                    "s4": {
+                        "value": 4
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Desde cada parada, ¿hasta qué kilómetro llegas?",
+                "Elige la estación más lejana dentro de ese alcance."
+            ],
+            "explanation": "Estrategia: llegar siempre a la estación más lejana alcanzable. Con 200 km: parar en 170 (alcance 370), luego en 350 (alcance 550 ≥ 520): 2 paradas. Si cada carga solo da 150 km: 170 (alcance 320) → 260 (410) → 410 (560): 3 paradas; con 2 solo se llega a 410. Si además cierra la del km 410: 170 → 260 → 350 (alcance 500) → 480 (630): 4 paradas; con 3 el alcance máximo sería 500.",
+            "solution_steps": [
+                "200 km: paradas en 170 y 350 → 2.",
+                "Carga de 150 km: 170, 260, 410 → 3.",
+                "Sin la del 410: 170, 260, 350, 480 → 4."
+            ],
+            "common_mistakes": [
+                "Parar en la primera estación disponible.",
+                "Olvidar que la salida tiene 200 km aunque las cargas den 150."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra resolución de problemas nuevos (estrategia voraz), razonamiento lógico (por qué es óptima) y aritmética de alcances, con dos cambios de condiciones.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-10",
+            "family": "l4.novel-problems-f04",
+            "context": "abstract",
+            "type": "single_choice",
+            "format": "scenario",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Encontrar una estrategia ganadora buscando posiciones que se repiten con un patrón.",
+            "instructions": "Piensa desde el final: ¿qué cantidades dejan al rival sin salida? Elige una opción.",
+            "prompt": "En un juego hay 23 fichas. Dos jugadores retiran por turnos 1, 2, 3 o 4 fichas. Gana quien retira la última. Empiezas tú. ¿Cuántas fichas debes retirar en tu primer turno para asegurarte la victoria?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "1",
+                    "correct": false,
+                    "feedback": "Dejarías 22: el rival retira 2 y te deja 20, un múltiplo de 5.",
+                    "mistake_tag": "no_invariant",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "B",
+                    "label": "2",
+                    "correct": false,
+                    "feedback": "Dejarías 21: el rival retira 1 y te deja 20.",
+                    "mistake_tag": "no_invariant",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "C",
+                    "label": "3",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "4",
+                    "correct": false,
+                    "feedback": "Dejarías 19: el rival retira 4 y te deja 15.",
+                    "mistake_tag": "no_invariant",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "¿Qué pasa si te toca mover con 5 fichas?",
+                "Busca cuántas fichas dejar para que el rival esté en esa situación."
+            ],
+            "explanation": "Si dejas 5 fichas, el rival retire lo que retire (1 a 4), tú puedes llevarte el resto. Lo mismo ocurre con cualquier múltiplo de 5: si el rival se lleva k, tú te llevas 5 − k y vuelves a dejar un múltiplo de 5. Desde 23, retirar 3 deja 20. A partir de ahí, completa siempre hasta 5 lo que retire el rival.",
+            "solution_steps": [
+                "Posición perdedora para quien mueve: 5 fichas (y sus múltiplos).",
+                "23 − 3 = 20, múltiplo de 5.",
+                "Después responde a k con 5 − k."
+            ],
+            "common_mistakes": ["Retirar el máximo sin calcular qué deja."],
+            "secondary_skills": [
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "abstract_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra resolución de problemas nuevos (análisis desde el final), razonamiento lógico sobre estrategias y abstracción del patrón de posiciones perdedoras.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-11",
+            "family": "l4.novel-problems-f04",
+            "context": "abstract",
+            "type": "single_choice",
+            "format": "scenario",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Usar un invariante (algo que no cambia) para predecir el final de un proceso sin simularlo.",
+            "instructions": "Busca una cantidad cuya paridad (par o impar) no cambie en ninguna jugada. Elige una opción.",
+            "prompt": "En una bolsa hay 7 bolas rojas y 6 azules. Repites este paso: sacas dos bolas; si son del mismo color, metes una azul; si son de distinto color, metes una roja. Cada paso reduce en 1 el número de bolas, hasta que queda una sola. ¿De qué color es?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Roja",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Azul",
+                    "correct": false,
+                    "feedback": "Si la última fuera azul, quedarían 0 rojas, un número par: imposible partiendo de 7.",
+                    "mistake_tag": "no_invariant",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "C",
+                    "label": "Depende del orden en que se saquen",
+                    "correct": false,
+                    "feedback": "El resultado es siempre el mismo: lo fija la paridad de las rojas.",
+                    "mistake_tag": "no_invariant",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "D",
+                    "label": "No se puede saber sin simular",
+                    "correct": false,
+                    "feedback": "Basta con el invariante; no hace falta simular.",
+                    "mistake_tag": "no_invariant",
+                    "error_category": "strategy"
+                }
+            ],
+            "hints": [
+                "Analiza los tres casos posibles y cómo cambia el número de rojas."
+            ],
+            "explanation": "Mira cómo cambia el número de rojas: dos rojas → se pierden 2 rojas; dos azules → las rojas no cambian; una de cada → sale una roja y entra otra: no cambian. El número de rojas cambia de 2 en 2 o no cambia, así que su paridad se mantiene. Empieza en 7 (impar), luego nunca puede ser 0: la última bola es roja.",
+            "solution_steps": [
+                "Efecto en las rojas: −2, 0 o 0.",
+                "La paridad de las rojas no cambia.",
+                "7 es impar → al final queda 1 roja."
+            ],
+            "common_mistakes": ["Intentar simular todas las extracciones."],
+            "secondary_skills": [
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "abstract_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina resolución de problemas (buscar un invariante en lugar de simular), razonamiento lógico y abstracción.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-novel-12",
+            "family": "l4.novel-problems-f04",
+            "context": "abstract",
+            "type": "single_choice",
+            "format": "scenario",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Demostrar la imposibilidad de un recubrimiento mediante un argumento de coloreado.",
+            "instructions": "Imagina el suelo coloreado como un tablero de ajedrez. Elige la opción correcta y bien justificada.",
+            "prompt": "Un suelo de 6 × 6 baldosas pierde dos baldosas de esquinas opuestas (la superior izquierda y la inferior derecha). Quedan 34 baldosas. ¿Se puede cubrir exactamente con 17 piezas rectangulares que ocupan cada una 2 baldosas contiguas?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Sí, porque 34 es par.",
+                    "correct": false,
+                    "feedback": "Que el total sea par es necesario, pero no suficiente.",
+                    "mistake_tag": "necessary_sufficient",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "B",
+                    "label": "Sí, colocando las piezas en filas alternas.",
+                    "correct": false,
+                    "feedback": "Cualquier colocación choca con el desequilibrio de colores.",
+                    "mistake_tag": "no_invariant",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "C",
+                    "label": "No, porque 34 no es múltiplo de 4.",
+                    "correct": false,
+                    "feedback": "No hace falta que lo sea: cada pieza ocupa 2 baldosas.",
+                    "mistake_tag": "wrong_justification",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "D",
+                    "label": "No: cada pieza cubre una baldosa clara y una oscura, y quedan 18 de un color y 16 del otro.",
+                    "correct": true
+                }
+            ],
+            "hints": ["¿De qué color son las dos esquinas quitadas?"],
+            "explanation": "Colorea las baldosas como un tablero de ajedrez: cada pieza de 2 baldosas contiguas cubre siempre una clara y una oscura, así que 17 piezas cubrirían 17 de cada color. Las dos esquinas opuestas tienen el mismo color, de modo que quedan 18 baldosas de un color y 16 del otro. Es imposible.",
+            "solution_steps": [
+                "Cada pieza cubre una baldosa de cada color.",
+                "Las esquinas opuestas son del mismo color → quedan 18 y 16.",
+                "17 piezas necesitarían 17 y 17 → imposible."
+            ],
+            "common_mistakes": [
+                "Aceptar la respuesta por la paridad del total."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "spatial_2d",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra razonamiento lógico (demostración de imposibilidad), visualización espacial del tablero y resolución de problemas nuevos con un invariante de color.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        }
+    ]
+}

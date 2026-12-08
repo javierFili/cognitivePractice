@@ -1,0 +1,1086 @@
+{
+ "version": "1.1.0",
+ "generated_by": "scripts/cognitive-test/sync.mjs",
+ "items": [
+  {
+   "id": "LOG-A1-01",
+   "source": "bank:logical",
+   "text": "Todos los violinistas de la orquesta saben leer partituras. Marta no sabe leer partituras. ¿Qué se deduce necesariamente ? Marta toca otro instrumento en la orquesta. Marta podría ser violinista de la orquesta. Marta no es violinista de la orquesta. Nadie en la orquesta deja de leer partituras."
+  },
+  {
+   "id": "LOG-A1-02",
+   "source": "bank:logical",
+   "text": "Si la alarma del almacén está activada, la luz roja del panel está encendida. Esta mañana la luz roja del panel estaba apagada. Suponiendo que ambas afirmaciones son verdaderas, ¿qué se deduce sobre esta mañana? La alarma estaba activada, pero la luz se averió. La alarma no estaba activada. No se puede saber nada sobre la alarma. La alarma estaba activada."
+  },
+  {
+   "id": "LOG-A1-03",
+   "source": "bank:logical",
+   "text": "Una fila tiene cinco casillas. En cada paso, dos figuras (● y ★) se mueven siguiendo una regla fija. Si coinciden en una casilla, aparecen juntas. Paso 1: [●][ ][ ][ ][★] Paso 2: [ ][●][★][ ][ ] Paso 3: [★][ ][●][ ][ ] Paso 4: [ ][ ][ ][●★][ ] ¿Cómo será el paso 5 ? [★][ ][ ][ ][●] [●][★][ ][ ][ ] [ ][ ][★][ ][●] [ ][★][ ][ ][●] [ ][ ][ ][★][●]"
+  },
+  {
+   "id": "LOG-A2-01",
+   "source": "bank:logical",
+   "text": "Si llueve durante la mañana, el partido de la tarde se suspende. El partido de esta tarde se suspendió. ¿Qué se puede afirmar con certeza ? Llovió durante la mañana. No llovió durante la mañana. Si no llueve por la mañana, el partido de la tarde se juega seguro. No se puede saber si llovió por la mañana."
+  },
+  {
+   "id": "LOG-A2-02",
+   "source": "bank:logical",
+   "text": "En una isla, los caballeros siempre dicen la verdad y los bribones siempre mienten. Cada habitante es caballero o bribón. Te encuentras con Ada y Benito. Ada dice: «Al menos uno de nosotros dos es bribón.» Benito no dice nada. ¿Qué es cada uno? Ada: caballero · Benito: caballero Ada: caballero · Benito: bribón Ada: bribón · Benito: caballero Ada: bribón · Benito: bribón No se puede determinar"
+  },
+  {
+   "id": "LOG-A2-03",
+   "source": "bank:logical",
+   "text": "¿Cuál de los siguientes grupos de afirmaciones no puede ser verdadero en su totalidad (es decir, contiene una contradicción)? Algunos informes fueron revisados. Ningún informe revisado tiene errores. Algún informe tiene errores. Todos los informes revisados están firmados. Algún informe no está firmado. Algún informe fue revisado. Todos los informes fueron revisados. Ningún informe revisado tiene errores. Algún informe tiene errores. Si un informe tiene errores, no se publica. El informe 3 se publicó. El informe 3 fue revisado."
+  },
+  {
+   "id": "LOG-A3-01",
+   "source": "bank:logical",
+   "text": "Premisas: Todos los músicos de la banda leen partituras. Algunas personas que leen partituras son profesores. Ningún profesor trabaja de noche. ¿Cuál de las siguientes conclusiones se sigue necesariamente ? Algunos músicos de la banda son profesores. Ningún músico de la banda trabaja de noche. Algunos lectores de partituras no trabajan de noche. Algunos que trabajan de noche no leen partituras. Algunos músicos de la banda no trabajan de noche."
+  },
+  {
+   "id": "LOG-A3-02",
+   "source": "bank:logical",
+   "text": "En una isla, los caballeros siempre dicen la verdad y los bribones siempre mienten. Cada habitante es caballero o bribón. Alma, Bruno y Ciro dicen: Alma: «Al menos uno de Bruno y Ciro es bribón.» Bruno: «Alma y Ciro son del mismo tipo.» Ciro: «Alma es bribón.» ¿Qué es cada uno? Alma: bribón · Bruno: caballero · Ciro: caballero Alma: caballero · Bruno: caballero · Ciro: bribón Alma: bribón · Bruno: bribón · Ciro: caballero Alma: caballero · Bruno: bribón · Ciro: bribón Alma: caballero · Bruno: caballero · Ciro: caballero"
+  },
+  {
+   "id": "LOG-A3-03",
+   "source": "bank:logical",
+   "text": "Cinco personas —Irene, Jorge, Karla, Lucas y Mateo— ocupan las oficinas 1 a 5 de un pasillo, una por oficina, en orden. Jorge ocupa una oficina de número menor que la de Karla. Irene ocupa una oficina de número mayor que la de Karla. Lucas ocupa una oficina contigua a la de Irene. Mateo no ocupa ninguna oficina de los extremos (ni la 1 ni la 5). ¿Cuál de las siguientes afirmaciones es necesariamente verdadera? Karla ocupa la oficina 2. Irene ocupa la oficina 5. Mateo está en una oficina contigua a la de Irene. Jorge ocupa la oficina 1. Lucas está en una oficina contigua a la de Karla."
+  },
+  {
+   "id": "LOG-A4-01",
+   "source": "bank:logical",
+   "text": "Ana, Bruno, Ciro y Dalia están sentados en cuatro sillas alineadas, numeradas del 1 al 4 de izquierda a derecha. Cada uno tiene una mascota distinta (gato, perro, loro, pez) y bebe algo distinto (té, café, jugo, agua). «Al lado» significa en una silla contigua; «más a la izquierda» no exige que sea contigua. Bruno está inmediatamente a la derecha de quien tiene el loro. Dalia no está al lado de Ana. Quien tiene el perro bebe té. Ciro no tiene el pez ni bebe agua. Quien bebe jugo está al lado de quien tiene el gato. Ana está más a la izquierda que quien tiene el pez. Quien bebe agua no está en la silla 4. Quien tiene el pez no bebe jugo. Quien tiene el perro está más a la izquierda que Ana. ¿Quién tiene el gato y qué bebe? Dalia, que bebe café. Ciro, que bebe té. Bruno, que bebe jugo. Bruno, que bebe agua. Ana, que bebe jugo."
+  },
+  {
+   "id": "LOG-A4-02",
+   "source": "bank:logical",
+   "text": "En una isla, los caballeros siempre dicen la verdad y los bribones siempre mienten. Cada habitante es caballero o bribón. Seis habitantes, A, B, C, D, E y F, dicen: A: «B es bribón.» B: «C y D son del mismo tipo.» C: «Entre los seis hay tantos caballeros como bribones.» D: «A y F son caballeros.» E: «D es bribón o C es caballero (o ambas cosas).» F: «Entre los seis hay menos de tres caballeros.» ¿Cuántos de los seis son caballeros?"
+  },
+  {
+   "id": "LOG-A4-03",
+   "source": "bank:logical",
+   "text": "Hay que formar un comité de exactamente cuatro personas elegidas entre siete candidatos: Paula, Quintín, Rocío, Samuel, Tomás, Úrsula y Valeria. Deben cumplirse todas estas condiciones: Si Paula está en el comité, Quintín no está. Rocío o Samuel (o ambos) deben estar. Tomás y Úrsula no pueden estar juntos. Si Samuel está, Tomás también está. Si Valeria está, Paula también está. Si Úrsula no está, Quintín sí está. ¿Cuál de las siguientes afirmaciones es necesariamente verdadera? Tomás forma parte del comité. Paula no forma parte del comité. Rocío forma parte del comité. Úrsula forma parte del comité. Si Valeria forma parte del comité, Samuel también."
+  },
+  {
+   "id": "LOG-B1-01",
+   "source": "bank:logical",
+   "text": "Ningún reptil del terrario es venenoso. Kira vive en el terrario y es venenosa. ¿Qué se deduce necesariamente ? Kira no es un reptil. Kira es un reptil, pero no del terrario. Todos los animales venenosos del terrario son reptiles. No se puede saber si Kira es un reptil."
+  },
+  {
+   "id": "LOG-B1-02",
+   "source": "bank:logical",
+   "text": "Si el paquete llegó ayer, Sofía firmó el registro de entrada. Sofía no firmó el registro de entrada. Suponiendo que ambas afirmaciones son verdaderas, ¿qué se deduce? El paquete llegó ayer. No se puede saber si el paquete llegó ayer. El paquete llegó, pero lo recibió otra persona. El paquete no llegó ayer."
+  },
+  {
+   "id": "LOG-B1-03",
+   "source": "bank:logical",
+   "text": "Una fila tiene cinco casillas. En cada paso, dos figuras (▲ y ■) se mueven siguiendo una regla fija. Si coinciden en una casilla, aparecen juntas. Paso 1: [▲][ ][ ][ ][■] Paso 2: [ ][ ][▲][■][ ] Paso 3: [ ][ ][■][ ][▲] Paso 4: [ ][▲■][ ][ ][ ] ¿Cómo será el paso 5 ? [■][ ][ ][▲][ ] [ ][■][ ][▲][ ] [■][ ][▲][ ][ ] [ ][ ][ ][▲][■] [■][ ][ ][ ][▲]"
+  },
+  {
+   "id": "LOG-B2-01",
+   "source": "bank:logical",
+   "text": "Si Carla tiene fiebre, se queda en casa. Hoy Carla no tiene fiebre. ¿Qué se puede afirmar con certeza ? Carla no se queda hoy en casa. No se puede saber si Carla se queda hoy en casa. Carla se queda hoy en casa. Si Carla se queda en casa, es que tiene fiebre."
+  },
+  {
+   "id": "LOG-B2-02",
+   "source": "bank:logical",
+   "text": "En una isla, los caballeros siempre dicen la verdad y los bribones siempre mienten. Cada habitante es caballero o bribón. Te encuentras con Celia y Dante. Celia dice: «Dante y yo somos bribones.» Dante no dice nada. ¿Qué es cada uno? Celia: caballero · Dante: caballero Celia: caballero · Dante: bribón Celia: bribón · Dante: caballero Celia: bribón · Dante: bribón No se puede determinar"
+  },
+  {
+   "id": "LOG-B2-03",
+   "source": "bank:logical",
+   "text": "¿Cuál de los siguientes grupos de afirmaciones no puede ser verdadero en su totalidad (es decir, contiene una contradicción)? Todo pasajero que subió al tren validó su boleto. Laura validó su boleto. Laura no subió al tren. Todo pasajero que subió al tren validó su boleto. Laura subió al tren. Laura no validó su boleto. Ningún pasajero sin boleto subió al tren. Algunos pasajeros no tenían boleto. Algunos pasajeros subieron al tren. Si el tren salió a tiempo, nadie perdió el transbordo. Alguien perdió el transbordo. El tren salió con retraso."
+  },
+  {
+   "id": "LOG-B3-01",
+   "source": "bank:logical",
+   "text": "Premisas: Todos los socios del club de ajedrez son estudiantes. Algunos estudiantes son becarios. Ningún becario paga matrícula. ¿Cuál de las siguientes conclusiones se sigue necesariamente ? Algunos socios del club son becarios. Algunas personas que no pagan matrícula son estudiantes. Ningún socio del club paga matrícula. Algunos socios del club no pagan matrícula. Algunas de las personas que pagan matrícula no son estudiantes."
+  },
+  {
+   "id": "LOG-B3-02",
+   "source": "bank:logical",
+   "text": "En una isla, los caballeros siempre dicen la verdad y los bribones siempre mienten. Cada habitante es caballero o bribón. Dora, Elio y Fabián dicen: Dora: «Elio y Fabián son caballeros.» Elio: «Fabián es bribón.» Fabián: «Como mucho uno de nosotros tres es caballero.» ¿Qué es cada uno? Dora: bribón · Elio: bribón · Fabián: caballero Dora: caballero · Elio: caballero · Fabián: caballero Dora: bribón · Elio: caballero · Fabián: bribón Dora: bribón · Elio: bribón · Fabián: bribón Dora: caballero · Elio: bribón · Fabián: bribón"
+  },
+  {
+   "id": "LOG-B3-03",
+   "source": "bank:logical",
+   "text": "Cinco furgonetas —roja, azul, verde, gris y blanca— salen de un depósito una tras otra, en las posiciones 1 a 5. La azul sale después que la blanca. La verde sale después que la azul. La gris sale inmediatamente antes o inmediatamente después que la blanca. La roja no sale ni primera ni última. ¿Cuál de las siguientes afirmaciones es necesariamente verdadera? La azul sale tercera. La verde sale última. La gris sale primera. La roja sale tercera. La blanca sale segunda."
+  },
+  {
+   "id": "LOG-B4-01",
+   "source": "bank:logical",
+   "text": "Elena, Fabio, Gema y Hugo ocupan cuatro puestos alineados, numerados del 1 al 4 de izquierda a derecha. Cada uno trae una fruta distinta (manzana, pera, uva, kiwi) y llega en un medio de transporte distinto (bici, bus, tren, auto). «Al lado» significa en un puesto contiguo; «más a la izquierda/derecha» no exige que sea contiguo. Elena está inmediatamente a la derecha de quien trae manzana. Quien trae kiwi llega en bus. Fabio está más a la derecha que Elena. Quien llega en tren está más a la izquierda que quien trae pera. Quien trae pera no llega en auto. Quien llega en auto está al lado de quien trae uva. Quien trae kiwi está más a la izquierda que Elena. Gema está más a la derecha que Hugo. ¿Quién llega en tren y qué fruta trae? Gema, que trae manzana. Elena, que trae pera. Elena, que trae uva. Hugo, que trae kiwi. Fabio, que trae uva."
+  },
+  {
+   "id": "LOG-B4-02",
+   "source": "bank:logical",
+   "text": "En una isla, los caballeros siempre dicen la verdad y los bribones siempre mienten. Cada habitante es caballero o bribón. Seis habitantes, A, B, C, D, E y F, dicen: A: «B y E son de tipos distintos.» B: «Entre los seis hay al menos cuatro caballeros.» C: «A y F son caballeros.» D: «C es caballero o E es caballero (o ambas cosas).» E: «El número de caballeros entre los seis es par.» F: «D es bribón.» ¿Cuántos de los seis son caballeros?"
+  },
+  {
+   "id": "LOG-B4-03",
+   "source": "bank:logical",
+   "text": "Hay que formar un equipo de exactamente cuatro personas elegidas entre siete candidatos: Abel, Berta, Celia, Darío, Eva, Fito y Gala. Deben cumplirse todas estas condiciones: Abel o Berta (o ambos) deben estar. Si Berta está en el equipo, Celia no está. Si Celia no está, Darío sí está. Darío y Eva no pueden estar juntos. Si Fito está, Abel no está. ¿Cuál de las siguientes afirmaciones es necesariamente verdadera? Gala forma parte del equipo. Abel forma parte del equipo. Darío forma parte del equipo. Berta no forma parte del equipo. Si Celia forma parte del equipo, Eva también."
+  },
+  {
+   "id": "MAT-A1-01",
+   "source": "bank:mathematical",
+   "text": "Un abrigo cuesta 80 € y se rebaja un 15 %. ¿Cuál es su precio final? 68 € 65 € 12 € 92 €"
+  },
+  {
+   "id": "MAT-A1-02",
+   "source": "bank:mathematical",
+   "text": "Cinco cuadernos iguales cuestan 7,50 €. ¿Cuánto cuestan ocho de esos cuadernos? Responde en euros (puedes usar decimales)."
+  },
+  {
+   "id": "MAT-A1-03",
+   "source": "bank:mathematical",
+   "text": "En un corral solo hay gallinas y conejos. En total se cuentan 20 cabezas y 56 patas. ¿Cuántos conejos hay? Responde con un número entero."
+  },
+  {
+   "id": "MAT-A2-01",
+   "source": "bank:mathematical",
+   "text": "El precio de un producto sube un 20 % y, un mes después, el nuevo precio baja un 20 %. ¿Cuál es la variación porcentual total respecto al precio inicial? Responde con un número: positivo si el precio final es mayor, negativo si es menor (por ejemplo, -7 para una bajada del 7 %)."
+  },
+  {
+   "id": "MAT-A2-02",
+   "source": "bank:mathematical",
+   "text": "Seis obreros, trabajando al mismo ritmo, terminan una obra en 10 días. ¿Cuántos días tardarían 4 obreros con ese mismo ritmo en hacer la misma obra? Responde con un número."
+  },
+  {
+   "id": "MAT-A2-03",
+   "source": "bank:mathematical",
+   "text": "Ana tiene hoy el triple de edad que su hijo. Dentro de 12 años, Ana tendrá el doble de la edad que tenga entonces su hijo. ¿Cuántos años tiene Ana hoy? Responde con un número entero."
+  },
+  {
+   "id": "MAT-A3-01",
+   "source": "bank:mathematical",
+   "text": "Una urna contiene 5 bolas rojas y 3 azules. Se extraen 2 bolas al azar, una tras otra y sin reemplazo . ¿Cuál es la probabilidad de que las dos bolas sean del mismo color? Responde como fracción irreducible (por ejemplo 3/8) o como decimal con 3 cifras decimales."
+  },
+  {
+   "id": "MAT-A3-02",
+   "source": "bank:mathematical",
+   "text": "De un grupo de 6 mujeres y 5 hombres se quiere formar una comisión de 4 personas (sin cargos, el orden no importa). La comisión debe incluir como mínimo 2 mujeres . ¿Cuántas comisiones distintas se pueden formar? Responde con un número entero."
+  },
+  {
+   "id": "MAT-A3-03",
+   "source": "bank:mathematical",
+   "text": "Un depósito vacío tiene dos grifos y un desagüe. El grifo A solo lo llenaría en 6 horas; el grifo B solo, en 3 horas. El desagüe solo vaciaría el depósito lleno en 4 horas. Si se abren a la vez los dos grifos y el desagüe, ¿cuántas horas tarda en llenarse? Responde con un número."
+  },
+  {
+   "id": "MAT-A4-01",
+   "source": "bank:mathematical",
+   "text": "Una condición afecta al 2 % de una población. Una prueba diagnóstica da positivo en el 90 % de las personas que tienen la condición y en el 5 % de las que no la tienen. Una persona elegida al azar se hace la prueba dos veces ; los resultados de las dos pruebas son independientes entre sí dado el estado real de la persona. Ambas pruebas dan positivo. ¿Cuál es la probabilidad de que tenga la condición? Responde como fracción irreducible o como decimal con 3 cifras decimales."
+  },
+  {
+   "id": "MAT-A4-02",
+   "source": "bank:mathematical",
+   "text": "Una ciclista sale del pueblo A hacia el pueblo B, situado a 90 km, a 20 km/h constantes. Una hora después sale de A un coche por la misma carretera a 60 km/h constantes. El coche adelanta a la ciclista, llega a B, da la vuelta inmediatamente y regresa hacia A a la misma velocidad. ¿A cuántos kilómetros de A se cruzan el coche y la ciclista cuando el coche ya viene de vuelta? Responde con un número."
+  },
+  {
+   "id": "MAT-A4-03",
+   "source": "bank:mathematical",
+   "text": "Un recipiente contiene 40 L de una mezcla de agua y alcohol con un 25 % de alcohol. Se realizan, en este orden, las siguientes operaciones (la mezcla queda homogénea tras cada una): Se extraen 10 L de mezcla y se reponen con 10 L de alcohol puro. Se extraen 10 L de mezcla y se reponen con 10 L de agua. Finalmente, sin extraer nada, ¿cuántos litros de alcohol puro hay que añadir para que la mezcla quede exactamente al 50 % de alcohol? Responde en litros (decimal con punto o coma)."
+  },
+  {
+   "id": "MAT-B1-01",
+   "source": "bank:mathematical",
+   "text": "Una bicicleta cuesta 360 € y tiene un descuento del 25 %. ¿Cuál es su precio final? 270 € 335 € 90 € 450 €"
+  },
+  {
+   "id": "MAT-B1-02",
+   "source": "bank:mathematical",
+   "text": "Seis litros de aceite cuestan 9 €. Al mismo precio por litro, ¿cuánto cuestan 10 litros? Responde en euros (puedes usar decimales)."
+  },
+  {
+   "id": "MAT-B1-03",
+   "source": "bank:mathematical",
+   "text": "Un teatro vende entradas de adulto a 8 € y de niño a 5 €. En una función se vendieron 30 entradas y se recaudaron 195 €. ¿Cuántas entradas de adulto se vendieron? Responde con un número entero."
+  },
+  {
+   "id": "MAT-B2-01",
+   "source": "bank:mathematical",
+   "text": "Un comercio rebaja un artículo un 25 % y, semanas después, sube el precio rebajado un 20 %. ¿Cuál es la variación porcentual total respecto al precio inicial? Responde con un número: positivo si el precio final es mayor, negativo si es menor (por ejemplo, -7 para una bajada del 7 %)."
+  },
+  {
+   "id": "MAT-B2-02",
+   "source": "bank:mathematical",
+   "text": "Cinco bombas iguales vacían una balsa en 18 horas. ¿Cuántas horas tardarían 9 bombas iguales a esas en vaciar la misma balsa? Responde con un número."
+  },
+  {
+   "id": "MAT-B2-03",
+   "source": "bank:mathematical",
+   "text": "Un padre tiene hoy cuatro veces la edad de su hija. Dentro de 20 años, el padre tendrá el doble de la edad que tenga entonces su hija. ¿Cuántos años tiene el padre hoy? Responde con un número entero."
+  },
+  {
+   "id": "MAT-B3-01",
+   "source": "bank:mathematical",
+   "text": "Una caja contiene 4 fichas blancas y 6 negras. Se sacan 2 fichas al azar, una tras otra y sin reemplazo . ¿Cuál es la probabilidad de que las dos fichas sean de distinto color? Responde como fracción irreducible (por ejemplo 3/8) o como decimal con 3 cifras decimales."
+  },
+  {
+   "id": "MAT-B3-02",
+   "source": "bank:mathematical",
+   "text": "Un equipo de 4 personas (sin cargos, el orden no importa) se elige entre 5 ingenieras y 7 economistas. El equipo debe incluir como mínimo 2 ingenieras . ¿Cuántos equipos distintos se pueden formar? Responde con un número entero."
+  },
+  {
+   "id": "MAT-B3-03",
+   "source": "bank:mathematical",
+   "text": "Una piscina vacía tiene dos tomas de agua y un desagüe. La toma A sola la llenaría en 10 horas; la toma B sola, en 15 horas. El desagüe solo vaciaría la piscina llena en 12 horas. Si se abren a la vez las dos tomas y el desagüe, ¿cuántas horas tarda en llenarse? Responde con un número."
+  },
+  {
+   "id": "MAT-B4-01",
+   "source": "bank:mathematical",
+   "text": "En un almacén, cada caja de piezas procede de la máquina X (30 % de las cajas) o de la máquina Y (70 %). La máquina X produce un 10 % de piezas defectuosas y la máquina Y, un 2 %. Se elige una caja al azar y se examinan dos piezas de ella; que una pieza sea defectuosa es independiente de la otra dada la máquina de origen. Las dos piezas resultan defectuosas. ¿Cuál es la probabilidad de que la caja proceda de la máquina X? Responde como fracción irreducible o como decimal con 3 cifras decimales."
+  },
+  {
+   "id": "MAT-B4-02",
+   "source": "bank:mathematical",
+   "text": "Un corredor sale del refugio A hacia el refugio B, situado a 48 km, a 12 km/h constantes. Media hora después sale de A una moto por el mismo camino a 48 km/h constantes. La moto adelanta al corredor, llega a B, da la vuelta inmediatamente y regresa hacia A a la misma velocidad. ¿A cuántos kilómetros de A se cruzan la moto y el corredor cuando la moto ya viene de vuelta? Responde con un número."
+  },
+  {
+   "id": "MAT-B4-03",
+   "source": "bank:mathematical",
+   "text": "Un recipiente contiene 50 L de una mezcla de agua y alcohol con un 20 % de alcohol. Se realizan, en este orden, las siguientes operaciones (la mezcla queda homogénea tras cada una): Se extraen 10 L de mezcla y se reponen con 10 L de alcohol puro. Se extraen 10 L de mezcla y se reponen con 10 L de agua. Finalmente, sin extraer nada, ¿cuántos litros de alcohol puro hay que añadir para que la mezcla quede exactamente al 50 % de alcohol? Responde en litros (decimal con punto o coma)."
+  },
+  {
+   "id": "VER-A1-01",
+   "source": "bank:verbal",
+   "text": "Completa la analogía: Huevo es a pollo como semilla es a… planta tierra fruto riego"
+  },
+  {
+   "id": "VER-A1-02",
+   "source": "bank:verbal",
+   "text": "¿Qué par de palabras mantiene entre sí la misma relación que termómetro – temperatura ? reloj – muñeca balanza – peso regla – escuela brújula – viaje"
+  },
+  {
+   "id": "VER-A1-03",
+   "source": "bank:verbal",
+   "text": "Lee el texto: \"De lunes a viernes, en la biblioteca del barrio abren todas las salas, incluida la de préstamos. Los sábados solo abre la sala de estudio. Los domingos la biblioteca permanece cerrada. Marta fue a la biblioteca un día en que la sala de préstamos estaba abierta.\" Según el texto, ¿qué se deduce necesariamente ? Marta fue a estudiar a la sala de estudio. Marta pidió prestado al menos un libro. Marta fue un día de lunes a viernes. Marta fue a la biblioteca un sábado."
+  },
+  {
+   "id": "VER-A2-01",
+   "source": "bank:verbal",
+   "text": "Completa la analogía: Mapa es a territorio como partitura es a… músico papel música orquesta"
+  },
+  {
+   "id": "VER-A2-02",
+   "source": "bank:verbal",
+   "text": "¿Qué palabra tiene el significado más próximo a efímero ? frágil pasajero ligero escondido"
+  },
+  {
+   "id": "VER-A2-03",
+   "source": "bank:verbal",
+   "text": "En el siguiente texto, brenal es una palabra inventada: \"Tras el aviso de helada, los agricultores cubrieron los brotes con brenal, y a la mañana siguiente ninguno se había congelado. Al mediodía, sin embargo, hubo que retirar el brenal, porque bajo él los brotes empezaban a recalentarse.\" Por el contexto, ¿qué es más probablemente el brenal? Un abono que acelera el crecimiento. Un líquido que aleja a los insectos. Un tipo de helada que llega tarde. Una cubierta que retiene el calor."
+  },
+  {
+   "id": "VER-A3-01",
+   "source": "bank:verbal",
+   "text": "Lee el texto: \"En una ciudad se observó que los barrios con más árboles registran temperaturas veraniegas más bajas. Un concejal propuso plantar árboles en el barrio más caluroso para refrescarlo. Sin embargo, un análisis posterior mostró que los barrios más arbolados son también los que tienen edificios más bajos y calles más anchas, dos rasgos que por sí mismos favorecen la ventilación.\" ¿Qué afirmación apoya el texto con más fuerza ? Plantar más árboles en un barrio no consigue reducir su temperatura. El barrio más caluroso tiene edificios altos y calles estrechas. Lo observado no basta para atribuir el frescor a los árboles. Los edificios bajos son la causa principal de las temperaturas bajas."
+  },
+  {
+   "id": "VER-A3-02",
+   "source": "bank:verbal",
+   "text": "Un ayuntamiento afirma: \"Desde que instalamos cámaras en el centro, las denuncias por robo en esa zona han bajado un 30 %. Por tanto, las cámaras han reducido los robos en el centro.\" ¿Cuál de los siguientes es un supuesto necesario de este razonamiento (algo que el argumento da por cierto sin decirlo)? Que los robos hayan aumentado en otros barrios de la ciudad. Que antes de las cámaras hubiera más robos que en ningún otro barrio. Que las cámaras cuesten menos que contratar más agentes de policía. Que la bajada de denuncias refleje una bajada real de los robos."
+  },
+  {
+   "id": "VER-A3-03",
+   "source": "bank:verbal",
+   "text": "Lee el texto: \"Durante mucho tiempo se pensó que la memoria funcionaba como un archivo: cada recuerdo se guardaba intacto y se recuperaba tal cual. Hoy sabemos que, cada vez que evocamos un recuerdo, lo reconstruimos a partir de fragmentos, y que en ese proceso pueden incorporarse detalles nuevos, incluso falsos. Por eso, la seguridad con que alguien relata un hecho no garantiza que su relato sea exacto.\" ¿Cuál es la idea principal del texto? Los recuerdos se guardan intactos y se recuperan exactamente tal como se vivieron. Recordar es reconstruir, así que la seguridad no garantiza la exactitud. Quienes relatan un hecho con seguridad suelen estar mintiendo. La memoria añade a veces detalles nuevos a los recuerdos antiguos."
+  },
+  {
+   "id": "VER-A4-01",
+   "source": "bank:verbal",
+   "text": "El reglamento de un club de tenis dice: \"Solo los socios con más de un año de antigüedad pueden reservar pista en fin de semana. Ningún socio puede tener, dentro de un mismo mes, reservas en fin de semana y reservas en días laborables.\" Se sabe además que, en abril, Bruno reservó pista un martes y Carla la reservó un domingo; Dani es socio desde hace ocho meses. Suponiendo que todas las reservas cumplieron el reglamento, ¿qué se deduce necesariamente ? Bruno tiene como mucho un año de antigüedad en el club. Si Dani reservó pista en abril, fue en un día laborable. Carla no podrá reservar ningún día laborable de mayo. Dani no reservó pista en ningún momento del mes de abril."
+  },
+  {
+   "id": "VER-A4-02",
+   "source": "bank:verbal",
+   "text": "Lee el texto: \"(1) Muchos defienden que las ciudades deberían prohibir los coches en el centro porque así mejoraría la calidad del aire. (2) Sin embargo, en muchas ciudades la mayor parte de la contaminación del centro procede de las calefacciones, no del tráfico. (3) Aun así, la prohibición me parece acertada, (4) pues su principal beneficio no sería el aire, sino devolver a los peatones el espacio que hoy ocupan los coches.\" ¿Qué función cumple la oración (2) en el razonamiento del autor? Es la conclusión principal que el autor quiere defender en el texto. Plantea una objeción que el autor después refuta por considerarla falsa. Debilita una razón habitual a favor de la medida que el autor apoya. Aporta la razón en la que el autor basa su propia conclusión."
+  },
+  {
+   "id": "VER-A4-03",
+   "source": "bank:verbal",
+   "text": "Lee el texto: \"Quien sostiene que la traducción perfecta es imposible suele tener razón en lo que afirma y equivocarse en lo que concluye. Es cierto que ninguna traducción reproduce todos los matices del original: los juegos de palabras, el ritmo, las connotaciones. Pero de ahí no se sigue que traducir sea inútil, del mismo modo que la imposibilidad de un mapa a escala 1:1 no hace inútiles los mapas. Una traducción, como un mapa, se juzga por su utilidad para un propósito, no por su identidad con lo representado.\" ¿Con cuál de las siguientes afirmaciones estaría más probablemente de acuerdo el autor? Dos traducciones distintas pueden ser buenas si sirven a fines distintos. Una traducción es mejor cuanto más se ajusta, palabra por palabra, al original. Los críticos se equivocan al afirmar que las traducciones pierden matices. Como ninguna traducción es fiel del todo, conviene leer solo en la lengua original."
+  },
+  {
+   "id": "VER-B1-01",
+   "source": "bank:verbal",
+   "text": "Completa la analogía: Oruga es a mariposa como renacuajo es a… charca rana cola pez"
+  },
+  {
+   "id": "VER-B1-02",
+   "source": "bank:verbal",
+   "text": "¿Qué par de palabras mantiene entre sí la misma relación que tijeras – cortar ? martillo – clavo lápiz – papel aguja – coser pala – jardín"
+  },
+  {
+   "id": "VER-B1-03",
+   "source": "bank:verbal",
+   "text": "Lee el texto: \"En el polideportivo, la piscina abre todos los días excepto los lunes. Las clases de yoga se dan únicamente los martes y los jueves. Ayer Luis asistió a una clase de yoga en el polideportivo.\" Según el texto, ¿qué se deduce necesariamente ? Ayer fue martes. Ayer la piscina estaba abierta. Luis nadó ayer en la piscina. Luis va al polideportivo dos veces por semana."
+  },
+  {
+   "id": "VER-B2-01",
+   "source": "bank:verbal",
+   "text": "Completa la analogía: Retrato es a persona como maqueta es a… cartón escala arquitecto edificio"
+  },
+  {
+   "id": "VER-B2-02",
+   "source": "bank:verbal",
+   "text": "¿Qué palabra tiene el significado más próximo a exiguo ? ambiguo oculto escaso rígido"
+  },
+  {
+   "id": "VER-B2-03",
+   "source": "bank:verbal",
+   "text": "En el siguiente texto, marbela es una palabra inventada: \"Antes de la travesía, el capitán ordenó revisar todas las marbelas, porque si una sola fallaba el agua entraría en la bodega. Durante la tormenta, gracias a ellas, la carga llegó seca, aunque el aire de la bodega se volvió tan cargado que costaba respirar.\" Por el contexto, ¿qué es más probablemente una marbela? Un cierre que impide el paso del agua. Una bomba que saca el agua de la bodega. Un tubo que ventila el aire de la bodega. Un instrumento para predecir tormentas."
+  },
+  {
+   "id": "VER-B3-01",
+   "source": "bank:verbal",
+   "text": "Lee el texto: \"Un estudio escolar encontró que los alumnos que desayunan en casa sacan, de media, mejores notas que los que no lo hacen. A raíz de ello, un colegio propuso repartir desayunos gratuitos para mejorar el rendimiento. No obstante, el mismo estudio indica que los alumnos que desayunan en casa suelen dormir más horas y tener padres con más tiempo para ayudarles con las tareas, factores que por sí mismos se asocian a mejores notas.\" ¿Qué afirmación apoya el texto con más fuerza ? Lo observado no basta para atribuir las mejores notas al desayuno. Repartir desayunos gratuitos en el colegio no mejora el rendimiento escolar. Dormir más horas es la causa principal de que algunos alumnos saquen buenas notas. Los alumnos que no desayunan en casa duermen menos horas."
+  },
+  {
+   "id": "VER-B3-02",
+   "source": "bank:verbal",
+   "text": "La dirección de una empresa afirma: \"Desde que implantamos el teletrabajo, las bajas médicas registradas han caído un 25 %. Por tanto, el teletrabajo ha mejorado la salud de la plantilla.\" ¿Cuál de los siguientes es un supuesto necesario de este razonamiento (algo que el argumento da por cierto sin decirlo)? Que la mayoría de los empleados prefieran el teletrabajo a ir a la oficina. Que la caída de bajas registradas refleje una mejora real de la salud. Que antes del teletrabajo la empresa tuviera más bajas que otras. Que el teletrabajo reduzca los gastos de la empresa en oficinas."
+  },
+  {
+   "id": "VER-B3-03",
+   "source": "bank:verbal",
+   "text": "Lee el texto: \"Es frecuente oír que una lengua se está deteriorando porque sus hablantes usan palabras o construcciones nuevas. Pero todas las lenguas vivas cambian sin cesar, y muchas formas que hoy se consideran correctas fueron en su día novedades criticadas. Por eso, calificar un cambio lingüístico de degradación revela más sobre las preferencias de quien juzga que sobre la propia lengua.\" ¿Cuál es la idea principal del texto? Algunas formas hoy correctas fueron antes novedades criticadas. Las normas gramaticales deberían eliminarse por completo. Cambiar es normal en una lengua; llamarlo degradación expresa preferencias. Las lenguas se deterioran cuando sus hablantes dejan de respetar la norma culta."
+  },
+  {
+   "id": "VER-B4-01",
+   "source": "bank:verbal",
+   "text": "El reglamento de una biblioteca dice: \"Solo los usuarios con carné de investigador pueden llevarse en préstamo libros anteriores a 1900. Ningún usuario puede tener en préstamo, al mismo tiempo, libros anteriores a 1900 y revistas.\" Se sabe además que hoy Elena tiene en préstamo una revista, Fermín tiene en préstamo un libro de 1850 y Gloria no tiene carné de investigador. Suponiendo que todos los préstamos cumplen el reglamento, ¿qué se deduce necesariamente ? Si Gloria tiene hoy algún libro en préstamo, no es anterior a 1900. Elena no tiene carné de investigador de la biblioteca. Gloria no tiene hoy ningún libro de la biblioteca en préstamo a su nombre. Fermín no podrá llevarse ninguna revista el mes que viene."
+  },
+  {
+   "id": "VER-B4-02",
+   "source": "bank:verbal",
+   "text": "Lee el texto: \"(1) Se suele argumentar que los exámenes finales deberían eliminarse porque generan ansiedad en los estudiantes. (2) Pero la ansiedad aparece igualmente con la evaluación continua, solo que repartida en más momentos. (3) Con todo, creo que conviene sustituirlos, (4) porque un único examen ofrece una muestra demasiado pequeña de lo que el alumno ha aprendido.\" ¿Qué función cumple la oración (2) en el razonamiento del autor? Presenta la razón en la que el autor apoya su postura final. Resta fuerza a un argumento común a favor de la propuesta del autor. Expone la tesis central que el autor defiende en el texto. Recoge una crítica que el autor luego demuestra que es completamente falsa."
+  },
+  {
+   "id": "VER-B4-03",
+   "source": "bank:verbal",
+   "text": "Lee el texto: \"A los modelos económicos se les reprocha que simplifican la realidad: ignoran emociones, costumbres y azares. La crítica acierta en el diagnóstico y yerra en la consecuencia. Toda simplificación omite algo, pero eso es precisamente lo que la hace útil: un modelo que incluyera todos los factores sería tan inmanejable como la realidad misma. La pregunta pertinente no es si un modelo omite factores, sino si omite los que importan para la pregunta que se intenta responder.\" ¿Con cuál de las siguientes afirmaciones estaría más probablemente de acuerdo el autor? Un modelo es más útil cuantos más factores de la realidad incluye. Los críticos se equivocan al decir que los modelos omiten factores reales. Como la realidad es demasiado compleja, no deberían usarse modelos económicos. Un mismo modelo puede ser adecuado para una pregunta e inadecuado para otra."
+  },
+  {
+   "id": "CRT-A1-01",
+   "source": "bank:critical",
+   "text": "¿Cuál de las siguientes afirmaciones sobre un puente recién inaugurado es un hecho verificable y no una opinión? El puente nuevo es la obra más bonita de la ciudad. El puente nuevo fue un gasto innecesario. El puente nuevo mide 340 metros de largo. El puente nuevo debería haberse pintado de azul. El puente nuevo es demasiado largo para una ciudad así."
+  },
+  {
+   "id": "CRT-A1-02",
+   "source": "bank:critical",
+   "text": "En una ciudad, los barrios con más farmacias por habitante tienen también un mayor porcentaje de personas mayores de 70 años. Un concejal concluye: «Abrir farmacias atrae a las personas mayores a un barrio.» ¿Cuál es el principal defecto de ese razonamiento? No indica cuántas farmacias hay exactamente en cada uno de los barrios. Puede que las farmacias se instalen donde ya vive más gente mayor. Las personas mayores también compran en otros comercios. Solo usa datos de una ciudad y no de todo el país."
+  },
+  {
+   "id": "CRT-A1-03",
+   "source": "bank:critical",
+   "text": "Marta: «Propongo que reduzcamos las reuniones de equipo de tres a dos por semana.» Julián: «Marta quiere que dejemos de coordinarnos y que cada uno haga lo que quiera. Un equipo sin comunicación fracasa, así que su propuesta es mala.» ¿Cuál es el defecto del argumento de Julián? Critica a Marta por su forma de ser en vez de por su propuesta. Supone que algo es cierto porque mucha gente lo cree. Afirma que un equipo sin comunicación fracasa, y eso es falso. Refuta una propuesta mucho más extrema que la que hizo Marta."
+  },
+  {
+   "id": "CRT-A2-01",
+   "source": "bank:critical",
+   "text": "Una empresa implantó la semana laboral de cuatro días. Al año siguiente, la productividad por empleado subió un 12%. La dirección concluye que la nueva jornada causó la subida. ¿Cuál de estos hechos, de ser cierto, debilitaría más la conclusión? Los empleados dicen sentirse más descansados con la nueva jornada. La productividad se midió con el mismo método que los años anteriores. Ese año se automatizó la facturación, y empresas que solo hicieron eso mejoraron igual. Algunos empleados han pedido volver a la semana de cinco días porque les resulta más cómoda. La subida de productividad se mantuvo también durante el segundo año."
+  },
+  {
+   "id": "CRT-A2-02",
+   "source": "bank:critical",
+   "text": "Un artículo analiza 50 empresas emergentes muy exitosas y observa que el 80% de sus fundadores dejó la universidad sin terminar. Concluye que abandonar la universidad aumenta las probabilidades de éxito empresarial. ¿Qué dato sería más necesario para evaluar esa conclusión? El año en que se fundó cada una de las 50 empresas y en qué sector trabaja. Cuántos empleados tiene hoy cada una de esas empresas. Qué carreras universitarias estudiaban los fundadores antes de abandonarlas. Cuánto dinero ha ganado cada fundador con su empresa. Qué proporción de fundadores de empresas fracasadas dejó la universidad."
+  },
+  {
+   "id": "CRT-A2-03",
+   "source": "bank:critical",
+   "text": "Una web de tecnología publica una encuesta abierta: «¿Usas herramientas de inteligencia artificial en tu trabajo?» . Responden 12 000 personas y el 78% dice que sí. El titular afirma: «La gran mayoría de los trabajadores ya usa inteligencia artificial». ¿Cuál es el problema principal de esa conclusión? 12 000 respuestas son demasiado pocas para estimar con fiabilidad un porcentaje nacional. Quienes leen esa web y eligen responder no representan a todos los trabajadores. Un 78% no basta para hablar de una «gran mayoría». Las herramientas de inteligencia artificial cambian demasiado deprisa."
+  },
+  {
+   "id": "CRT-A3-01",
+   "source": "bank:critical",
+   "text": "En una región, 1 de cada 100 billetes que llegan a un banco es falso. Una máquina detecta el 95% de los billetes falsos, pero también marca por error el 5% de los auténticos. Si la máquina marca un billete, ¿cuál es aproximadamente la probabilidad de que sea falso? Alrededor del 5% Alrededor del 16% Alrededor del 50% Alrededor del 84% Alrededor del 95%"
+  },
+  {
+   "id": "CRT-A3-02",
+   "source": "bank:critical",
+   "text": "Un laboratorio da el suplemento X a 200 voluntarios resfriados. A los siete días, el 85% se encuentra mejor. El laboratorio concluye que X es eficaz contra el resfriado. ¿Cuál es el problema más grave de este estudio? 200 personas son demasiado pocas para sacar cualquier conclusión sobre un suplemento así. El 15% que no mejoró demuestra que el suplemento les perjudicó. No hay grupo comparable sin X, y casi todos los resfriados mejoran solos en una semana. Los voluntarios deberían haber sido todos de la misma edad y del mismo sexo. La mejoría debería haberse medido a los tres días y no a los siete."
+  },
+  {
+   "id": "CRT-A3-03",
+   "source": "bank:critical",
+   "text": "Una nutricionista sostiene: «Todo paciente que sigue mi dieta baja de peso.» Quiere comprobarlo revisando el menor número posible de estas cuatro fichas: Paciente que siguió la dieta (no se sabe si bajó de peso). Paciente que no siguió la dieta (no se sabe si bajó de peso). Paciente que bajó de peso (no se sabe si siguió la dieta). Paciente que no bajó de peso (no se sabe si siguió la dieta). ¿Qué fichas debe revisar, como mínimo, para detectar cualquier caso que refute la afirmación? Solo la 1 La 1 y la 3 La 1 y la 4 La 1, la 3 y la 4 La 2 y la 3"
+  },
+  {
+   "id": "CRT-A4-01",
+   "source": "bank:critical",
+   "text": "Datos de supervivencia de dos hospitales durante un año: Casos leves Casos graves Hospital A 588 de 600 sobreviven 70 de 100 sobreviven Hospital B 198 de 200 sobreviven 380 de 500 sobreviven Ambos atendieron a 700 pacientes. ¿Qué conclusión está mejor respaldada por estos datos? El hospital A es mejor para cualquier paciente, porque su supervivencia global es del 94% frente al 83% de B. B solo es mejor con los casos graves; con los leves, A tiene mejores resultados. B tiene mejor supervivencia en ambos grupos; su cifra global baja porque atiende más casos graves. Los datos se contradicen entre sí, de modo que no permiten comparar los hospitales. La diferencia global demuestra que B clasifica mal la gravedad de sus pacientes."
+  },
+  {
+   "id": "CRT-A4-02",
+   "source": "bank:critical",
+   "text": "Una clínica registró a 200 pacientes con migraña durante seis meses. 120 de ellos siguieron una dieta sin cafeína. 90 tomaron el medicamento M. De los que tomaron M, 50 no siguieron la dieta. Entre quienes siguieron la dieta, el 60% informó de una mejoría. ¿Cuál de las siguientes afirmaciones se sigue necesariamente de estos datos? La dieta sin cafeína causó la mejoría en el 60% de quienes la siguieron. La mayoría de quienes tomaron M también siguieron la dieta. Exactamente 30 pacientes no siguieron la dieta ni tomaron M. Al menos la mitad de quienes tomaron M informó de una mejoría. Mejoraron más pacientes con la dieta que con el medicamento M."
+  },
+  {
+   "id": "CRT-A4-03",
+   "source": "bank:critical",
+   "text": "En un juicio, se encontró en la escena un rastro de ADN cuyo perfil coincide, por puro azar, con 1 de cada 100 000 personas. El acusado coincide con ese perfil. La ciudad tiene 2 millones de habitantes, cualquiera de ellos pudo ser el autor y no hay ninguna otra prueba . El fiscal afirma: «La probabilidad de que el acusado sea inocente es de 1 entre 100 000». ¿Cuál es la valoración más correcta? El fiscal tiene razón: la probabilidad de inocencia es de 1 entre 100 000. Cabe esperar unas 20 coincidencias más en la ciudad; sin otra prueba, la culpa ronda el 5%. La coincidencia no aporta ninguna información, porque otras personas también podrían coincidir. La probabilidad de culpa es del 50%, porque el acusado lo hizo o no lo hizo. Con 2 millones de habitantes, la culpa es de 1 entre 2 millones, igual que si no hubiera prueba."
+  },
+  {
+   "id": "CRT-B1-01",
+   "source": "bank:critical",
+   "text": "¿Cuál de las siguientes afirmaciones sobre la biblioteca municipal expresa una opinión y no un hecho verificable? La biblioteca abre de lunes a sábado a las nueve de la mañana. La biblioteca recibió 12 000 visitas en marzo. La biblioteca cerró dos semanas por obras. La biblioteca tiene el horario más cómodo de la región. La biblioteca ocupa un edificio de tres plantas."
+  },
+  {
+   "id": "CRT-B1-02",
+   "source": "bank:critical",
+   "text": "En un colegio, los alumnos que desayunan en el comedor antes de clase sacan mejores notas medias que los demás. El director concluye: «El desayuno del comedor mejora el rendimiento; lo haremos obligatorio.» ¿Cuál es el principal defecto de ese razonamiento? El desayuno del comedor podría no gustarles a todos los alumnos. No especifica qué alimentos se sirven en ese desayuno. Quienes desayunan allí pueden diferir en otros rasgos que expliquen sus notas. Hacerlo obligatorio podría aumentar bastante los gastos de funcionamiento del colegio."
+  },
+  {
+   "id": "CRT-B1-03",
+   "source": "bank:critical",
+   "text": "Tomás: «Propongo que la biblioteca cierre una hora más tarde los viernes.» Elena: «Tomás pretende que la biblioteca abra toda la noche, con el enorme gasto en personal y luz que eso supone. No podemos permitírnoslo, así que hay que rechazar su propuesta.» ¿Cuál es el defecto del argumento de Elena? Refuta una propuesta mucho más extrema que la que hizo Tomás. Ataca a Tomás por su forma de ser en vez de por su propuesta. Afirma que abrir de noche sería caro, y eso es falso. Plantea solo dos opciones cuando existen muchas más."
+  },
+  {
+   "id": "CRT-B2-01",
+   "source": "bank:critical",
+   "text": "Un ayuntamiento instaló reductores de velocidad en una calle. Ese año los accidentes en esa calle bajaron un 40%. El ayuntamiento concluye que los reductores causaron la bajada. ¿Cuál de estos hechos, de ser cierto, fortalecería más la conclusión? La mayoría de los vecinos de la calle votó a favor de los reductores. Ese año el tráfico en esa calle se redujo a la mitad por unas obras cercanas. Otras ciudades del país también han instalado reductores recientemente. En calles parecidas de la ciudad, sin reductores, los accidentes no variaron. Los reductores costaron menos de lo que se había presupuestado."
+  },
+  {
+   "id": "CRT-B2-02",
+   "source": "bank:critical",
+   "text": "Un estudio recorre el casco antiguo de una ciudad y observa que casi todos los edificios de más de 150 años que siguen en pie son de piedra. Concluye que hace 150 años casi todo se construía en piedra. ¿Qué dato sería más necesario para evaluar esa conclusión? Cuántos edificios de cada material se levantaron entonces, incluidos los ya demolidos. Cuántas plantas tiene, en promedio, cada uno de los edificios de piedra que siguen en pie. De qué canteras se extrajo la piedra de esos edificios. Cuánto costaría hoy restaurar cada uno de los edificios antiguos."
+  },
+  {
+   "id": "CRT-B2-03",
+   "source": "bank:critical",
+   "text": "Un programa de radio que se emite de 2 a 4 de la madrugada invita a los oyentes a llamar y responder: «¿Duermes menos de seis horas por noche?» . De 900 llamadas, el 70% responde que sí. El locutor concluye: «La mayoría de la población duerme menos de seis horas». ¿Cuál es el problema principal de esa conclusión? 900 llamadas son demasiado pocas para estimar con fiabilidad un porcentaje de la población. Un 70% no basta para hablar de «la mayoría» de la población. Seis horas es un umbral arbitrario para medir el sueño. Quienes oyen la radio de madrugada y llaman no representan a la población."
+  },
+  {
+   "id": "CRT-B3-01",
+   "source": "bank:critical",
+   "text": "En una población, el 5% de las personas tiene cierta afección. Una prueba la detecta en el 80% de quienes la tienen, pero da positivo por error en el 10% de quienes no la tienen. Si una persona elegida al azar da positivo, ¿cuál es aproximadamente la probabilidad de que tenga la afección? Alrededor del 5% Alrededor del 15% Alrededor del 30% Alrededor del 70% Alrededor del 80%"
+  },
+  {
+   "id": "CRT-B3-02",
+   "source": "bank:critical",
+   "text": "Una escuela selecciona a los 30 alumnos con las notas más bajas en el examen de matemáticas de enero y les da un programa de refuerzo. En junio, en un examen de dificultad equivalente, la media de esos 30 alumnos sube 15 puntos. La escuela concluye que el programa funciona. ¿Cuál es el problema más grave de esta conclusión? 30 alumnos son demasiado pocos para calcular una media fiable de un examen de matemáticas. Una subida de 15 puntos demuestra que el programa debería aplicarse a todos los alumnos. Los alumnos podrían haber preferido otro tipo de refuerzo. Una subida de 15 puntos es demasiado pequeña para tomarla en serio. Elegidos por sus peores notas, tienden a subir igualmente, y no hay grupo de comparación."
+  },
+  {
+   "id": "CRT-B3-03",
+   "source": "bank:critical",
+   "text": "Un técnico sostiene: «Siempre que el servidor se reinicia de noche, al día siguiente aparece una alerta en el registro.» Quiere comprobarlo revisando el menor número posible de estos cuatro días: Día con alerta (no consta si hubo reinicio la noche anterior). Día tras un reinicio nocturno (no se ha mirado si hubo alerta). Día sin alerta (no consta si hubo reinicio la noche anterior). Día sin reinicio la noche anterior (no se ha mirado si hubo alerta). ¿Qué días debe revisar, como mínimo, para detectar cualquier caso que refute la afirmación? Solo el 2 El 1 y el 2 El 2 y el 3 El 1, el 2 y el 3 El 3 y el 4"
+  },
+  {
+   "id": "CRT-B4-01",
+   "source": "bank:critical",
+   "text": "Resultados de dos métodos de preparación para el examen de conducir durante un año: Permiso de moto Permiso de auto Método X 60 de 100 aprueban 360 de 400 aprueban Método Y 260 de 400 aprueban 92 de 100 aprueban Cada método preparó a 500 alumnos. ¿Qué conclusión está mejor respaldada por estos datos? Y solo es mejor para el permiso de moto; para el de auto, en cambio, X da mejores resultados. Los datos se contradicen entre sí, de modo que no permiten comparar los métodos. El método X es mejor para cualquier alumno, porque aprueba el 84% frente al 70% de Y. La diferencia global demuestra que Y acepta a los alumnos menos capacitados. Y aprueba a más en ambos permisos; su cifra global baja porque prepara más alumnos de moto."
+  },
+  {
+   "id": "CRT-B4-02",
+   "source": "bank:critical",
+   "text": "Un colegio tiene 300 alumnos. 180 practican un deporte extraescolar. 120 estudian música. De los que estudian música, 70 no practican deporte. Entre quienes practican deporte, el 40% tiene una nota media superior a 8. ¿Cuál de las siguientes afirmaciones se sigue necesariamente de estos datos? La mayoría de quienes estudian música también practica deporte. Practicar deporte hace que el 40% de los alumnos supere el 8 de media. Al menos la mitad de quienes estudian música tiene una media superior a 8. Exactamente 50 alumnos no practican deporte ni estudian música. Hay más alumnos con media superior a 8 entre los deportistas que entre los músicos."
+  },
+  {
+   "id": "CRT-B4-03",
+   "source": "bank:critical",
+   "text": "Tras un atropello con fuga, un testigo describió con exactitud una combinación de rasgos del vehículo (modelo, color y parte de la matrícula) que, por puro azar, solo tiene 1 de cada 200 000 vehículos. En la región circulan 800 000 vehículos, cualquiera pudo ser el implicado, y el vehículo de Pérez tiene esos rasgos. No hay ninguna otra prueba. La acusación afirma: «La probabilidad de que el vehículo de Pérez no sea el implicado es de 1 entre 200 000». ¿Cuál es la valoración más correcta? La acusación tiene razón: la probabilidad de error es de 1 entre 200 000. La coincidencia no aporta ninguna información, porque otros vehículos también podrían coincidir. La probabilidad es del 50%, porque el vehículo de Pérez fue el implicado o no lo fue. Cabe esperar unos 4 vehículos más con esos rasgos; sin otra prueba, la implicación ronda el 20%. Con 800 000 vehículos, la implicación es de 1 entre 800 000, igual que si no hubiera testimonio."
+  },
+  {
+   "id": "CMP-A1-01",
+   "source": "bank:computational",
+   "text": "Notación: «x ← 5» significa «guardar el valor 5 en la variable x» (el valor anterior se pierde). «*» indica multiplicación. Las instrucciones se ejecutan de arriba abajo, una a una. x ← 7 y ← 2 x ← x + y y ← x - y si x ≥ y + 2 entonces z ← 2 * x - y sino z ← x + y fin si imprimir z ¿Qué número se imprime?"
+  },
+  {
+   "id": "CMP-A1-02",
+   "source": "bank:computational",
+   "text": "Se quiere averiguar cuál es el número más alto escrito en un montón de tarjetas (hay al menos una tarjeta). Estos son los pasos del procedimiento, desordenados: A. Tomar una tarjeta todavía sin revisar. B. Volver al paso E. C. Tomar una tarjeta cualquiera y anotar su número como «mayor» (esa tarjeta queda revisada). D. Si el número de la tarjeta tomada supera a «mayor», anotarlo como nuevo «mayor». E. Si no quedan tarjetas sin revisar, comunicar «mayor» y terminar. ¿En qué orden deben escribirse para que el procedimiento funcione siempre, sea cual sea el número de tarjetas? C, A, D, E, B C, E, A, D, B E, C, A, D, B C, E, D, A, B C, A, E, D, B"
+  },
+  {
+   "id": "CMP-A1-03",
+   "source": "bank:computational",
+   "text": "Un panel tiene 4 bombillas colocadas en fila. Cada bombilla puede estar encendida o apagada, pero nunca puede haber dos bombillas encendidas una al lado de la otra . ¿Cuántas configuraciones distintas del panel son posibles? (Cuenta también la configuración con todas apagadas.)"
+  },
+  {
+   "id": "CMP-B1-01",
+   "source": "bank:computational",
+   "text": "Notación: «a ← 5» significa «guardar el valor 5 en la variable a» (el valor anterior se pierde). «*» indica multiplicación. Las instrucciones se ejecutan de arriba abajo, una a una. a ← 5 b ← 8 a ← b - a b ← a * 2 si b > 2 * a entonces c ← b - a sino c ← a + b fin si imprimir c ¿Qué número se imprime?"
+  },
+  {
+   "id": "CMP-B1-02",
+   "source": "bank:computational",
+   "text": "Se quiere contar cuántas tarjetas de un montón llevan escrito un número par (el montón puede estar vacío). Estos son los pasos del procedimiento, desordenados: A. Si el número de la tarjeta tomada es par, sumar 1 a «cuenta». B. Poner «cuenta» a 0. C. Volver al paso E. D. Tomar una tarjeta todavía sin revisar. E. Si no quedan tarjetas sin revisar, comunicar «cuenta» y terminar. ¿En qué orden deben escribirse para que el procedimiento funcione siempre, sea cual sea el número de tarjetas? B, D, A, E, C E, B, D, A, C B, E, A, D, C B, E, D, A, C B, D, E, A, C"
+  },
+  {
+   "id": "CMP-B1-03",
+   "source": "bank:computational",
+   "text": "Se lanza una moneda 4 veces y se anota la secuencia de resultados con C (cara) y X (cruz), por ejemplo CXXC. ¿Cuántas secuencias distintas de 4 resultados no contienen tres resultados iguales seguidos?"
+  },
+  {
+   "id": "CMP-A2-01",
+   "source": "bank:computational",
+   "text": "Notación: «s ← 0» guarda 0 en s. El bloque «mientras … hacer … fin mientras» se repite mientras la condición sea cierta; la condición se comprueba antes de cada repetición. s ← 0 i ← 1 mientras s 20 hacer s ← s + i i ← i + 2 fin mientras imprimir i ¿Qué número se imprime?"
+  },
+  {
+   "id": "CMP-A2-02",
+   "source": "bank:computational",
+   "text": "Este algoritmo debería imprimir la suma 1 + 2 + … + n para cualquier entero n ≥ 1. Sin embargo, con n = 4 imprime 6 en lugar de 10. 1 suma ← 0 2 i ← 1 3 mientras i n hacer 4 suma ← suma + i 5 i ← i + 1 6 fin mientras 7 imprimir suma ¿Cuál de estos cambios, aplicado solo , hace que el algoritmo sea correcto para todo n ≥ 1? Cambiar la línea 2 por «i ← 0» Cambiar la línea 3 por «mientras i ≤ n hacer» Intercambiar el orden de las líneas 4 y 5 Cambiar la línea 7 por «imprimir suma + 4»"
+  },
+  {
+   "id": "CMP-A2-03",
+   "source": "bank:computational",
+   "text": "La tabla muestra todas las carreteras directas entre seis pueblos (se pueden recorrer en ambos sentidos) y su longitud: Carretera km Carretera km Carretera km A – B 4 B – D 5 D – E 2 A – C 2 C – D 9 D – F 6 B – C 1 C – E 9 E – F 3 ¿Cuál es la longitud del camino más corto de A a F?"
+  },
+  {
+   "id": "CMP-B2-01",
+   "source": "bank:computational",
+   "text": "Notación: «t ← 50» guarda 50 en t; «*» indica multiplicación. El bloque «mientras … hacer … fin mientras» se repite mientras la condición sea cierta; la condición se comprueba antes de cada repetición. t ← 50 d ← 2 mientras t > 0 hacer t ← t - d d ← d * 2 fin mientras imprimir d ¿Qué número se imprime?"
+  },
+  {
+   "id": "CMP-B2-02",
+   "source": "bank:computational",
+   "text": "Este algoritmo debería imprimir el valor más pequeño de una lista L de n números (n ≥ 1, números enteros cualesquiera; L[1] es el primero y L[n] el último). Sin embargo, con L = (4, 7, 5) imprime 0 en lugar de 4. 1 menor ← 0 2 para i desde 1 hasta n hacer 3 si L[i] menor entonces 4 menor ← L[i] 5 fin si 6 fin para 7 imprimir menor («para i desde 1 hasta n» repite el bloque con i = 1, 2, …, n.) ¿Cuál de estos cambios, aplicado solo , hace que el algoritmo sea correcto para cualquier lista? Cambiar la línea 1 por «menor ← L[1]» Cambiar en la línea 3 « » por « » Cambiar la línea 2 por «para i desde 2 hasta n hacer» Cambiar la línea 7 por «imprimir menor + 4»"
+  },
+  {
+   "id": "CMP-B2-03",
+   "source": "bank:computational",
+   "text": "La tabla muestra todos los senderos directos entre seis refugios (se pueden recorrer en ambos sentidos) y su longitud: Sendero km Sendero km Sendero km M – N 3 N – P 7 P – Q 1 M – O 6 N – Q 9 P – R 5 N – O 2 O – Q 3 Q – R 7 ¿Cuál es la longitud del camino más corto de M a R?"
+  },
+  {
+   "id": "CMP-A3-01",
+   "source": "bank:computational",
+   "text": "Tienes dos jarras sin marcas: una de 7 litros y otra de 4 litros , ambas vacías, junto a un grifo y un desagüe. Cada una de estas acciones cuenta como una operación : Llenar por completo una jarra con el grifo. Vaciar por completo una jarra en el desagüe. Verter una jarra en la otra hasta que la primera quede vacía o la segunda quede llena. ¿Cuál es el mínimo número de operaciones necesario para que una de las jarras contenga exactamente 5 litros ?"
+  },
+  {
+   "id": "CMP-A3-02",
+   "source": "bank:computational",
+   "text": "Un proyecto consta de 8 tareas. Cada tarea la realiza una sola persona , de principio a fin y sin interrupciones; una persona solo puede hacer una tarea a la vez, y una tarea solo puede empezar cuando han terminado todas las que requiere. Tarea Duración (h) Requiere terminar antes A 3 — B 3 A C 4 — D 3 A E 2 B y C F 3 C G 2 D y E H 4 F Si trabajan exactamente dos personas , ¿cuál es el mínimo número de horas para terminar todo el proyecto?"
+  },
+  {
+   "id": "CMP-A3-03",
+   "source": "bank:computational",
+   "text": "En una pizarra están escritos los números 1, 2, 3, 4, 5, 6, 7, 8 y 9. En cada paso se borran dos números cualesquiera y se escribe en su lugar la diferencia entre el mayor y el menor (si son iguales, se escribe 0). Tras 8 pasos queda un único número. ¿Cuál de estos valores puede ser ese número final? 0 4 7 8 11"
+  },
+  {
+   "id": "CMP-B3-01",
+   "source": "bank:computational",
+   "text": "Tienes dos recipientes sin marcas: uno de 8 litros y otro de 5 litros , ambos vacíos, junto a una fuente y un desagüe. Cada una de estas acciones cuenta como una operación : Llenar por completo un recipiente en la fuente. Vaciar por completo un recipiente en el desagüe. Verter un recipiente en el otro hasta que el primero quede vacío o el segundo quede lleno. ¿Cuál es el mínimo número de operaciones necesario para que uno de los recipientes contenga exactamente 4 litros ?"
+  },
+  {
+   "id": "CMP-B3-02",
+   "source": "bank:computational",
+   "text": "Un proyecto consta de 8 tareas. Cada tarea la realiza una sola persona , de principio a fin y sin interrupciones; una persona solo puede hacer una tarea a la vez, y una tarea solo puede empezar cuando han terminado todas las que requiere. Tarea Duración (h) Requiere terminar antes P 2 — Q 5 — R 2 — S 3 — T 4 S U 4 R y S V 2 P y T X 4 S y U Si trabajan exactamente dos personas , ¿cuál es el mínimo número de horas para terminar todo el proyecto?"
+  },
+  {
+   "id": "CMP-B3-03",
+   "source": "bank:computational",
+   "text": "Una bolsa contiene 9 bolas blancas y 6 negras; fuera de la bolsa hay una reserva ilimitada de bolas de ambos colores. En cada paso se sacan dos bolas de la bolsa (sin devolverlas) y: si son del mismo color, se mete en la bolsa una bola negra de la reserva; si son de distinto color, se mete en la bolsa una bola blanca de la reserva. Se repite hasta que en la bolsa queda una sola bola. ¿Qué afirmación es cierta? Quedará una bola negra, tras 14 pasos Quedará una bola blanca, tras 15 pasos Quedará una bola blanca, tras 14 pasos Quedará una bola negra, tras 15 pasos El color final depende del orden en que se saquen"
+  },
+  {
+   "id": "CMP-A4-01",
+   "source": "bank:computational",
+   "text": "Notación: «a ← 0» guarda 0 en a. «para i desde 1 hasta 4 hacer … fin para» repite el bloque con i = 1, 2, 3, 4. «para j desde i hasta 4» empieza en el valor que tenga i en ese momento (si i = 3, j toma 3 y 4). a ← 0 b ← 1 para i desde 1 hasta 4 hacer para j desde i hasta 4 hacer si i + j es par entonces a ← a + b sino b ← b + i fin si fin para fin para imprimir a ¿Qué número se imprime?"
+  },
+  {
+   "id": "CMP-A4-02",
+   "source": "bank:computational",
+   "text": "Hay 27 sacos de aspecto idéntico. Todos los sacos normales pesan exactamente lo mismo. Se sospecha que como mucho uno es defectuoso y pesa más que los normales, pero también es posible que ninguno sea defectuoso. Se dispone de una balanza de dos platos sin pesas, que solo indica qué plato pesa más o si están equilibrados. ¿Cuál es el mínimo número de pesadas que garantiza, en el peor caso, saber qué saco es el defectuoso o que no hay ninguno?"
+  },
+  {
+   "id": "CMP-A4-03",
+   "source": "bank:computational",
+   "text": "Cuatro personas deben cruzar de noche un puente estrecho. Reglas: Por el puente caben como máximo dos personas a la vez. Hay una sola linterna y es imprescindible llevarla en cada cruce; no se puede lanzar, así que alguien debe traerla de vuelta. Cada persona tarda en cruzar: Ana 1 min, Beto 2 min, Carla 6 min, Darío 9 min. Si cruzan dos juntas, van al ritmo de la más lenta. ¿Cuál es el mínimo número total de minutos para que las cuatro estén al otro lado?"
+  },
+  {
+   "id": "CMP-B4-01",
+   "source": "bank:computational",
+   "text": "Notación: «x ← 0» guarda 0 en x. «para i desde 1 hasta 3 hacer … fin para» repite el bloque con i = 1, 2, 3. El bloque «mientras … hacer … fin mientras» se repite mientras la condición sea cierta (se comprueba antes de cada repetición). «k es múltiplo de 3» es cierto para 3, 6, 9… x ← 0 y ← 1 para i desde 1 hasta 3 hacer k ← i mientras k ≤ 7 hacer si k es múltiplo de 3 entonces x ← x + y sino y ← y + 1 fin si k ← k + i fin mientras fin para imprimir x ¿Qué número se imprime?"
+  },
+  {
+   "id": "CMP-B4-02",
+   "source": "bank:computational",
+   "text": "Hay 9 cajas de aspecto idéntico. Todas las cajas normales pesan exactamente lo mismo. Se sospecha que como mucho una es defectuosa y pesa más que las normales, pero también es posible que ninguna sea defectuosa. Se dispone de una balanza de dos platos sin pesas, que solo indica qué plato pesa más o si están equilibrados. ¿Cuál es el mínimo número de pesadas que garantiza, en el peor caso, saber qué caja es la defectuosa o que no hay ninguna?"
+  },
+  {
+   "id": "CMP-B4-03",
+   "source": "bank:computational",
+   "text": "Cuatro excursionistas deben cruzar un río con una balsa. Reglas: En la balsa caben como máximo dos personas. La balsa no se mueve sola: alguien debe ir en ella en cada travesía, también para devolverla. Cada persona tarda en cruzar remando: Elsa 1 min, Fede 3 min, Gema 7 min, Hugo 10 min. Si van dos, la balsa va al ritmo de la más lenta. ¿Cuál es el mínimo número total de minutos para que los cuatro estén en la otra orilla?"
+  },
+  {
+   "id": "abstract:matrix:1:4",
+   "source": "generator:abstract",
+   "text": "Observa las filas de la matriz. ¿Qué figura completa la casilla vacía?"
+  },
+  {
+   "id": "abstract:analogy:2:3",
+   "source": "generator:abstract",
+   "text": "Completa la analogía visual: aplica a la tercera figura la misma transformación que convierte la primera en la segunda."
+  },
+  {
+   "id": "mathematical:gen:1:1",
+   "source": "generator:mathematical",
+   "text": "Un abrigo cuesta 80 € y se rebaja un 15 %. ¿Cuál es su precio final? 92 € 68 € 65 € 12 €"
+  },
+  {
+   "id": "mathematical:gen:1:2",
+   "source": "generator:mathematical",
+   "text": "Cinco cuadernos iguales cuestan 7,50 €. ¿Cuánto cuestan ocho de esos cuadernos? Responde en euros (puedes usar decimales)."
+  },
+  {
+   "id": "mathematical:series:1:3",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 71 , 67 , 63 , 59 , 55 , 51 , ?"
+  },
+  {
+   "id": "mathematical:gen:1:4",
+   "source": "generator:mathematical",
+   "text": "En un corral solo hay gallinas y conejos. En total se cuentan 20 cabezas y 56 patas. ¿Cuántos conejos hay? Responde con un número entero."
+  },
+  {
+   "id": "mathematical:series:1:6",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 3 , 6 , 12 , 24 , 48 , ?"
+  },
+  {
+   "id": "mathematical:gen:1:7",
+   "source": "generator:mathematical",
+   "text": "Un abrigo cuesta 80 € y se rebaja un 15 %. ¿Cuál es su precio final? 65 € 68 € 12 € 92 €"
+  },
+  {
+   "id": "mathematical:series:1:9",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 2 , 13 , 24 , 35 , 46 , 57 , ?"
+  },
+  {
+   "id": "mathematical:series:1:12",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 5 , 10 , 20 , 40 , 80 , ?"
+  },
+  {
+   "id": "mathematical:gen:2:1",
+   "source": "generator:mathematical",
+   "text": "El precio de un producto sube un 20 % y, un mes después, el nuevo precio baja un 20 %. ¿Cuál es la variación porcentual total respecto al precio inicial? Responde con un número: positivo si el precio final es mayor, negativo si es menor (por ejemplo, -7 para una bajada del 7 %)."
+  },
+  {
+   "id": "mathematical:gen:2:2",
+   "source": "generator:mathematical",
+   "text": "Ana tiene hoy el triple de edad que su hijo. Dentro de 12 años, Ana tendrá el doble de la edad que tenga entonces su hijo. ¿Cuántos años tiene Ana hoy? Responde con un número entero."
+  },
+  {
+   "id": "mathematical:series:2:3",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 1 , 2 , 5 , 10 , 17 , 26 , ?"
+  },
+  {
+   "id": "mathematical:gen:2:5",
+   "source": "generator:mathematical",
+   "text": "Seis obreros, trabajando al mismo ritmo, terminan una obra en 10 días. ¿Cuántos días tardarían 4 obreros con ese mismo ritmo en hacer la misma obra? Responde con un número."
+  },
+  {
+   "id": "mathematical:series:2:6",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 20 , 26 , 22 , 28 , 24 , 30 , ?"
+  },
+  {
+   "id": "mathematical:series:2:9",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 2 , 6 , 18 , 54 , 162 , ?"
+  },
+  {
+   "id": "mathematical:series:2:12",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 8 , 12 , 18 , 26 , 36 , 48 , ?"
+  },
+  {
+   "id": "mathematical:gen:3:1",
+   "source": "generator:mathematical",
+   "text": "De un grupo de 6 mujeres y 5 hombres se quiere formar una comisión de 4 personas (sin cargos, el orden no importa). La comisión debe incluir como mínimo 2 mujeres . ¿Cuántas comisiones distintas se pueden formar? Responde con un número entero."
+  },
+  {
+   "id": "mathematical:gen:3:2",
+   "source": "generator:mathematical",
+   "text": "Una urna contiene 5 bolas rojas y 3 azules. Se extraen 2 bolas al azar, una tras otra y sin reemplazo . ¿Cuál es la probabilidad de que las dos bolas sean del mismo color? Responde como fracción irreducible (por ejemplo 3/8) o como decimal con 3 cifras decimales."
+  },
+  {
+   "id": "mathematical:series:3:3",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 10 , 12 , 16 , 24 , 40 , 72 , ?"
+  },
+  {
+   "id": "mathematical:gen:3:5",
+   "source": "generator:mathematical",
+   "text": "Un depósito vacío tiene dos grifos y un desagüe. El grifo A solo lo llenaría en 6 horas; el grifo B solo, en 3 horas. El desagüe solo vaciaría el depósito lleno en 4 horas. Si se abren a la vez los dos grifos y el desagüe, ¿cuántas horas tarda en llenarse? Responde con un número."
+  },
+  {
+   "id": "mathematical:series:3:6",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 5 , 7 , 12 , 19 , 31 , 50 , ?"
+  },
+  {
+   "id": "mathematical:series:3:9",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 3 , 5 , 9 , 17 , 33 , 65 , ?"
+  },
+  {
+   "id": "mathematical:series:3:12",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 6 , 28 , 10 , 26 , 14 , 24 , 18 , ?"
+  },
+  {
+   "id": "mathematical:gen:4:1",
+   "source": "generator:mathematical",
+   "text": "Una condición afecta al 2 % de una población. Una prueba diagnóstica da positivo en el 90 % de las personas que tienen la condición y en el 5 % de las que no la tienen. Una persona elegida al azar se hace la prueba dos veces ; los resultados de las dos pruebas son independientes entre sí dado el estado real de la persona. Ambas pruebas dan positivo. ¿Cuál es la probabilidad de que tenga la condición? Responde como fracción irreducible o como decimal con 3 cifras decimales."
+  },
+  {
+   "id": "mathematical:series:4:3",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) -3 , 8 , 5 , 20 , 21 , 40 , ?"
+  },
+  {
+   "id": "mathematical:gen:4:5",
+   "source": "generator:mathematical",
+   "text": "Una ciclista sale del pueblo A hacia el pueblo B, situado a 90 km, a 20 km/h constantes. Una hora después sale de A un coche por la misma carretera a 60 km/h constantes. El coche adelanta a la ciclista, llega a B, da la vuelta inmediatamente y regresa hacia A a la misma velocidad. ¿A cuántos kilómetros de A se cruzan el coche y la ciclista cuando el coche ya viene de vuelta? Responde con un número."
+  },
+  {
+   "id": "mathematical:series:4:6",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) -1 , 6 , 7 , 18 , 23 , 38 , ?"
+  },
+  {
+   "id": "mathematical:gen:4:8",
+   "source": "generator:mathematical",
+   "text": "Un recipiente contiene 40 L de una mezcla de agua y alcohol con un 25 % de alcohol. Se realizan, en este orden, las siguientes operaciones (la mezcla queda homogénea tras cada una): Se extraen 10 L de mezcla y se reponen con 10 L de alcohol puro. Se extraen 10 L de mezcla y se reponen con 10 L de agua. Finalmente, sin extraer nada, ¿cuántos litros de alcohol puro hay que añadir para que la mezcla quede exactamente al 50 % de alcohol? Responde en litros (decimal con punto o coma)."
+  },
+  {
+   "id": "mathematical:series:4:9",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 0 , 5 , 8 , 17 , 24 , 37 , ?"
+  },
+  {
+   "id": "mathematical:series:4:12",
+   "source": "generator:mathematical",
+   "text": "¿Qué número continúa la serie? (Aplica la regla más simple que explique todos los términos.) 3 , 5 , 9 , 17 , 33 , ?"
+  },
+  {
+   "id": "spatial2d:symmetry:1:1",
+   "source": "generator:spatial2d",
+   "text": "Completa la figura para que sea simétrica respecto al eje vertical (línea discontinua). ¿Qué opción es el resultado correcto?"
+  },
+  {
+   "id": "spatial2d:rotation:1:2",
+   "source": "generator:spatial2d",
+   "text": "¿Cuál de las opciones es la misma figura que el modelo, solo girada dentro del plano (sin darle la vuelta)?"
+  },
+  {
+   "id": "spatial2d:symmetry:2:2",
+   "source": "generator:spatial2d",
+   "text": "Completa la figura para que sea simétrica respecto al eje horizontal (línea discontinua). ¿Qué opción es el resultado correcto?"
+  },
+  {
+   "id": "spatial2d:overlay:2:3",
+   "source": "generator:spatial2d",
+   "text": "Las dos transparencias se colocan una encima de la otra, sin girarlas. ¿Qué se ve?"
+  },
+  {
+   "id": "spatial2d:transform:3:1",
+   "source": "generator:spatial2d",
+   "text": "Aplica al modelo, en este orden : girar 180° girar 90° en sentido horario ¿Qué figura se obtiene?"
+  },
+  {
+   "id": "spatial2d:paper:3:2",
+   "source": "generator:spatial2d",
+   "text": "Una hoja cuadrada se pliega como indican las flechas (la parte izquierda o superior se dobla sobre la otra, siguiendo la línea discontinua). Con el papel plegado se hace un agujero que atraviesa todas las capas. ¿Cómo queda la hoja al desplegarla?"
+  },
+  {
+   "id": "spatial2d:overlay:3:3",
+   "source": "generator:spatial2d",
+   "text": "Las dos transparencias se superponen sin girarlas. Donde coinciden dos casillas coloreadas, se anulan (quedan vacías). ¿Cuál es el resultado?"
+  },
+  {
+   "id": "spatial2d:transform:3:4",
+   "source": "generator:spatial2d",
+   "text": "Aplica al modelo, en este orden : reflejar horizontalmente (izquierda ↔ derecha) girar 90° en sentido horario ¿Qué figura se obtiene?"
+  },
+  {
+   "id": "spatial2d:transform:3:5",
+   "source": "generator:spatial2d",
+   "text": "Aplica al modelo, en este orden : reflejar horizontalmente (izquierda ↔ derecha) girar 90° en sentido antihorario ¿Qué figura se obtiene?"
+  },
+  {
+   "id": "spatial2d:transform:3:8",
+   "source": "generator:spatial2d",
+   "text": "Aplica al modelo, en este orden : girar 90° en sentido antihorario girar 90° en sentido horario ¿Qué figura se obtiene?"
+  },
+  {
+   "id": "spatial2d:transform:3:10",
+   "source": "generator:spatial2d",
+   "text": "Aplica al modelo, en este orden : girar 90° en sentido antihorario reflejar horizontalmente (izquierda ↔ derecha) ¿Qué figura se obtiene?"
+  },
+  {
+   "id": "spatial2d:symmetry:3:11",
+   "source": "generator:spatial2d",
+   "text": "Completa la figura para que sea simétrica respecto al eje diagonal (línea discontinua). ¿Qué opción es el resultado correcto?"
+  },
+  {
+   "id": "spatial2d:transform:4:1",
+   "source": "generator:spatial2d",
+   "text": "Aplica al modelo, en este orden : reflejar verticalmente (arriba ↔ abajo) girar 90° en sentido horario girar 90° en sentido antihorario ¿Qué figura se obtiene?"
+  },
+  {
+   "id": "spatial2d:transform:4:5",
+   "source": "generator:spatial2d",
+   "text": "Aplica al modelo, en este orden : girar 90° en sentido horario reflejar verticalmente (arriba ↔ abajo) reflejar horizontalmente (izquierda ↔ derecha) ¿Qué figura se obtiene?"
+  },
+  {
+   "id": "spatial2d:transform:4:6",
+   "source": "generator:spatial2d",
+   "text": "Aplica al modelo, en este orden : reflejar horizontalmente (izquierda ↔ derecha) girar 90° en sentido antihorario girar 180° ¿Qué figura se obtiene?"
+  },
+  {
+   "id": "spatial2d:transform:4:12",
+   "source": "generator:spatial2d",
+   "text": "Aplica al modelo, en este orden : girar 90° en sentido antihorario reflejar horizontalmente (izquierda ↔ derecha) girar 90° en sentido horario ¿Qué figura se obtiene?"
+  },
+  {
+   "id": "spatial3d:netOpposite:1:1",
+   "source": "generator:spatial3d",
+   "text": "Se pliega este desarrollo para formar un cubo (los símbolos quedan por fuera). ¿Qué símbolo queda en la cara opuesta al cruz ? anillo cuatro puntos cuadrado aspa"
+  },
+  {
+   "id": "spatial3d:netOpposite:1:2",
+   "source": "generator:spatial3d",
+   "text": "Se pliega este desarrollo para formar un cubo (los símbolos quedan por fuera). ¿Qué símbolo queda en la cara opuesta al cuatro puntos ? aspa cuadrado cruz anillo"
+  },
+  {
+   "id": "spatial3d:netOpposite:1:3",
+   "source": "generator:spatial3d",
+   "text": "Se pliega este desarrollo para formar un cubo (los símbolos quedan por fuera). ¿Qué símbolo queda en la cara opuesta al cuatro puntos ? cuadrado cruz círculo relleno anillo"
+  },
+  {
+   "id": "spatial3d:count:1:4",
+   "source": "generator:spatial3d",
+   "text": "La estructura está formada por cubos idénticos apoyados sobre una base. No hay huecos : todo cubo descansa sobre el suelo o sobre otro cubo. ¿Cuántos cubos tiene la estructura en total (incluidos los que no se ven)?"
+  },
+  {
+   "id": "spatial3d:netOpposite:1:7",
+   "source": "generator:spatial3d",
+   "text": "Se pliega este desarrollo para formar un cubo (los símbolos quedan por fuera). ¿Qué símbolo queda en la cara opuesta al cuadrado ? círculo relleno cruz anillo cuatro puntos"
+  },
+  {
+   "id": "spatial3d:netOpposite:1:9",
+   "source": "generator:spatial3d",
+   "text": "Se pliega este desarrollo para formar un cubo (los símbolos quedan por fuera). ¿Qué símbolo queda en la cara opuesta al círculo relleno ? cuatro puntos anillo cuadrado cruz"
+  },
+  {
+   "id": "spatial3d:rotation:2:1",
+   "source": "generator:spatial3d",
+   "text": "¿Cuál de las opciones es el mismo objeto que el modelo, solo que girado en el espacio? Las demás son su imagen especular."
+  },
+  {
+   "id": "spatial3d:views:2:3",
+   "source": "generator:spatial3d",
+   "text": "Estructura de cubos sin huecos. ¿Qué silueta ve un observador que mira la estructura en la dirección de la flecha B (horizontalmente)?"
+  },
+  {
+   "id": "spatial3d:netOpposite:2:5",
+   "source": "generator:spatial3d",
+   "text": "Se pliega este desarrollo para formar un cubo (los símbolos quedan por fuera). ¿Qué símbolo queda en la cara opuesta al aspa ? círculo relleno cruz cuadrado cuatro puntos"
+  },
+  {
+   "id": "spatial3d:painted:2:6",
+   "source": "generator:spatial3d",
+   "text": "Un cubo de 5×5×5 se pinta por completo por fuera y luego se corta en 125 cubitos iguales. ¿Cuántos cubitos tienen exactamente 1 cara pintada?"
+  },
+  {
+   "id": "spatial3d:netOpposite:2:9",
+   "source": "generator:spatial3d",
+   "text": "Se pliega este desarrollo para formar un cubo (los símbolos quedan por fuera). ¿Qué símbolo queda en la cara opuesta al cuatro puntos ? círculo relleno anillo cuadrado aspa"
+  },
+  {
+   "id": "spatial3d:netOpposite:2:10",
+   "source": "generator:spatial3d",
+   "text": "Se pliega este desarrollo para formar un cubo (los símbolos quedan por fuera). ¿Qué símbolo queda en la cara opuesta al cruz ? cuatro puntos aspa anillo cuadrado"
+  },
+  {
+   "id": "spatial3d:painted:2:11",
+   "source": "generator:spatial3d",
+   "text": "Un cubo de 3×3×3 se pinta por completo por fuera y luego se corta en 27 cubitos iguales. ¿Cuántos cubitos tienen exactamente 1 cara pintada?"
+  },
+  {
+   "id": "spatial3d:rotation:3:1",
+   "source": "generator:spatial3d",
+   "text": "¿Cuál de las opciones es el mismo objeto que el modelo, solo que girado en el espacio? Las demás son su imagen especular o un objeto diferente."
+  },
+  {
+   "id": "spatial3d:netCube:3:2",
+   "source": "generator:spatial3d",
+   "text": "Este desarrollo se pliega para formar un cubo con los dibujos hacia fuera. ¿Cuál de los cubos puede obtenerse?"
+  },
+  {
+   "id": "spatial3d:painted:3:3",
+   "source": "generator:spatial3d",
+   "text": "El prisma del dibujo (4 × 5 × 4 cubitos) se pinta por completo por fuera y luego se separa en sus 80 cubitos. ¿Cuántos cubitos tienen ninguna cara pintada?"
+  },
+  {
+   "id": "spatial3d:painted:3:4",
+   "source": "generator:spatial3d",
+   "text": "El prisma del dibujo (3 × 5 × 6 cubitos) se pinta por completo por fuera y luego se separa en sus 90 cubitos. ¿Cuántos cubitos tienen exactamente 3 caras pintadas?"
+  },
+  {
+   "id": "spatial3d:hidden:3:6",
+   "source": "generator:spatial3d",
+   "text": "Estructura de cubos idénticos sin huecos (cada cubo descansa sobre el suelo o sobre otro cubo). ¿Cuántos cubos no son visibles en este dibujo (no se ve ninguna parte de ellos)?"
+  },
+  {
+   "id": "spatial3d:painted:3:9",
+   "source": "generator:spatial3d",
+   "text": "El prisma del dibujo (4 × 3 × 4 cubitos) se pinta por completo por fuera y luego se separa en sus 48 cubitos. ¿Cuántos cubitos tienen exactamente 1 cara pintada?"
+  },
+  {
+   "id": "spatial3d:painted:3:10",
+   "source": "generator:spatial3d",
+   "text": "El prisma del dibujo (3 × 5 × 3 cubitos) se pinta por completo por fuera y luego se separa en sus 45 cubitos. ¿Cuántos cubitos tienen exactamente 1 cara pintada?"
+  },
+  {
+   "id": "spatial3d:netCube:4:3",
+   "source": "generator:spatial3d",
+   "text": "Este desarrollo se pliega para formar un cubo con los dibujos hacia fuera. ¿Cuál de los cubos puede obtenerse (fíjate también en la orientación de cada letra)?"
+  },
+  {
+   "id": "spatial3d:painted:4:4",
+   "source": "generator:spatial3d",
+   "text": "Del prisma del dibujo (36 cubitos) se pintan solo dos caras : la tapa superior y la cara visible de la derecha (ambas en naranja). Luego se separa en cubitos. ¿Cuántos cubitos tienen ninguna cara pintada?"
+  },
+  {
+   "id": "spatial3d:painted:4:10",
+   "source": "generator:spatial3d",
+   "text": "El prisma del dibujo (64 cubitos), apoyado en el suelo, se pinta por fuera excepto la base (la cara que toca el suelo). Luego se separa en cubitos. ¿Cuántos cubitos tienen ninguna cara pintada?"
+  },
+  {
+   "id": "workingMemory:backward:1:1",
+   "source": "generator:workingMemory",
+   "text": "Escribe las cifras en orden inverso (de la última a la primera)."
+  },
+  {
+   "id": "workingMemory:forward:1:4",
+   "source": "generator:workingMemory",
+   "text": "Escribe las cifras en el mismo orden en que aparecieron."
+  },
+  {
+   "id": "workingMemory:letterNumber:2:5",
+   "source": "generator:workingMemory",
+   "text": "Escribe primero los números en orden ascendente y después las letras en orden alfabético ."
+  },
+  {
+   "id": "workingMemory:instructions:3:5",
+   "source": "generator:workingMemory",
+   "text": "Aplica las reglas memorizadas al número 11 . ¿Qué resultado obtienes?"
+  },
+  {
+   "id": "workingMemory:instructions:3:10",
+   "source": "generator:workingMemory",
+   "text": "Aplica las reglas memorizadas al número 7 . ¿Qué resultado obtienes?"
+  },
+  {
+   "id": "workingMemory:running:4:4",
+   "source": "generator:workingMemory",
+   "text": "Escribe las 5 últimas cifras en el orden en que aparecieron."
+  },
+  {
+   "id": "workingMemory:instructions:4:6",
+   "source": "generator:workingMemory",
+   "text": "Aplica las reglas memorizadas al número 17 . ¿Qué resultado obtienes?"
+  },
+  {
+   "id": "workingMemory:instructions:4:10",
+   "source": "generator:workingMemory",
+   "text": "Aplica las reglas memorizadas al número 8 . ¿Qué resultado obtienes?"
+  },
+  {
+   "id": "visualMemory:figureSeq:1:1",
+   "source": "generator:visualMemory",
+   "text": "¿Cuál es la secuencia que se presentó, en el orden correcto?"
+  },
+  {
+   "id": "visualMemory:positions:1:2",
+   "source": "generator:visualMemory",
+   "text": "Marca las 4 casillas que estaban iluminadas (el orden no importa)."
+  },
+  {
+   "id": "visualMemory:change:1:4",
+   "source": "generator:visualMemory",
+   "text": "Una de las figuras ha cambiado de forma. Tócala."
+  },
+  {
+   "id": "visualMemory:corsi:2:3",
+   "source": "generator:visualMemory",
+   "text": "Toca las 5 casillas en el mismo orden en que se iluminaron."
+  },
+  {
+   "id": "visualMemory:positions:2:4",
+   "source": "generator:visualMemory",
+   "text": "Marca las 6 casillas que estaban iluminadas (el orden no importa)."
+  },
+  {
+   "id": "visualMemory:change:3:3",
+   "source": "generator:visualMemory",
+   "text": "Una de las figuras ha cambiado de forma o de color. Tócala."
+  },
+  {
+   "id": "visualMemory:positions:3:6",
+   "source": "generator:visualMemory",
+   "text": "Marca las 8 casillas que estaban iluminadas (el orden no importa)."
+  },
+  {
+   "id": "visualMemory:corsi:3:11",
+   "source": "generator:visualMemory",
+   "text": "Toca las 6 casillas en el mismo orden en que se iluminaron."
+  },
+  {
+   "id": "visualMemory:positions:4:1",
+   "source": "generator:visualMemory",
+   "text": "Marca las 10 casillas que estaban iluminadas (el orden no importa)."
+  },
+  {
+   "id": "attention:odd:1:1",
+   "source": "generator:attention",
+   "text": "Todas las figuras son iguales excepto una , que está ligeramente girada. Tócala."
+  },
+  {
+   "id": "attention:count:1:4",
+   "source": "generator:attention",
+   "text": "Cuenta cuántas estrellas ★ hay en el recuadro."
+  },
+  {
+   "id": "attention:cancel:2:1",
+   "source": "generator:attention",
+   "text": "Marca todas las flechas que apuntan hacia arriba ↑ . No se indica cuántas hay: marca todas y solo esas. Luego confirma."
+  },
+  {
+   "id": "attention:compare:2:3",
+   "source": "generator:attention",
+   "text": "Compara cada fila del original con su copia. ¿En cuántas filas hay alguna diferencia ?"
+  },
+  {
+   "id": "attention:count:2:4",
+   "source": "generator:attention",
+   "text": "Cuenta cuántas letras b hay en el recuadro."
+  },
+  {
+   "id": "attention:count:3:1",
+   "source": "generator:attention",
+   "text": "Cuenta cuántas círculos con la mitad izquierda rellena hay en el recuadro."
+  },
+  {
+   "id": "attention:cancel:3:4",
+   "source": "generator:attention",
+   "text": "Marca las flechas ↑ que están inmediatamente a la derecha de una flecha → (en la misma fila). No se indica cuántas hay: marca todas y solo esas. Luego confirma."
+  },
+  {
+   "id": "attention:count:4:1",
+   "source": "generator:attention",
+   "text": "Cuenta cuántas códigos E3F exactos hay en el recuadro."
+  },
+  {
+   "id": "attention:cancel:4:2",
+   "source": "generator:attention",
+   "text": "Marca las flechas ↓ cuya vecina de la izquierda y cuya vecina de la derecha (misma fila) apuntan en direcciones distintas entre sí y ninguna es ↓. No se indica cuántas hay: marca todas y solo esas. Luego confirma."
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+    "topic": "comp.pseudocode",
+    "exercises": [
+        {
+            "code": "comp-pseudo-v2-01",
+            "family": "comp.pseudocode-v2-f01",
+            "context": "abstract",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Trazar asignaciones y una condición SI en pseudocódigo.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que se escribe.",
+            "prompt": "¿Qué escribe este pseudocódigo?",
+            "payload": {
+                "language": "pseudocode",
+                "code": "x ← 7\ny ← x - 2\nSI y > 4 ENTONCES\n    ESCRIBIR y * 2\nSI NO\n    ESCRIBIR y\nFIN SI"
+            },
+            "answer_key": {
+                "output": "10",
+                "accepted": ["10"]
+            },
+            "options": [],
+            "hints": [
+                "Calcula y antes de evaluar la condición.",
+                "Solo se ejecuta una de las dos ramas."
+            ],
+            "explanation": "Método: tabla de variables línea a línea. x = 7. y = 7 − 2 = 5. La condición 5 > 4 es verdadera, así que se ejecuta la rama ENTONCES: se escribe 5 · 2 = 10.",
+            "solution_steps": [
+                "x ← 7.",
+                "y ← 7 − 2 = 5.",
+                "5 > 4 es verdadero → ESCRIBIR 5 * 2 = 10."
+            ],
+            "common_mistakes": [
+                "Usar x en lugar de y en la condición.",
+                "Escribir y sin multiplicar (5)."
+            ],
+            "tags": ["pseudocódigo", "condicional", "traza"]
+        },
+        {
+            "code": "comp-pseudo-v2-02",
+            "family": "comp.pseudocode-v2-f01",
+            "context": "everyday",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Trazar una condición SI sin rama SI NO seguida de una asignación.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que se escribe.",
+            "prompt": "¿Qué escribe este pseudocódigo?",
+            "payload": {
+                "language": "pseudocode",
+                "code": "precio ← 30\nSI precio >= 50 ENTONCES\n    precio ← precio - 10\nFIN SI\nprecio ← precio + 5\nESCRIBIR precio"
+            },
+            "answer_key": {
+                "output": "35",
+                "accepted": ["35"]
+            },
+            "options": [],
+            "hints": [
+                "Comprueba la condición con el valor actual de precio.",
+                "La línea después de FIN SI se ejecuta siempre."
+            ],
+            "explanation": "Método: tabla de variables línea a línea. precio = 30. La condición 30 >= 50 es falsa: no se resta nada (no hay SI NO). Después, sin condición, precio = 30 + 5 = 35.",
+            "solution_steps": [
+                "precio ← 30.",
+                "30 >= 50 es falso → se salta el bloque.",
+                "precio ← 30 + 5 = 35 → ESCRIBIR 35."
+            ],
+            "common_mistakes": [
+                "Aplicar el descuento aunque la condición sea falsa (25).",
+                "Olvidar la suma final porque va después del SI (30)."
+            ],
+            "tags": ["pseudocódigo", "condicional", "traza"]
+        },
+        {
+            "code": "comp-pseudo-v2-03",
+            "family": "comp.pseudocode-v2-f01",
+            "context": "everyday",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Trazar una actualización de variable antes de una condición con >=.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que se escribe.",
+            "prompt": "¿Qué escribe este pseudocódigo? (Escribe el texto sin comillas.)",
+            "payload": {
+                "language": "pseudocode",
+                "code": "edad ← 17\nedad ← edad + 1\nSI edad >= 18 ENTONCES\n    ESCRIBIR \"adulto\"\nSI NO\n    ESCRIBIR \"menor\"\nFIN SI"
+            },
+            "answer_key": {
+                "output": "adulto",
+                "accepted": ["adulto", "\"adulto\""]
+            },
+            "options": [],
+            "hints": [
+                "Actualiza edad antes de mirar la condición.",
+                "¿Qué significa >= cuando los dos valores son iguales?"
+            ],
+            "explanation": "Método: tabla de variables línea a línea. edad = 17 y luego edad = 18. La condición 18 >= 18 es verdadera (>= incluye la igualdad), así que se escribe adulto.",
+            "solution_steps": [
+                "edad ← 17.",
+                "edad ← 17 + 1 = 18.",
+                "18 >= 18 es verdadero → ESCRIBIR \"adulto\"."
+            ],
+            "common_mistakes": [
+                "Evaluar la condición con el valor inicial 17.",
+                "Tratar >= como > estricto."
+            ],
+            "tags": ["pseudocódigo", "condicional", "traza"]
+        },
+        {
+            "code": "comp-pseudo-v2-04",
+            "family": "comp.pseudocode-v2-f02",
+            "context": "abstract",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Trazar un bucle PARA con una condición que filtra los valores que se acumulan.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que se escribe.",
+            "prompt": "¿Qué escribe este pseudocódigo? (MOD es el resto de la división.)",
+            "payload": {
+                "language": "pseudocode",
+                "code": "suma ← 0\nPARA i DESDE 1 HASTA 6 HACER\n    SI i MOD 2 = 0 ENTONCES\n        suma ← suma + i\n    FIN SI\nFIN PARA\nESCRIBIR suma"
+            },
+            "answer_key": {
+                "output": "12",
+                "accepted": ["12"]
+            },
+            "options": [],
+            "hints": [
+                "Recorre i de 1 a 6 y anota si cumple la condición.",
+                "i MOD 2 = 0 significa que i es par."
+            ],
+            "explanation": "Método: tabla con i, la condición y suma. i = 1..6; solo los pares cumplen i MOD 2 = 0: 2, 4 y 6. suma = 2 + 4 + 6 = 12.",
+            "solution_steps": [
+                "Tabla: i=1 no; i=2 sí → 2; i=3 no; i=4 sí → 6; i=5 no; i=6 sí → 12.",
+                "ESCRIBIR 12."
+            ],
+            "common_mistakes": [
+                "Sumar todos los valores de 1 a 6 (21).",
+                "Sumar los impares (9)."
+            ],
+            "tags": ["pseudocódigo", "bucle", "acumulador"]
+        },
+        {
+            "code": "comp-pseudo-v2-05",
+            "family": "comp.pseudocode-v2-f02",
+            "context": "abstract",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Trazar un bucle PARA CADA con una condición que cuenta elementos.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que se escribe.",
+            "prompt": "¿Qué escribe este pseudocódigo?",
+            "payload": {
+                "language": "pseudocode",
+                "code": "contador ← 0\nPARA CADA n EN [3, 8, 1, 9, 5] HACER\n    SI n > 4 ENTONCES\n        contador ← contador + 1\n    FIN SI\nFIN PARA\nESCRIBIR contador"
+            },
+            "answer_key": {
+                "output": "3",
+                "accepted": ["3"]
+            },
+            "options": [],
+            "hints": [
+                "Recorre la lista y marca los que cumplen n > 4.",
+                "contador suma 1, no el valor de n."
+            ],
+            "explanation": "Método: tabla con n, la condición y contador. 3 no; 8 sí (1); 1 no; 9 sí (2); 5 sí (3). Se escribe 3: el contador cuenta cuántos cumplen, no los suma.",
+            "solution_steps": [
+                "Tabla: 3 → no; 8 → 1; 1 → no; 9 → 2; 5 → 3.",
+                "ESCRIBIR 3."
+            ],
+            "common_mistakes": [
+                "Sumar los valores que cumplen (22) en lugar de contarlos.",
+                "Olvidar que 5 > 4 también cumple."
+            ],
+            "tags": ["pseudocódigo", "bucle", "contador"]
+        },
+        {
+            "code": "comp-pseudo-v2-06",
+            "family": "comp.pseudocode-v2-f02",
+            "context": "everyday",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Trazar un bucle PARA CADA que acumula solo los valores que cumplen una condición con >=.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que se escribe.",
+            "prompt": "Temperaturas de una semana. ¿Qué escribe este pseudocódigo?",
+            "payload": {
+                "language": "pseudocode",
+                "code": "suma ← 0\nPARA CADA t EN [12, 25, 18, 30, 9] HACER\n    SI t >= 18 ENTONCES\n        suma ← suma + t\n    FIN SI\nFIN PARA\nESCRIBIR suma"
+            },
+            "answer_key": {
+                "output": "73",
+                "accepted": ["73"]
+            },
+            "options": [],
+            "hints": [
+                "Marca qué temperaturas cumplen t >= 18.",
+                "Cuidado con el valor que es exactamente 18."
+            ],
+            "explanation": "Método: tabla con t, la condición y suma. 12 no; 25 sí (25); 18 sí, porque >= incluye el 18 (43); 30 sí (73); 9 no. Se escribe 73.",
+            "solution_steps": [
+                "Tabla: 12 → no; 25 → 25; 18 → 43; 30 → 73; 9 → no.",
+                "ESCRIBIR 73."
+            ],
+            "common_mistakes": [
+                "Excluir el 18 (resultado 55).",
+                "Contar los valores en lugar de sumarlos (3)."
+            ],
+            "tags": ["pseudocódigo", "bucle", "acumulador"]
+        }
+    ]
+}

@@ -1,0 +1,275 @@
+{
+    "topic": "sp2.rotation",
+    "exercises": [
+        {
+            "code": "sp2-rot-001",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Rotar mentalmente una figura sencilla 90° en sentido horario.",
+            "instructions": "Elige la figura resultante. Las opciones muestran la cuadrícula fila a fila, separadas por « / » (fila superior primero).",
+            "prompt": "Rota esta figura 90° en el sentido de las agujas del reloj:\n\n■ ■ □\n■ □ □\n■ □ □",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "□□□ / ■□□ / ■■■",
+                    "correct": false,
+                    "mistake_tag": "rotated_counterclockwise",
+                    "feedback": "Eso es una rotación de 90° en sentido antihorario."
+                },
+                {
+                    "key": "B",
+                    "label": "■■■ / □□■ / □□□",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "□■■ / □□■ / □□■",
+                    "correct": false,
+                    "mistake_tag": "reflection_instead_of_rotation",
+                    "feedback": "Eso es un reflejo izquierda-derecha, no una rotación."
+                },
+                {
+                    "key": "D",
+                    "label": "□□■ / □□■ / □■■",
+                    "correct": false,
+                    "mistake_tag": "rotated_180",
+                    "feedback": "Eso es una rotación de 180°."
+                }
+            ],
+            "hints": [
+                "Al rotar 90° en sentido horario, la columna izquierda pasa a ser la fila superior.",
+                "Lee la columna izquierda de abajo arriba: así queda la nueva fila superior."
+            ],
+            "explanation": "La columna izquierda leída de abajo arriba (■■■) pasa a ser la fila superior; la columna central leída de abajo arriba (□□■), la fila central; y la derecha (□□□), la fila inferior. Resultado: ■■■ / □□■ / □□□.",
+            "solution_steps": [
+                "Toma cada columna, empezando por la izquierda, leída de abajo arriba.",
+                "Cada columna se convierte en una fila, empezando por la superior."
+            ],
+            "common_mistakes": [
+                "Rotar en sentido antihorario.",
+                "Reflejar la figura en lugar de rotarla."
+            ],
+            "tags": ["rotación", "90 grados", "cuadrícula"]
+        },
+        {
+            "code": "sp2-rot-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Rotar mentalmente una figura 180°.",
+            "instructions": "Elige la figura resultante. Las opciones muestran la cuadrícula fila a fila, separadas por « / » (fila superior primero).",
+            "prompt": "Rota esta figura 180° (media vuelta):\n\n■ ■ □\n■ □ □\n■ □ ■",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "■□■ / ■□□ / ■■□",
+                    "correct": false,
+                    "mistake_tag": "only_rows_reversed",
+                    "feedback": "Eso es un reflejo arriba-abajo: falta invertir cada fila."
+                },
+                {
+                    "key": "B",
+                    "label": "□■■ / □□■ / ■□■",
+                    "correct": false,
+                    "mistake_tag": "only_columns_reversed",
+                    "feedback": "Eso es un reflejo izquierda-derecha: falta invertir el orden de las filas."
+                },
+                {
+                    "key": "C",
+                    "label": "■□■ / □□■ / □■■",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "■■■ / □□■ / ■□□",
+                    "correct": false,
+                    "mistake_tag": "rotated_90",
+                    "feedback": "Eso es una rotación de solo 90°."
+                }
+            ],
+            "hints": [
+                "Una rotación de 180° lleva la esquina superior izquierda a la inferior derecha.",
+                "Equivale a leer la figura desde la última casilla hasta la primera."
+            ],
+            "explanation": "Al rotar 180°, la última fila pasa a ser la primera y cada fila se lee al revés. Fila 3 «■□■» al revés → «■□■»; fila 2 «■□□» → «□□■»; fila 1 «■■□» → «□■■». Resultado: ■□■ / □□■ / □■■.",
+            "solution_steps": [
+                "Invierte el orden de las filas.",
+                "Invierte también el orden de las casillas de cada fila."
+            ],
+            "common_mistakes": [
+                "Invertir solo las filas (eso es un reflejo arriba-abajo).",
+                "Invertir solo cada fila (reflejo izquierda-derecha)."
+            ],
+            "tags": ["rotación", "180 grados"]
+        },
+        {
+            "code": "sp2-rot-003",
+            "type": "text_answer",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Seguir la posición de un elemento concreto durante una rotación de 90°.",
+            "instructions": "Escribe una sola letra.",
+            "prompt": "Una matriz de racks se representa así:\n\nA B C\nD E F\nG H I\n\nSi rotas toda la matriz 90° en sentido horario, ¿qué letra queda en la esquina superior derecha?",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": ["A", "a"]
+            },
+            "options": [],
+            "hints": [
+                "Piensa qué esquina se mueve a la superior derecha al girar en sentido horario.",
+                "En un giro horario, cada esquina avanza a la siguiente esquina siguiendo las agujas del reloj."
+            ],
+            "explanation": "Al girar en sentido horario, la esquina superior izquierda pasa a la superior derecha. Esa letra es A. La matriz completa queda: GDA / HEB / IFC.",
+            "solution_steps": [
+                "Las esquinas se mueven: sup. izq. → sup. der. → inf. der. → inf. izq.",
+                "La letra que estaba arriba a la izquierda (A) termina arriba a la derecha."
+            ],
+            "common_mistakes": [
+                "Girar en sentido antihorario (daría I).",
+                "Responder la letra que estaba en esa esquina antes de girar (C)."
+            ],
+            "tags": ["rotación", "seguimiento de posición"]
+        },
+        {
+            "code": "sp2-rot-004",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 40,
+            "learning_objective": "Rotar una dirección un ángulo mayor de 180°.",
+            "instructions": "Elige la dirección resultante.",
+            "prompt": "Una flecha apunta hacia la derecha (→). La giras 270° en el sentido de las agujas del reloj. ¿Hacia dónde apunta ahora?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "↑ (arriba)",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "↓ (abajo)",
+                    "correct": false,
+                    "mistake_tag": "rotated_wrong_direction",
+                    "feedback": "Eso sale al girar 270° en sentido antihorario (o 90° horario)."
+                },
+                {
+                    "key": "C",
+                    "label": "← (izquierda)",
+                    "correct": false,
+                    "mistake_tag": "rotated_180_only",
+                    "feedback": "Eso es un giro de 180°, falta otro de 90°."
+                },
+                {
+                    "key": "D",
+                    "label": "→ (derecha)",
+                    "correct": false,
+                    "mistake_tag": "full_turn_assumed",
+                    "feedback": "Solo una vuelta completa (360°) deja la flecha igual."
+                }
+            ],
+            "hints": [
+                "Cada 90° en sentido horario: derecha → abajo → izquierda → arriba.",
+                "270° en sentido horario es lo mismo que 90° en sentido antihorario."
+            ],
+            "explanation": "Desde → : 90° → ↓, 180° → ←, 270° → ↑. Equivale a girar 90° en sentido antihorario: la flecha apunta hacia arriba.",
+            "solution_steps": [
+                "Divide 270° en tres giros de 90°.",
+                "Aplica cada giro: ↓, ←, ↑."
+            ],
+            "common_mistakes": [
+                "Girar en sentido antihorario los 270° (daría ↓).",
+                "Contar solo dos giros de 90°."
+            ],
+            "tags": ["rotación", "direcciones"]
+        },
+        {
+            "code": "sp2-rot-005",
+            "type": "true_false",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Distinguir una rotación de una reflexión.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Figura 1:\n■ ■ □\n□ ■ □\n□ □ □\n\nFigura 2:\n□ ■ ■\n□ ■ □\n□ □ □\n\nAfirmación: la figura 2 es la figura 1 rotada 90° en sentido antihorario.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "Calcula cómo quedaría realmente la figura 1 tras rotarla 90° en sentido antihorario y compárala.",
+                "Comprueba también si la figura 2 es un reflejo de la figura 1."
+            ],
+            "explanation": "Rotar la figura 1 90° antihorario da □□□ / ■■□ / ■□□, que no coincide con la figura 2 (□■■ / □■□ / □□□). La figura 2 es un reflejo izquierda-derecha de la 1; un reflejo no se puede obtener con ninguna rotación en el plano para esta figura. La afirmación es falsa.",
+            "solution_steps": [
+                "Rota la figura 1: la fila superior pasa a la columna izquierda, leída de abajo arriba.",
+                "Compara con la figura 2: no coincide; la figura 2 es su imagen en un espejo vertical."
+            ],
+            "common_mistakes": [
+                "Confundir reflejo y rotación porque ambas figuras «se parecen»."
+            ],
+            "tags": ["rotación", "reflexión", "discriminación"]
+        },
+        {
+            "code": "sp2-rot-006",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Rotar 90° en sentido antihorario una figura con dos tipos de elemento.",
+            "instructions": "Elige la figura resultante. Las opciones muestran la cuadrícula fila a fila, separadas por « / » (fila superior primero).",
+            "prompt": "Rota esta figura 90° en sentido contrario a las agujas del reloj:\n\n● □ □\n■ ■ □\n□ □ ■",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "□■● / □■□ / ■□□",
+                    "correct": false,
+                    "mistake_tag": "rotated_clockwise",
+                    "feedback": "Eso es un giro horario: el ● quedaría arriba a la derecha."
+                },
+                {
+                    "key": "B",
+                    "label": "●■□ / □■□ / □□■",
+                    "correct": false,
+                    "mistake_tag": "transposed_instead_of_rotated",
+                    "feedback": "Eso es intercambiar filas por columnas (reflejo diagonal), no una rotación."
+                },
+                {
+                    "key": "C",
+                    "label": "□□■ / □■□ / ●■□",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "■□□ / □■■ / □□●",
+                    "correct": false,
+                    "mistake_tag": "rotated_180",
+                    "feedback": "Eso es una rotación de 180°."
+                }
+            ],
+            "hints": [
+                "En un giro antihorario, la fila superior pasa a ser la columna izquierda, leída de abajo arriba.",
+                "Sigue primero al ●: está en la esquina superior izquierda; ¿a qué esquina va en un giro antihorario?"
+            ],
+            "explanation": "En un giro antihorario la esquina superior izquierda pasa a la inferior izquierda, así que ● acaba abajo a la izquierda. La columna derecha (□□■) se convierte en la fila superior, la central (□■□) en la central y la izquierda (●■□) en la inferior. Resultado: □□■ / □■□ / ●■□.",
+            "solution_steps": [
+                "Nueva fila superior = columna derecha leída de arriba abajo.",
+                "Nueva fila inferior = columna izquierda leída de arriba abajo.",
+                "Comprueba con el ●: debe quedar en la esquina inferior izquierda."
+            ],
+            "common_mistakes": [
+                "Girar en sentido horario.",
+                "Transponer (cambiar filas por columnas) en lugar de rotar."
+            ],
+            "tags": ["rotación", "antihorario"]
+        }
+    ]
+}

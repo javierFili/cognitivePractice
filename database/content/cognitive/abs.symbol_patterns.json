@@ -1,0 +1,278 @@
+{
+    "topic": "abs.symbol_patterns",
+    "exercises": [
+        {
+            "code": "abs-sym-001",
+            "type": "pattern_recognition",
+            "difficulty": 2,
+            "estimated_seconds": 40,
+            "learning_objective": "Reconocer un ciclo de repetición de símbolos.",
+            "instructions": "Elige el símbolo que sustituye a «?».",
+            "prompt": "▲ ■ ● ▲ ■ ● ▲ ?",
+            "payload": {
+                "pattern": ["▲", "■", "●", "▲", "■", "●", "▲", "?"]
+            },
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "●",
+                    "correct": false,
+                    "mistake_tag": "cycle_position_error",
+                    "feedback": "● va después de ■ en el ciclo."
+                },
+                {
+                    "key": "B",
+                    "label": "▲",
+                    "correct": false,
+                    "mistake_tag": "cycle_restarted",
+                    "feedback": "▲ acaba de aparecer; el ciclo continúa."
+                },
+                {
+                    "key": "C",
+                    "label": "■",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Busca el grupo de símbolos que se repite.",
+                "¿Cuántos símbolos tiene el ciclo y en qué posición del ciclo está el «?»?"
+            ],
+            "explanation": "El ciclo es ▲ ■ ● (3 símbolos). El «?» es el 8.º símbolo: 8 = 3 + 3 + 2, así que ocupa la 2.ª posición del ciclo: ■.",
+            "solution_steps": [
+                "Identifica el ciclo: ▲ ■ ●.",
+                "Posición 8 → 2.ª del ciclo → ■."
+            ],
+            "common_mistakes": [
+                "Elegir el primer símbolo del ciclo por reiniciar la cuenta mal."
+            ],
+            "tags": ["patrones de símbolos", "ciclos"]
+        },
+        {
+            "code": "abs-sym-002",
+            "type": "pattern_recognition",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Reconocer un patrón que combina alternancia de color y crecimiento.",
+            "instructions": "Elige el elemento que sustituye a «?».",
+            "prompt": "■   □□   ■■■   □□□□   ?",
+            "payload": {
+                "pattern": ["■", "□□", "■■■", "□□□□", "?"]
+            },
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "□□□□□",
+                    "correct": false,
+                    "mistake_tag": "ignored_color_alternation",
+                    "feedback": "Tras un grupo blanco toca uno negro."
+                },
+                {
+                    "key": "B",
+                    "label": "■■■■■",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "■■■■",
+                    "correct": false,
+                    "mistake_tag": "ignored_growth",
+                    "feedback": "Cada grupo tiene un elemento más que el anterior."
+                },
+                {
+                    "key": "D",
+                    "label": "■■■■■■",
+                    "correct": false,
+                    "mistake_tag": "wrong_growth_step",
+                    "feedback": "El crecimiento es de 1 en 1."
+                }
+            ],
+            "hints": [
+                "Fíjate en dos cosas a la vez: el color y la cantidad.",
+                "El color alterna; la cantidad aumenta en 1."
+            ],
+            "explanation": "Se alternan negro (■) y blanco (□) y cada grupo tiene un elemento más: 1, 2, 3, 4 → 5 elementos negros: ■■■■■.",
+            "solution_steps": [
+                "Cantidad: 1, 2, 3, 4 → 5.",
+                "Color: ■, □, ■, □ → ■."
+            ],
+            "common_mistakes": [
+                "Acertar la cantidad pero no el color.",
+                "Acertar el color pero repetir la cantidad."
+            ],
+            "tags": ["patrones de símbolos", "dos atributos"]
+        },
+        {
+            "code": "abs-sym-003",
+            "type": "sequence_completion",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Reconocer saltos crecientes en una serie de letras.",
+            "instructions": "Completa el hueco con una letra mayúscula (alfabeto inglés de 26 letras, sin Ñ).",
+            "prompt": "A, C, F, J, ?",
+            "payload": {
+                "sequence": ["A", "C", "F", "J", null]
+            },
+            "answer_key": {
+                "values": ["O"]
+            },
+            "options": [],
+            "hints": [
+                "Convierte cada letra en su posición en el alfabeto (A = 1).",
+                "Mira cuánto aumenta el salto en cada paso."
+            ],
+            "explanation": "Posiciones: A = 1, C = 3, F = 6, J = 10. Los saltos son +2, +3, +4, así que el siguiente es +5: 10 + 5 = 15 → O.",
+            "solution_steps": [
+                "Pasa a números: 1, 3, 6, 10.",
+                "Saltos: 2, 3, 4 → siguiente 5.",
+                "15.ª letra: O."
+            ],
+            "common_mistakes": [
+                "Usar un salto constante.",
+                "Contar con el alfabeto español (con Ñ), que desplaza las letras a partir de la N."
+            ],
+            "tags": ["patrones de símbolos", "letras", "saltos crecientes"]
+        },
+        {
+            "code": "abs-sym-004",
+            "type": "pattern_recognition",
+            "difficulty": 2,
+            "estimated_seconds": 40,
+            "learning_objective": "Reconocer una rotación constante de un símbolo.",
+            "instructions": "Elige el símbolo que sustituye a «?».",
+            "prompt": "↑  ↗  →  ↘  ?",
+            "payload": {
+                "pattern": ["↑", "↗", "→", "↘", "?"]
+            },
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "↙",
+                    "correct": false,
+                    "mistake_tag": "rotation_step_doubled",
+                    "feedback": "Eso sería un giro de 90° desde ↘."
+                },
+                {
+                    "key": "B",
+                    "label": "↓",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "↗",
+                    "correct": false,
+                    "mistake_tag": "rotation_reversed",
+                    "feedback": "La flecha gira en sentido horario, no vuelve atrás."
+                },
+                {
+                    "key": "D",
+                    "label": "←",
+                    "correct": false,
+                    "mistake_tag": "rotation_step_tripled",
+                    "feedback": "Eso sería un giro de 135°."
+                }
+            ],
+            "hints": [
+                "¿Cuánto gira la flecha de un paso al siguiente?",
+                "Cada paso es un octavo de vuelta en el mismo sentido."
+            ],
+            "explanation": "La flecha gira 45° en sentido horario en cada paso: arriba, arriba-derecha, derecha, abajo-derecha… → abajo (↓).",
+            "solution_steps": [
+                "Giro por paso: 45° horario.",
+                "Después de ↘ viene ↓."
+            ],
+            "common_mistakes": [
+                "Girar 90° en lugar de 45°.",
+                "Girar en sentido antihorario."
+            ],
+            "tags": ["patrones de símbolos", "rotación"]
+        },
+        {
+            "code": "abs-sym-005",
+            "type": "sequence_completion",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Reconocer el desplazamiento de un elemento dentro de una fila.",
+            "instructions": "Completa el hueco usando ■ y □ (4 símbolos).",
+            "prompt": "Una fila de 4 LEDs muestra estos estados consecutivos:\n\n■□□□ → □■□□ → □□■□ → ?",
+            "payload": {
+                "sequence": ["■□□□", "□■□□", "□□■□", null]
+            },
+            "answer_key": {
+                "values": ["□□□■"]
+            },
+            "options": [],
+            "hints": [
+                "Sigue la posición del LED encendido (■).",
+                "Se mueve siempre una posición en el mismo sentido."
+            ],
+            "explanation": "El LED encendido avanza una posición a la derecha en cada paso: 1.ª, 2.ª, 3.ª → 4.ª: □□□■.",
+            "solution_steps": [
+                "Posición del ■: 1, 2, 3.",
+                "Siguiente: posición 4 → □□□■."
+            ],
+            "common_mistakes": [
+                "Hacer que el LED vuelva al principio sin haber llegado al final."
+            ],
+            "tags": ["patrones de símbolos", "desplazamiento"]
+        },
+        {
+            "code": "abs-sym-006",
+            "type": "pattern_recognition",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Combinar dos ciclos de longitud distinta (forma y relleno).",
+            "instructions": "Elige el símbolo que sustituye a «?».",
+            "prompt": "▲  □  ●  △  ■  ○  ?",
+            "payload": {
+                "pattern": ["▲", "□", "●", "△", "■", "○", "?"]
+            },
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "△",
+                    "correct": false,
+                    "mistake_tag": "fill_cycle_ignored",
+                    "feedback": "La forma es correcta, pero en la posición 7 toca figura rellena."
+                },
+                {
+                    "key": "B",
+                    "label": "▲",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "■",
+                    "correct": false,
+                    "mistake_tag": "shape_cycle_error",
+                    "feedback": "Después del círculo, el ciclo de formas vuelve al triángulo."
+                },
+                {
+                    "key": "D",
+                    "label": "●",
+                    "correct": false,
+                    "mistake_tag": "shape_cycle_error",
+                    "feedback": "El círculo acaba de aparecer; toca triángulo."
+                }
+            ],
+            "hints": [
+                "Analiza por separado la forma (triángulo, cuadrado, círculo) y el relleno (relleno o hueco).",
+                "La forma tiene un ciclo de 3 y el relleno un ciclo de 2."
+            ],
+            "explanation": "Forma: triángulo, cuadrado, círculo, triángulo, cuadrado, círculo → el 7.º es triángulo. Relleno: relleno, hueco, relleno, hueco… → el 7.º (posición impar) es relleno. Resultado: ▲.",
+            "solution_steps": [
+                "Forma (ciclo 3): la posición 7 equivale a la 1 → triángulo.",
+                "Relleno (ciclo 2): posición impar → relleno.",
+                "Triángulo relleno: ▲."
+            ],
+            "common_mistakes": [
+                "Acertar la forma pero no el relleno (△).",
+                "Analizar el patrón como un único ciclo de 6 sin separar atributos."
+            ],
+            "tags": ["patrones de símbolos", "dos atributos", "ciclos"]
+        }
+    ]
+}

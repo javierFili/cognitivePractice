@@ -1,0 +1,335 @@
+{
+    "topic": "math.algebra",
+    "exercises": [
+        {
+            "code": "math-alg-001",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Simplificar expresiones aplicando la propiedad distributiva con signos negativos.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Simplifica: 3(2x − 4) − 2(x − 5)",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "4x − 2",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "4x − 22",
+                    "correct": false,
+                    "mistake_tag": "sign_error_negative_distribution",
+                    "feedback": "−2 · (−5) = +10, no −10."
+                },
+                {
+                    "key": "C",
+                    "label": "4x − 17",
+                    "correct": false,
+                    "mistake_tag": "partial_distribution",
+                    "feedback": "Has multiplicado el −2 por la x pero no por el −5."
+                },
+                {
+                    "key": "D",
+                    "label": "8x − 2",
+                    "correct": false,
+                    "mistake_tag": "combining_unlike_terms",
+                    "feedback": "6x − 2x = 4x, no 8x: el signo menos también afecta a 2x."
+                }
+            ],
+            "hints": [
+                "Multiplica cada paréntesis por el número que tiene delante, incluido su signo.",
+                "Cuidado: −2 · (−5) es positivo."
+            ],
+            "explanation": "3(2x − 4) = 6x − 12. −2(x − 5) = −2x + 10. Juntando: 6x − 2x − 12 + 10 = 4x − 2.",
+            "solution_steps": [
+                "3(2x − 4) = 6x − 12.",
+                "−2(x − 5) = −2x + 10.",
+                "Agrupa: 4x − 2."
+            ],
+            "common_mistakes": [
+                "Escribir −2 · (−5) = −10.",
+                "Multiplicar el −2 solo por la x."
+            ],
+            "tags": ["expresiones algebraicas", "propiedad distributiva"]
+        },
+        {
+            "code": "math-alg-002",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Evaluar una expresión algebraica sustituyendo valores negativos.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Calcula el valor de 2a² − 3ab + b para a = 3 y b = −2.",
+            "payload": {},
+            "answer_key": {
+                "value": 34,
+                "tolerance": 0.001,
+                "expression": "2*3**2-3*3*(-2)+(-2)"
+            },
+            "options": [],
+            "hints": [
+                "Sustituye cada letra entre paréntesis.",
+                "Calcula por partes: 2a², luego −3ab, luego b."
+            ],
+            "explanation": "2a² = 2 · 9 = 18. −3ab = −3 · 3 · (−2) = +18. b = −2. Total: 18 + 18 − 2 = 34.",
+            "solution_steps": [
+                "2 · 3² = 18.",
+                "−3 · 3 · (−2) = 18.",
+                "18 + 18 + (−2) = 34."
+            ],
+            "common_mistakes": [
+                "Perder el signo de b: −3 · 3 · (−2) se convierte en −18.",
+                "Calcular 2a² como (2a)² = 36."
+            ],
+            "tags": ["evaluar expresiones", "signos"]
+        },
+        {
+            "code": "math-alg-003",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Desarrollar el cuadrado de un binomio.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Desarrolla (x + 3)².",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "x² + 9",
+                    "correct": false,
+                    "mistake_tag": "square_distributed_over_sum",
+                    "feedback": "(a + b)² ≠ a² + b²: falta el doble producto."
+                },
+                {
+                    "key": "B",
+                    "label": "x² + 3x + 9",
+                    "correct": false,
+                    "mistake_tag": "missing_double_product",
+                    "feedback": "El término central aparece dos veces: 3x + 3x = 6x."
+                },
+                {
+                    "key": "C",
+                    "label": "x² + 6x + 9",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "x² + 6x + 6",
+                    "correct": false,
+                    "mistake_tag": "square_as_double",
+                    "feedback": "3² = 9, no 3 · 2 = 6."
+                }
+            ],
+            "hints": [
+                "(x + 3)² = (x + 3)(x + 3).",
+                "Multiplica cada término del primer paréntesis por cada término del segundo."
+            ],
+            "explanation": "(x + 3)(x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9. El término 6x es el «doble producto» 2 · x · 3.",
+            "solution_steps": [
+                "Escribe (x + 3)(x + 3).",
+                "x·x + x·3 + 3·x + 3·3.",
+                "x² + 6x + 9."
+            ],
+            "common_mistakes": [
+                "Elevar cada término por separado: x² + 9.",
+                "Olvidar duplicar el producto cruzado: x² + 3x + 9."
+            ],
+            "tags": ["productos notables", "desarrollar"]
+        },
+        {
+            "code": "math-alg-004",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Factorizar un trinomio de segundo grado buscando dos números con suma y producto dados.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Factoriza: x² − 5x + 6",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "(x + 2)(x + 3)",
+                    "correct": false,
+                    "mistake_tag": "sign_error_factoring",
+                    "feedback": "Desarrollado da x² + 5x + 6: el signo del término en x no coincide."
+                },
+                {
+                    "key": "B",
+                    "label": "(x − 2)(x − 3)",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "(x − 1)(x − 6)",
+                    "correct": false,
+                    "mistake_tag": "product_ok_sum_wrong",
+                    "feedback": "El producto es 6, pero la suma es −7, no −5."
+                },
+                {
+                    "key": "D",
+                    "label": "(x − 6)(x + 1)",
+                    "correct": false,
+                    "mistake_tag": "sign_error_factoring",
+                    "feedback": "Da x² − 5x − 6: el término independiente sería negativo."
+                }
+            ],
+            "hints": [
+                "Busca dos números cuyo producto sea 6 y cuya suma sea −5.",
+                "Si el producto es positivo y la suma negativa, ambos números son negativos."
+            ],
+            "explanation": "Necesitamos p · q = 6 y p + q = −5: son −2 y −3. Así x² − 5x + 6 = (x − 2)(x − 3). Comprobación: x² − 3x − 2x + 6.",
+            "solution_steps": [
+                "Producto 6 y suma −5 → −2 y −3.",
+                "(x − 2)(x − 3).",
+                "Comprueba desarrollando."
+            ],
+            "common_mistakes": [
+                "Usar signos positivos: (x + 2)(x + 3) da +5x.",
+                "Elegir números con el producto correcto pero suma incorrecta."
+            ],
+            "tags": ["factorizar", "trinomios"]
+        },
+        {
+            "code": "math-alg-005",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Plantear y resolver un sistema de dos ecuaciones a partir de un enunciado.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Una empresa compra 12 licencias de software: unas Pro a 30 € y otras Basic a 10 €. En total paga 220 €. ¿Cuántas licencias Pro compra?",
+            "payload": {
+                "unit": "licencias"
+            },
+            "answer_key": {
+                "value": 5,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Usa dos incógnitas: p (Pro) y b (Basic). Escribe una ecuación para la cantidad y otra para el dinero.",
+                "De la primera, b = 12 − p; sustitúyelo en la segunda."
+            ],
+            "explanation": "p + b = 12 y 30p + 10b = 220. Sustituyendo b = 12 − p: 30p + 120 − 10p = 220 → 20p = 100 → p = 5 (y b = 7). Comprobación: 150 + 70 = 220.",
+            "solution_steps": [
+                "p + b = 12; 30p + 10b = 220.",
+                "b = 12 − p → 20p + 120 = 220.",
+                "p = 5."
+            ],
+            "common_mistakes": [
+                "Plantear una sola ecuación con las dos incógnitas mezcladas.",
+                "Responder el número de licencias Basic (7)."
+            ],
+            "tags": ["sistemas de ecuaciones", "modelado"]
+        },
+        {
+            "code": "math-alg-006",
+            "type": "matching",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Reconocer expresiones algebraicas equivalentes.",
+            "instructions": "Empareja cada elemento de la izquierda con su equivalente de la derecha.",
+            "prompt": "Empareja cada expresión con su forma desarrollada. Sobra una.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "2(x + 3)"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "x(x − 1)"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "(x − 1)(x + 1)"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "(x + 1)²"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "x² − 1"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "x² + 2x + 1"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "2x + 6"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "x² + 1"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "x² − x"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r3",
+                    "l2": "r5",
+                    "l3": "r1",
+                    "l4": "r2"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Desarrolla cada expresión multiplicando término a término.",
+                "Fíjate en el signo del término independiente y en si aparece un término en x."
+            ],
+            "explanation": "2(x + 3) = 2x + 6; x(x − 1) = x² − x; (x − 1)(x + 1) = x² − 1 (suma por diferencia); (x + 1)² = x² + 2x + 1. Sobra x² + 1.",
+            "solution_steps": [
+                "Aplica la distributiva en cada caso.",
+                "Usa los productos notables para (x − 1)(x + 1) y (x + 1)²."
+            ],
+            "common_mistakes": [
+                "Pensar que (x + 1)² = x² + 1.",
+                "Confundir x² − 1 con x² + 1."
+            ],
+            "tags": ["expresiones equivalentes", "productos notables"]
+        },
+        {
+            "code": "math-alg-007",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Resolver un sistema 2×2 por reducción cuando hay que multiplicar una ecuación.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Resuelve el sistema y da el valor de y:\n3x + 2y = 16\n5x − 4y = 1",
+            "payload": {},
+            "answer_key": {
+                "value": 3.5,
+                "tolerance": 0.001,
+                "expression": "7/2"
+            },
+            "options": [],
+            "hints": [
+                "Busca que los coeficientes de y sean opuestos.",
+                "Multiplica la primera ecuación por 2 y súmala a la segunda."
+            ],
+            "explanation": "×2 la primera: 6x + 4y = 32. Sumando con 5x − 4y = 1: 11x = 33 → x = 3. Sustituyendo: 9 + 2y = 16 → y = 3,5. Comprobación: 15 − 14 = 1.",
+            "solution_steps": [
+                "6x + 4y = 32.",
+                "Sumar: 11x = 33 → x = 3.",
+                "3·3 + 2y = 16 → y = 7/2 = 3,5."
+            ],
+            "common_mistakes": [
+                "Multiplicar solo un término de la ecuación.",
+                "Restar las ecuaciones en lugar de sumarlas, sin eliminar y."
+            ],
+            "tags": ["sistemas de ecuaciones", "reducción"]
+        }
+    ]
+}

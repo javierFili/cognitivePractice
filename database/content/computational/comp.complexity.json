@@ -1,0 +1,460 @@
+{
+    "topic": "comp.complexity",
+    "exercises": [
+        {
+            "code": "comp-cx-01",
+            "family": "comp.complexity-f01",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Contar operaciones en un bucle simple seguido de un bucle anidado.",
+            "instructions": "Cuenta cuántas veces se ejecuta la instrucción indicada. Escribe solo el número.",
+            "prompt": "¿Cuántas veces se ejecuta c++ en total?\n\nint c = 0;\nfor (int i = 0; i < 6; i++) {\n    c++;\n}\nfor (int i = 0; i < 6; i++) {\n    for (int j = 0; j < 4; j++) {\n        c++;\n    }\n}",
+            "payload": {},
+            "answer_key": {
+                "value": 30,
+                "tolerance": 0.0001,
+                "expression": "6 + 6*4"
+            },
+            "options": [],
+            "hints": [
+                "¿Qué bloques van uno detrás de otro y cuáles uno dentro de otro?",
+                "Dentro de un anidado multiplica las vueltas; entre bloques seguidos, suma."
+            ],
+            "explanation": "Método: separa el código en bloques. Bloques SEGUIDOS se suman; bloques ANIDADOS se multiplican. Bloque 1: un bucle de 6 vueltas → 6. Bloque 2: 6 vueltas externas × 4 internas → 24. Total: 6 + 24 = 30.",
+            "solution_steps": [
+                "Paso 1: identifica dos bloques: un bucle simple y un bucle anidado.",
+                "Paso 2: bucle simple → 6 ejecuciones.",
+                "Paso 3: anidado → 6 × 4 = 24.",
+                "Paso 4: bloques seguidos se suman → 30."
+            ],
+            "common_mistakes": [
+                "Multiplicar todo (6 × 6 × 4).",
+                "Contar solo el bucle anidado (24)."
+            ],
+            "tags": ["complejidad", "contar operaciones", "bucles anidados"]
+        },
+        {
+            "code": "comp-cx-02",
+            "family": "comp.complexity-f01",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Contar operaciones en un bucle simple seguido de un bucle anidado.",
+            "instructions": "Cuenta cuántas veces se ejecuta la instrucción indicada. Escribe solo el número.",
+            "prompt": "¿Cuántas veces se ejecuta $c++ en total?\n\n$c = 0;\nfor ($i = 0; $i < 10; $i++) {\n    $c++;\n}\nfor ($i = 0; $i < 10; $i++) {\n    for ($j = 0; $j < 3; $j++) {\n        $c++;\n    }\n}",
+            "payload": {},
+            "answer_key": {
+                "value": 40,
+                "tolerance": 0.0001,
+                "expression": "10 + 10*3"
+            },
+            "options": [],
+            "hints": [
+                "Distingue bloques seguidos de bloques anidados.",
+                "Anidado: vueltas externas × vueltas internas."
+            ],
+            "explanation": "Método: separa el código en bloques. Bloques SEGUIDOS se suman; bloques ANIDADOS se multiplican. Bloque 1: 10 vueltas → 10. Bloque 2: 10 × 3 = 30. Total: 10 + 30 = 40.",
+            "solution_steps": [
+                "Paso 1: dos bloques: simple y anidado.",
+                "Paso 2: simple → 10.",
+                "Paso 3: anidado → 10 × 3 = 30.",
+                "Paso 4: suma → 40."
+            ],
+            "common_mistakes": [
+                "Responder 300 multiplicando los tres bucles.",
+                "Olvidar el primer bucle (30)."
+            ],
+            "tags": ["complejidad", "contar operaciones", "php"]
+        },
+        {
+            "code": "comp-cx-03",
+            "family": "comp.complexity-f01",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Contar operaciones en un bucle anidado seguido de un bucle simple.",
+            "instructions": "Cuenta cuántas veces se ejecuta la instrucción indicada. Escribe solo el número.",
+            "prompt": "¿Cuántas veces se ejecuta c++ en total?\n\nint c = 0;\nfor (int i = 0; i < 7; i++) {\n    for (int j = 0; j < 7; j++) {\n        c++;\n    }\n}\nfor (int k = 0; k < 7; k++) {\n    c++;\n}",
+            "payload": {},
+            "answer_key": {
+                "value": 56,
+                "tolerance": 0.0001,
+                "expression": "7*7 + 7"
+            },
+            "options": [],
+            "hints": [
+                "Distingue bloques seguidos de bloques anidados.",
+                "El último bucle no está dentro de los otros: se suma."
+            ],
+            "explanation": "Método: separa el código en bloques. Bloques ANIDADOS se multiplican; bloques SEGUIDOS se suman. Bloque 1: 7 × 7 = 49. Bloque 2: 7. Total: 49 + 7 = 56.",
+            "solution_steps": [
+                "Paso 1: dos bloques: anidado y simple.",
+                "Paso 2: anidado → 7 × 7 = 49.",
+                "Paso 3: simple → 7.",
+                "Paso 4: suma → 56."
+            ],
+            "common_mistakes": [
+                "Multiplicar 7 × 7 × 7 = 343.",
+                "Contar solo el anidado (49)."
+            ],
+            "tags": ["complejidad", "contar operaciones", "bucles anidados"]
+        },
+        {
+            "code": "comp-cx-04",
+            "family": "comp.complexity-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Reconocer un bucle logarítmico (la variable se duplica en cada vuelta).",
+            "instructions": "Calcula cuántas vueltas da el código en función de n y elige el orden de crecimiento.",
+            "prompt": "¿Cómo crece el número de veces que se ejecuta c++ cuando crece n?\n\nint c = 0;\nfor (int i = 1; i < n; i = i * 2) {\n    c++;\n}",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "O(1): constante",
+                    "correct": false,
+                    "mistake_tag": "complexity_ignores_loop",
+                    "error_category": "conceptual",
+                    "feedback": "O(1) significa que el trabajo no cambia con n. Aquí hay un bucle cuyo número de vueltas depende de n."
+                },
+                {
+                    "key": "B",
+                    "label": "O(log n): logarítmico",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "O(n): lineal",
+                    "correct": false,
+                    "mistake_tag": "complexity_linear_misapplied",
+                    "error_category": "procedural",
+                    "feedback": "O(n) es una sola pasada (o varias seguidas) proporcional a n. Revisa si hay bucles anidados o si la variable avanza de uno en uno."
+                },
+                {
+                    "key": "D",
+                    "label": "O(n²): cuadrático",
+                    "correct": false,
+                    "mistake_tag": "complexity_quadratic_misapplied",
+                    "error_category": "procedural",
+                    "feedback": "O(n²) requiere un bucle DENTRO de otro, ambos dependientes de n. Bucles uno detrás de otro se suman, no se multiplican."
+                }
+            ],
+            "hints": [
+                "Fíjate en cómo cambia i: ¿suma 1 o se multiplica?",
+                "Prueba con n = 16 y cuenta las vueltas."
+            ],
+            "explanation": "Método: haz una tabla de i en cada vuelta. i toma los valores 1, 2, 4, 8, 16… hasta llegar a n. El número de vueltas es cuántas veces hay que duplicar 1 para llegar a n, es decir, unas log2(n) vueltas. Con n = 1 024 son solo 10 vueltas. Es O(log n).",
+            "solution_steps": [
+                "Paso 1: tabla de i → 1, 2, 4, 8, …",
+                "Paso 2: con n = 16 → i = 1, 2, 4, 8 → 4 vueltas = log2(16).",
+                "Paso 3: las vueltas crecen como log2(n) → O(log n)."
+            ],
+            "common_mistakes": [
+                "Ver un for y asumir automáticamente O(n).",
+                "Confundir multiplicar i por 2 con un bucle anidado."
+            ],
+            "tags": ["complejidad", "o(log n)", "bucles"]
+        },
+        {
+            "code": "comp-cx-05",
+            "family": "comp.complexity-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Reconocer un bucle anidado triangular como cuadrático.",
+            "instructions": "Calcula cuántas vueltas da el código en función de n y elige el orden de crecimiento.",
+            "prompt": "¿Cómo crece el número de veces que se ejecuta c++ cuando crece n?\n\nint c = 0;\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < i; j++) {\n        c++;\n    }\n}",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "O(1): constante",
+                    "correct": false,
+                    "mistake_tag": "complexity_ignores_loop",
+                    "error_category": "conceptual",
+                    "feedback": "O(1) significa que el trabajo no cambia con n. Aquí hay un bucle cuyo número de vueltas depende de n."
+                },
+                {
+                    "key": "B",
+                    "label": "O(log n): logarítmico",
+                    "correct": false,
+                    "mistake_tag": "complexity_log_misapplied",
+                    "error_category": "conceptual",
+                    "feedback": "O(log n) aparece cuando el problema se divide (o la variable se multiplica) en cada vuelta. Revisa cómo cambia la variable del bucle."
+                },
+                {
+                    "key": "C",
+                    "label": "O(n): lineal",
+                    "correct": false,
+                    "mistake_tag": "complexity_linear_misapplied",
+                    "error_category": "procedural",
+                    "feedback": "O(n) es una sola pasada (o varias seguidas) proporcional a n. Revisa si hay bucles anidados o si la variable avanza de uno en uno."
+                },
+                {
+                    "key": "D",
+                    "label": "O(n²): cuadrático",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "¿El bucle interno está dentro del externo?",
+                "Suma las vueltas internas de cada i y quédate con el término que más crece."
+            ],
+            "explanation": "Método: cuenta las vueltas internas para cada i. Para i = 0, 1, 2, …, n−1 el bucle interno da 0, 1, 2, …, n−1 vueltas. Total = 0 + 1 + … + (n−1) = n(n−1)/2. Aunque es la mitad que n², al crecer n sigue siendo proporcional a n²: O(n²). Las constantes como 1/2 no cambian el orden.",
+            "solution_steps": [
+                "Paso 1: tabla i → vueltas internas: 0, 1, 2, …, n−1.",
+                "Paso 2: suma = n(n−1)/2.",
+                "Paso 3: se descartan las constantes → O(n²)."
+            ],
+            "common_mistakes": [
+                "Pensar que «j < i» lo convierte en O(n) o en O(log n).",
+                "Creer que n²/2 es un orden distinto de n²."
+            ],
+            "tags": ["complejidad", "o(n²)", "bucles anidados"]
+        },
+        {
+            "code": "comp-cx-06",
+            "family": "comp.complexity-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Distinguir bucles seguidos (se suman) de bucles anidados (se multiplican).",
+            "instructions": "Calcula cuántas vueltas da el código en función de n y elige el orden de crecimiento.",
+            "prompt": "¿Cómo crece el número total de veces que se ejecuta c++ cuando crece n?\n\nint c = 0;\nfor (int i = 0; i < n; i++) {\n    c++;\n}\nfor (int j = 0; j < n; j++) {\n    c++;\n}",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "O(1): constante",
+                    "correct": false,
+                    "mistake_tag": "complexity_ignores_loop",
+                    "error_category": "conceptual",
+                    "feedback": "O(1) significa que el trabajo no cambia con n. Aquí hay un bucle cuyo número de vueltas depende de n."
+                },
+                {
+                    "key": "B",
+                    "label": "O(log n): logarítmico",
+                    "correct": false,
+                    "mistake_tag": "complexity_log_misapplied",
+                    "error_category": "conceptual",
+                    "feedback": "O(log n) aparece cuando el problema se divide (o la variable se multiplica) en cada vuelta. Revisa cómo cambia la variable del bucle."
+                },
+                {
+                    "key": "C",
+                    "label": "O(n): lineal",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "O(n²): cuadrático",
+                    "correct": false,
+                    "mistake_tag": "complexity_quadratic_misapplied",
+                    "error_category": "procedural",
+                    "feedback": "O(n²) requiere un bucle DENTRO de otro, ambos dependientes de n. Bucles uno detrás de otro se suman, no se multiplican."
+                }
+            ],
+            "hints": [
+                "Mira las llaves: ¿el segundo for está dentro del primero?",
+                "Bloques seguidos se suman."
+            ],
+            "explanation": "Método: identifica si los bucles están uno dentro de otro o uno detrás de otro. Aquí están seguidos: el primero da n vueltas y el segundo otras n. Total 2n. Las constantes se descartan: O(n). Sería O(n²) solo si el segundo estuviera DENTRO del primero.",
+            "solution_steps": [
+                "Paso 1: los dos bucles son seguidos, no anidados.",
+                "Paso 2: total = n + n = 2n.",
+                "Paso 3: se descarta el 2 → O(n)."
+            ],
+            "common_mistakes": [
+                "Ver dos for y asumir O(n²).",
+                "Pensar que 2n es un orden distinto de n."
+            ],
+            "tags": ["complejidad", "o(n)", "bucles"]
+        },
+        {
+            "code": "comp-cx-07",
+            "family": "comp.complexity-f03",
+            "context": "programming",
+            "type": "ordering",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Ordenar operaciones habituales por su crecimiento para un n grande.",
+            "instructions": "Ordena de MENOS trabajo a MÁS trabajo para el tamaño indicado.",
+            "prompt": "Tienes un array de n = 1 000 000 de números (para la búsqueda binaria, ya ordenado). Ordena estas tareas de menos a más operaciones. Usa log2(1 000 000) ≈ 20.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Comparar cada elemento con todos los demás (todos los pares)"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Leer arr[500] (acceso por índice)"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Ordenar el array con un algoritmo eficiente (n·log n)"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Búsqueda binaria de un valor"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Recorrer el array completo 3 veces seguidas"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "d", "e", "c", "a"]
+            },
+            "options": [],
+            "hints": [
+                "Escribe una fórmula por tarea antes de ordenar.",
+                "Compara 3n con n·log n: con log n ≈ 20, ¿cuál es mayor?"
+            ],
+            "explanation": "Método: escribe el orden de crecimiento de cada tarea y sustituye n = 1 000 000. Acceso por índice: 1. Búsqueda binaria: ≈ log2 n = 20. Recorrer 3 veces: 3n = 3 000 000. Ordenar bien: n·log2 n ≈ 20 000 000. Todos los pares: n² = 10^12.",
+            "solution_steps": [
+                "Paso 1: asigna a cada tarea su fórmula: 1, log n, 3n, n·log n, n².",
+                "Paso 2: sustituye n = 1 000 000 → 1; 20; 3 000 000; 20 000 000; 10^12.",
+                "Paso 3: ordena de menor a mayor."
+            ],
+            "common_mistakes": [
+                "Pensar que recorrer 3 veces (3n) cuesta más que ordenar (n·log n).",
+                "Confundir búsqueda binaria con acceso directo por índice."
+            ],
+            "tags": ["complejidad", "orden de crecimiento", "búsqueda binaria"]
+        },
+        {
+            "code": "comp-cx-08",
+            "family": "comp.complexity-f03",
+            "context": "abstract",
+            "type": "ordering",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Ordenar funciones de coste para un n concreto teniendo en cuenta las constantes.",
+            "instructions": "Ordena de MENOS trabajo a MÁS trabajo para el tamaño indicado.",
+            "prompt": "Cinco algoritmos hacen estas operaciones en función de n. Ordénalos de menos a más operaciones para n = 1 000 000. Usa log2(1 000 000) ≈ 20.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "1 000 · n"
+                    },
+                    {
+                        "id": "b",
+                        "label": "n²"
+                    },
+                    {
+                        "id": "c",
+                        "label": "5"
+                    },
+                    {
+                        "id": "d",
+                        "label": "n · log2 n"
+                    },
+                    {
+                        "id": "e",
+                        "label": "50 · log2 n"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["c", "e", "d", "a", "b"]
+            },
+            "options": [],
+            "hints": [
+                "Calcula el valor de cada fórmula; no te guíes solo por su forma.",
+                "Compara 1 000·n con n·log2 n: ¿qué es mayor, 1 000 o 20?"
+            ],
+            "explanation": "Método: sustituye n = 1 000 000 en cada fórmula y compara números, no solo la forma. 5 → 5. 50·log2 n → 50 · 20 = 1 000. n·log2 n → 20 000 000. 1 000·n → 1 000 000 000. n² → 10^12. La constante 1 000 hace que 1 000·n supere a n·log2 n con este n.",
+            "solution_steps": [
+                "Paso 1: sustituye n en cada fórmula.",
+                "Paso 2: 5; 1 000; 20 000 000; 1 000 000 000; 1 000 000 000 000.",
+                "Paso 3: ordena de menor a mayor."
+            ],
+            "common_mistakes": [
+                "Ordenar solo por la forma (O(n) antes que O(n·log n)) ignorando la constante 1 000.",
+                "Pensar que 50·log2 n es grande por el 50."
+            ],
+            "tags": ["complejidad", "constantes", "orden de crecimiento"]
+        },
+        {
+            "code": "comp-cx-09",
+            "family": "comp.complexity-f04",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Predecir el tiempo de un proceso con una fase lineal y otra O(n·m) cuando crecen ambas entradas.",
+            "instructions": "Escribe solo el número de segundos.",
+            "prompt": "Un informe tiene dos fases:\n- Fase A: recorre todos los pedidos una vez. Tarda 1 s con 5 000 pedidos.\n- Fase B: compara cada usuario con cada pedido (bucle anidado usuarios × pedidos). Tarda 4 s con 2 000 usuarios y 5 000 pedidos.\n\nSi el número de usuarios se duplica y el de pedidos se triplica, ¿cuántos segundos tardará el informe completo?",
+            "payload": {},
+            "answer_key": {
+                "value": 27,
+                "tolerance": 0.0001,
+                "expression": "1*3 + 4*2*3"
+            },
+            "options": [],
+            "hints": [
+                "Trata cada fase por separado: ¿de qué datos depende cada una?",
+                "En la fase B los factores se multiplican."
+            ],
+            "explanation": "Método: cada fase escala según sus propias entradas; calcula el factor de cada una y suma. Fase A depende solo de los pedidos (O(m)): factor 3 → 1 · 3 = 3 s. Fase B depende de usuarios × pedidos (O(n·m)): factor 2 · 3 = 6 → 4 · 6 = 24 s. Total: 3 + 24 = 27 s.",
+            "solution_steps": [
+                "Paso 1: tabla por fase con su fórmula: A ∝ pedidos; B ∝ usuarios × pedidos.",
+                "Paso 2: factor A = 3 → 3 s.",
+                "Paso 3: factor B = 2 × 3 = 6 → 24 s.",
+                "Paso 4: total = 27 s."
+            ],
+            "common_mistakes": [
+                "Aplicar el mismo factor (6) a las dos fases: 30 s.",
+                "Sumar los factores en la fase B (2 + 3 = 5) y obtener 23 s."
+            ],
+            "tags": ["complejidad", "escalado", "o(n·m)"]
+        },
+        {
+            "code": "comp-cx-10",
+            "family": "comp.complexity-f04",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Predecir el tiempo de un proceso con una fase lineal y otra O(n·m) cuando crecen ambas entradas.",
+            "instructions": "Escribe solo el número de segundos.",
+            "prompt": "Un proceso de inventario tiene dos fases:\n- Fase A: recorre todos los productos una vez. Tarda 0,5 s con 1 000 productos.\n- Fase B: compara cada producto con cada almacén (bucle anidado productos × almacenes). Tarda 2 s con 1 000 productos y 300 almacenes.\n\nSi los productos se multiplican por 4 y los almacenes por 2, ¿cuántos segundos tardará el proceso completo?",
+            "payload": {},
+            "answer_key": {
+                "value": 18,
+                "tolerance": 0.0001,
+                "expression": "0.5*4 + 2*4*2"
+            },
+            "options": [],
+            "hints": [
+                "¿De qué datos depende cada fase?",
+                "En la fase B multiplica los dos factores."
+            ],
+            "explanation": "Método: cada fase escala según sus propias entradas; calcula el factor de cada una y suma. Fase A depende solo de los productos: factor 4 → 0,5 · 4 = 2 s. Fase B depende de productos × almacenes: factor 4 · 2 = 8 → 2 · 8 = 16 s. Total: 2 + 16 = 18 s.",
+            "solution_steps": [
+                "Paso 1: tabla por fase: A ∝ productos; B ∝ productos × almacenes.",
+                "Paso 2: factor A = 4 → 2 s.",
+                "Paso 3: factor B = 4 × 2 = 8 → 16 s.",
+                "Paso 4: total = 18 s."
+            ],
+            "common_mistakes": [
+                "Aplicar el factor 8 también a la fase A: 20 s.",
+                "Usar factor 4 + 2 = 6 en la fase B: 14 s."
+            ],
+            "tags": ["complejidad", "escalado", "o(n·m)"]
+        }
+    ]
+}

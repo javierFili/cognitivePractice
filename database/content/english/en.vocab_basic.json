@@ -1,0 +1,462 @@
+{
+    "topic": "en.vocab_basic",
+    "exercises": [
+        {
+            "code": "en-voc-001",
+            "type": "vocabulary",
+            "difficulty": 1,
+            "estimated_seconds": 30,
+            "learning_objective": "Reconocer la palabra inglesa para «carpeta» (en el ordenador) y evitar el falso amigo «carpet».",
+            "instructions": "Elige la palabra inglesa correcta.",
+            "prompt": "Which English word means «carpeta» (on your computer)?\n\n\"Save the file in the ____ called Projects.\"",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "folder",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "carpet",
+                    "correct": false,
+                    "mistake_tag": "false_friend",
+                    "feedback": "«Carpet» parece «carpeta», pero significa «alfombra»."
+                },
+                {
+                    "key": "C",
+                    "label": "file",
+                    "correct": false,
+                    "mistake_tag": "file_vs_folder",
+                    "feedback": "«File» es «archivo». El archivo va DENTRO de la carpeta."
+                }
+            ],
+            "hints": [
+                "Cuidado con las palabras que se parecen al español: a veces significan otra cosa.",
+                "En la frase, la cosa que buscas contiene archivos (files)."
+            ],
+            "explanation": "«Folder» = carpeta. «File» = archivo. «Carpet» es un falso amigo: significa «alfombra». Frase: «Guarda el archivo en la carpeta llamada Projects».",
+            "solution_steps": [
+                "Lee la frase: un archivo (file) se guarda dentro de algo.",
+                "Lo que contiene archivos es una carpeta: «folder».",
+                "Descarta «carpet» (alfombra) aunque se parezca al español."
+            ],
+            "common_mistakes": [
+                "Elegir «carpet» por su parecido con «carpeta».",
+                "Confundir «file» (archivo) con «folder» (carpeta)."
+            ],
+            "tags": ["vocabulario", "oficina", "falsos_amigos"]
+        },
+        {
+            "code": "en-voc-002",
+            "type": "matching",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Asociar verbos básicos de trabajo en inglés con su significado en español.",
+            "instructions": "Une cada verbo en inglés con su significado en español. Sobra una opción.",
+            "prompt": "Match each English verb with its meaning in Spanish.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "send"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "ask"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "answer"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "need"
+                    },
+                    {
+                        "id": "l5",
+                        "label": "meet"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "preguntar"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "enviar"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "necesitar"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "responder"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "aprender"
+                    },
+                    {
+                        "id": "r6",
+                        "label": "reunirse / conocer"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r2",
+                    "l2": "r1",
+                    "l3": "r4",
+                    "l4": "r3",
+                    "l5": "r6"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Piensa en frases típicas de oficina: «send an email», «ask a question».",
+                "Una opción de la derecha no corresponde a ningún verbo. «Learn» sería ese verbo que falta."
+            ],
+            "explanation": "send = enviar (send an email). ask = preguntar (ask a question). answer = responder (answer the phone). need = necesitar (I need help). meet = reunirse o conocer a alguien (meet the client). «Aprender» sería «learn» y sobra.",
+            "solution_steps": [
+                "Empieza por los verbos que ya conoces y descártalos.",
+                "Usa frases de ejemplo para comprobar cada pareja.",
+                "Identifica la opción que sobra: «aprender» (learn)."
+            ],
+            "common_mistakes": [
+                "Confundir «ask» (preguntar) con «answer» (responder).",
+                "Pensar que «meet» solo significa «carne» (eso es «meat»)."
+            ],
+            "tags": ["vocabulario", "verbos", "trabajo"]
+        },
+        {
+            "code": "en-voc-003",
+            "type": "text_answer",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Traducir al inglés una frase corta y frecuente en el trabajo.",
+            "instructions": "Traduce la frase al inglés. Escribe la frase completa.",
+            "prompt": "Translate into English: «Tengo una pregunta.»",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": [
+                    "I have a question",
+                    "I have a question.",
+                    "I've got a question",
+                    "I've got a question.",
+                    "I have got a question",
+                    "I have got a question.",
+                    "i have a question",
+                    "i have a question.",
+                    "I have one question",
+                    "I have one question."
+                ]
+            },
+            "options": [],
+            "hints": [
+                "El verbo «tener» en inglés es «have».",
+                "Antes de «question» necesitas un artículo: «a» o «an»."
+            ],
+            "explanation": "«Tengo una pregunta» = «I have a question». En inglés siempre hay que escribir el sujeto («I»); no se puede omitir como en español. «Question» empieza por sonido de consonante, así que usamos «a».",
+            "solution_steps": [
+                "Sujeto: «yo» = «I» (obligatorio en inglés).",
+                "Verbo: «tengo» = «have».",
+                "Objeto: «una pregunta» = «a question»."
+            ],
+            "common_mistakes": [
+                "Omitir el sujeto: «Have a question».",
+                "Usar «an question» en lugar de «a question».",
+                "Traducir «tener» como «am»."
+            ],
+            "tags": ["traducción", "frases_útiles", "have"]
+        },
+        {
+            "code": "en-voc-004",
+            "type": "vocabulary",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Entender el falso amigo «actually» en un contexto de trabajo.",
+            "instructions": "Elige el significado de la palabra en negrita según la frase.",
+            "prompt": "\"I thought the bug was in the frontend, but **actually** it was in the database.\"\n\nWhat does \"actually\" mean here?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "en realidad",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "actualmente",
+                    "correct": false,
+                    "mistake_tag": "false_friend",
+                    "feedback": "«Actually» no significa «actualmente». «Actualmente» en inglés es «currently» o «now»."
+                },
+                {
+                    "key": "C",
+                    "label": "afortunadamente",
+                    "correct": false,
+                    "mistake_tag": "guess_from_sound",
+                    "feedback": "«Afortunadamente» es «fortunately». No hay relación con «actually»."
+                }
+            ],
+            "hints": [
+                "Fíjate en «but»: la segunda parte de la frase corrige a la primera.",
+                "«Actually» es un falso amigo muy común para hispanohablantes."
+            ],
+            "explanation": "«Actually» = «en realidad / de hecho». Se usa para corregir una idea: «Pensé que el bug estaba en el frontend, pero en realidad estaba en la base de datos». «Actualmente» se dice «currently».",
+            "solution_steps": [
+                "Lee la frase completa y busca el contraste («but»).",
+                "La palabra introduce la verdad que corrige la idea anterior: «en realidad».",
+                "Descarta «actualmente» (falso amigo = currently)."
+            ],
+            "common_mistakes": [
+                "Traducir «actually» como «actualmente».",
+                "Ignorar el contraste que marca «but»."
+            ],
+            "tags": ["vocabulario", "falsos_amigos", "conectores"]
+        },
+        {
+            "code": "en-voc-005",
+            "type": "matching",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Asociar expresiones de tiempo en inglés con su significado.",
+            "instructions": "Une cada expresión en inglés con su significado en español. Sobra una opción.",
+            "prompt": "Match each time expression with its meaning.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "yesterday"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "tomorrow"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "next week"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "last month"
+                    },
+                    {
+                        "id": "l5",
+                        "label": "on time"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "la semana que viene"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "ayer"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "el mes pasado"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "mañana (el día siguiente)"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "pasado mañana"
+                    },
+                    {
+                        "id": "r6",
+                        "label": "puntual / a la hora"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r2",
+                    "l2": "r4",
+                    "l3": "r1",
+                    "l4": "r3",
+                    "l5": "r6"
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Next» mira al futuro y «last» mira al pasado.",
+                "La opción que sobra se dice en inglés «the day after tomorrow»."
+            ],
+            "explanation": "yesterday = ayer; tomorrow = mañana; next week = la semana que viene; last month = el mes pasado; on time = puntual. «Pasado mañana» es «the day after tomorrow» y sobra.",
+            "solution_steps": [
+                "Separa futuro (tomorrow, next) y pasado (yesterday, last).",
+                "Une cada expresión con su equivalente.",
+                "Comprueba que «pasado mañana» no tiene pareja."
+            ],
+            "common_mistakes": [
+                "Confundir «last» (pasado) con «next» (próximo).",
+                "Pensar que «last month» significa «el último mes del año»."
+            ],
+            "tags": ["vocabulario", "tiempo", "expresiones"]
+        },
+        {
+            "code": "en-voc-006",
+            "type": "text_answer",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Formular en inglés una petición de ayuda educada.",
+            "instructions": "Traduce la frase al inglés. Escribe la frase completa.",
+            "prompt": "Translate into English: «¿Puedes ayudarme, por favor?»",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": [
+                    "Can you help me, please",
+                    "Can you help me, please?",
+                    "Can you help me please",
+                    "Can you help me please?",
+                    "Could you help me, please",
+                    "Could you help me, please?",
+                    "Could you help me please",
+                    "Could you help me please?",
+                    "Can you please help me",
+                    "Can you please help me?",
+                    "Could you please help me",
+                    "Could you please help me?",
+                    "Please, can you help me",
+                    "Please, can you help me?",
+                    "Please can you help me",
+                    "Please can you help me?",
+                    "Please, could you help me",
+                    "Please, could you help me?"
+                ]
+            },
+            "options": [],
+            "hints": [
+                "Las preguntas con «poder» empiezan por el verbo: Can... / Could...",
+                "En inglés el objeto va detrás del verbo: «ayudar + me»."
+            ],
+            "explanation": "«¿Puedes ayudarme, por favor?» = «Can you help me, please?». «Could you help me, please?» es todavía más educado. En inglés la pregunta empieza con «Can/Could», después el sujeto «you», y el pronombre «me» va después de «help».",
+            "solution_steps": [
+                "Pregunta con «poder»: empieza por «Can» o «Could».",
+                "Añade el sujeto «you» y el verbo «help».",
+                "Pon «me» después del verbo y termina con «please»."
+            ],
+            "common_mistakes": [
+                "Omitir el sujeto: «Can help me?».",
+                "Poner el pronombre antes: «Can you me help?».",
+                "Usar «to»: «Can you to help me?»."
+            ],
+            "tags": ["traducción", "peticiones", "can_could"]
+        },
+        {
+            "code": "en-voc-007",
+            "type": "vocabulary",
+            "difficulty": 2,
+            "estimated_seconds": 40,
+            "learning_objective": "Distinguir «home» y «house» en la expresión «work from home».",
+            "instructions": "Elige la palabra que completa la frase.",
+            "prompt": "\"I can't come to the office today. I'm working from ____.\"",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "home",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "house",
+                    "correct": false,
+                    "mistake_tag": "house_vs_home",
+                    "feedback": "«House» es el edificio. La expresión fija es «work from home»."
+                },
+                {
+                    "key": "C",
+                    "label": "the home",
+                    "correct": false,
+                    "mistake_tag": "article_with_home",
+                    "feedback": "Con «home» en esta expresión no se usa artículo."
+                }
+            ],
+            "hints": [
+                "Es una expresión fija muy común desde el teletrabajo.",
+                "Piensa en la abreviatura WFH."
+            ],
+            "explanation": "La expresión es «work from home» (WFH): trabajar desde casa. «Home» es el lugar donde vives (tu hogar) y en esta expresión no lleva artículo. «House» es el edificio físico.",
+            "solution_steps": [
+                "Reconoce el contexto: no voy a la oficina, trabajo desde casa.",
+                "La expresión fija es «work from home», sin artículo."
+            ],
+            "common_mistakes": [
+                "Decir «work from house».",
+                "Añadir artículo: «work from the home»."
+            ],
+            "tags": ["vocabulario", "trabajo", "expresiones_fijas"]
+        },
+        {
+            "code": "en-voc-008",
+            "type": "text_answer",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Traducir una frase sobre horarios combinando «to be», artículo y la preposición «at».",
+            "instructions": "Traduce la frase al inglés. Puedes escribir la hora con número o con letras.",
+            "prompt": "Translate into English: «La reunión es a las tres.»",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": [
+                    "The meeting is at three",
+                    "The meeting is at three.",
+                    "The meeting is at 3",
+                    "The meeting is at 3.",
+                    "The meeting is at three o'clock",
+                    "The meeting is at three o'clock.",
+                    "The meeting is at 3 o'clock",
+                    "The meeting is at 3 o'clock.",
+                    "The meeting is at 3 pm",
+                    "The meeting is at 3 pm.",
+                    "The meeting is at 3pm",
+                    "The meeting is at 3pm.",
+                    "The meeting is at 3 p.m",
+                    "The meeting is at 3 p.m.",
+                    "The meeting is at three pm",
+                    "The meeting is at three pm.",
+                    "The meeting is at 3:00",
+                    "The meeting is at 3:00.",
+                    "The meeting's at three",
+                    "The meeting's at three.",
+                    "The meeting's at 3",
+                    "The meeting's at 3."
+                ]
+            },
+            "options": [],
+            "hints": [
+                "«Reunión» es la palabra que usas para un encuentro de trabajo.",
+                "Con horas concretas, la preposición es siempre la misma (piensa en «in / on / at»)."
+            ],
+            "explanation": "«La reunión es a las tres» = «The meeting is at three (o'clock)». «Reunión» = «meeting» (no «reunion», que es un reencuentro). «Es» = «is». Con horas usamos «at»: at 3, at 10:30.",
+            "solution_steps": [
+                "Sujeto: «la reunión» = «the meeting».",
+                "Verbo: «es» = «is».",
+                "Hora: «a las tres» = «at three» (preposición «at» con horas)."
+            ],
+            "common_mistakes": [
+                "Usar «in three» u «on three».",
+                "Traducir «reunión» como «reunion».",
+                "Omitir el artículo: «Meeting is at three»."
+            ],
+            "tags": ["traducción", "horas", "preposiciones", "to_be"]
+        }
+    ]
+}

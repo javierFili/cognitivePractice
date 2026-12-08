@@ -1,0 +1,394 @@
+{
+    "topic": "en.grammar_basic",
+    "exercises": [
+        {
+            "code": "en-gram-001",
+            "type": "grammar",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "learning_objective": "Usar correctamente am / is / are.",
+            "instructions": "Completa los huecos con la forma correcta del verbo «to be».",
+            "prompt": "Complete the sentences with am, is or are.",
+            "payload": {
+                "text": "I ___1___ a backend developer. My manager ___2___ from Chile, and my two colleagues ___3___ from Brazil.",
+                "blanks": [
+                    {
+                        "id": "1",
+                        "options": ["am", "is", "are"]
+                    },
+                    {
+                        "id": "2",
+                        "options": ["am", "is", "are"]
+                    },
+                    {
+                        "id": "3",
+                        "options": ["am", "is", "are"]
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["am"],
+                    "2": ["is"],
+                    "3": ["are"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "Mira el sujeto de cada frase: ¿es «I», una persona o varias personas?",
+                "I → una forma; he/she/it (una persona) → otra; they/plural → otra."
+            ],
+            "explanation": "I am. My manager (= he/she) is. My two colleagues (= they) are. El verbo «to be» cambia según el sujeto.",
+            "solution_steps": [
+                "Hueco 1: sujeto «I» → am.",
+                "Hueco 2: «my manager» es una persona (he/she) → is.",
+                "Hueco 3: «my two colleagues» es plural (they) → are."
+            ],
+            "common_mistakes": [
+                "Usar «is» con «I».",
+                "Usar «is» con sujetos plurales."
+            ],
+            "tags": ["gramática", "to_be"]
+        },
+        {
+            "code": "en-gram-002",
+            "type": "grammar",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Elegir a / an / the según el sonido y si es primera o segunda mención.",
+            "instructions": "Completa los huecos con el artículo correcto.",
+            "prompt": "Complete with a, an or the.",
+            "payload": {
+                "text": "Lucía is ___1___ engineer. She studied at ___2___ university in Madrid. Now she works for a small startup. ___3___ startup has 20 employees.",
+                "blanks": [
+                    {
+                        "id": "1",
+                        "options": ["a", "an"]
+                    },
+                    {
+                        "id": "2",
+                        "options": ["a", "an"]
+                    },
+                    {
+                        "id": "3",
+                        "options": ["A", "The"]
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["an"],
+                    "2": ["a"],
+                    "3": ["The", "the"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "La regla de «a» y «an» depende del SONIDO inicial, no de la letra.",
+                "«University» se pronuncia /ju:/, como «you». Y en el hueco 3 ya conocemos la startup."
+            ],
+            "explanation": "«an engineer»: «engineer» empieza por sonido vocal. «a university»: aunque empieza por «u», suena /ju:/ (consonante). «The startup»: es la segunda vez que hablamos de ella, ya sabemos cuál es, por eso «the».",
+            "solution_steps": [
+                "Hueco 1: «engineer» empieza por sonido vocal → an.",
+                "Hueco 2: «university» suena /ju:/ (sonido consonante) → a.",
+                "Hueco 3: segunda mención de la startup → The."
+            ],
+            "common_mistakes": [
+                "Escribir «an university» porque empieza por vocal escrita.",
+                "Usar «a» para algo que ya se ha mencionado."
+            ],
+            "tags": ["gramática", "artículos"]
+        },
+        {
+            "code": "en-gram-003",
+            "type": "grammar",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "learning_objective": "Añadir la -s de tercera persona en presente simple.",
+            "instructions": "Completa con la forma correcta del verbo entre paréntesis.",
+            "prompt": "Complete with the correct form of the verb in brackets.",
+            "payload": {
+                "text": "Marta ___1___ (work) in the QA team. She ___2___ (test) the app every morning. Her teammates ___3___ (write) the reports.",
+                "blanks": [
+                    {
+                        "id": "1",
+                        "options": ["work", "works", "working"]
+                    },
+                    {
+                        "id": "2",
+                        "options": ["test", "tests", "testing"]
+                    },
+                    {
+                        "id": "3",
+                        "options": ["write", "writes", "writing"]
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["works"],
+                    "2": ["tests"],
+                    "3": ["write"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "En presente simple, con he / she / it el verbo cambia.",
+                "Con sujetos plurales (they) el verbo NO cambia."
+            ],
+            "explanation": "Con he/she/it el verbo lleva -s: Marta works, she tests. Con plural (her teammates = they) el verbo queda igual: they write.",
+            "solution_steps": [
+                "Hueco 1: «Marta» = she → works.",
+                "Hueco 2: «She» → tests.",
+                "Hueco 3: «Her teammates» = they → write (sin -s)."
+            ],
+            "common_mistakes": [
+                "Olvidar la -s con he/she/it: «She test».",
+                "Poner -s con plural: «Her teammates writes».",
+                "Usar la forma -ing sin «to be»."
+            ],
+            "tags": ["gramática", "presente_simple", "tercera_persona"]
+        },
+        {
+            "code": "en-gram-004",
+            "type": "grammar",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Aplicar las reglas de ortografía de la tercera persona (-s, -es, -ies).",
+            "instructions": "Escribe la forma correcta del verbo entre paréntesis (presente simple).",
+            "prompt": "Write the correct form of the verb in brackets.",
+            "payload": {
+                "text": "Our CI pipeline ___1___ (run) every hour. It ___2___ (watch) the main branch and ___3___ (try) to build the project.",
+                "blanks": [
+                    {
+                        "id": "1"
+                    },
+                    {
+                        "id": "2"
+                    },
+                    {
+                        "id": "3"
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["runs"],
+                    "2": ["watches"],
+                    "3": ["tries"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "El sujeto es «it» (the pipeline): todos los verbos llevan terminación de tercera persona.",
+                "Verbos en -ch añaden -es; verbos en consonante + y cambian la y."
+            ],
+            "explanation": "Con «it»: run → runs (regla general, +s). watch → watches (termina en -ch, +es). try → tries (consonante + y → -ies).",
+            "solution_steps": [
+                "Identifica el sujeto: «our CI pipeline» = it.",
+                "run → runs (regla general).",
+                "watch → watches (-ch → -es).",
+                "try → tries (consonante + y → -ies)."
+            ],
+            "common_mistakes": [
+                "Escribir «watchs».",
+                "Escribir «trys».",
+                "Olvidar la -s en el segundo o tercer verbo coordinado con «and»."
+            ],
+            "tags": ["gramática", "presente_simple", "ortografía"]
+        },
+        {
+            "code": "en-gram-005",
+            "type": "grammar",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Formar plurales regulares, con -es e irregulares.",
+            "instructions": "Escribe el plural de la palabra entre paréntesis.",
+            "prompt": "Write the plural form of the word in brackets.",
+            "payload": {
+                "text": "We have three ___1___ (server) and two ___2___ (box) of cables in the office. Our team has five ___3___ (person).",
+                "blanks": [
+                    {
+                        "id": "1"
+                    },
+                    {
+                        "id": "2"
+                    },
+                    {
+                        "id": "3"
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["servers"],
+                    "2": ["boxes"],
+                    "3": ["people"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "Una de las palabras es irregular: no termina en -s en plural.",
+                "Las palabras que terminan en -x añaden dos letras."
+            ],
+            "explanation": "server → servers (regla general). box → boxes (terminación -x → -es). person → people (plural irregular).",
+            "solution_steps": [
+                "server: regla general, añade -s.",
+                "box: termina en -x, añade -es.",
+                "person: plural irregular → people."
+            ],
+            "common_mistakes": [
+                "Escribir «boxs».",
+                "Escribir «persons» o «peoples» en lugar de «people»."
+            ],
+            "tags": ["gramática", "plurales"]
+        },
+        {
+            "code": "en-gram-006",
+            "type": "grammar",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Usar in / on / at con expresiones de tiempo.",
+            "instructions": "Completa con la preposición correcta.",
+            "prompt": "Complete with in, on or at.",
+            "payload": {
+                "text": "The sprint review is ___1___ Monday ___2___ 10:00. The next release is ___3___ March.",
+                "blanks": [
+                    {
+                        "id": "1",
+                        "options": ["in", "on", "at"]
+                    },
+                    {
+                        "id": "2",
+                        "options": ["in", "on", "at"]
+                    },
+                    {
+                        "id": "3",
+                        "options": ["in", "on", "at"]
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["on"],
+                    "2": ["at"],
+                    "3": ["in"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "Cada preposición va con un tipo de tiempo: días, horas, meses/años.",
+                "Piensa de lo más pequeño a lo más grande: hora → día → mes."
+            ],
+            "explanation": "on + días (on Monday), at + horas (at 10:00), in + meses, años y estaciones (in March, in 2027).",
+            "solution_steps": [
+                "Hueco 1: día de la semana → on.",
+                "Hueco 2: hora exacta → at.",
+                "Hueco 3: mes → in."
+            ],
+            "common_mistakes": [
+                "Decir «in Monday».",
+                "Decir «on 10:00» o «in 10:00»."
+            ],
+            "tags": ["gramática", "preposiciones", "tiempo"]
+        },
+        {
+            "code": "en-gram-007",
+            "type": "grammar",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "learning_objective": "Usar there is / there are en afirmativa y negativa.",
+            "instructions": "Completa con la forma correcta.",
+            "prompt": "Complete the sentences about the project.",
+            "payload": {
+                "text": "There ___1___ a bug on the login page. There ___2___ three open pull requests. There ___3___ any tests for the payment module yet.",
+                "blanks": [
+                    {
+                        "id": "1",
+                        "options": ["is", "are"]
+                    },
+                    {
+                        "id": "2",
+                        "options": ["is", "are"]
+                    },
+                    {
+                        "id": "3",
+                        "options": ["isn't", "aren't"]
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["is"],
+                    "2": ["are"],
+                    "3": ["aren't", "are not"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "Mira el sustantivo que va después: ¿singular o plural?",
+                "«Any tests» es plural."
+            ],
+            "explanation": "There is + singular (a bug). There are + plural (three pull requests). En negativa con plural: there aren't any tests.",
+            "solution_steps": [
+                "Hueco 1: «a bug» es singular → is.",
+                "Hueco 2: «three open pull requests» es plural → are.",
+                "Hueco 3: «any tests» es plural y la frase es negativa → aren't."
+            ],
+            "common_mistakes": [
+                "Usar «there is» con plurales.",
+                "Usar «isn't» con «tests» (plural)."
+            ],
+            "tags": ["gramática", "there_is_are"]
+        },
+        {
+            "code": "en-gram-008",
+            "type": "grammar",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Formar preguntas y negaciones en presente simple con do / does.",
+            "instructions": "Completa el diálogo con la forma correcta.",
+            "prompt": "Complete the dialogue.",
+            "payload": {
+                "text": "A: ___1___ your team use Docker?\nB: No, we ___2___ use it. Our tech lead ___3___ like it.",
+                "blanks": [
+                    {
+                        "id": "1",
+                        "options": ["Do", "Does", "Is"]
+                    },
+                    {
+                        "id": "2",
+                        "options": ["don't", "doesn't", "aren't"]
+                    },
+                    {
+                        "id": "3",
+                        "options": ["don't", "doesn't", "isn't"]
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["Does"],
+                    "2": ["don't", "do not"],
+                    "3": ["doesn't", "does not"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Your team» funciona como «it» (singular).",
+                "Con verbos normales (use, like) el auxiliar no es «to be»: es una forma del verbo «do» que depende del sujeto."
+            ],
+            "explanation": "«Your team» es singular (it) → Does your team use...? «We» → we don't use. «Our tech lead» (he/she) → doesn't like. Después de do/does/don't/doesn't el verbo va sin -s.",
+            "solution_steps": [
+                "Hueco 1: pregunta, sujeto singular «your team» → Does.",
+                "Hueco 2: sujeto «we» → don't.",
+                "Hueco 3: sujeto «our tech lead» (he/she) → doesn't."
+            ],
+            "common_mistakes": [
+                "Usar «Is your team use...?» mezclando «to be» con un verbo normal.",
+                "Usar «don't» con he/she: «He don't like it»."
+            ],
+            "tags": ["gramática", "presente_simple", "preguntas", "negación"]
+        }
+    ]
+}

@@ -1,0 +1,1307 @@
+{
+    "topic": "l4.complex_reasoning",
+    "exercises": [
+        {
+            "code": "l4-complex-01",
+            "family": "l4.complex-reasoning-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "constraints",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Combinar varias restricciones de orden para llegar a una única disposición posible.",
+            "instructions": "Prueba los casos de la restricción más fuerte y descarta los que contradicen otra regla. Elige una opción.",
+            "prompt": "Cuatro equipos (Rojo, Verde, Azul y Gris) presentan su proyecto en los turnos 1 a 4, uno por turno. Reglas: Azul presenta justo después de Rojo. Gris no presenta ni el primero ni el último. Verde presenta antes que Rojo. ¿Qué equipo presenta en el turno 3?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Rojo",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Azul",
+                    "correct": false,
+                    "feedback": "Azul va justo después de Rojo; comprueba qué turno queda para Rojo.",
+                    "mistake_tag": "constraint_partial",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "C",
+                    "label": "Gris",
+                    "correct": false,
+                    "feedback": "Si Gris fuera el 3, Rojo y Azul ocuparían los turnos 1 y 2 y Verde no podría ir antes que Rojo.",
+                    "mistake_tag": "constraint_partial",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "D",
+                    "label": "Verde",
+                    "correct": false,
+                    "feedback": "Verde debe ir antes que Rojo, y Rojo necesita un turno libre después para Azul.",
+                    "mistake_tag": "constraint_partial",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "¿Qué turnos puede ocupar Gris?",
+                "Rojo y Azul van juntos y en ese orden: ¿qué pares de turnos quedan libres en cada caso?"
+            ],
+            "explanation": "Gris solo puede ir en el turno 2 o en el 3. Si Gris fuera el 3, Rojo y Azul (consecutivos) tendrían que ocupar los turnos 1 y 2, y Verde no podría ir antes que Rojo. Por tanto Gris va en el 2, Rojo y Azul ocupan el 3 y el 4, y Verde el 1. El orden es Verde, Gris, Rojo, Azul: en el turno 3 presenta Rojo.",
+            "solution_steps": [
+                "Gris va en el turno 2 o en el 3.",
+                "Con Gris en el 3, Rojo-Azul ocuparían 1-2 y Verde no podría ir antes que Rojo: imposible.",
+                "Gris en el 2 → Rojo 3, Azul 4, Verde 1."
+            ],
+            "common_mistakes": [
+                "Comprobar solo dos de las tres reglas.",
+                "Colocar a Azul antes que Rojo."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "working_memory",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra razonamiento lógico (descartar casos por contradicción) con memoria de trabajo (mantener tres reglas activas mientras se prueba cada caso) y una estrategia de resolución: empezar por la regla que deja menos casos.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-02",
+            "family": "l4.complex-reasoning-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "constraints",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Resolver una planificación con restricciones de orden y de exclusión analizando los casos de una variable clave.",
+            "instructions": "Divide el problema en casos según la tarea con menos posiciones posibles. Elige una opción.",
+            "prompt": "Cinco tareas de mantenimiento (P, Q, R, S y T) se hacen una por noche, de lunes a viernes. R se hace el miércoles o el jueves. P va antes que Q, y Q antes que T. T no se hace el viernes. S no se hace la noche siguiente a R. ¿Qué tarea se hace el jueves?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "T",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "S",
+                    "correct": false,
+                    "feedback": "Si S fuera el jueves, ¿dónde quedaría T, que no puede ir el viernes?",
+                    "mistake_tag": "constraint_partial",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "C",
+                    "label": "R",
+                    "correct": false,
+                    "feedback": "Con R el jueves, S queda obligado al viernes, justo después de R.",
+                    "mistake_tag": "constraint_partial",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "D",
+                    "label": "Q",
+                    "correct": false,
+                    "feedback": "Q va antes que T y T no puede ir el viernes.",
+                    "mistake_tag": "constraint_partial",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "Empieza por R: solo tiene dos noches posibles.",
+                "En cada caso, coloca la cadena P → Q → T y mira dónde queda S."
+            ],
+            "explanation": "P, Q y T deben ir en ese orden y T como muy tarde el jueves. Caso R = miércoles: P y Q ocupan lunes y martes, T el jueves y S el viernes (S no va justo después de R: correcto). Caso R = jueves: P, Q y T ocuparían lunes, martes y miércoles y S el viernes, justo después de R: no vale. Solo queda el primer caso, con T el jueves.",
+            "solution_steps": [
+                "T va como muy tarde el jueves y después de P y Q.",
+                "Si R va el jueves, S quedaría el viernes, justo después de R: contradicción.",
+                "Con R el miércoles: P lunes, Q martes, T jueves, S viernes."
+            ],
+            "common_mistakes": [
+                "Olvidar la regla «S no va la noche siguiente a R».",
+                "Suponer que T puede ir el viernes."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "working_memory",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina deducción por casos con memoria de trabajo (cinco elementos y cuatro reglas) y planificación: elegir la variable que ramifica menos (R) reduce el trabajo a dos casos.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-03",
+            "family": "l4.complex-reasoning-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "constraints",
+            "difficulty": 4,
+            "estimated_seconds": 240,
+            "learning_objective": "Usar el contrarrecíproco de una condición para deducir qué debe cumplirse en todas las disposiciones válidas.",
+            "instructions": "Una de las afirmaciones se cumple en todas las disposiciones posibles; las demás solo en algunas. Elige la que debe ser verdad.",
+            "prompt": "Seis ponentes (A, B, C, D, E y F) hablan en las franjas 1 a 6, uno por franja. Reglas: si A habla antes que B, entonces C habla el último. C no habla el último. D habla en la franja 2 o en la 5. E habla justo antes que F. B habla en la franja 1 o en la 3. ¿Cuál de estas afirmaciones debe ser verdad?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "A habla en la franja 6",
+                    "correct": false,
+                    "feedback": "Hay disposiciones válidas donde A no es el último, por ejemplo C, D, B, A, E, F.",
+                    "mistake_tag": "must_vs_could",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "B",
+                    "label": "B habla antes que A",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "D habla en la franja 2",
+                    "correct": false,
+                    "feedback": "D también puede ir en la 5, por ejemplo B, C, E, F, D, A.",
+                    "mistake_tag": "must_vs_could",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "D",
+                    "label": "B habla en la franja 1",
+                    "correct": false,
+                    "feedback": "B puede ir en la 3, por ejemplo C, D, B, A, E, F.",
+                    "mistake_tag": "must_vs_could",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "Fíjate en la regla condicional y en la que habla de C.",
+                "Si el consecuente de un «si… entonces» es falso, ¿qué pasa con el antecedente?",
+                "Para descartar una opción basta un orden válido donde no se cumpla."
+            ],
+            "explanation": "La primera regla dice: «A antes que B → C último». Como C no es el último, el antecedente no puede cumplirse (contrarrecíproco): A no habla antes que B, es decir, B habla antes que A en cualquier disposición válida. Las demás afirmaciones dependen del caso: hay disposiciones válidas con A en otra franja que la 6, con D en la 5 y con B en la 3 (por ejemplo C, D, B, A, E, F).",
+            "solution_steps": [
+                "Regla condicional: A antes que B → C último.",
+                "C no es el último → por contrarrecíproco, A no va antes que B.",
+                "Por tanto B va antes que A siempre; busca un contraejemplo para cada otra opción (p. ej., C D B A E F)."
+            ],
+            "common_mistakes": [
+                "Confundir «puede ser verdad» con «debe ser verdad».",
+                "Negar mal la condición: de «C no es el último» no se deduce nada sobre D."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "working_memory",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "abstract_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Exige razonamiento lógico formal (contrarrecíproco), memoria de trabajo para sostener cinco reglas y abstracción: distinguir «debe ser verdad» de «puede ser verdad» buscando contraejemplos.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-04",
+            "family": "l4.complex-reasoning-f02",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Identificar el punto único de fallo de una red comprobando que todos los caminos pasan por él.",
+            "instructions": "Selecciona en el grafo los nodos intermedios que quitarías. Se valora que el conjunto desconecte los dos extremos y que sea lo más pequeño posible.",
+            "prompt": "Red de una cadena de tiendas: la Sede se conecta con la Tienda a través de varios routers. ¿Cuál es el menor conjunto de nodos intermedios cuya avería deja la Tienda incomunicada con la Sede?",
+            "payload": {
+                "task": "graph_cut",
+                "from": "S",
+                "to": "T",
+                "nodes": [
+                    {
+                        "id": "S",
+                        "label": "Sede",
+                        "x": 5,
+                        "y": 50
+                    },
+                    {
+                        "id": "A",
+                        "label": "R1",
+                        "x": 30,
+                        "y": 25
+                    },
+                    {
+                        "id": "B",
+                        "label": "R2",
+                        "x": 30,
+                        "y": 75
+                    },
+                    {
+                        "id": "C",
+                        "label": "Nodo C",
+                        "x": 55,
+                        "y": 50
+                    },
+                    {
+                        "id": "D",
+                        "label": "R3",
+                        "x": 80,
+                        "y": 25
+                    },
+                    {
+                        "id": "T",
+                        "label": "Tienda",
+                        "x": 95,
+                        "y": 50
+                    }
+                ],
+                "edges": [
+                    {
+                        "from": "S",
+                        "to": "A"
+                    },
+                    {
+                        "from": "S",
+                        "to": "B"
+                    },
+                    {
+                        "from": "A",
+                        "to": "C"
+                    },
+                    {
+                        "from": "B",
+                        "to": "C"
+                    },
+                    {
+                        "from": "C",
+                        "to": "D"
+                    },
+                    {
+                        "from": "C",
+                        "to": "T"
+                    },
+                    {
+                        "from": "D",
+                        "to": "T"
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Recorre todos los caminos posibles entre los dos extremos.",
+                "¿Hay un nodo por el que pasan todos los caminos?"
+            ],
+            "explanation": "Los caminos de la Sede a la Tienda son Sede–R1–C–…, Sede–R2–C–…: todos atraviesan el nodo C, porque R1 y R2 solo enlazan con C, y R3 solo se alcanza desde C. Quitando únicamente C la Tienda queda aislada; ningún otro nodo por sí solo lo consigue. C es el punto único de fallo.",
+            "solution_steps": [
+                "Enumera los caminos: Sede–R1–C–Tienda, Sede–R2–C–Tienda, Sede–R1–C–R3–Tienda…",
+                "Todos pasan por C.",
+                "Un solo nodo basta: {C}."
+            ],
+            "common_mistakes": [
+                "Elegir un conjunto que desconecta pero no es mínimo.",
+                "Olvidar un camino lateral que rodea los nodos elegidos."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "abstract_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra razonamiento lógico (condición necesaria: todo camino debe pasar por algún nodo elegido) con abstracción espacial del grafo y resolución de problemas (buscar el conjunto mínimo, no solo uno que funcione).",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-05",
+            "family": "l4.complex-reasoning-f02",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 4,
+            "estimated_seconds": 200,
+            "learning_objective": "Encontrar el corte mínimo de nodos en una red con varias rutas redundantes.",
+            "instructions": "Selecciona en el grafo los nodos intermedios que quitarías. Se valora que el conjunto desconecte los dos extremos y que sea lo más pequeño posible.",
+            "prompt": "Red de distribución entre Origen y Destino con ocho nodos. ¿Cuál es el menor conjunto de nodos intermedios cuya caída impide llegar del Origen al Destino?",
+            "payload": {
+                "task": "graph_cut",
+                "from": "S",
+                "to": "T",
+                "nodes": [
+                    {
+                        "id": "S",
+                        "label": "Origen",
+                        "x": 5,
+                        "y": 50
+                    },
+                    {
+                        "id": "A",
+                        "label": "A",
+                        "x": 28,
+                        "y": 20
+                    },
+                    {
+                        "id": "B",
+                        "label": "B",
+                        "x": 28,
+                        "y": 50
+                    },
+                    {
+                        "id": "C",
+                        "label": "C",
+                        "x": 28,
+                        "y": 80
+                    },
+                    {
+                        "id": "D",
+                        "label": "D",
+                        "x": 55,
+                        "y": 30
+                    },
+                    {
+                        "id": "E",
+                        "label": "E",
+                        "x": 55,
+                        "y": 70
+                    },
+                    {
+                        "id": "F",
+                        "label": "F",
+                        "x": 78,
+                        "y": 50
+                    },
+                    {
+                        "id": "T",
+                        "label": "Destino",
+                        "x": 95,
+                        "y": 50
+                    }
+                ],
+                "edges": [
+                    {
+                        "from": "S",
+                        "to": "A"
+                    },
+                    {
+                        "from": "S",
+                        "to": "B"
+                    },
+                    {
+                        "from": "S",
+                        "to": "C"
+                    },
+                    {
+                        "from": "A",
+                        "to": "D"
+                    },
+                    {
+                        "from": "B",
+                        "to": "D"
+                    },
+                    {
+                        "from": "B",
+                        "to": "E"
+                    },
+                    {
+                        "from": "C",
+                        "to": "E"
+                    },
+                    {
+                        "from": "D",
+                        "to": "F"
+                    },
+                    {
+                        "from": "E",
+                        "to": "F"
+                    },
+                    {
+                        "from": "D",
+                        "to": "T"
+                    },
+                    {
+                        "from": "F",
+                        "to": "T"
+                    },
+                    {
+                        "from": "E",
+                        "to": "T"
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Recorre todos los caminos posibles entre los dos extremos.",
+                "Busca una «franja» del grafo por la que todo camino tenga que cruzar."
+            ],
+            "explanation": "Desde el Origen se llega a A, B y C, pero de ahí todo camino continúa por D o por E (A solo enlaza con D, C solo con E, B con ambos). Desde D y E se llega al Destino directamente o a través de F. Ningún nodo único corta todos los caminos (si quitas D, queda Origen–C–E–Destino), pero quitando D y E no queda ninguno. El mínimo es {D, E}.",
+            "solution_steps": [
+                "Prueba cada nodo solo: siempre queda un camino alternativo.",
+                "Observa que A, B y C desembocan únicamente en D o E.",
+                "Quitar D y E desconecta: corte mínimo de 2 nodos."
+            ],
+            "common_mistakes": [
+                "Elegir un conjunto que desconecta pero no es mínimo.",
+                "Olvidar un camino lateral que rodea los nodos elegidos."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "abstract_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra razonamiento lógico (condición necesaria: todo camino debe pasar por algún nodo elegido) con abstracción espacial del grafo y resolución de problemas (buscar el conjunto mínimo, no solo uno que funcione).",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-06",
+            "family": "l4.complex-reasoning-f02",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 5,
+            "estimated_seconds": 240,
+            "learning_objective": "Razonar sobre cortes mínimos en un grafo con enlaces cruzados, distinguiendo cortes cercanos al origen y al destino.",
+            "instructions": "Selecciona en el grafo los nodos intermedios que quitarías. Se valora que el conjunto desconecte los dos extremos y que sea lo más pequeño posible.",
+            "prompt": "Red de diez nodos entre S y T con enlaces cruzados. ¿Cuál es el menor conjunto de nodos intermedios cuya eliminación deja T inalcanzable desde S?",
+            "payload": {
+                "task": "graph_cut",
+                "from": "S",
+                "to": "T",
+                "nodes": [
+                    {
+                        "id": "S",
+                        "label": "S",
+                        "x": 5,
+                        "y": 50
+                    },
+                    {
+                        "id": "A",
+                        "label": "A",
+                        "x": 25,
+                        "y": 15
+                    },
+                    {
+                        "id": "B",
+                        "label": "B",
+                        "x": 25,
+                        "y": 50
+                    },
+                    {
+                        "id": "C",
+                        "label": "C",
+                        "x": 25,
+                        "y": 85
+                    },
+                    {
+                        "id": "D",
+                        "label": "D",
+                        "x": 50,
+                        "y": 15
+                    },
+                    {
+                        "id": "E",
+                        "label": "E",
+                        "x": 50,
+                        "y": 50
+                    },
+                    {
+                        "id": "F",
+                        "label": "F",
+                        "x": 50,
+                        "y": 85
+                    },
+                    {
+                        "id": "G",
+                        "label": "G",
+                        "x": 75,
+                        "y": 30
+                    },
+                    {
+                        "id": "H",
+                        "label": "H",
+                        "x": 75,
+                        "y": 70
+                    },
+                    {
+                        "id": "T",
+                        "label": "T",
+                        "x": 95,
+                        "y": 50
+                    }
+                ],
+                "edges": [
+                    {
+                        "from": "S",
+                        "to": "A"
+                    },
+                    {
+                        "from": "S",
+                        "to": "B"
+                    },
+                    {
+                        "from": "S",
+                        "to": "C"
+                    },
+                    {
+                        "from": "A",
+                        "to": "D"
+                    },
+                    {
+                        "from": "B",
+                        "to": "E"
+                    },
+                    {
+                        "from": "C",
+                        "to": "F"
+                    },
+                    {
+                        "from": "A",
+                        "to": "B"
+                    },
+                    {
+                        "from": "D",
+                        "to": "G"
+                    },
+                    {
+                        "from": "E",
+                        "to": "G"
+                    },
+                    {
+                        "from": "E",
+                        "to": "H"
+                    },
+                    {
+                        "from": "F",
+                        "to": "H"
+                    },
+                    {
+                        "from": "G",
+                        "to": "T"
+                    },
+                    {
+                        "from": "H",
+                        "to": "T"
+                    },
+                    {
+                        "from": "D",
+                        "to": "E"
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Recorre todos los caminos posibles entre los dos extremos.",
+                "Busca una «franja» del grafo por la que todo camino tenga que cruzar."
+            ],
+            "explanation": "Cerca de S hay tres salidas (A, B, C), así que cortar allí cuesta 3 nodos. En la columna central (D, E, F) también hay tres. Pero T solo es accesible desde G y desde H: cualquier camino termina pasando por uno de ellos. Quitar G y H desconecta T, y ningún nodo único lo hace (G o H solos dejan el otro abierto). El corte mínimo es {G, H}.",
+            "solution_steps": [
+                "Cuenta las «puertas» de cada franja: junto a S hay 3, en el centro 3, junto a T 2.",
+                "T solo tiene vecinos G y H.",
+                "Quitar G y H desconecta; un solo nodo no basta."
+            ],
+            "common_mistakes": [
+                "Elegir un conjunto que desconecta pero no es mínimo.",
+                "Olvidar un camino lateral que rodea los nodos elegidos."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "abstract_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra razonamiento lógico (condición necesaria: todo camino debe pasar por algún nodo elegido) con abstracción espacial del grafo y resolución de problemas (buscar el conjunto mínimo, no solo uno que funcione).",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-07",
+            "family": "l4.complex-reasoning-f03",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 3,
+            "estimated_seconds": 300,
+            "learning_objective": "Eliminar hipótesis con datos temporales y revisar las conclusiones cuando una premisa resulta ser parcial.",
+            "instructions": "Responde los pasos en orden. Algunos pasos revelan datos nuevos o cambian una premisa: vuelve a comprobar qué hipótesis siguen en pie.",
+            "prompt": "Investiga qué cambio causó un fallo en una tienda online.",
+            "payload": {
+                "context": "El jueves a las 10:00 empezó a fallar el cálculo de descuentos de una tienda online. Esa semana se desplegaron tres cambios: X (martes 12:00), Y (miércoles 20:00) y Z (jueves 9:30). Los cambios tienen efecto inmediato. Una comprobación automática del miércoles a las 18:00 confirmó que los descuentos funcionaban. Supón que el fallo tiene una única causa y que es uno de esos tres cambios.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "choice",
+                        "prompt": "Con estos datos, ¿qué cambios pueden ser la causa?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Solo Z"
+                            },
+                            {
+                                "key": "b",
+                                "label": "Y o Z"
+                            },
+                            {
+                                "key": "c",
+                                "label": "X, Y o Z"
+                            },
+                            {
+                                "key": "d",
+                                "label": "Solo X"
+                            }
+                        ],
+                        "reveal": "A las 11:00 se revierte Z y el fallo continúa."
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "choice",
+                        "prompt": "¿Qué conclusión está ahora mejor apoyada?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "La causa es Y"
+                            },
+                            {
+                                "key": "b",
+                                "label": "La causa es Z"
+                            },
+                            {
+                                "key": "c",
+                                "label": "La causa es X"
+                            },
+                            {
+                                "key": "d",
+                                "label": "No se puede descartar ninguno"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "choice",
+                        "prompt": "Con este dato, ¿qué cambios vuelven a ser posibles causas?",
+                        "constraint_change": "Nuevo dato: la comprobación del miércoles solo revisó pedidos sin cupón, y el fallo afecta únicamente a pedidos con cupón.",
+                        "weight": 2,
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Solo Y"
+                            },
+                            {
+                                "key": "b",
+                                "label": "X o Y"
+                            },
+                            {
+                                "key": "c",
+                                "label": "X, Y o Z"
+                            },
+                            {
+                                "key": "d",
+                                "label": "Solo Z"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "choice": "b"
+                    },
+                    "s2": {
+                        "choice": "a"
+                    },
+                    "s3": {
+                        "choice": "b"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "¿Qué cambios ya estaban activos durante la comprobación del miércoles?",
+                "Una prueba solo descarta lo que realmente comprueba."
+            ],
+            "explanation": "Con la comprobación del miércoles (18:00) se descarta X, porque ya estaba activo y todo funcionaba: quedan Y o Z. Revertir Z sin que el fallo desaparezca descarta Z: la causa es Y. Pero al saber que la comprobación no incluía pedidos con cupón, esa prueba ya no descarta X: X vuelve a ser posible. Z sigue descartado por la reversión. Quedan X o Y.",
+            "solution_steps": [
+                "Paso 1: X estaba activo el miércoles a las 18:00 y no había fallo → quedan Y o Z.",
+                "Paso 2: revertir Z no arregla nada → Z descartado → Y.",
+                "Paso 3: la comprobación no cubría cupones → X ya no está descartado; Z sigue descartado → X o Y."
+            ],
+            "common_mistakes": [
+                "Recuperar Z en el paso 3: su descarte venía de la reversión, no de la comprobación.",
+                "Mantener X descartado aunque la prueba que lo descartaba no cubría el caso del fallo."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "working_memory",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina razonamiento lógico (eliminación de hipótesis), interpretación de datos con horas y memoria de trabajo: al cambiar una premisa hay que recordar qué conclusión dependía de ella y cuál no.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-08",
+            "family": "l4.complex-reasoning-f03",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 4,
+            "estimated_seconds": 300,
+            "learning_objective": "Localizar un elemento defectuoso por coherencia entre medidas y revisar la confianza cuando cambia el supuesto de partida.",
+            "instructions": "Responde los pasos en orden; un paso revela una medida nueva y otro cambia el supuesto inicial.",
+            "prompt": "Una sala tiene cuatro sensores de temperatura y uno marca mal. Averigua cuál.",
+            "payload": {
+                "context": "Una sala tiene cuatro sensores de temperatura (S1 a S4). Exactamente uno está averiado y marca un valor erróneo. S1 y S2 están en la misma pared y deberían marcar lo mismo; S3 y S4 están en la pared opuesta y también deberían coincidir entre sí. Lecturas: S1 = 21 °C, S2 = 21 °C, S3 = 24 °C, S4 = 19 °C.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "choice",
+                        "prompt": "¿Qué sensores pueden ser el averiado?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "S3 o S4"
+                            },
+                            {
+                                "key": "b",
+                                "label": "S1 o S2"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Cualquiera de los cuatro"
+                            },
+                            {
+                                "key": "d",
+                                "label": "Solo S4"
+                            }
+                        ],
+                        "reveal": "Un termómetro manual colocado junto a S3 y S4 marca 19 °C."
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "choice",
+                        "prompt": "¿Cuál es el sensor averiado?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "S3"
+                            },
+                            {
+                                "key": "b",
+                                "label": "S4"
+                            },
+                            {
+                                "key": "c",
+                                "label": "S1"
+                            },
+                            {
+                                "key": "d",
+                                "label": "No se puede saber"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "Sustituye la lectura del sensor averiado por la del termómetro manual. ¿Cuál es la temperatura media de los cuatro valores?",
+                        "unit": "°C"
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "choice",
+                        "prompt": "¿Es seguro ahora que S1 y S2 son correctos?",
+                        "constraint_change": "Nuevo dato: el técnico advierte de que podría haber dos sensores averiados, no uno.",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Sí, porque coinciden entre sí"
+                            },
+                            {
+                                "key": "b",
+                                "label": "No: coincidir lo hace probable, pero no lo garantiza"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Sí, porque el termómetro manual lo confirma"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "choice": "a"
+                    },
+                    "s2": {
+                        "choice": "a"
+                    },
+                    "s3": {
+                        "value": 20,
+                        "tolerance": 0.01
+                    },
+                    "s4": {
+                        "choice": "b"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "¿Qué pareja de sensores no coincide?",
+                "El termómetro manual solo mide en la pared de S3 y S4."
+            ],
+            "explanation": "S1 y S2 coinciden entre sí, mientras que S3 y S4, que deberían coincidir, no lo hacen: el averiado es S3 o S4. El termómetro manual (19 °C) coincide con S4, así que el averiado es S3. Con S3 corregido, la media es (21 + 21 + 19 + 19) / 4 = 20 °C. Si pudiera haber dos averiados, la coincidencia de S1 y S2 ya no garantiza que sean correctos: solo lo hace probable.",
+            "solution_steps": [
+                "La pareja que discrepa (S3, S4) contiene al averiado.",
+                "La medida manual (19 °C) coincide con S4 → S3 averiado.",
+                "Media corregida: 80 / 4 = 20 °C.",
+                "Con dos posibles averías, coincidir no prueba que ambos estén bien."
+            ],
+            "common_mistakes": [
+                "Elegir S4 por ser el valor más bajo.",
+                "Pensar que el termómetro manual confirma también S1 y S2."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra razonamiento por coherencia (qué parejas deben coincidir), lectura de datos y un cálculo sencillo, y obliga a revisar el grado de certeza cuando cambia una premisa.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-09",
+            "family": "l4.complex-reasoning-f03",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 5,
+            "estimated_seconds": 360,
+            "learning_objective": "Cruzar intervalos de tiempo para acotar responsables y rehacer el razonamiento cuando se corrige la fuente horaria.",
+            "instructions": "Responde en orden. Un paso revela la hora exacta y otro corrige uno de los relojes: recalcula con cuidado.",
+            "prompt": "Averigua quién pudo modificar un archivo de configuración.",
+            "payload": {
+                "context": "Un archivo de configuración se modificó entre las 14:00 y las 15:00. Solo cuatro personas tenían acceso: Inés, Jorge, Lucía y Marco. Inés estuvo en una reunión de 13:30 a 15:30 sin ordenador. Jorge inició sesión a las 14:20 y la cerró a las 14:40. Lucía estuvo conectada toda la tarde. Marco solo puede editar desde la oficina y llegó a ella a las 14:50. Los horarios de sesión y de llegada son exactos.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "choice",
+                        "prompt": "¿Quién puede haber hecho el cambio?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Jorge, Lucía o Marco"
+                            },
+                            {
+                                "key": "b",
+                                "label": "Jorge o Lucía"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Solo Lucía"
+                            },
+                            {
+                                "key": "d",
+                                "label": "Cualquiera de los cuatro"
+                            }
+                        ],
+                        "reveal": "El historial del archivo indica que el cambio se guardó a las 14:35."
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "choice",
+                        "prompt": "¿Quién puede haberlo hecho ahora?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Jorge o Lucía"
+                            },
+                            {
+                                "key": "b",
+                                "label": "Solo Jorge"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Jorge, Lucía o Marco"
+                            },
+                            {
+                                "key": "d",
+                                "label": "Solo Lucía"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "choice",
+                        "prompt": "Con esta corrección, ¿quién pudo hacer el cambio?",
+                        "constraint_change": "Corrección: el reloj del historial del archivo iba 20 minutos adelantado.",
+                        "weight": 2,
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Solo Lucía"
+                            },
+                            {
+                                "key": "b",
+                                "label": "Jorge o Lucía"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Solo Jorge"
+                            },
+                            {
+                                "key": "d",
+                                "label": "Marco"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántos minutos después de las 14:00 se guardó realmente el cambio?",
+                        "unit": "min"
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "choice": "a"
+                    },
+                    "s2": {
+                        "choice": "a"
+                    },
+                    "s3": {
+                        "choice": "a"
+                    },
+                    "s4": {
+                        "value": 15
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Dibuja una línea de tiempo de 14:00 a 15:00 con el intervalo de cada persona.",
+                "Si un reloj va adelantado, la hora real es anterior a la que marca."
+            ],
+            "explanation": "Entre 14:00 y 15:00: Inés estaba sin ordenador; Jorge conectado de 14:20 a 14:40; Lucía toda la tarde; Marco desde 14:50. Pueden ser Jorge, Lucía o Marco. Con el guardado a las 14:35, Marco aún no había llegado: Jorge o Lucía. Si el reloj del historial iba 20 minutos adelantado, la hora real fue 14:15, antes de que Jorge entrara: solo Lucía. La hora real es 15 minutos después de las 14:00.",
+            "solution_steps": [
+                "Intervalo 14:00–15:00 → Jorge, Lucía o Marco.",
+                "Guardado a las 14:35 → Marco descartado → Jorge o Lucía.",
+                "Reloj adelantado 20 min → hora real 14:15 → Jorge aún no estaba → Lucía.",
+                "14:15 son 15 minutos después de las 14:00."
+            ],
+            "common_mistakes": [
+                "Sumar los 20 minutos en lugar de restarlos.",
+                "Olvidar que Marco puede editar de 14:50 a 15:00."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "working_memory",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Combina razonamiento lógico (intersección de intervalos y eliminación), lectura atenta de registros y memoria de trabajo para recalcular todo el escenario tras corregir una fuente.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-10",
+            "family": "l4.complex-reasoning-f04",
+            "context": "everyday",
+            "type": "multiple_choice",
+            "format": "table",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "learning_objective": "Distinguir una condición necesaria de una suficiente al sacar conclusiones de una tabla.",
+            "instructions": "Marca todas las conclusiones que se siguen necesariamente de la regla y la tabla.",
+            "prompt": "Regla del equipo: «Un proyecto solo se despliega si ha pasado los tests y tiene una cobertura de al menos el 80 %». Tabla (tests / cobertura ≥ 80 % / desplegado): Alfa: sí / sí / sí. Beta: sí / no / no. Gamma: sí / sí / no. Delta: no / sí / no. ¿Qué conclusiones se siguen necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Todo proyecto desplegado pasó los tests.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Todo proyecto que pasa los tests y tiene cobertura suficiente se despliega.",
+                    "correct": false,
+                    "feedback": "Gamma cumple ambas condiciones y no se desplegó: son necesarias, no suficientes.",
+                    "mistake_tag": "necessary_sufficient",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "C",
+                    "label": "Según la regla, Beta no podía desplegarse.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Delta no se desplegó porque su cobertura era baja.",
+                    "correct": false,
+                    "feedback": "Delta tenía cobertura suficiente; lo que no cumplió fueron los tests.",
+                    "mistake_tag": "misread_table",
+                    "error_category": "interpretation"
+                },
+                {
+                    "key": "E",
+                    "label": "Si mañana se despliega un quinto proyecto, tendrá al menos un 80 % de cobertura.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "«Solo si» indica lo que es imprescindible, no lo que basta.",
+                "Busca en la tabla un contraejemplo para cada afirmación general."
+            ],
+            "explanation": "«Solo si» expresa condiciones necesarias: desplegar exige tests y cobertura, pero cumplirlas no obliga a desplegar (Gamma las cumple y no se desplegó). Por eso: todo desplegado pasó los tests (A); Beta no podía desplegarse (C); y cualquier proyecto futuro que se despliegue tendrá cobertura suficiente (E). B confunde necesario con suficiente, y D atribuye a Delta un motivo falso: su cobertura era correcta, le fallaron los tests.",
+            "solution_steps": [
+                "«Solo si» → las dos condiciones son necesarias, no suficientes.",
+                "Gamma refuta B; Delta tenía cobertura correcta, así que D es falsa.",
+                "A, C y E se siguen de la regla."
+            ],
+            "common_mistakes": [
+                "Leer «solo si» como «si».",
+                "No comprobar el dato concreto de Delta."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "critical_thinking",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra lógica condicional (necesario frente a suficiente) con la lectura de una tabla de datos y la crítica de explicaciones causales mal atribuidas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-11",
+            "family": "l4.complex-reasoning-f04",
+            "context": "everyday",
+            "type": "multiple_choice",
+            "format": "table",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Aplicar un bicondicional con disyunción a una tabla incompleta y deducir los valores que faltan.",
+            "instructions": "Marca todas las conclusiones que se siguen necesariamente. Algunas casillas de la tabla están vacías (?).",
+            "prompt": "Regla de un sistema de monitorización: «Se emite una alerta si y solo si la temperatura supera 70 °C o la vibración es alta». Tabla (temperatura / vibración / alerta): M1: 75 °C / ? / sí. M2: 68 °C / ? / sí. M3: 72 °C / baja / ?. M4: 65 °C / ? / no. ¿Qué conclusiones se siguen necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "M3 emitió una alerta.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "M2 tenía vibración alta.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "M1 tenía vibración alta.",
+                    "correct": false,
+                    "feedback": "La temperatura de M1 ya explica su alerta; su vibración puede ser alta o baja.",
+                    "mistake_tag": "affirming_consequent",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "D",
+                    "label": "M4 tenía vibración baja.",
+                    "correct": true
+                },
+                {
+                    "key": "E",
+                    "label": "Toda máquina con vibración alta supera los 70 °C.",
+                    "correct": false,
+                    "feedback": "La regla no relaciona vibración y temperatura entre sí.",
+                    "mistake_tag": "overgeneralization",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "«Si y solo si» funciona en los dos sentidos.",
+                "Una alerta con temperatura baja solo puede venir de la otra causa."
+            ],
+            "explanation": "M3 supera 70 °C, así que hubo alerta (A). M2 tuvo alerta sin superar 70 °C: la única causa posible es vibración alta (B). M4 no tuvo alerta, luego no se dio ninguna de las dos causas: vibración baja (D). De M1 no se sabe la vibración: su temperatura ya explica la alerta (C no se sigue). E es una generalización sin apoyo: la regla no relaciona vibración con temperatura.",
+            "solution_steps": [
+                "M3: 72 > 70 → alerta.",
+                "M2: alerta con 68 °C → vibración alta.",
+                "M4: sin alerta → ni temperatura alta ni vibración alta.",
+                "M1: la temperatura ya basta; su vibración queda indeterminada."
+            ],
+            "common_mistakes": [
+                "Deducir la vibración de M1 a partir de su alerta.",
+                "Olvidar que «no alerta» descarta las dos causas a la vez."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "working_memory",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Combina lógica (bicondicional y disyunción, en ambos sentidos) con la interpretación de una tabla con huecos y memoria de trabajo para aplicar la regla fila a fila.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-complex-12",
+            "family": "l4.complex-reasoning-f04",
+            "context": "everyday",
+            "type": "multiple_choice",
+            "format": "table",
+            "difficulty": 4,
+            "estimated_seconds": 240,
+            "learning_objective": "Encadenar varias reglas de permisos (incluido el contrarrecíproco) para deducir hechos sobre filas de una tabla.",
+            "instructions": "Marca todas las conclusiones que se siguen necesariamente de las tres reglas y la tabla.",
+            "prompt": "Reglas de permisos: (1) Quien tiene rol Admin puede borrar. (2) Nadie del equipo Externo puede borrar. (3) Todo el que puede borrar tiene activada la verificación en dos pasos (2FA). Tabla (rol / equipo / 2FA): Ana: Admin / Interno / sí. Bruno: Editor / Externo / sí. Carla: Editor / Interno / no. Darío: ? / Externo / sí. ¿Qué conclusiones se siguen necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Ana puede borrar.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Carla no puede borrar.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Darío no es Admin.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Bruno puede borrar porque tiene 2FA.",
+                    "correct": false,
+                    "feedback": "El 2FA es necesario, no suficiente; además Bruno es Externo.",
+                    "mistake_tag": "necessary_sufficient",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "E",
+                    "label": "Todo el que tiene 2FA es Admin.",
+                    "correct": false,
+                    "feedback": "Invierte la regla (3): de «borrar → 2FA» no se sigue «2FA → Admin».",
+                    "mistake_tag": "converse_error",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "F",
+                    "label": "Según las reglas, no puede existir un Admin sin 2FA.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Prueba a suponer que Darío es Admin: ¿qué reglas chocan?",
+                "De «borrar → 2FA» se deduce «sin 2FA → no borrar»."
+            ],
+            "explanation": "Ana es Admin → puede borrar (A). Carla no tiene 2FA → por el contrarrecíproco de (3), no puede borrar (B). Si Darío fuera Admin podría borrar por (1), pero (2) lo impide por ser Externo: Darío no es Admin (C). Encadenando (1) y (3): todo Admin tiene 2FA, así que no puede haber un Admin sin 2FA (F). D es falsa: Bruno es Externo y no puede borrar. E invierte la regla (3).",
+            "solution_steps": [
+                "(1) → Ana puede borrar.",
+                "Contrarrecíproco de (3): sin 2FA no se borra → Carla no puede.",
+                "(1) y (2) chocarían si Darío fuera Admin → no lo es.",
+                "(1) + (3) → todo Admin tiene 2FA."
+            ],
+            "common_mistakes": [
+                "Invertir una condicional.",
+                "Pasar por alto la regla (2) al evaluar a Bruno."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "working_memory",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Exige encadenar tres reglas, usar el contrarrecíproco y detectar contradicciones, manteniendo en memoria de trabajo los atributos de cuatro personas y leyendo una tabla incompleta.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        }
+    ]
+}

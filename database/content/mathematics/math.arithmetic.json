@@ -1,0 +1,189 @@
+{
+    "topic": "math.arithmetic",
+    "exercises": [
+        {
+            "code": "math-ari-001",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Resolver un problema de multiplicación encadenada en un contexto laboral.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un equipo de 7 desarrolladores hace 6 revisiones de código por persona cada semana. ¿Cuántas revisiones hace el equipo en total durante 4 semanas?",
+            "payload": {},
+            "answer_key": {
+                "value": 168,
+                "tolerance": 0.001,
+                "expression": "7*6*4"
+            },
+            "options": [],
+            "hints": [
+                "Calcula primero cuántas revisiones hace el equipo en una semana.",
+                "Después multiplica por el número de semanas."
+            ],
+            "explanation": "Por semana el equipo hace 7 × 6 = 42 revisiones. En 4 semanas: 42 × 4 = 168 revisiones.",
+            "solution_steps": [
+                "Revisiones por semana: 7 × 6 = 42.",
+                "Total en 4 semanas: 42 × 4 = 168."
+            ],
+            "common_mistakes": [
+                "Sumar 7 + 6 + 4 en lugar de multiplicar.",
+                "Olvidar multiplicar por las semanas."
+            ],
+            "tags": ["multiplicación", "problema verbal"]
+        },
+        {
+            "code": "math-ari-002",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Interpretar el cociente de una división cuando solo cuentan unidades completas.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "La empresa dispone de 2.400 € al mes para servidores. Cada servidor cuesta 185 € al mes. ¿Cuántos servidores completos se pueden pagar sin pasarse del presupuesto?",
+            "payload": {
+                "unit": "servidores"
+            },
+            "answer_key": {
+                "value": 12,
+                "tolerance": 0.001,
+                "expression": "floor(2400/185)"
+            },
+            "options": [],
+            "hints": [
+                "Divide el presupuesto entre el coste de un servidor.",
+                "No puedes contratar una parte de un servidor: piensa si redondeas hacia arriba o hacia abajo."
+            ],
+            "explanation": "2.400 ÷ 185 ≈ 12,97. Como no se puede pagar una fracción de servidor y 13 servidores costarían 13 × 185 = 2.405 € (más que el presupuesto), la respuesta es 12 servidores (12 × 185 = 2.220 €).",
+            "solution_steps": [
+                "2.400 ÷ 185 ≈ 12,97.",
+                "Comprueba 13: 13 × 185 = 2.405 € > 2.400 €, no cabe.",
+                "Comprueba 12: 12 × 185 = 2.220 € ≤ 2.400 €. Respuesta: 12."
+            ],
+            "common_mistakes": [
+                "Redondear 12,97 hacia arriba a 13, que excede el presupuesto.",
+                "Dar el decimal 12,97 como respuesta."
+            ],
+            "tags": ["división", "redondeo", "presupuesto"]
+        },
+        {
+            "code": "math-ari-003",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Combinar varias operaciones en un presupuesto de viaje distinguiendo noches y días.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un viaje de trabajo dura 4 días y 3 noches. El hotel cuesta 89 € por noche, el vuelo de ida y vuelta 145 € y las dietas son 32 € por día. ¿Cuál es el coste total del viaje?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "629 €",
+                    "correct": false,
+                    "mistake_tag": "nights_days_confusion",
+                    "feedback": "Has pagado 4 noches de hotel; el viaje solo tiene 3 noches."
+                },
+                {
+                    "key": "B",
+                    "label": "540 €",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "508 €",
+                    "correct": false,
+                    "mistake_tag": "nights_days_confusion",
+                    "feedback": "Has contado las dietas de 3 días, pero el viaje dura 4 días."
+                },
+                {
+                    "key": "D",
+                    "label": "395 €",
+                    "correct": false,
+                    "mistake_tag": "omitted_component",
+                    "feedback": "Te falta sumar el vuelo de 145 €."
+                }
+            ],
+            "hints": [
+                "Separa el coste en tres partes: hotel, vuelo y dietas.",
+                "El hotel se paga por noche y las dietas por día: no uses el mismo número para ambos."
+            ],
+            "explanation": "Hotel: 3 × 89 = 267 €. Vuelo: 145 €. Dietas: 4 × 32 = 128 €. Total: 267 + 145 + 128 = 540 €.",
+            "solution_steps": [
+                "Hotel: 3 noches × 89 € = 267 €.",
+                "Dietas: 4 días × 32 € = 128 €.",
+                "Total: 267 + 145 + 128 = 540 €."
+            ],
+            "common_mistakes": [
+                "Pagar el hotel por 4 noches en lugar de 3.",
+                "Calcular las dietas para 3 días.",
+                "Olvidar el vuelo."
+            ],
+            "tags": ["presupuesto", "viaje", "problema verbal"]
+        },
+        {
+            "code": "math-ari-004",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Convertir unidades de tiempo antes de multiplicar por una tasa.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un servidor registra 1.250 peticiones por minuto de forma constante. ¿Cuántas peticiones registra en 3 horas y 20 minutos?",
+            "payload": {
+                "unit": "peticiones"
+            },
+            "answer_key": {
+                "value": 250000,
+                "tolerance": 0.001,
+                "expression": "(3*60+20)*1250"
+            },
+            "options": [],
+            "hints": [
+                "Pasa todo el tiempo a minutos.",
+                "3 horas son 180 minutos; súmale los 20 restantes y multiplica por la tasa."
+            ],
+            "explanation": "3 h 20 min = 180 + 20 = 200 minutos. 200 × 1.250 = 250.000 peticiones.",
+            "solution_steps": [
+                "Convertir: 3 × 60 + 20 = 200 minutos.",
+                "Multiplicar: 200 × 1.250 = 250.000."
+            ],
+            "common_mistakes": [
+                "Usar 3,20 horas como si fuera decimal (3,2 h = 192 min, no 200).",
+                "Olvidar los 20 minutos."
+            ],
+            "tags": ["tasas", "conversión de unidades"]
+        },
+        {
+            "code": "math-ari-005",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Resolver un problema de ritmo de trabajo por fases.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Una cola tiene 810 trabajos pendientes. Al principio hay 3 workers que procesan 45 trabajos por hora cada uno. Tras 2 horas se añaden 2 workers más con el mismo ritmo. ¿Cuántas horas en total se tarda en vaciar la cola? (Respuesta decimal.)",
+            "payload": {
+                "unit": "h"
+            },
+            "answer_key": {
+                "value": 4.4,
+                "tolerance": 0.001,
+                "expression": "2+(810-270)/225"
+            },
+            "options": [],
+            "hints": [
+                "Divide el problema en dos fases: antes y después de añadir workers.",
+                "Calcula cuántos trabajos quedan tras las 2 primeras horas y el nuevo ritmo con 5 workers."
+            ],
+            "explanation": "Fase 1: 3 × 45 = 135 trabajos/h durante 2 h → 270 trabajos. Quedan 810 − 270 = 540. Fase 2: 5 × 45 = 225 trabajos/h → 540 ÷ 225 = 2,4 h. Total: 2 + 2,4 = 4,4 horas.",
+            "solution_steps": [
+                "Fase 1: 3 × 45 × 2 = 270 trabajos procesados.",
+                "Quedan 810 − 270 = 540.",
+                "Fase 2: 540 ÷ (5 × 45) = 2,4 h.",
+                "Total: 2 + 2,4 = 4,4 h."
+            ],
+            "common_mistakes": [
+                "Calcular todo con 5 workers desde el inicio (810 ÷ 225 = 3,6 h).",
+                "Olvidar sumar las 2 horas de la primera fase."
+            ],
+            "tags": ["tasas", "problema por fases", "capacidad"]
+        }
+    ]
+}

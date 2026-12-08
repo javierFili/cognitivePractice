@@ -1,0 +1,159 @@
+{
+    "topic": "wm.complex",
+    "exercises": [
+        {
+            "code": "wm-cplx-001",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Procesar operaciones y retener a la vez un dato parcial de cada una.",
+            "instructions": "Resuelve cada operación de cabeza, recuerda solo la última cifra de cada resultado y escribe la suma de esas cifras.",
+            "prompt": "Operaciones:\n3 + 4\n6 × 2\n9 − 5\n8 + 7\n\nSuma la última cifra (unidades) de los cuatro resultados.",
+            "payload": {},
+            "answer_key": {
+                "value": 18,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Calcula cada resultado y quédate solo con su cifra de las unidades.",
+                "Si el resultado tiene una sola cifra, esa es la última cifra."
+            ],
+            "explanation": "Resultados: 7, 12, 4 y 15. Últimas cifras: 7, 2, 4 y 5. Suma: 18.",
+            "solution_steps": [
+                "Calcula: 7, 12, 4, 15.",
+                "Toma las unidades: 7, 2, 4, 5.",
+                "Súmalas: 18."
+            ],
+            "common_mistakes": [
+                "Sumar los resultados completos (38) en lugar de sus unidades.",
+                "Tomar la primera cifra en vez de la última en los resultados de dos cifras."
+            ],
+            "tags": ["memoria de trabajo compleja", "doble tarea"]
+        },
+        {
+            "code": "wm-cplx-002",
+            "type": "text_answer",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Filtrar elementos según una regla y retener el resultado invirtiendo su orden.",
+            "instructions": "Escribe las iniciales separadas por comas (por ejemplo: X, Y, Z).",
+            "prompt": "Palabras: SERVIDOR, API, CACHE, LOG, TOKEN\n\nToma solo las palabras de más de 3 letras y escribe sus iniciales en orden inverso al de la lista.",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": [
+                    "T, C, S",
+                    "T,C,S",
+                    "TCS",
+                    "T C S",
+                    "t, c, s",
+                    "t,c,s",
+                    "tcs"
+                ]
+            },
+            "options": [],
+            "hints": [
+                "Primero decide qué palabras cumplen la condición «más de 3 letras».",
+                "Luego recorre esas palabras desde el final hacia el principio."
+            ],
+            "explanation": "Cumplen la condición SERVIDOR (8), CACHE (5) y TOKEN (5); API y LOG tienen exactamente 3 letras, así que no entran. Iniciales en orden: S, C, T; en orden inverso: T, C, S.",
+            "solution_steps": [
+                "Filtra: SERVIDOR, CACHE, TOKEN.",
+                "Iniciales en orden de lista: S, C, T.",
+                "Inviértelas: T, C, S."
+            ],
+            "common_mistakes": [
+                "Incluir palabras de exactamente 3 letras («más de 3» excluye el 3).",
+                "Dar las iniciales en orden directo."
+            ],
+            "tags": ["memoria de trabajo compleja", "filtrado", "inversión"]
+        },
+        {
+            "code": "wm-cplx-003",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Mantener varios contadores simultáneos mientras se procesa una secuencia.",
+            "instructions": "Lee la secuencia una sola vez, manteniendo los contadores de cabeza. Escribe el resultado de la resta.",
+            "prompt": "Eventos de monitorización, en orden:\nauth:error, db:ok, auth:ok, db:error, auth:error, cache:error, db:error, auth:error, db:ok, cache:ok\n\nCalcula: (número de errores de auth) − (número de errores de db).",
+            "payload": {},
+            "answer_key": {
+                "value": 1,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Mantén dos contadores independientes y actualiza solo el que corresponda en cada evento.",
+                "Ignora los eventos «ok» y los de cache."
+            ],
+            "explanation": "Errores de auth: 3 (posiciones 1, 5 y 8). Errores de db: 2 (posiciones 4 y 7). Resultado: 3 − 2 = 1.",
+            "solution_steps": [
+                "Recorre la lista sumando 1 al contador de auth o de db solo cuando el evento sea error.",
+                "auth = 3, db = 2.",
+                "Resta: 3 − 2 = 1."
+            ],
+            "common_mistakes": [
+                "Contar también los eventos ok.",
+                "Contar los errores de cache en uno de los contadores."
+            ],
+            "tags": ["memoria de trabajo compleja", "contadores"]
+        },
+        {
+            "code": "wm-cplx-004",
+            "type": "single_choice",
+            "difficulty": 5,
+            "estimated_seconds": 150,
+            "learning_objective": "Seguir intercambios y asignaciones de tres variables sin perder el estado.",
+            "instructions": "Elige el estado final correcto.",
+            "prompt": "Estado inicial: a = 1, b = 2, c = 3.\n1) Intercambia a y b.\n2) c = a + c\n3) Intercambia b y c.\n4) a = c − b\n\n¿Cuál es el estado final?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "a = −4, b = 5, c = 1",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "a = 4, b = 1, c = 5",
+                    "correct": false,
+                    "mistake_tag": "skipped_swap_step",
+                    "feedback": "Eso ocurre si omites el intercambio del paso 3."
+                },
+                {
+                    "key": "C",
+                    "label": "a = −3, b = 4, c = 1",
+                    "correct": false,
+                    "mistake_tag": "used_original_value_after_swap",
+                    "feedback": "En el paso 2, a ya vale 2 (no 1) por el intercambio."
+                },
+                {
+                    "key": "D",
+                    "label": "a = 4, b = 5, c = 1",
+                    "correct": false,
+                    "mistake_tag": "reversed_subtraction",
+                    "feedback": "El paso 4 es c − b = 1 − 5, no b − c."
+                }
+            ],
+            "hints": [
+                "Escribe mentalmente el trío (a, b, c) después de cada paso.",
+                "En el paso 4 usa los valores que b y c tienen tras el intercambio del paso 3."
+            ],
+            "explanation": "(1,2,3) → paso 1: (2,1,3) → paso 2: c = 2 + 3 = 5 → (2,1,5) → paso 3: (2,5,1) → paso 4: a = 1 − 5 = −4 → (−4, 5, 1).",
+            "solution_steps": [
+                "Paso 1: (2, 1, 3).",
+                "Paso 2: (2, 1, 5).",
+                "Paso 3: (2, 5, 1).",
+                "Paso 4: a = 1 − 5 = −4 → (−4, 5, 1)."
+            ],
+            "common_mistakes": [
+                "Usar los valores previos al intercambio en el paso 4.",
+                "Calcular c = a + c con el valor original de a (1)."
+            ],
+            "tags": ["memoria de trabajo compleja", "variables", "intercambio"]
+        }
+    ]
+}

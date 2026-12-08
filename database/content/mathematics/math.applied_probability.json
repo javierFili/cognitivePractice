@@ -1,0 +1,186 @@
+{
+    "topic": "math.applied_probability",
+    "exercises": [
+        {
+            "code": "math-aprob-001",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Calcular el valor esperado de un coste para comparar con un coste fijo.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Cada mes hay una probabilidad de 0,05 de sufrir un incidente grave que cuesta 4.000 €. Un contrato de soporte premium cuesta 150 € al mes y evitaría ese coste. ¿Cuál es el coste esperado mensual de NO contratar el soporte? (en €)",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 200,
+                "tolerance": 0.01,
+                "expression": "0.05*4000"
+            },
+            "options": [],
+            "hints": [
+                "Valor esperado = probabilidad × coste (más 0 × el caso sin incidente).",
+                "Después compara con los 150 € del soporte."
+            ],
+            "explanation": "E = 0,05 · 4.000 + 0,95 · 0 = 200 € al mes. Como 200 € > 150 €, en promedio conviene el soporte premium.",
+            "solution_steps": [
+                "E = 0,05 × 4.000 = 200 €.",
+                "Comparación: 200 € > 150 € → el soporte compensa en promedio."
+            ],
+            "common_mistakes": [
+                "Comparar 4.000 € con 150 € sin ponderar por la probabilidad.",
+                "Multiplicar por 0,95 en lugar de 0,05."
+            ],
+            "tags": ["valor esperado", "decisiones"]
+        },
+        {
+            "code": "math-aprob-002",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular una probabilidad condicionada a partir de una tabla de contingencia.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Tabla de 200 tickets de soporte:\n\n| | Resuelto | No resuelto | Total |\n|---|---|---|---|\n| Web | 90 | 30 | 120 |\n| Móvil | 50 | 30 | 80 |\n| Total | 140 | 60 | 200 |\n\nSi un ticket es de Móvil, ¿cuál es la probabilidad de que no esté resuelto?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "0,5",
+                    "correct": false,
+                    "mistake_tag": "inverted_conditional",
+                    "feedback": "30/60 es P(Móvil | No resuelto); la condición es «es de Móvil»."
+                },
+                {
+                    "key": "B",
+                    "label": "0,15",
+                    "correct": false,
+                    "mistake_tag": "joint_instead_of_conditional",
+                    "feedback": "30/200 es la probabilidad de «Móvil y no resuelto», no condicionada."
+                },
+                {
+                    "key": "C",
+                    "label": "0,375",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "0,3",
+                    "correct": false,
+                    "mistake_tag": "marginal_instead_of_conditional",
+                    "feedback": "60/200 es la probabilidad de no resuelto en general, sin la condición."
+                }
+            ],
+            "hints": [
+                "La condición «es de Móvil» reduce los casos posibles a la fila Móvil.",
+                "Divide los tickets móviles no resueltos entre el total de tickets móviles."
+            ],
+            "explanation": "P(No resuelto | Móvil) = 30/80 = 0,375. No es 30/60 (eso es P(Móvil | No resuelto)) ni 30/200 (probabilidad conjunta).",
+            "solution_steps": [
+                "Casos posibles: los 80 tickets de Móvil.",
+                "Favorables: 30 no resueltos.",
+                "30/80 = 0,375."
+            ],
+            "common_mistakes": [
+                "Invertir la condición: 30/60.",
+                "Usar el total general: 30/200."
+            ],
+            "tags": ["probabilidad condicionada", "tablas"]
+        },
+        {
+            "code": "math-aprob-003",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Calcular el valor esperado de una distribución discreta y escalarlo en el tiempo.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "El número de incidentes nocturnos por semana sigue esta distribución: 0 incidentes con probabilidad 0,50; 1 con 0,30; 2 con 0,15; 3 con 0,05. Cada incidente cuesta 2 horas de guardia. ¿Cuántas horas de guardia se esperan en un año de 52 semanas?",
+            "payload": {
+                "unit": "h"
+            },
+            "answer_key": {
+                "value": 78,
+                "tolerance": 0.001,
+                "expression": "(0.3+0.3+0.15)*2*52"
+            },
+            "options": [],
+            "hints": [
+                "Calcula primero el número esperado de incidentes por semana: Σ valor × probabilidad.",
+                "Multiplica por 2 horas y por 52 semanas."
+            ],
+            "explanation": "E[incidentes] = 0·0,50 + 1·0,30 + 2·0,15 + 3·0,05 = 0,75 por semana. Horas por semana: 0,75 · 2 = 1,5. Año: 1,5 · 52 = 78 horas.",
+            "solution_steps": [
+                "E = 0,30 + 0,30 + 0,15 = 0,75 incidentes/semana.",
+                "0,75 × 2 = 1,5 h/semana.",
+                "1,5 × 52 = 78 h."
+            ],
+            "common_mistakes": [
+                "Usar el valor más probable (0) como esperado.",
+                "Promediar 0, 1, 2 y 3 sin ponderar (1,5 incidentes)."
+            ],
+            "tags": ["valor esperado", "distribución discreta"]
+        },
+        {
+            "code": "math-aprob-004",
+            "type": "true_false",
+            "difficulty": 4,
+            "estimated_seconds": 60,
+            "learning_objective": "Distinguir P(A|B) de P(B|A).",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Una alerta de seguridad detecta el 99 % de los ataques reales. Por tanto, cuando la alerta salta, hay un 99 % de probabilidad de que sea un ataque real.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "El 99 % es P(alerta | ataque). La afirmación habla de P(ataque | alerta).",
+                "Piensa en cuántas alertas falsas genera el tráfico legítimo, que es mucho más numeroso."
+            ],
+            "explanation": "Falso. P(alerta | ataque) = 0,99 no implica P(ataque | alerta) = 0,99. Si los ataques son raros y la alerta también salta con tráfico legítimo, la mayoría de alertas pueden ser falsas positivas. Para calcularlo hace falta la tasa base de ataques y la tasa de falsos positivos.",
+            "solution_steps": [
+                "Identifica qué condicionada se da: P(alerta | ataque).",
+                "La pregunta pide la inversa, que depende de la tasa base y los falsos positivos."
+            ],
+            "common_mistakes": [
+                "Confundir la sensibilidad de una prueba con la probabilidad de que un positivo sea real (falacia de la tasa base)."
+            ],
+            "tags": ["probabilidad condicionada", "tasa base"]
+        },
+        {
+            "code": "math-aprob-005",
+            "type": "numeric",
+            "difficulty": 5,
+            "estimated_seconds": 180,
+            "learning_objective": "Aplicar razonamiento bayesiano con frecuencias naturales.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "De cada 1.000 peticiones, el 2 % son maliciosas. Un filtro marca el 90 % de las peticiones maliciosas y, por error, también el 5 % de las legítimas. Si una petición ha sido marcada, ¿cuál es la probabilidad de que sea realmente maliciosa? (Fracción o decimal con 3 cifras.)",
+            "payload": {},
+            "answer_key": {
+                "value": 0.26865671641791045,
+                "tolerance": 0.001,
+                "expression": "18/67"
+            },
+            "options": [],
+            "hints": [
+                "Trabaja con 1.000 peticiones: ¿cuántas son maliciosas y cuántas legítimas?",
+                "Cuenta las marcadas de cada grupo y divide maliciosas marcadas entre el total de marcadas."
+            ],
+            "explanation": "Maliciosas: 20 → marcadas 0,9 · 20 = 18. Legítimas: 980 → marcadas 0,05 · 980 = 49. Total marcadas: 67. P(maliciosa | marcada) = 18/67 ≈ 0,269. Aunque el filtro detecta el 90 %, solo ~27 % de las marcadas son maliciosas.",
+            "solution_steps": [
+                "20 maliciosas, 980 legítimas.",
+                "Marcadas: 18 + 49 = 67.",
+                "18/67 ≈ 0,269."
+            ],
+            "common_mistakes": [
+                "Responder 0,9 (confundir P(marcada | maliciosa) con P(maliciosa | marcada)).",
+                "Calcular los falsos positivos sobre 1.000 en lugar de sobre 980."
+            ],
+            "tags": [
+                "teorema de Bayes",
+                "probabilidad condicionada",
+                "seguridad"
+            ]
+        }
+    ]
+}

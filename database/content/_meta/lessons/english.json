@@ -1,0 +1,208 @@
+{
+    "lessons": [
+        {
+            "topic": "en.vocab_basic",
+            "title": "Vocabulario básico: contexto y falsos amigos",
+            "summary": "Deducir el significado de una palabra por el contexto y no caer en los falsos amigos más comunes en el trabajo.",
+            "body": "Para aprender vocabulario útil, lo importante no es memorizar listas, sino reconocer las palabras en frases reales y saber deducir su significado por el contexto.\n\nCuidado con los falsos amigos: palabras que se parecen al español pero significan otra cosa. Los más frecuentes en el trabajo:\nactually = en realidad (no «actualmente», que es currently).\neventually = finalmente, con el tiempo (no «eventualmente»).\nlibrary = biblioteca, también una librería de código (una tienda de libros es bookstore).\nassist = ayudar (asistir a una reunión es attend).\nrealize = darse cuenta (realizar una tarea es carry out o do).\n\nEjemplos: \"I thought the bug was in the frontend, but actually it was in the database.\" \"Please attend the meeting at 10.\" \"I realized the config file was missing.\"\n\nError típico: traducir palabra por palabra y obtener una frase que no tiene sentido en el contexto. Si la traducción literal choca con el resto de la frase, sospecha de un falso amigo.",
+            "method": {
+                "name": "Significado por contexto",
+                "steps": [
+                    "Lee la frase completa antes de traducir la palabra.",
+                    "Identifica qué tipo de palabra es (verbo, sustantivo, adverbio).",
+                    "Comprueba si es un falso amigo conocido.",
+                    "Sustituye tu traducción en la frase y verifica que tiene sentido."
+                ]
+            },
+            "worked_example": {
+                "problem": "\"We will eventually migrate the project to PHP 8.4, but not this year.\" ¿Qué significa eventually aquí?",
+                "steps": [
+                    "Frase completa: habla de una migración futura que no ocurrirá este año.",
+                    "Tipo: adverbio de tiempo.",
+                    "Es un falso amigo: no significa «eventualmente» (quizá, si acaso).",
+                    "Prueba: «Finalmente / con el tiempo migraremos el proyecto, pero no este año». Tiene sentido."
+                ],
+                "answer": "Finalmente, con el tiempo (tarde o temprano)."
+            },
+            "key_ideas": [
+                "Deduce por el contexto de la frase completa.",
+                "actually = en realidad; eventually = finalmente.",
+                "Si la traducción literal no encaja, sospecha de un falso amigo."
+            ],
+            "common_pitfalls": [
+                "Traducir actually como «actualmente».",
+                "Traducir palabra por palabra sin leer la frase entera."
+            ]
+        },
+        {
+            "topic": "en.vocab_technical",
+            "title": "Vocabulario técnico: los términos del día a día del desarrollo",
+            "summary": "Los verbos y sustantivos técnicos en inglés que aparecen en pull requests, tickets e incidentes, y cómo deducirlos del contexto.",
+            "body": "En el trabajo de desarrollo hay un núcleo de términos que aparece en todas partes: tickets, revisiones de código, informes de incidentes y documentación. Conviene conocerlos en inglés, porque muchas veces no se traducen.\n\nFlujo de código: commit, branch (rama), merge (fusionar), pull request (solicitud de cambios para revisar), to review (revisar).\nDespliegue: deploy (desplegar), release (versión publicada), rollback / roll back (volver a la versión anterior), downtime (tiempo sin servicio).\nRendimiento: bottleneck (cuello de botella), latency (latencia), throughput (capacidad de procesamiento), to scale (escalar).\nMantenimiento: deprecated (obsoleto: todavía funciona, pero se eliminará), legacy code (código antiguo heredado), workaround (solución provisional), to throw an exception (lanzar una excepción).\n\nEjemplos: \"Let's roll back to v2.3 while we fix it.\" \"The database is the bottleneck.\" \"This method is deprecated and will be removed in v3.\"\n\nError típico: entender deprecated como «roto» o «ya eliminado»: el código sigue funcionando, pero no deberías usarlo en código nuevo.",
+            "method": {
+                "name": "Término en su contexto técnico",
+                "steps": [
+                    "Identifica la situación (revisión, despliegue, rendimiento, mantenimiento).",
+                    "Busca pistas en la frase: qué pasó antes y qué se propone después.",
+                    "Elige el término que encaja con esa acción.",
+                    "Verifica que la frase completa tiene sentido con ese significado."
+                ]
+            },
+            "worked_example": {
+                "problem": "\"The old login() method is deprecated and will be removed in version 3. Use authenticate() instead.\" ¿Qué significa deprecated y qué debes hacer?",
+                "steps": [
+                    "Situación: mantenimiento de una API o librería.",
+                    "Pistas: \"will be removed in version 3\" (todavía existe) y \"use authenticate() instead\" (alternativa).",
+                    "Significado: obsoleto, desaconsejado; sigue funcionando por ahora.",
+                    "Acción: dejar de usar login() y migrar a authenticate() antes de la versión 3."
+                ],
+                "answer": "Deprecated significa obsoleto (funciona, pero se eliminará); hay que usar authenticate() en su lugar."
+            },
+            "key_ideas": [
+                "Muchos términos técnicos no se traducen en el trabajo.",
+                "deprecated = obsoleto, aún funciona.",
+                "rollback = volver a la versión anterior."
+            ],
+            "common_pitfalls": [
+                "Creer que deprecated significa que ya no funciona.",
+                "Confundir latency (tiempo de respuesta) con throughput (capacidad)."
+            ]
+        },
+        {
+            "topic": "en.grammar_basic",
+            "title": "Gramática básica: to be, tercera persona, artículos y preguntas con do/does",
+            "summary": "Las reglas básicas que más aparecen en textos técnicos: am/is/are, la -s de la tercera persona, a/an según el sonido y do/does en preguntas y negaciones.",
+            "body": "Cuatro reglas resuelven la mayoría de los errores básicos:\n\n1) To be: I am, he/she/it is, we/you/they are. \"The server is down.\" \"The tests are green.\"\n\n2) Tercera persona del singular en presente simple: el verbo lleva -s. \"The API returns JSON.\" \"It runs on port 8080.\" Con verbos acabados en -s, -sh, -ch, -x, -o se añade -es (fixes, pushes); consonante + y cambia a -ies (retries).\n\n3) A / an depende del sonido, no de la letra: an API (suena /ei/), an error, an hour; pero a user (suena /ju/), a URL.\n\n4) Preguntas y negaciones en presente usan do / does + verbo sin -s: \"Does the API return JSON?\" \"It doesn't support XML.\" La -s pasa a does, por eso el verbo queda en forma base.\n\nError típico: \"Does the API returns JSON?\" (doble marca de tercera persona).",
+            "method": {
+                "name": "Sujeto → verbo → comprobación",
+                "steps": [
+                    "Identifica el sujeto y si es tercera persona del singular.",
+                    "Elige la forma del verbo (am/is/are, -s, does/doesn't).",
+                    "Para a/an, pronuncia la palabra siguiente y fíjate en el primer sonido.",
+                    "Relee la frase completa y comprueba que no hay doble marca."
+                ]
+            },
+            "worked_example": {
+                "problem": "Completa: (1) \"The service ___ (run) on port 8080.\" (2) \"___ the endpoint return an error?\" (3) \"This is ___ API key.\"",
+                "steps": [
+                    "(1) Sujeto: the service = it → tercera persona → runs.",
+                    "(2) Pregunta en presente con sujeto it → Does; el verbo queda return (sin -s).",
+                    "(3) API se pronuncia empezando por sonido vocálico /ei/ → an."
+                ],
+                "answer": "(1) runs, (2) Does, (3) an."
+            },
+            "key_ideas": [
+                "he/she/it → verbo con -s.",
+                "Con does, el verbo va sin -s.",
+                "a / an según el sonido, no la letra."
+            ],
+            "common_pitfalls": [
+                "Escribir \"Does it returns…?\".",
+                "Escribir \"a API\" o \"an user\"."
+            ]
+        },
+        {
+            "topic": "en.grammar_tenses",
+            "title": "Tiempos verbales: presente, pasado, presente perfecto y futuro",
+            "summary": "Elegir el tiempo verbal según la situación: documentación, estado actual, informes de incidentes y resultados recientes.",
+            "body": "En textos técnicos aparecen sobre todo cinco tiempos, y cada uno tiene un uso claro:\n\nPresent simple: hechos, hábitos, documentación. \"The function returns null if the user does not exist.\"\nPresent continuous (am/is/are + -ing): lo que pasa ahora mismo. \"We are investigating the issue.\"\nPast simple: hechos terminados en un momento concreto del pasado (yesterday, at 3 a.m., last week). Típico en informes de incidentes. \"The deploy failed at 3 a.m.\"\nPresent perfect (have/has + participio): resultado que importa ahora, sin momento concreto; va con already, yet, just. \"I have already pushed the fix.\"\nFuture (will / going to): \"We will release v2 next week.\"\n\nBusca siempre las palabras clave de tiempo: yesterday o ago piden past simple; now o right now, present continuous; already, yet o just, present perfect.\n\nError típico: usar present perfect con un momento pasado concreto: \"I have fixed it yesterday\" es incorrecto; lo correcto es \"I fixed it yesterday\".",
+            "method": {
+                "name": "Palabra clave de tiempo → tiempo verbal",
+                "steps": [
+                    "Busca la palabra clave de tiempo (yesterday, now, already, every day, next week).",
+                    "Decide la situación: hecho general, ahora, pasado concreto, resultado reciente o futuro.",
+                    "Elige el tiempo y forma el verbo (cuidado con los irregulares).",
+                    "Relee la frase con el verbo puesto."
+                ]
+            },
+            "worked_example": {
+                "problem": "Completa: (1) \"Yesterday the deploy ___ (fail).\" (2) \"We ___ (investigate) the issue right now.\" (3) \"I ___ already ___ (push) the fix.\"",
+                "steps": [
+                    "(1) yesterday → pasado concreto → past simple: failed.",
+                    "(2) right now → acción en curso → present continuous: are investigating.",
+                    "(3) already → resultado reciente → present perfect: have already pushed."
+                ],
+                "answer": "(1) failed, (2) are investigating, (3) have already pushed."
+            },
+            "key_ideas": [
+                "yesterday / ago → past simple.",
+                "already / yet / just → present perfect.",
+                "Documentación → present simple."
+            ],
+            "common_pitfalls": [
+                "Present perfect con yesterday.",
+                "Present simple para algo que ocurre en este momento."
+            ]
+        },
+        {
+            "topic": "en.reading_basic",
+            "title": "Lectura básica: preguntas primero, luego buscar la información",
+            "summary": "Leer emails y mensajes de trabajo en inglés buscando datos concretos (quién, qué, cuándo, por qué) sin traducir palabra por palabra.",
+            "body": "Para entender un email o un chat de trabajo en inglés no hace falta traducir cada palabra. Es más eficaz leer con un objetivo.\n\nPrimero lee las preguntas, para saber qué información buscas. Después haz una lectura rápida del texto completo para captar la idea general: quién escribe, a quién y para qué. Por último, busca en el texto las palabras clave de cada pregunta (días, horas, nombres) y lee con atención solo esa parte.\n\nFíjate en las palabras que cambian el sentido: not, no longer (ya no), instead (en su lugar), moved to (trasladado a), because (porque), unless (a menos que). Un \"not\" pasado por alto invierte la respuesta.\n\nResponde con lo que dice el texto, no con lo que supones. Si el texto dice que la reunión se mueve al viernes, la respuesta es el viernes aunque el asunto del email diga jueves.\n\nError típico: quedarse con el primer dato que aparece (el día original) en vez del dato actualizado.",
+            "method": {
+                "name": "Preguntas → lectura rápida → búsqueda",
+                "steps": [
+                    "Lee las preguntas y subraya qué dato pide cada una.",
+                    "Haz una lectura rápida para la idea general.",
+                    "Localiza las palabras clave de cada pregunta en el texto.",
+                    "Lee con atención esa frase, incluidas negaciones y cambios.",
+                    "Responde con la información del texto."
+                ]
+            },
+            "worked_example": {
+                "problem": "\"Hi team, the sprint review on Thursday is moved to Friday at 10 a.m. Please bring your demo ready. Laura will not attend because she is on vacation.\" Preguntas: ¿Cuándo es la reunión? ¿Por qué no asiste Laura?",
+                "steps": [
+                    "Preguntas: un momento (cuándo) y una causa (por qué).",
+                    "Idea general: aviso de cambio de fecha de la sprint review.",
+                    "Cuándo: \"is moved to Friday at 10 a.m.\" → el jueves era la fecha original; ahora es el viernes a las 10.",
+                    "Por qué: \"because she is on vacation\" → está de vacaciones."
+                ],
+                "answer": "El viernes a las 10 de la mañana; Laura no asiste porque está de vacaciones."
+            },
+            "key_ideas": [
+                "Lee las preguntas antes que el texto.",
+                "Busca palabras clave y lee esa parte con atención.",
+                "Vigila not, moved to, instead."
+            ],
+            "common_pitfalls": [
+                "Responder con el dato original en vez del actualizado.",
+                "Pasar por alto una negación."
+            ]
+        },
+        {
+            "topic": "en.reading_technical",
+            "title": "Lectura técnica: README, mensajes de error y documentación",
+            "summary": "Leer textos técnicos en inglés por su estructura: secciones del README, partes de un mensaje de error y parámetros de la documentación.",
+            "body": "Los textos técnicos tienen una estructura previsible, y conocerla permite encontrar la información sin leerlo todo.\n\nREADME: suele tener Requirements (requisitos), Installation, Configuration, Usage (uso) y Troubleshooting (problemas frecuentes). Las palabras must, required y only indican obligaciones o límites; optional y by default (por defecto), lo contrario.\n\nMensajes de error: separa tres partes. Tipo o código (SQLSTATE[23000], NullPointerException), mensaje (qué ha pasado: Duplicate entry, Integrity constraint violation) y ubicación (archivo y línea, o la primera línea de la stack trace que pertenece a tu código).\n\nDocumentación de API: busca el método y la ruta, los parámetros (required u optional), el formato de la respuesta y los códigos de error. Las frases de condición (if, unless, when) explican casos especiales.\n\nError típico: leer solo la última línea de una stack trace, que suele estar en el framework, en lugar de la línea que apunta a tu código.",
+            "method": {
+                "name": "Tipo, mensaje, ubicación",
+                "steps": [
+                    "Identifica qué clase de texto es (README, error, documentación).",
+                    "En un error, separa tipo o código, mensaje y ubicación.",
+                    "Traduce solo las palabras clave del mensaje.",
+                    "Relaciona el mensaje con tu código o tus datos.",
+                    "Propón una causa y una solución concretas."
+                ]
+            },
+            "worked_example": {
+                "problem": "Error al registrar un usuario: \"SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'ana@x.com' for key 'users_email_unique'\". ¿Qué ha pasado y cómo lo evitas?",
+                "steps": [
+                    "Tipo: SQLSTATE[23000], violación de una restricción de integridad.",
+                    "Mensaje: \"Duplicate entry 'ana@x.com'\" = valor duplicado; \"for key 'users_email_unique'\" = la restricción de email único de la tabla users.",
+                    "Relación con el código: se intentó insertar un usuario con un email que ya existe.",
+                    "Solución: validar antes que el email no exista (por ejemplo, la regla unique en Laravel) y devolver un error de validación claro."
+                ],
+                "answer": "Ya existe un usuario con ese email y la restricción de email único impide insertarlo; hay que validar la unicidad antes de guardar."
+            },
+            "key_ideas": [
+                "Los textos técnicos tienen estructura fija: úsala.",
+                "Error = tipo + mensaje + ubicación.",
+                "must / required obligan; optional / by default no."
+            ],
+            "common_pitfalls": [
+                "Leer solo la última línea de la stack trace.",
+                "Ignorar palabras como only, unless o required."
+            ]
+        }
+    ]
+}

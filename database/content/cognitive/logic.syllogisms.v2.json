@@ -1,0 +1,473 @@
+{
+    "topic": "logic.syllogisms",
+    "exercises": [
+        {
+            "code": "logic-syllogisms-v2-01",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "logic.syllogisms-f01",
+            "context": "everyday",
+            "learning_objective": "Reconocer que «todos los A son B» no implica «todos los B son A».",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisa: «Todos los socios del club tienen carné».\n¿Se puede afirmar que todas las personas con carné son socias del club?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Sí, siempre: es la misma frase dicha al revés.",
+                    "correct": false,
+                    "mistake_tag": "converts_universal",
+                    "error_category": "reasoning",
+                    "feedback": "Invertir un «todos» no es válido: el círculo «socios» está dentro de «personas con carné», pero «personas con carné» puede ser más grande."
+                },
+                {
+                    "key": "B",
+                    "label": "No necesariamente: puede haber personas con carné que no sean socios.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "No: ninguna persona con carné es socia.",
+                    "correct": false,
+                    "mistake_tag": "overcorrects_to_none",
+                    "error_category": "conceptual",
+                    "feedback": "Te pasas al otro extremo: todos los socios son personas con carné, así que hay personas con carné que sí son socios."
+                },
+                {
+                    "key": "D",
+                    "label": "Solo si hay pocas personas con carné.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_condition",
+                    "error_category": "interpretation",
+                    "feedback": "La cantidad no cambia la validez del razonamiento."
+                }
+            ],
+            "hints": [
+                "Dibuja un diagrama de Venn: «Todos los A son B» = el círculo A dentro del círculo B.",
+                "¿Puede haber puntos dentro de B pero fuera de A?"
+            ],
+            "explanation": "Paso 1: diagrama de Venn: el círculo «socios» va dentro del círculo «personas con carné». Paso 2: la zona de «personas con carné» que queda fuera de «socios» puede tener elementos (por ejemplo, alguien con carné de otra cosa o de invitado). Por tanto, no se puede afirmar que todos los personas con carné sean socios.",
+            "solution_steps": [
+                "Dibuja socios dentro de personas con carné.",
+                "Mira la parte de personas con carné fuera de socios: puede no estar vacía.",
+                "Conclusión: no necesariamente."
+            ],
+            "common_mistakes": [
+                "Invertir «todos los A son B» como «todos los B son A»."
+            ],
+            "tags": ["silogismos", "venn", "conversión"]
+        },
+        {
+            "code": "logic-syllogisms-v2-02",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "logic.syllogisms-f01",
+            "context": "everyday",
+            "learning_objective": "Reconocer que «todos los A son B» no implica «todos los B son A».",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisa: «Todos los vuelos de la aerolínea Norte salen de la terminal 2».\n¿Se puede afirmar que todos los vuelos que salen de la terminal 2 son de la aerolínea Norte?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Solo si hay pocos vuelos de la terminal 2.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_condition",
+                    "error_category": "interpretation",
+                    "feedback": "La cantidad no cambia la validez del razonamiento."
+                },
+                {
+                    "key": "B",
+                    "label": "Sí, siempre: es la misma frase dicha al revés.",
+                    "correct": false,
+                    "mistake_tag": "converts_universal",
+                    "error_category": "reasoning",
+                    "feedback": "Invertir un «todos» no es válido: el círculo «vuelos de Norte» está dentro de «vuelos de la terminal 2», pero «vuelos de la terminal 2» puede ser más grande."
+                },
+                {
+                    "key": "C",
+                    "label": "No necesariamente: puede haber vuelos de la terminal 2 que no sean vuelos de Norte.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "No: ningún vuelo de la terminal 2 es de Norte.",
+                    "correct": false,
+                    "mistake_tag": "overcorrects_to_none",
+                    "error_category": "conceptual",
+                    "feedback": "Te pasas al otro extremo: todos los vuelos de Norte son vuelos de la terminal 2, así que hay vuelos de la terminal 2 que sí son vuelos de Norte."
+                }
+            ],
+            "hints": [
+                "Dibuja un diagrama de Venn: «Todos los A son B» = el círculo A dentro del círculo B.",
+                "¿Puede haber puntos dentro de B pero fuera de A?"
+            ],
+            "explanation": "Paso 1: diagrama de Venn: el círculo «vuelos de Norte» va dentro del círculo «vuelos de la terminal 2». Paso 2: la zona de «vuelos de la terminal 2» que queda fuera de «vuelos de Norte» puede tener elementos (por ejemplo, vuelos de otras aerolíneas que también usan la terminal 2). Por tanto, no se puede afirmar que todos los vuelos de la terminal 2 sean vuelos de Norte.",
+            "solution_steps": [
+                "Dibuja vuelos de Norte dentro de vuelos de la terminal 2.",
+                "Mira la parte de vuelos de la terminal 2 fuera de vuelos de Norte: puede no estar vacía.",
+                "Conclusión: no necesariamente."
+            ],
+            "common_mistakes": [
+                "Invertir «todos los A son B» como «todos los B son A»."
+            ],
+            "tags": ["silogismos", "venn", "conversión"]
+        },
+        {
+            "code": "logic-syllogisms-v2-03",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "logic.syllogisms-f01",
+            "context": "abstract",
+            "learning_objective": "Reconocer que «todos los A son B» no implica «todos los B son A».",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisa: «Todos los zips son blancos».\n¿Se puede afirmar que todos los objetos blancos son zips?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "No: ningún objeto blanco es un zip.",
+                    "correct": false,
+                    "mistake_tag": "overcorrects_to_none",
+                    "error_category": "conceptual",
+                    "feedback": "Te pasas al otro extremo: todos los zips son objetos blancos, así que hay objetos blancos que sí son zips."
+                },
+                {
+                    "key": "B",
+                    "label": "Solo si hay pocos objetos blancos.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_condition",
+                    "error_category": "interpretation",
+                    "feedback": "La cantidad no cambia la validez del razonamiento."
+                },
+                {
+                    "key": "C",
+                    "label": "Sí, siempre: es la misma frase dicha al revés.",
+                    "correct": false,
+                    "mistake_tag": "converts_universal",
+                    "error_category": "reasoning",
+                    "feedback": "Invertir un «todos» no es válido: el círculo «zips» está dentro de «objetos blancos», pero «objetos blancos» puede ser más grande."
+                },
+                {
+                    "key": "D",
+                    "label": "No necesariamente: puede haber objetos blancos que no sean zips.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Dibuja un diagrama de Venn: «Todos los A son B» = el círculo A dentro del círculo B.",
+                "¿Puede haber puntos dentro de B pero fuera de A?"
+            ],
+            "explanation": "Paso 1: diagrama de Venn: el círculo «zips» va dentro del círculo «objetos blancos». Paso 2: la zona de «objetos blancos» que queda fuera de «zips» puede tener elementos (objetos blancos que no son zips). Por tanto, no se puede afirmar que todos los objetos blancos sean zips.",
+            "solution_steps": [
+                "Dibuja zips dentro de objetos blancos.",
+                "Mira la parte de objetos blancos fuera de zips: puede no estar vacía.",
+                "Conclusión: no necesariamente."
+            ],
+            "common_mistakes": [
+                "Invertir «todos los A son B» como «todos los B son A»."
+            ],
+            "tags": ["silogismos", "venn", "conversión"]
+        },
+        {
+            "code": "logic-syllogisms-v2-04",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "logic.syllogisms-f02",
+            "context": "everyday",
+            "learning_objective": "Aplicar la conversión válida de «ningún A es B» a «ningún B es A».",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisa: «Ningún alumno de primero tiene taquilla».\n¿Puede algún alumno con taquilla ser de primero?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "No, ninguno.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Solo si tiene la taquilla prestada.",
+                    "correct": false,
+                    "mistake_tag": "adds_information",
+                    "error_category": "interpretation",
+                    "feedback": "Introduces un caso que la premisa no menciona; la premisa excluye cualquier alumno de primero con taquilla."
+                },
+                {
+                    "key": "C",
+                    "label": "Sí, puede haber alguno.",
+                    "correct": false,
+                    "mistake_tag": "ignores_exclusion",
+                    "error_category": "conceptual",
+                    "feedback": "Si un alumno con taquilla fuera de primero, habría un alumno de primero con taquilla, y la premisa lo prohíbe."
+                },
+                {
+                    "key": "D",
+                    "label": "No se puede saber.",
+                    "correct": false,
+                    "mistake_tag": "misses_valid_conversion",
+                    "error_category": "reasoning",
+                    "feedback": "Sí se puede: «ningún A es B» equivale a «ningún B es A»."
+                }
+            ],
+            "hints": [
+                "Dibuja un diagrama de Venn: «Ningún A es B» = dos círculos separados, sin zona común.",
+                "Si los círculos no se tocan, ¿puede un punto de B estar en A?"
+            ],
+            "explanation": "Paso 1: diagrama de Venn con dos círculos separados: «alumnos de primero» y «alumnos con taquilla». Paso 2: no hay zona común, así que nadie está en los dos círculos. «Ningún A es B» y «ningún B es A» dicen lo mismo.",
+            "solution_steps": [
+                "Dibuja los dos círculos sin intersección.",
+                "Un alumno con taquilla está fuera del círculo «primero».",
+                "Respuesta: ninguno."
+            ],
+            "common_mistakes": [
+                "Creer que «ningún A es B» no dice nada sobre los B."
+            ],
+            "tags": ["silogismos", "venn", "conversión"]
+        },
+        {
+            "code": "logic-syllogisms-v2-05",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "logic.syllogisms-f02",
+            "context": "programming",
+            "learning_objective": "Aplicar la conversión válida de «ningún A es B» a «ningún B es A».",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Regla de permisos: «Ningún usuario invitado puede borrar archivos».\nSi una cuenta puede borrar archivos, ¿puede ser una cuenta de invitado?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Sí, si un administrador se lo permite.",
+                    "correct": false,
+                    "mistake_tag": "adds_information",
+                    "error_category": "interpretation",
+                    "feedback": "Introduces una excepción que la regla no contempla."
+                },
+                {
+                    "key": "B",
+                    "label": "No se puede saber.",
+                    "correct": false,
+                    "mistake_tag": "misses_valid_conversion",
+                    "error_category": "reasoning",
+                    "feedback": "«Ningún invitado borra» equivale a «nadie que borre es invitado»."
+                },
+                {
+                    "key": "C",
+                    "label": "Sí, porque la regla solo habla de invitados.",
+                    "correct": false,
+                    "mistake_tag": "ignores_exclusion",
+                    "error_category": "conceptual",
+                    "feedback": "Hablar de invitados basta: si un invitado pudiera borrar, la regla se incumpliría."
+                },
+                {
+                    "key": "D",
+                    "label": "No, nunca.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Dibuja un diagrama de Venn: «Ningún A es B» = dos círculos separados, sin zona común.",
+                "Si los círculos no se tocan, ¿puede un punto de B estar en A?"
+            ],
+            "explanation": "Paso 1: diagrama de Venn con dos círculos separados: «invitados» y «pueden borrar». Paso 2: sin zona común, una cuenta que puede borrar está fuera del círculo «invitados».",
+            "solution_steps": [
+                "Dibuja los dos círculos sin intersección.",
+                "La cuenta está en «pueden borrar», luego fuera de «invitados».",
+                "Respuesta: no."
+            ],
+            "common_mistakes": ["No aplicar la conversión de «ningún»."],
+            "tags": ["silogismos", "venn", "conversión"]
+        },
+        {
+            "code": "logic-syllogisms-v2-06",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 80,
+            "family": "logic.syllogisms-f03",
+            "context": "everyday",
+            "learning_objective": "Deducir una conclusión particular («algunos») sin generalizarla a «todos».",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Algunos estudiantes del grupo son voluntarios.\n2. Todos los voluntarios reciben una camiseta.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Algunos estudiantes del grupo reciben una camiseta.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Todos los que reciben camiseta son voluntarios.",
+                    "correct": false,
+                    "mistake_tag": "converts_universal",
+                    "error_category": "reasoning",
+                    "feedback": "Inviertes la premisa 2: el círculo «voluntarios» está dentro de «personas con camiseta», pero puede haber personas con camiseta que no sean voluntarios."
+                },
+                {
+                    "key": "C",
+                    "label": "Ningún estudiante que no sea voluntario recibe camiseta.",
+                    "correct": false,
+                    "mistake_tag": "denying_antecedent",
+                    "error_category": "reasoning",
+                    "feedback": "Las premisas no dicen nada de lo que queda fuera del círculo «voluntarios»: también podría estar en «personas con camiseta»."
+                },
+                {
+                    "key": "D",
+                    "label": "Todos los estudiantes del grupo reciben una camiseta.",
+                    "correct": false,
+                    "mistake_tag": "some_as_all",
+                    "error_category": "reasoning",
+                    "feedback": "Solo sabemos que algunos estudiantes del grupo son voluntarios; los demás pueden no serlo, así que no se puede decir «todos»."
+                }
+            ],
+            "hints": [
+                "Dibuja el diagrama de Venn de las dos premisas. ¿Dónde están los «algunos A»?",
+                "Comprueba cada opción: ¿es verdadera en todos los dibujos posibles, o solo en algunos?"
+            ],
+            "explanation": "Paso 1: diagrama de Venn: el círculo «voluntarios» va dentro de «personas con camiseta», y el círculo «estudiantes del grupo» se solapa en parte con «voluntarios» (premisa 1: algunos estudiantes del grupo son voluntarios). Paso 2: esa zona común está dentro de «personas con camiseta», así que se concluye: «Algunos estudiantes del grupo reciben una camiseta». Paso 3: sobre la parte de «estudiantes del grupo» que queda fuera de «voluntarios» no se sabe nada, por eso no se puede decir «todos».",
+            "solution_steps": [
+                "Premisa 1: algunos estudiantes del grupo son voluntarios (la zona común no está vacía).",
+                "Premisa 2: «voluntarios» está dentro de «personas con camiseta».",
+                "La zona común queda dentro de «personas con camiseta»: Algunos estudiantes del grupo reciben una camiseta.",
+                "Las otras opciones no se cumplen en todos los dibujos posibles."
+            ],
+            "common_mistakes": [
+                "Pasar de «algunos» a «todos».",
+                "Invertir un «todos»."
+            ],
+            "tags": ["silogismos", "venn", "cuantificadores"]
+        },
+        {
+            "code": "logic-syllogisms-v2-07",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 80,
+            "family": "logic.syllogisms-f03",
+            "context": "everyday",
+            "learning_objective": "Deducir una conclusión particular («algunos») sin generalizarla a «todos».",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Algunos libros donados están en inglés.\n2. Todos los libros en inglés se guardan en la segunda planta.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Todos los libros donados se guardan en la segunda planta.",
+                    "correct": false,
+                    "mistake_tag": "some_as_all",
+                    "error_category": "reasoning",
+                    "feedback": "Solo sabemos que algunos libros donados están en inglés; los demás pueden no serlo, así que no se puede decir «todos»."
+                },
+                {
+                    "key": "B",
+                    "label": "Algunos libros donados se guardan en la segunda planta.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Todos los libros de la segunda planta están en inglés.",
+                    "correct": false,
+                    "mistake_tag": "converts_universal",
+                    "error_category": "reasoning",
+                    "feedback": "Inviertes la premisa 2: el círculo «libros en inglés» está dentro de «libros de la segunda planta», pero puede haber libros de la segunda planta que no sean libros en inglés."
+                },
+                {
+                    "key": "D",
+                    "label": "Ningún libro que no esté en inglés se guarda en la segunda planta.",
+                    "correct": false,
+                    "mistake_tag": "denying_antecedent",
+                    "error_category": "reasoning",
+                    "feedback": "Las premisas no dicen nada de lo que queda fuera del círculo «libros en inglés»: también podría estar en «libros de la segunda planta»."
+                }
+            ],
+            "hints": [
+                "Dibuja el diagrama de Venn de las dos premisas. ¿Dónde están los «algunos A»?",
+                "Comprueba cada opción: ¿es verdadera en todos los dibujos posibles, o solo en algunos?"
+            ],
+            "explanation": "Paso 1: diagrama de Venn: el círculo «libros en inglés» va dentro de «libros de la segunda planta», y el círculo «libros donados» se solapa en parte con «libros en inglés» (premisa 1: algunos libros donados están en inglés). Paso 2: esa zona común está dentro de «libros de la segunda planta», así que se concluye: «Algunos libros donados se guardan en la segunda planta». Paso 3: sobre la parte de «libros donados» que queda fuera de «libros en inglés» no se sabe nada, por eso no se puede decir «todos».",
+            "solution_steps": [
+                "Premisa 1: algunos libros donados están en inglés (la zona común no está vacía).",
+                "Premisa 2: «libros en inglés» está dentro de «libros de la segunda planta».",
+                "La zona común queda dentro de «libros de la segunda planta»: Algunos libros donados se guardan en la segunda planta.",
+                "Las otras opciones no se cumplen en todos los dibujos posibles."
+            ],
+            "common_mistakes": [
+                "Pasar de «algunos» a «todos».",
+                "Invertir un «todos»."
+            ],
+            "tags": ["silogismos", "venn", "cuantificadores"]
+        },
+        {
+            "code": "logic-syllogisms-v2-08",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 80,
+            "family": "logic.syllogisms-f03",
+            "context": "abstract",
+            "learning_objective": "Deducir una conclusión particular («algunos») sin generalizarla a «todos».",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Algunos A son B.\n2. Todos los B son C.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Ningún elemento que no sea B es C.",
+                    "correct": false,
+                    "mistake_tag": "denying_antecedent",
+                    "error_category": "reasoning",
+                    "feedback": "Las premisas no dicen nada de lo que queda fuera del círculo «B»: también podría estar en «C»."
+                },
+                {
+                    "key": "B",
+                    "label": "Todos los A son C.",
+                    "correct": false,
+                    "mistake_tag": "some_as_all",
+                    "error_category": "reasoning",
+                    "feedback": "Solo sabemos que algunos A son B; los demás pueden no serlo, así que no se puede decir «todos»."
+                },
+                {
+                    "key": "C",
+                    "label": "Algunos A son C.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Todos los C son B.",
+                    "correct": false,
+                    "mistake_tag": "converts_universal",
+                    "error_category": "reasoning",
+                    "feedback": "Inviertes la premisa 2: el círculo «B» está dentro de «C», pero puede haber C que no sean B."
+                }
+            ],
+            "hints": [
+                "Dibuja el diagrama de Venn de las dos premisas. ¿Dónde están los «algunos A»?",
+                "Comprueba cada opción: ¿es verdadera en todos los dibujos posibles, o solo en algunos?"
+            ],
+            "explanation": "Paso 1: diagrama de Venn: el círculo «B» va dentro de «C», y el círculo «A» se solapa en parte con «B» (premisa 1: algunos A son B). Paso 2: esa zona común está dentro de «C», así que se concluye: «Algunos A son C». Paso 3: sobre la parte de «A» que queda fuera de «B» no se sabe nada, por eso no se puede decir «todos».",
+            "solution_steps": [
+                "Premisa 1: algunos A son B (la zona común no está vacía).",
+                "Premisa 2: «B» está dentro de «C».",
+                "La zona común queda dentro de «C»: Algunos A son C.",
+                "Las otras opciones no se cumplen en todos los dibujos posibles."
+            ],
+            "common_mistakes": [
+                "Pasar de «algunos» a «todos».",
+                "Invertir un «todos»."
+            ],
+            "tags": ["silogismos", "venn", "cuantificadores"]
+        }
+    ]
+}

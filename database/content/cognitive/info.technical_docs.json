@@ -1,0 +1,531 @@
+{
+    "topic": "info.technical_docs",
+    "exercises": [
+        {
+            "code": "info-technical-docs-01",
+            "family": "info-technical-docs-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Localizar en un manual la regla que se aplica a una situación concreta y predecir qué ocurre.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Fragmento del manual de una lavadora:\n«Programa Eco 40: 40 °C, 3 h 10 min, centrifugado máximo 1 200 rpm, carga máxima 7 kg.\nPrograma Rápido 30: 30 °C, 30 min, centrifugado máximo 800 rpm, carga máxima 3 kg.\nPrograma Algodón: 60 °C, 2 h 20 min, centrifugado máximo 1 400 rpm, carga máxima 8 kg.\nSi la carga supera la máxima del programa elegido, la lavadora muestra el error E21 y no arranca.»\n\nMetes 5 kg de ropa y eliges Rápido 30. ¿Qué ocurre?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Muestra el error E21 y no arranca.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Lava en 30 minutos a 30 °C.",
+                    "correct": false,
+                    "mistake_tag": "rule_not_applied",
+                    "error_category": "attention",
+                    "feedback": "Antes de lavar se comprueba la carga: 5 kg supera los 3 kg de Rápido 30."
+                },
+                {
+                    "key": "C",
+                    "label": "Lava, pero centrifuga a menos de 800 rpm para compensar.",
+                    "correct": false,
+                    "mistake_tag": "invented_behavior",
+                    "error_category": "interpretation",
+                    "feedback": "El manual no describe ningún ajuste automático: indica qué pasa si se supera la carga."
+                },
+                {
+                    "key": "D",
+                    "label": "Cambia automáticamente al programa Algodón.",
+                    "correct": false,
+                    "mistake_tag": "invented_behavior",
+                    "error_category": "interpretation",
+                    "feedback": "El manual no dice que cambie de programa. Busca la frase sobre superar la carga máxima."
+                }
+            ],
+            "hints": [
+                "Busca en el fragmento el dato del programa elegido que se compara con tus 5 kg.",
+                "Después busca la regla que dice qué pasa si se supera."
+            ],
+            "explanation": "Método: 1) localiza el programa elegido; 2) compara tu caso con sus límites; 3) aplica la regla general. Rápido 30 admite 3 kg; 5 kg lo supera, así que se aplica la nota: error E21 y no arranca.",
+            "solution_steps": [
+                "Paso 1: Rápido 30 → carga máxima 3 kg.",
+                "Paso 2: 5 kg > 3 kg.",
+                "Paso 3: regla: error E21, no arranca."
+            ],
+            "common_mistakes": [
+                "Leer solo la línea del programa y no la nota general."
+            ],
+            "tags": ["documentación", "manual"]
+        },
+        {
+            "code": "info-technical-docs-02",
+            "family": "info-technical-docs-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Localizar en un manual la regla que se aplica a una situación concreta y predecir qué ocurre.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Fragmento del manual de un horno:\n«Grill: solo resistencia superior, máximo 230 °C.\nConvección: ventilador y resistencia circular, máximo 250 °C.\nDescongelar: solo ventilador, sin calor.\nBloqueo infantil: mantén pulsado el botón Llave durante 3 segundos para activarlo o desactivarlo. Con el bloqueo activo, ningún botón responde, salvo Llave.»\n\nEl bloqueo infantil está activo y pulsas el botón Convección. ¿Qué ocurre?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El horno empieza a calentar en modo Convección.",
+                    "correct": false,
+                    "mistake_tag": "rule_not_applied",
+                    "error_category": "attention",
+                    "feedback": "Con el bloqueo activo, solo responde el botón Llave."
+                },
+                {
+                    "key": "B",
+                    "label": "Se desactiva el bloqueo infantil.",
+                    "correct": false,
+                    "mistake_tag": "invented_behavior",
+                    "error_category": "interpretation",
+                    "feedback": "El bloqueo solo se desactiva manteniendo Llave 3 segundos."
+                },
+                {
+                    "key": "C",
+                    "label": "No ocurre nada: el botón no responde.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Arranca en Descongelar, que no calienta.",
+                    "correct": false,
+                    "mistake_tag": "invented_behavior",
+                    "error_category": "interpretation",
+                    "feedback": "El manual no describe ningún modo alternativo con el bloqueo activo."
+                }
+            ],
+            "hints": [
+                "Busca qué dice el manual sobre los botones cuando el bloqueo está activo.",
+                "¿Hay alguna excepción? ¿Es la de Convección?"
+            ],
+            "explanation": "Método: identifica el estado actual (bloqueo activo) y la regla asociada. Con bloqueo, ningún botón responde excepto Llave. Convección no es Llave, así que no pasa nada.",
+            "solution_steps": [
+                "Paso 1: estado: bloqueo activo.",
+                "Paso 2: regla: solo responde Llave.",
+                "Paso 3: Convección no responde."
+            ],
+            "common_mistakes": [
+                "Fijarse en la descripción del modo y no en el estado del aparato."
+            ],
+            "tags": ["documentación", "manual"]
+        },
+        {
+            "code": "info-technical-docs-03",
+            "family": "info-technical-docs-f01",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Localizar en una documentación la regla que se aplica a un valor concreto de un parámetro y predecir qué ocurre.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Fragmento de la documentación de una caché:\n«ttl: número entero de segundos que dura cada entrada. Por defecto: 300.\nSi ttl vale 0, las entradas no caducan nunca.\nSi ttl es negativo, la caché se desactiva y cada lectura consulta directamente la base de datos.»\n\nConfiguras ttl = -1. ¿Qué ocurre?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Las entradas no caducan nunca.",
+                    "correct": false,
+                    "mistake_tag": "case_confusion",
+                    "error_category": "attention",
+                    "feedback": "Eso ocurre con ttl = 0, no con un valor negativo."
+                },
+                {
+                    "key": "B",
+                    "label": "La caché se desactiva y cada lectura va a la base de datos.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Las entradas caducan al cabo de 1 segundo.",
+                    "correct": false,
+                    "mistake_tag": "invented_behavior",
+                    "error_category": "interpretation",
+                    "feedback": "La documentación trata los valores negativos como un caso especial, no como una duración."
+                },
+                {
+                    "key": "D",
+                    "label": "Se usa el valor por defecto, 300.",
+                    "correct": false,
+                    "mistake_tag": "invented_behavior",
+                    "error_category": "interpretation",
+                    "feedback": "El valor por defecto solo se aplica si no configuras ttl."
+                }
+            ],
+            "hints": [
+                "La documentación distingue tres casos: positivo, 0 y negativo.",
+                "¿En qué caso está -1?"
+            ],
+            "explanation": "Método: clasifica el valor en los casos que define la documentación. -1 es negativo, así que la caché se desactiva y todas las lecturas van a la base de datos.",
+            "solution_steps": [
+                "Paso 1: casos documentados: positivo (duración), 0 (no caduca), negativo (desactivada).",
+                "Paso 2: -1 es negativo.",
+                "Paso 3: la caché se desactiva."
+            ],
+            "common_mistakes": ["Confundir el caso 0 con el caso negativo."],
+            "tags": ["documentación", "configuración"]
+        },
+        {
+            "code": "info-technical-docs-04",
+            "family": "info-technical-docs-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Elegir los parámetros correctos de una API a partir de su documentación, respetando rangos e intervalos.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Documentación: «GET /pedidos. Parámetros opcionales:\n- estado: pendiente | enviado | entregado.\n- desde: fecha AAAA-MM-DD (incluida).\n- hasta: fecha AAAA-MM-DD (excluida).\n- limite: de 1 a 100; por defecto 20.»\n\nQuieres los pedidos enviados durante todo marzo de 2025, con un máximo de 100 resultados. ¿Qué petición es correcta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "GET /pedidos?estado=enviado&desde=2025-03-01&hasta=2025-03-31&limite=100",
+                    "correct": false,
+                    "mistake_tag": "boundary_exclusive",
+                    "error_category": "attention",
+                    "feedback": "«hasta» excluye esa fecha: así se perderían los pedidos del 31 de marzo."
+                },
+                {
+                    "key": "B",
+                    "label": "GET /pedidos?estado=enviado&desde=2025-03-01&hasta=2025-04-01&limite=200",
+                    "correct": false,
+                    "mistake_tag": "range_ignored",
+                    "error_category": "attention",
+                    "feedback": "limite solo admite valores de 1 a 100."
+                },
+                {
+                    "key": "C",
+                    "label": "GET /pedidos?estado=entregado&desde=2025-03-01&hasta=2025-04-01&limite=100",
+                    "correct": false,
+                    "mistake_tag": "wrong_value",
+                    "error_category": "interpretation",
+                    "feedback": "Se piden los pedidos enviados, no los entregados."
+                },
+                {
+                    "key": "D",
+                    "label": "GET /pedidos?estado=enviado&desde=2025-03-01&hasta=2025-04-01&limite=100",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Revisa cada parámetro por separado: valor permitido y si el límite está incluido o excluido.",
+                "Si «hasta» es excluida, ¿qué fecha tienes que poner para incluir el 31 de marzo?"
+            ],
+            "explanation": "Método: comprueba la petición parámetro a parámetro contra la documentación. estado=enviado ✓. desde=2025-03-01 (incluida) ✓. hasta excluida → para incluir el 31 hay que poner 2025-04-01 ✓. limite=100 está dentro del rango 1–100 ✓.",
+            "solution_steps": [
+                "Paso 1: estado = enviado.",
+                "Paso 2: intervalo [1 de marzo, 1 de abril): desde=2025-03-01, hasta=2025-04-01.",
+                "Paso 3: limite = 100 (máximo permitido)."
+            ],
+            "common_mistakes": [
+                "No fijarse en si un límite es incluido o excluido."
+            ],
+            "tags": ["documentación", "api"]
+        },
+        {
+            "code": "info-technical-docs-05",
+            "family": "info-technical-docs-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Elegir la configuración correcta de un aparato a partir de su manual, comparando el efecto de cada modo.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Manual de un termostato:\n«Modo Programa: P1 (laborables), P2 (fines de semana), P3 (vacaciones: mantiene 12 °C fijos hasta la fecha que indiques y después vuelve al programa habitual).\nModo Manual: mantiene la temperatura elegida hasta el siguiente cambio del programa.\nModo Fijo: mantiene la temperatura elegida indefinidamente.»\n\nTe vas 10 días. Quieres que la casa se mantenga a 12 °C y que el termostato vuelva solo al programa habitual cuando regreses. ¿Qué eliges?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Modo Manual a 12 °C.",
+                    "correct": false,
+                    "mistake_tag": "partial_requirement",
+                    "error_category": "incomplete",
+                    "feedback": "Manual solo dura hasta el siguiente cambio de programa, probablemente el mismo día."
+                },
+                {
+                    "key": "B",
+                    "label": "Modo Programa P3, indicando la fecha de regreso.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Modo Fijo a 12 °C.",
+                    "correct": false,
+                    "mistake_tag": "partial_requirement",
+                    "error_category": "incomplete",
+                    "feedback": "Mantiene 12 °C, pero no vuelve solo al programa habitual."
+                },
+                {
+                    "key": "D",
+                    "label": "Modo Programa P2.",
+                    "correct": false,
+                    "mistake_tag": "wrong_value",
+                    "error_category": "interpretation",
+                    "feedback": "P2 es el programa de fines de semana, no el de vacaciones."
+                }
+            ],
+            "hints": [
+                "Escribe tus dos requisitos y comprueba cuál de los modos cumple ambos.",
+                "Fíjate en qué hace cada modo cuando termina."
+            ],
+            "explanation": "Método: lista de requisitos frente a opciones. Requisitos: (a) 12 °C durante 10 días; (b) volver solo al programa. Manual cumple (a) solo hasta el siguiente cambio. Fijo cumple (a) pero no (b). P3 cumple (a) y (b).",
+            "solution_steps": [
+                "Paso 1: requisitos: 12 °C durante 10 días y vuelta automática.",
+                "Paso 2: comprueba cada modo contra los dos requisitos.",
+                "Paso 3: solo P3 cumple ambos."
+            ],
+            "common_mistakes": [
+                "Elegir una opción que cumple solo uno de los requisitos."
+            ],
+            "tags": ["documentación", "manual"]
+        },
+        {
+            "code": "info-technical-docs-06",
+            "family": "info-technical-docs-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Elegir la acción correcta en un aparato a partir de su manual, comparando el efecto de cada opción.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Manual de un robot aspirador:\n«Pulsar Casa: el robot vuelve a la base.\nMantener Casa 3 segundos: programa una limpieza diaria a la hora actual.\nPulsar Spot: limpia 1 m² alrededor del robot.\nMantener Casa y Spot a la vez 5 segundos: restablece los valores de fábrica (borra mapas y horarios).»\n\nQuieres que el robot limpie todos los días a esta misma hora. ¿Qué haces?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Mantener pulsado Casa durante 3 segundos.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Pulsar Casa.",
+                    "correct": false,
+                    "mistake_tag": "press_vs_hold",
+                    "error_category": "attention",
+                    "feedback": "Una pulsación corta solo devuelve el robot a la base."
+                },
+                {
+                    "key": "C",
+                    "label": "Mantener Casa y Spot 5 segundos.",
+                    "correct": false,
+                    "mistake_tag": "wrong_action",
+                    "error_category": "interpretation",
+                    "feedback": "Eso restablece los valores de fábrica y borra los horarios."
+                },
+                {
+                    "key": "D",
+                    "label": "Pulsar Spot.",
+                    "correct": false,
+                    "mistake_tag": "wrong_action",
+                    "error_category": "interpretation",
+                    "feedback": "Spot hace una limpieza puntual de 1 m², no programa nada."
+                }
+            ],
+            "hints": [
+                "Busca la acción que menciona «diaria».",
+                "Distingue entre pulsar y mantener pulsado."
+            ],
+            "explanation": "Método: busca en el manual la palabra clave del objetivo («diaria») y lee la acción exacta. Mantener Casa 3 segundos programa una limpieza diaria a la hora actual.",
+            "solution_steps": [
+                "Paso 1: objetivo: limpieza diaria a esta hora.",
+                "Paso 2: la línea que lo describe: mantener Casa 3 segundos.",
+                "Paso 3: comprueba que no es la pulsación corta ni la combinación de 5 segundos."
+            ],
+            "common_mistakes": ["Confundir pulsar con mantener pulsado."],
+            "tags": ["documentación", "manual"]
+        },
+        {
+            "code": "info-technical-docs-07",
+            "family": "info-technical-docs-f03",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Aplicar una tarifa documentada con fracciones y redondeo para calcular un importe.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Cartel de tarifas de un aparcamiento:\n«Primera hora: 2,40 €. Cada fracción adicional de 30 minutos: 0,90 €. Las fracciones empezadas se cobran completas. Máximo diario: 15 €.»\n\nAparcas 2 horas y 40 minutos. ¿Cuánto pagas (en €)?",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 6,
+                "tolerance": 0.001,
+                "expression": "2.40+4*0.90"
+            },
+            "options": [],
+            "hints": [
+                "Separa la primera hora y cuenta cuántos minutos quedan.",
+                "Divide los minutos restantes en tramos de 30 y redondea hacia arriba."
+            ],
+            "explanation": "Método: separa los tramos que define el cartel. Primera hora: 2,40 €. Quedan 1 h 40 min = 100 min. 100 ÷ 30 = 3,33 → 4 fracciones (la última empezada se cobra entera). 4 × 0,90 = 3,60 €. Total: 2,40 + 3,60 = 6,00 €, por debajo del máximo de 15 €.",
+            "solution_steps": [
+                "Paso 1: primera hora: 2,40 €.",
+                "Paso 2: 100 minutos restantes → 4 fracciones de 30 min → 3,60 €.",
+                "Paso 3: total 6,00 € (menos que el máximo diario)."
+            ],
+            "common_mistakes": [
+                "Redondear hacia abajo las fracciones empezadas (daría 5,10 €)."
+            ],
+            "tags": ["documentación", "tarifas"]
+        },
+        {
+            "code": "info-technical-docs-08",
+            "family": "info-technical-docs-f03",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Aplicar los datos de un manual con división entera para calcular cuántas veces se puede hacer algo.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Manual de una cafetera:\n«Depósito de agua: 1,2 litros. Un espresso usa 40 ml y un café largo, 110 ml. La máquina pide descalcificación cada 200 cafés o cada 3 meses, lo que ocurra antes.»\n\nCon el depósito lleno, ¿cuántos cafés largos completos puedes preparar sin volver a llenarlo?",
+            "payload": {},
+            "answer_key": {
+                "value": 10,
+                "tolerance": 0.001,
+                "expression": "floor(1200/110)"
+            },
+            "options": [],
+            "hints": [
+                "Pasa los litros a mililitros.",
+                "Divide y quédate solo con los cafés completos."
+            ],
+            "explanation": "Método: unifica unidades y usa división entera. 1,2 l = 1 200 ml. 1 200 ÷ 110 = 10,9 → 10 cafés largos completos (el undécimo quedaría a medias). Los datos de descalcificación sobran.",
+            "solution_steps": [
+                "Paso 1: 1,2 l = 1 200 ml.",
+                "Paso 2: 1 200 ÷ 110 ≈ 10,9.",
+                "Paso 3: cafés completos: 10."
+            ],
+            "common_mistakes": [
+                "Redondear 10,9 a 11 cuando el undécimo café no se completa."
+            ],
+            "tags": ["documentación", "unidades"]
+        },
+        {
+            "code": "info-technical-docs-09",
+            "family": "info-technical-docs-f04",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Aplicar en orden los cambios de un registro de versiones (changelog) para predecir el comportamiento tras una actualización.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Registro de cambios de una librería HTTP:\n«v2.0.0: el parámetro timeout pasa a expresarse en milisegundos (antes, en segundos).\nv2.1.0: se añade el parámetro reintentos (por defecto, 3).\nv2.2.0: el valor por defecto de reintentos pasa a ser 0.»\n\nTu configuración, escrita para la v1.x, tiene timeout = 30 y no define reintentos. Actualizas directamente a la v2.2.0. ¿Qué ocurre?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El timeout sigue siendo de 30 s y se hacen 3 reintentos.",
+                    "correct": false,
+                    "mistake_tag": "changelog_ignored",
+                    "error_category": "incomplete",
+                    "feedback": "Ignora el cambio de unidades de la v2.0.0 y el nuevo valor por defecto de la v2.2.0."
+                },
+                {
+                    "key": "B",
+                    "label": "El timeout pasa a ser de 30 ms y se hacen 3 reintentos.",
+                    "correct": false,
+                    "mistake_tag": "later_change_missed",
+                    "error_category": "incomplete",
+                    "feedback": "La v2.2.0 cambia el valor por defecto de reintentos a 0. Hay que aplicar todos los cambios hasta tu versión."
+                },
+                {
+                    "key": "C",
+                    "label": "El timeout pasa a ser de 30 ms y no se hace ningún reintento.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "El timeout sigue siendo de 30 s y no se hace ningún reintento.",
+                    "correct": false,
+                    "mistake_tag": "unit_change_missed",
+                    "error_category": "attention",
+                    "feedback": "Desde la v2.0.0 el número se interpreta en milisegundos."
+                }
+            ],
+            "hints": [
+                "Recorre el registro de versión en versión y aplica cada cambio a tu configuración.",
+                "Para reintentos, ¿qué valor por defecto rige en la última versión?"
+            ],
+            "explanation": "Método: aplica los cambios en orden, uno por uno, sobre tu configuración. v2.0.0: timeout = 30 se lee como 30 ms. v2.1.0: reintentos no definido → 3. v2.2.0: el valor por defecto pasa a 0. Resultado en v2.2.0: timeout de 30 ms y 0 reintentos.",
+            "solution_steps": [
+                "Paso 1: v2.0.0 → timeout 30 = 30 ms.",
+                "Paso 2: v2.1.0 → reintentos por defecto 3.",
+                "Paso 3: v2.2.0 → reintentos por defecto 0."
+            ],
+            "common_mistakes": [
+                "Leer solo el primer o el último cambio del registro."
+            ],
+            "tags": ["documentación", "changelog"]
+        },
+        {
+            "code": "info-technical-docs-10",
+            "family": "info-technical-docs-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Aplicar una norma actualizada (y no la anterior) combinando plazos y excepciones para predecir el resultado.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Normas de préstamo de una biblioteca:\n«Hasta diciembre: 3 libros durante 21 días.\nDesde enero: 5 libros durante 14 días, renovable una sola vez por 7 días más si nadie lo ha reservado. Los días se cuentan desde el día del préstamo: un libro prestado el día 1 con 14 días de plazo debe devolverse como tarde el día 15. Por cada día de retraso, un día sin poder sacar libros.»\n\nEl 1 de febrero sacas un libro, lo renuevas (nadie lo había reservado) y lo devuelves el 25 de febrero. ¿Qué ocurre?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Tienes 3 días sin poder sacar libros.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "No hay penalización.",
+                    "correct": false,
+                    "mistake_tag": "outdated_rule",
+                    "error_category": "interpretation",
+                    "feedback": "Has aplicado la norma antigua (21 días). En febrero rige la nueva: 14 + 7 días."
+                },
+                {
+                    "key": "C",
+                    "label": "Tienes 10 días sin poder sacar libros.",
+                    "correct": false,
+                    "mistake_tag": "exception_ignored",
+                    "error_category": "incomplete",
+                    "feedback": "Has olvidado la renovación de 7 días: el plazo no termina el día 15."
+                },
+                {
+                    "key": "D",
+                    "label": "Tienes 4 días sin poder sacar libros.",
+                    "correct": false,
+                    "mistake_tag": "off_by_one",
+                    "error_category": "procedural",
+                    "feedback": "El plazo termina el día 22: del 22 al 25 hay 3 días de retraso."
+                }
+            ],
+            "hints": [
+                "Primero decide qué norma rige en febrero.",
+                "Calcula la fecha límite: día 1 + 14 días + 7 de renovación."
+            ],
+            "explanation": "Método: 1) elige la norma vigente; 2) calcula la fecha límite con la renovación; 3) cuenta el retraso. En febrero rige la norma nueva. Límite: 1 + 14 = día 15; con la renovación, día 22. Devuelto el 25: 25 − 22 = 3 días de retraso → 3 días sin préstamo.",
+            "solution_steps": [
+                "Paso 1: norma vigente: 14 días + renovación de 7.",
+                "Paso 2: fecha límite: día 22.",
+                "Paso 3: retraso: 25 − 22 = 3 días."
+            ],
+            "common_mistakes": [
+                "Usar la norma antigua o saltarse la excepción de la renovación."
+            ],
+            "tags": ["documentación", "normas"]
+        }
+    ]
+}

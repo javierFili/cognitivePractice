@@ -1,0 +1,209 @@
+{
+    "topic": "math.simple_equations",
+    "exercises": [
+        {
+            "code": "math-eq-v2-01",
+            "family": "math.simple-equations-v2-f01",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Plantear y resolver una ecuación de dos pasos deshaciendo las operaciones en orden inverso.",
+            "prompt": "Piensas un número, lo multiplicas por 5 y al resultado le suma 8. Obtienes 43. ¿Qué número pensaste?",
+            "hints": [
+                "Paso 1: llama x al número y escribe la ecuación siguiendo el orden del enunciado.",
+                "Paso 2: deshaz las operaciones en orden inverso: primero la suma/resta, después la multiplicación."
+            ],
+            "explanation": "Método: datos → incógnita → ecuación. Ecuación: 5x + 8 = 43. Deshaz en orden inverso: resta 8 en ambos lados → 5x = 35; divide entre 5 → x = 7. Comprobación: 5 × 7 + 8 = 43 ✓.",
+            "solution_steps": [
+                "Ecuación: 5x + 8 = 43.",
+                "Resta 8 en ambos lados: 5x = 35.",
+                "x = 35 ÷ 5 = 7.",
+                "Comprobar: 35 + 8 = 43 ✓."
+            ],
+            "common_mistakes": [
+                "Dividir primero entre el coeficiente y después quitar el término independiente sin dividirlo.",
+                "Sumar 8 en lugar de restarlo (no invertir la operación)."
+            ],
+            "tags": ["ecuaciones", "dos pasos", "operaciones inversas"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {},
+            "answer_key": {
+                "value": 7,
+                "tolerance": 0.001,
+                "expression": "(43-(8))/5"
+            },
+            "options": []
+        },
+        {
+            "code": "math-eq-v2-02",
+            "family": "math.simple-equations-v2-f01",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Plantear y resolver una ecuación de dos pasos deshaciendo las operaciones en orden inverso.",
+            "prompt": "Piensas un número, lo multiplicas por 7 y al resultado le resta 9. Obtienes 47. ¿Qué número pensaste?",
+            "hints": [
+                "Paso 1: llama x al número y escribe la ecuación siguiendo el orden del enunciado.",
+                "Paso 2: deshaz las operaciones en orden inverso: primero la suma/resta, después la multiplicación."
+            ],
+            "explanation": "Método: datos → incógnita → ecuación. Ecuación: 7x − 9 = 47. Deshaz en orden inverso: suma 9 en ambos lados → 7x = 56; divide entre 7 → x = 8. Comprobación: 7 × 8 − 9 = 47 ✓.",
+            "solution_steps": [
+                "Ecuación: 7x − 9 = 47.",
+                "Suma 9 en ambos lados: 7x = 56.",
+                "x = 56 ÷ 7 = 8.",
+                "Comprobar: 56 − 9 = 47 ✓."
+            ],
+            "common_mistakes": [
+                "Dividir primero entre el coeficiente y después quitar el término independiente sin dividirlo.",
+                "Restar 9 en lugar de sumarlo (no invertir la operación)."
+            ],
+            "tags": ["ecuaciones", "dos pasos", "operaciones inversas"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {},
+            "answer_key": {
+                "value": 8,
+                "tolerance": 0.001,
+                "expression": "(47-(-9))/7"
+            },
+            "options": []
+        },
+        {
+            "code": "math-eq-v2-03",
+            "family": "math.simple-equations-v2-f01",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Plantear y resolver una ecuación de dos pasos deshaciendo las operaciones en orden inverso.",
+            "prompt": "Piensas un número, lo multiplicas por 6 y al resultado le suma 15. Obtienes 51. ¿Qué número pensaste?",
+            "hints": [
+                "Paso 1: llama x al número y escribe la ecuación siguiendo el orden del enunciado.",
+                "Paso 2: deshaz las operaciones en orden inverso: primero la suma/resta, después la multiplicación."
+            ],
+            "explanation": "Método: datos → incógnita → ecuación. Ecuación: 6x + 15 = 51. Deshaz en orden inverso: resta 15 en ambos lados → 6x = 36; divide entre 6 → x = 6. Comprobación: 6 × 6 + 15 = 51 ✓.",
+            "solution_steps": [
+                "Ecuación: 6x + 15 = 51.",
+                "Resta 15 en ambos lados: 6x = 36.",
+                "x = 36 ÷ 6 = 6.",
+                "Comprobar: 36 + 15 = 51 ✓."
+            ],
+            "common_mistakes": [
+                "Dividir primero entre el coeficiente y después quitar el término independiente sin dividirlo.",
+                "Sumar 15 en lugar de restarlo (no invertir la operación)."
+            ],
+            "tags": ["ecuaciones", "dos pasos", "operaciones inversas"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {},
+            "answer_key": {
+                "value": 6,
+                "tolerance": 0.001,
+                "expression": "(51-(15))/6"
+            },
+            "options": []
+        },
+        {
+            "code": "math-eq-v2-04",
+            "family": "math.simple-equations-v2-f02",
+            "context": "abstract",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Resolver una ecuación con paréntesis e incógnita en ambos miembros y comprobar la solución.",
+            "prompt": "Resuelve: 4(x − 3) = 2x + 6",
+            "hints": [
+                "Paso 1: quita el paréntesis multiplicando el número de fuera por CADA término de dentro.",
+                "Paso 2: agrupa las x en un lado y los números en el otro. Al final, sustituye para comprobar."
+            ],
+            "explanation": "Método: desarrollar → agrupar → despejar → comprobar. 4(x − 3) = 4x − 12. Ecuación: 4x − 12 = 2x + 6. Agrupa: 4x − 2x = 6 + 12 → 2x = 18 → x = 9. Comprobación: 4(9 − 3) = 24 y 18 + 6 = 24 ✓.",
+            "solution_steps": [
+                "Desarrollar: 4x − 12 = 2x + 6.",
+                "Agrupar: 2x = 18.",
+                "x = 9.",
+                "Comprobar: ambos lados valen 24 ✓."
+            ],
+            "common_mistakes": [
+                "Multiplicar solo la x por 4 y no el 3 (se obtendría x = 9/2).",
+                "Cambiar de lado un término sin cambiarle el signo."
+            ],
+            "tags": ["ecuaciones", "paréntesis", "incógnita en ambos miembros"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {},
+            "answer_key": {
+                "value": 9,
+                "tolerance": 0.001,
+                "expression": "(6-(-12))/(4-2)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-eq-v2-05",
+            "family": "math.simple-equations-v2-f02",
+            "context": "abstract",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Resolver una ecuación con paréntesis e incógnita en ambos miembros y comprobar la solución.",
+            "prompt": "Resuelve: 3(x + 2) = x + 20",
+            "hints": [
+                "Paso 1: quita el paréntesis multiplicando el número de fuera por CADA término de dentro.",
+                "Paso 2: agrupa las x en un lado y los números en el otro. Al final, sustituye para comprobar."
+            ],
+            "explanation": "Método: desarrollar → agrupar → despejar → comprobar. 3(x + 2) = 3x + 6. Ecuación: 3x + 6 = x + 20. Agrupa: 3x − 1x = 20 − 6 → 2x = 14 → x = 7. Comprobación: 3(7 + 2) = 27 y 7 + 20 = 27 ✓.",
+            "solution_steps": [
+                "Desarrollar: 3x + 6 = x + 20.",
+                "Agrupar: 2x = 14.",
+                "x = 7.",
+                "Comprobar: ambos lados valen 27 ✓."
+            ],
+            "common_mistakes": [
+                "Multiplicar solo la x por 3 y no el 2 (se obtendría x = 9).",
+                "Cambiar de lado un término sin cambiarle el signo."
+            ],
+            "tags": ["ecuaciones", "paréntesis", "incógnita en ambos miembros"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {},
+            "answer_key": {
+                "value": 7,
+                "tolerance": 0.001,
+                "expression": "(20-(6))/(3-1)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-eq-v2-06",
+            "family": "math.simple-equations-v2-f02",
+            "context": "abstract",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Resolver una ecuación con paréntesis e incógnita en ambos miembros y comprobar la solución.",
+            "prompt": "Resuelve: 5(x − 1) = 2x + 13",
+            "hints": [
+                "Paso 1: quita el paréntesis multiplicando el número de fuera por CADA término de dentro.",
+                "Paso 2: agrupa las x en un lado y los números en el otro. Al final, sustituye para comprobar."
+            ],
+            "explanation": "Método: desarrollar → agrupar → despejar → comprobar. 5(x − 1) = 5x − 5. Ecuación: 5x − 5 = 2x + 13. Agrupa: 5x − 2x = 13 + 5 → 3x = 18 → x = 6. Comprobación: 5(6 − 1) = 25 y 12 + 13 = 25 ✓.",
+            "solution_steps": [
+                "Desarrollar: 5x − 5 = 2x + 13.",
+                "Agrupar: 3x = 18.",
+                "x = 6.",
+                "Comprobar: ambos lados valen 25 ✓."
+            ],
+            "common_mistakes": [
+                "Multiplicar solo la x por 5 y no el 1 (se obtendría x = 14/3).",
+                "Cambiar de lado un término sin cambiarle el signo."
+            ],
+            "tags": ["ecuaciones", "paréntesis", "incógnita en ambos miembros"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {},
+            "answer_key": {
+                "value": 6,
+                "tolerance": 0.001,
+                "expression": "(13-(-5))/(5-2)"
+            },
+            "options": []
+        }
+    ]
+}

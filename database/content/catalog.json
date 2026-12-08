@@ -1,0 +1,877 @@
+{
+    "domains": [
+        {
+            "code": "cognitive",
+            "name": "Cognitive Skills",
+            "description": "Habilidades cognitivas: atención, memoria, razonamiento lógico, espacial, abstracto, verbal y pensamiento crítico.",
+            "sort": 1,
+            "skills": [
+                {
+                    "code": "attention",
+                    "name": "Atención",
+                    "baseline_key": "attention",
+                    "sort": 1,
+                    "topics": [
+                        {
+                            "code": "attention.selective",
+                            "name": "Atención selectiva",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "attention.sustained",
+                            "name": "Atención sostenida",
+                            "phase": 2,
+                            "sort": 2
+                        }
+                    ]
+                },
+                {
+                    "code": "working_memory",
+                    "name": "Memoria de trabajo",
+                    "baseline_key": "working_memory",
+                    "sort": 2,
+                    "topics": [
+                        {
+                            "code": "wm.digit_span",
+                            "name": "Amplitud de memoria",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "wm.reverse_span",
+                            "name": "Secuencias inversas",
+                            "phase": 1,
+                            "sort": 2
+                        },
+                        {
+                            "code": "wm.updating",
+                            "name": "Actualización de información",
+                            "phase": 2,
+                            "sort": 3
+                        },
+                        {
+                            "code": "wm.complex",
+                            "name": "Memoria de trabajo compleja",
+                            "phase": 3,
+                            "sort": 4
+                        },
+                        {
+                            "code": "wm.offloading",
+                            "name": "Técnicas de descarga: tablas de estados",
+                            "phase": 1,
+                            "sort": 5,
+                            "description": "Resolver problemas de varios pasos anotando estados intermedios."
+                        },
+                        {
+                            "code": "l4.memory_processing",
+                            "name": "Nivel 4 · Memoria y procesamiento",
+                            "description": "Actualizar y combinar información de varias fuentes sin perder el hilo.",
+                            "phase": 4,
+                            "sort": 400
+                        }
+                    ]
+                },
+                {
+                    "code": "visual_memory",
+                    "name": "Memoria visual",
+                    "baseline_key": "visual_memory",
+                    "sort": 3,
+                    "topics": [
+                        {
+                            "code": "vm.grid_recall",
+                            "name": "Recuerdo de posiciones",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "vm.visualization",
+                            "name": "Visualización",
+                            "phase": 2,
+                            "sort": 2
+                        }
+                    ]
+                },
+                {
+                    "code": "processing_speed",
+                    "name": "Velocidad de procesamiento",
+                    "baseline_key": "processing_speed",
+                    "sort": 4,
+                    "topics": [
+                        {
+                            "code": "ps.symbol_matching",
+                            "name": "Comparación de símbolos",
+                            "phase": 1,
+                            "sort": 1
+                        }
+                    ]
+                },
+                {
+                    "code": "spatial_2d",
+                    "name": "Razonamiento espacial 2D",
+                    "baseline_key": "spatial_2d",
+                    "sort": 5,
+                    "topics": [
+                        {
+                            "code": "sp2.rotation",
+                            "name": "Rotación 2D",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "sp2.reflection",
+                            "name": "Reflexión y simetría",
+                            "phase": 2,
+                            "sort": 2
+                        },
+                        {
+                            "code": "sp2.paths",
+                            "name": "Recorridos en cuadrícula",
+                            "phase": 3,
+                            "sort": 3
+                        },
+                        {
+                            "code": "l4.spatial_planning",
+                            "name": "Nivel 4 · Planificación espacial",
+                            "description": "Diagramas interactivos: trazar rutas, girar y encajar piezas, planificar en el plano.",
+                            "phase": 4,
+                            "sort": 400
+                        }
+                    ]
+                },
+                {
+                    "code": "spatial_3d",
+                    "name": "Razonamiento espacial 3D",
+                    "baseline_key": "spatial_3d",
+                    "sort": 6,
+                    "topics": [
+                        {
+                            "code": "sp3.cube_counting",
+                            "name": "Conteo de cubos",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "sp3.nets",
+                            "name": "Desarrollos y caras opuestas",
+                            "phase": 2,
+                            "sort": 2
+                        }
+                    ]
+                },
+                {
+                    "code": "abstract_reasoning",
+                    "name": "Razonamiento abstracto",
+                    "baseline_key": "abstract_reasoning",
+                    "sort": 7,
+                    "topics": [
+                        {
+                            "code": "abs.number_patterns",
+                            "name": "Patrones numéricos",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "abs.symbol_patterns",
+                            "name": "Patrones de símbolos",
+                            "phase": 2,
+                            "sort": 2
+                        },
+                        {
+                            "code": "abs.matrices",
+                            "name": "Matrices",
+                            "phase": 3,
+                            "sort": 3
+                        },
+                        {
+                            "code": "abs.generalization",
+                            "name": "Generalizar una regla",
+                            "phase": 2,
+                            "sort": 4,
+                            "description": "Formular la regla general a partir de casos y aplicarla a casos nuevos."
+                        }
+                    ]
+                },
+                {
+                    "code": "verbal_reasoning",
+                    "name": "Razonamiento verbal",
+                    "baseline_key": "verbal_reasoning",
+                    "sort": 8,
+                    "topics": [
+                        {
+                            "code": "verb.analogies",
+                            "name": "Analogías",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "verb.inference",
+                            "name": "Inferencia verbal",
+                            "phase": 2,
+                            "sort": 2
+                        }
+                    ]
+                },
+                {
+                    "code": "logical_reasoning",
+                    "name": "Razonamiento lógico",
+                    "baseline_key": "logical_reasoning",
+                    "sort": 9,
+                    "topics": [
+                        {
+                            "code": "logic.propositions",
+                            "name": "Lógica proposicional",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "logic.connectives",
+                            "name": "Conectores lógicos",
+                            "phase": 1,
+                            "sort": 2
+                        },
+                        {
+                            "code": "logic.negation",
+                            "name": "Negaciones",
+                            "phase": 1,
+                            "sort": 3
+                        },
+                        {
+                            "code": "logic.truth_tables",
+                            "name": "Tablas de verdad",
+                            "phase": 1,
+                            "sort": 4
+                        },
+                        {
+                            "code": "logic.deduction",
+                            "name": "Deducción",
+                            "phase": 2,
+                            "sort": 5
+                        },
+                        {
+                            "code": "logic.syllogisms",
+                            "name": "Silogismos",
+                            "phase": 2,
+                            "sort": 6
+                        },
+                        {
+                            "code": "logic.constraints",
+                            "name": "Restricciones",
+                            "phase": 2,
+                            "sort": 7
+                        },
+                        {
+                            "code": "logic.combined",
+                            "name": "Problemas lógicos combinados",
+                            "phase": 3,
+                            "sort": 8
+                        },
+                        {
+                            "code": "logic.truth_tellers",
+                            "name": "Acertijos de verdad y mentira",
+                            "phase": 1,
+                            "sort": 9,
+                            "description": "Caballeros y bribones: resolver enumerando todos los casos en una tabla."
+                        },
+                        {
+                            "code": "l4.complex_reasoning",
+                            "name": "Nivel 4 · Razonamiento complejo",
+                            "description": "Deducción multipaso, restricciones múltiples, evaluación de hipótesis y patrones compuestos.",
+                            "phase": 4,
+                            "sort": 400
+                        }
+                    ]
+                },
+                {
+                    "code": "critical_thinking",
+                    "name": "Pensamiento crítico",
+                    "baseline_key": "critical_thinking",
+                    "sort": 10,
+                    "topics": [
+                        {
+                            "code": "ct.claims_evidence",
+                            "name": "Afirmaciones y evidencia",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "ct.fallacies",
+                            "name": "Falacias",
+                            "phase": 2,
+                            "sort": 2
+                        },
+                        {
+                            "code": "ct.argumentation",
+                            "name": "Argumentación",
+                            "phase": 2,
+                            "sort": 3
+                        },
+                        {
+                            "code": "ct.evaluation",
+                            "name": "Evaluación de decisiones",
+                            "phase": 3,
+                            "sort": 4
+                        },
+                        {
+                            "code": "ct.evidence_bias",
+                            "name": "Evidencia, estudios y sesgos",
+                            "phase": 1,
+                            "sort": 5,
+                            "description": "Grupo de control, tamaño de muestra, correlación frente a causalidad, tasa base y sesgos cognitivos."
+                        },
+                        {
+                            "code": "l4.critical_analysis",
+                            "name": "Nivel 4 · Análisis crítico",
+                            "description": "Supuestos ocultos, correlación frente a causalidad y evidencia contradictoria.",
+                            "phase": 4,
+                            "sort": 400
+                        }
+                    ]
+                },
+                {
+                    "code": "problem_solving",
+                    "name": "Resolución sistemática de problemas",
+                    "baseline_key": "computational_thinking",
+                    "description": "Resolver problemas nuevos con un método explícito: entender, representar, enumerar casos o estados y comprobar.",
+                    "sort": 11,
+                    "topics": [
+                        {
+                            "code": "solve.method",
+                            "name": "Método de resolución en 4 pasos",
+                            "phase": 1,
+                            "sort": 1,
+                            "description": "Entender, representar, enumerar y comprobar en problemas cortos."
+                        },
+                        {
+                            "code": "solve.planning",
+                            "name": "Planificación con dependencias",
+                            "phase": 1,
+                            "sort": 2,
+                            "description": "Ordenar tareas con prerrequisitos y calcular duraciones mínimas."
+                        },
+                        {
+                            "code": "solve.routes",
+                            "name": "Rutas y caminos",
+                            "phase": 2,
+                            "sort": 3,
+                            "description": "Encontrar recorridos válidos y caminos de coste mínimo en grafos pequeños."
+                        },
+                        {
+                            "code": "solve.optimization",
+                            "name": "Optimización con restricciones",
+                            "phase": 3,
+                            "sort": 4,
+                            "description": "Elegir la mejor opción entre alternativas que deben cumplir varias condiciones, y demostrar que no hay otra mejor."
+                        },
+                        {
+                            "code": "l4.novel_problems",
+                            "name": "Nivel 4 · Problemas nuevos",
+                            "description": "Escenarios desconocidos, información incompleta y restricciones que cambian a mitad.",
+                            "phase": 4,
+                            "sort": 400
+                        }
+                    ]
+                },
+                {
+                    "code": "instruction_comprehension",
+                    "name": "Comprensión de instrucciones",
+                    "baseline_key": null,
+                    "description": "Seguir instrucciones de varios pasos, detectar reglas que cambian e identificar los datos relevantes.",
+                    "sort": 12,
+                    "topics": [
+                        {
+                            "code": "instr.multistep",
+                            "name": "Instrucciones de varios pasos",
+                            "phase": 1,
+                            "sort": 1,
+                            "description": "Ejecutar con precisión secuencias de instrucciones."
+                        },
+                        {
+                            "code": "instr.rule_switching",
+                            "name": "Reglas que cambian",
+                            "phase": 1,
+                            "sort": 2,
+                            "description": "Aplicar la regla vigente cuando la regla cambia durante la tarea."
+                        },
+                        {
+                            "code": "instr.relevant_data",
+                            "name": "Datos relevantes e irrelevantes",
+                            "phase": 1,
+                            "sort": 3,
+                            "description": "Reformular el enunciado e identificar qué datos sobran o faltan."
+                        }
+                    ]
+                },
+                {
+                    "code": "information_interpretation",
+                    "name": "Interpretación de información",
+                    "baseline_key": null,
+                    "description": "Leer tablas, gráficos descritos y documentación técnica para extraer conclusiones correctas.",
+                    "sort": 13,
+                    "topics": [
+                        {
+                            "code": "info.tables",
+                            "name": "Lectura de tablas",
+                            "phase": 1,
+                            "sort": 1,
+                            "description": "Extraer, comparar y combinar datos de tablas."
+                        },
+                        {
+                            "code": "info.charts",
+                            "name": "Gráficos y series",
+                            "phase": 1,
+                            "sort": 2,
+                            "description": "Interpretar gráficos descritos en texto: tendencias, máximos y comparaciones."
+                        },
+                        {
+                            "code": "info.technical_docs",
+                            "name": "Documentación técnica",
+                            "phase": 2,
+                            "sort": 3,
+                            "description": "Comprender especificaciones y documentación técnica en español."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "mathematics",
+            "name": "Mathematics",
+            "description": "Aritmética, fracciones, proporciones, álgebra y probabilidad aplicadas.",
+            "sort": 2,
+            "skills": [
+                {
+                    "code": "arithmetic",
+                    "name": "Aritmética",
+                    "baseline_key": "mathematics",
+                    "sort": 1,
+                    "topics": [
+                        {
+                            "code": "math.arithmetic",
+                            "name": "Aritmética",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "math.order_operations",
+                            "name": "Orden de operaciones",
+                            "phase": 1,
+                            "sort": 2
+                        }
+                    ]
+                },
+                {
+                    "code": "fractions_ratios",
+                    "name": "Fracciones, porcentajes y proporciones",
+                    "baseline_key": "mathematics",
+                    "sort": 2,
+                    "topics": [
+                        {
+                            "code": "math.fractions",
+                            "name": "Fracciones",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "math.percentages",
+                            "name": "Porcentajes",
+                            "phase": 1,
+                            "sort": 2
+                        },
+                        {
+                            "code": "math.proportions",
+                            "name": "Proporciones",
+                            "phase": 1,
+                            "sort": 3
+                        }
+                    ]
+                },
+                {
+                    "code": "algebra",
+                    "name": "Álgebra",
+                    "baseline_key": "mathematics",
+                    "sort": 3,
+                    "topics": [
+                        {
+                            "code": "math.simple_equations",
+                            "name": "Ecuaciones sencillas",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "math.algebra",
+                            "name": "Álgebra",
+                            "phase": 2,
+                            "sort": 2
+                        },
+                        {
+                            "code": "math.sequences",
+                            "name": "Secuencias",
+                            "phase": 2,
+                            "sort": 3
+                        },
+                        {
+                            "code": "math.applied",
+                            "name": "Matemáticas aplicadas",
+                            "phase": 3,
+                            "sort": 4
+                        },
+                        {
+                            "code": "math.word_problems",
+                            "name": "Planteamiento: del enunciado a la ecuación",
+                            "phase": 1,
+                            "sort": 5,
+                            "description": "Escribir datos, incógnita y ecuación antes de calcular."
+                        },
+                        {
+                            "code": "l4.quantitative",
+                            "name": "Nivel 4 · Razonamiento cuantitativo",
+                            "description": "Problemas multipaso, estimación, probabilidad aplicada y lectura de datos.",
+                            "phase": 4,
+                            "sort": 400
+                        }
+                    ]
+                },
+                {
+                    "code": "probability",
+                    "name": "Probabilidad",
+                    "baseline_key": "mathematics",
+                    "sort": 4,
+                    "topics": [
+                        {
+                            "code": "math.probability",
+                            "name": "Probabilidad básica",
+                            "phase": 2,
+                            "sort": 1
+                        },
+                        {
+                            "code": "math.applied_probability",
+                            "name": "Probabilidad aplicada",
+                            "phase": 3,
+                            "sort": 2
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "computational",
+            "name": "Computational Thinking",
+            "description": "Lectura de código, trazado, pseudocódigo, descomposición y algoritmos.",
+            "sort": 3,
+            "skills": [
+                {
+                    "code": "code_reading",
+                    "name": "Lectura y trazado de código",
+                    "sort": 1,
+                    "topics": [
+                        {
+                            "code": "comp.variables",
+                            "name": "Variables",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "comp.conditionals",
+                            "name": "Condicionales",
+                            "phase": 1,
+                            "sort": 2
+                        },
+                        {
+                            "code": "comp.loops",
+                            "name": "Bucles",
+                            "phase": 1,
+                            "sort": 3
+                        },
+                        {
+                            "code": "comp.code_tracing",
+                            "name": "Trazado de código",
+                            "phase": 1,
+                            "sort": 4
+                        }
+                    ]
+                },
+                {
+                    "code": "algorithmic_thinking",
+                    "name": "Pensamiento algorítmico",
+                    "baseline_key": "computational_thinking",
+                    "sort": 2,
+                    "topics": [
+                        {
+                            "code": "comp.pseudocode",
+                            "name": "Pseudocódigo",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "comp.decomposition",
+                            "name": "Descomposición",
+                            "phase": 1,
+                            "sort": 2
+                        },
+                        {
+                            "code": "comp.algorithms_basic",
+                            "name": "Algoritmos básicos",
+                            "phase": 2,
+                            "sort": 3
+                        },
+                        {
+                            "code": "comp.search",
+                            "name": "Búsqueda",
+                            "phase": 3,
+                            "sort": 4
+                        },
+                        {
+                            "code": "comp.sorting",
+                            "name": "Ordenamiento",
+                            "phase": 3,
+                            "sort": 5
+                        },
+                        {
+                            "code": "comp.edge_cases",
+                            "name": "Casos límite",
+                            "phase": 3,
+                            "sort": 6
+                        },
+                        {
+                            "code": "comp.complexity",
+                            "name": "Complejidad intuitiva",
+                            "phase": 3,
+                            "sort": 7,
+                            "description": "Comparar cuánto trabajo hace un algoritmo cuando crecen los datos."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "programming",
+            "name": "Programming",
+            "description": "Funciones, estructuras de datos, depuración, resolución de problemas, Java y backend.",
+            "sort": 4,
+            "skills": [
+                {
+                    "code": "programming_fundamentals",
+                    "name": "Fundamentos de programación",
+                    "baseline_key": null,
+                    "sort": 1,
+                    "topics": [
+                        {
+                            "code": "prog.functions",
+                            "name": "Funciones",
+                            "phase": 2,
+                            "sort": 1
+                        },
+                        {
+                            "code": "prog.arrays",
+                            "name": "Arreglos",
+                            "phase": 2,
+                            "sort": 2
+                        },
+                        {
+                            "code": "prog.strings",
+                            "name": "Cadenas",
+                            "phase": 2,
+                            "sort": 3
+                        },
+                        {
+                            "code": "prog.data_structures",
+                            "name": "Estructuras de datos",
+                            "phase": 2,
+                            "sort": 4,
+                            "description": "Pilas, colas, mapas y conjuntos: cuándo usar cada una."
+                        }
+                    ]
+                },
+                {
+                    "code": "debugging",
+                    "name": "Depuración",
+                    "baseline_key": null,
+                    "sort": 2,
+                    "topics": [
+                        {
+                            "code": "prog.debugging",
+                            "name": "Depuración",
+                            "phase": 2,
+                            "sort": 1
+                        }
+                    ]
+                },
+                {
+                    "code": "problem_solving_code",
+                    "name": "Resolución de problemas de programación",
+                    "baseline_key": null,
+                    "sort": 3,
+                    "topics": [
+                        {
+                            "code": "prog.problem_solving",
+                            "name": "Resolución de problemas",
+                            "phase": 3,
+                            "sort": 1
+                        }
+                    ]
+                },
+                {
+                    "code": "java_backend",
+                    "name": "Java y fundamentos de backend",
+                    "baseline_key": null,
+                    "sort": 4,
+                    "topics": [
+                        {
+                            "code": "prog.java_basics",
+                            "name": "Fundamentos de Java",
+                            "phase": 3,
+                            "sort": 1
+                        },
+                        {
+                            "code": "prog.backend",
+                            "name": "Fundamentos de backend",
+                            "phase": 3,
+                            "sort": 2
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "english",
+            "name": "English",
+            "description": "Vocabulario, gramática y comprensión lectora, con foco en inglés técnico.",
+            "sort": 5,
+            "skills": [
+                {
+                    "code": "vocabulary",
+                    "name": "Vocabulario",
+                    "baseline_key": null,
+                    "sort": 1,
+                    "topics": [
+                        {
+                            "code": "en.vocab_basic",
+                            "name": "Vocabulario básico",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "en.vocab_technical",
+                            "name": "Vocabulario técnico",
+                            "phase": 3,
+                            "sort": 2
+                        }
+                    ]
+                },
+                {
+                    "code": "grammar",
+                    "name": "Gramática",
+                    "baseline_key": null,
+                    "sort": 2,
+                    "topics": [
+                        {
+                            "code": "en.grammar_basic",
+                            "name": "Gramática básica",
+                            "phase": 1,
+                            "sort": 1
+                        },
+                        {
+                            "code": "en.grammar_tenses",
+                            "name": "Tiempos verbales",
+                            "phase": 2,
+                            "sort": 2
+                        }
+                    ]
+                },
+                {
+                    "code": "reading",
+                    "name": "Comprensión lectora",
+                    "baseline_key": null,
+                    "sort": 3,
+                    "topics": [
+                        {
+                            "code": "en.reading_basic",
+                            "name": "Lectura básica",
+                            "phase": 2,
+                            "sort": 1
+                        },
+                        {
+                            "code": "en.reading_technical",
+                            "name": "Lectura técnica",
+                            "phase": 3,
+                            "sort": 2
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "applied",
+            "name": "Applied Challenges",
+            "description": "Retos interdisciplinarios que combinan varias habilidades.",
+            "sort": 6,
+            "skills": [
+                {
+                    "code": "interdisciplinary",
+                    "name": "Retos interdisciplinarios",
+                    "baseline_key": null,
+                    "sort": 1,
+                    "topics": [
+                        {
+                            "code": "app.challenges",
+                            "name": "Retos aplicados",
+                            "phase": 2,
+                            "sort": 1
+                        },
+                        {
+                            "code": "app.integrated",
+                            "name": "Retos integrados",
+                            "phase": 3,
+                            "sort": 2
+                        },
+                        {
+                            "code": "l4.interdisciplinary",
+                            "name": "Nivel 4 · Integración interdisciplinaria",
+                            "description": "Casos que combinan matemáticas, lógica, programación, lectura y planificación.",
+                            "phase": 4,
+                            "sort": 400
+                        }
+                    ]
+                },
+                {
+                    "code": "software_design",
+                    "name": "Diseño de software y pensamiento sistémico",
+                    "baseline_key": null,
+                    "description": "Responsabilidades, acoplamiento, capas, compromisos entre alternativas y efectos en sistemas.",
+                    "sort": 2,
+                    "topics": [
+                        {
+                            "code": "design.architecture",
+                            "name": "Arquitectura y diseño de software",
+                            "phase": 3,
+                            "sort": 1,
+                            "description": "Responsabilidades, acoplamiento, capas y elección entre alternativas."
+                        },
+                        {
+                            "code": "design.systems_thinking",
+                            "name": "Pensamiento sistémico",
+                            "phase": 3,
+                            "sort": 2,
+                            "description": "Causas y efectos, retroalimentación y cuellos de botella."
+                        },
+                        {
+                            "code": "design.scenarios",
+                            "name": "Análisis de escenarios",
+                            "phase": 3,
+                            "sort": 3,
+                            "description": "Comparar escenarios con compromisos de coste, tiempo y riesgo."
+                        },
+                        {
+                            "code": "l4.systems",
+                            "name": "Nivel 4 · Pensamiento sistémico",
+                            "description": "Sistemas con retroalimentación, dependencias y efectos de segundo orden; simulaciones.",
+                            "phase": 4,
+                            "sort": 400
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

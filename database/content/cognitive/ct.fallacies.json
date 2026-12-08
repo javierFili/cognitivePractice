@@ -1,0 +1,378 @@
+{
+    "topic": "ct.fallacies",
+    "exercises": [
+        {
+            "code": "ct-fall-001",
+            "type": "matching",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "learning_objective": "Asociar las falacias informales más comunes con ejemplos del trabajo.",
+            "instructions": "Relaciona cada ejemplo con su falacia.",
+            "prompt": "Relaciona cada frase, dicha en una empresa de software, con la falacia que comete.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "No hagas caso a la propuesta de Pedro sobre la caché: ni siquiera terminó la carrera."
+                    },
+                    {
+                        "id": "l2",
+                        "label": "Marta propone añadir tests a los módulos críticos. O sea, que quiere que dejemos de entregar funcionalidades y escribamos tests todo el día."
+                    },
+                    {
+                        "id": "l3",
+                        "label": "O reescribimos todo en microservicios, o el producto morirá."
+                    },
+                    {
+                        "id": "l4",
+                        "label": "Si permitimos un día de teletrabajo, pronto nadie vendrá a la oficina y la empresa se desintegrará."
+                    },
+                    {
+                        "id": "l5",
+                        "label": "Todo el mundo usa este framework, así que tiene que ser la mejor opción para nosotros."
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "Ad hominem (atacar a la persona)"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "Hombre de paja (deformar la postura del otro)"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "Falso dilema"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "Pendiente resbaladiza"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "Apelación a la popularidad"
+                    },
+                    {
+                        "id": "r6",
+                        "label": "Apelación a la autoridad"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4",
+                    "l5": "r5"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Pregúntate en cada caso: ¿se critica a la persona, se exagera su idea, se ofrecen solo dos opciones, se predice una cadena de desastres o se apela a la mayoría?",
+                "Una de las falacias de la derecha no se usa."
+            ],
+            "explanation": "l1 ataca la formación de Pedro, no su propuesta (ad hominem). l2 convierte «tests en módulos críticos» en «tests todo el día» (hombre de paja). l3 presenta solo dos opciones cuando hay más (falso dilema). l4 encadena consecuencias extremas sin justificarlas (pendiente resbaladiza). l5 usa la popularidad como prueba (ad populum). La apelación a la autoridad sobra.",
+            "solution_steps": [
+                "Identifica qué hace cada frase con el argumento del otro o con las opciones.",
+                "Asocia ese movimiento con el nombre de la falacia."
+            ],
+            "common_mistakes": [
+                "Confundir hombre de paja con ad hominem: uno deforma la idea, el otro ataca a la persona."
+            ],
+            "tags": ["falacias", "ad_hominem", "hombre_de_paja", "falso_dilema"]
+        },
+        {
+            "code": "ct-fall-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Identificar la apelación a la tradición.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«Este módulo de facturación lleva 10 años funcionando así; no hay ninguna razón para cambiarlo nunca.»\n¿Qué falacia se comete?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Apelación a la tradición",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Ad hominem",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_ad_hominem",
+                    "feedback": "No se ataca a ninguna persona."
+                },
+                {
+                    "key": "C",
+                    "label": "Falso dilema",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_false_dilemma",
+                    "feedback": "No se presentan dos únicas opciones."
+                },
+                {
+                    "key": "D",
+                    "label": "Generalización apresurada",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_hasty_generalization",
+                    "feedback": "No se generaliza a partir de pocos casos."
+                }
+            ],
+            "hints": [
+                "¿Qué se usa como única razón para no cambiar?",
+                "El tiempo que algo lleva haciéndose, ¿demuestra que sea lo mejor?"
+            ],
+            "explanation": "Se usa la antigüedad como prueba de que algo es correcto: apelación a la tradición. Que funcione desde hace 10 años no dice nada sobre seguridad, mantenimiento o costes actuales.",
+            "solution_steps": [
+                "Identifica la razón que se da: «lleva 10 años así».",
+                "Esa razón se basa solo en la costumbre → apelación a la tradición."
+            ],
+            "common_mistakes": [
+                "Pensar que «siempre ha funcionado» demuestra que es la mejor opción."
+            ],
+            "tags": ["falacias", "apelación_a_la_tradición"]
+        },
+        {
+            "code": "ct-fall-003",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Identificar la generalización apresurada.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«Probé esa librería de JSON en un script de 20 líneas y fue lenta. Es una librería lenta para cualquier uso.»\n¿Qué falacia se comete?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Pendiente resbaladiza",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_slippery_slope",
+                    "feedback": "No se predice una cadena de consecuencias."
+                },
+                {
+                    "key": "B",
+                    "label": "Generalización apresurada",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Apelación a la ignorancia",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_ignorance",
+                    "feedback": "No se usa la falta de pruebas como prueba."
+                },
+                {
+                    "key": "D",
+                    "label": "Razonamiento circular",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_circular",
+                    "feedback": "La conclusión no está en las premisas."
+                }
+            ],
+            "hints": [
+                "¿Cuántos casos se han observado?",
+                "¿Es ese caso representativo de todos los usos?"
+            ],
+            "explanation": "Se saca una conclusión general («lenta para cualquier uso») a partir de un único caso pequeño y poco representativo: generalización apresurada. Habría que medir con cargas reales y repetir las pruebas.",
+            "solution_steps": [
+                "Cuenta las observaciones: una sola.",
+                "La conclusión es universal → generalización apresurada."
+            ],
+            "common_mistakes": [
+                "Aceptar como general lo observado en un caso particular."
+            ],
+            "tags": ["falacias", "generalización_apresurada"]
+        },
+        {
+            "code": "ct-fall-004",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 70,
+            "learning_objective": "Identificar la falacia post hoc (después de, luego a causa de).",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«Desde que cambiamos el color del logo, las ventas han subido un 15 %. El nuevo logo ha aumentado las ventas.»\n¿Qué falacia se comete?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Post hoc ergo propter hoc",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Hombre de paja",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_straw_man",
+                    "feedback": "No se deforma la postura de nadie."
+                },
+                {
+                    "key": "C",
+                    "label": "Apelación a la popularidad",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_ad_populum",
+                    "feedback": "No se dice que «todo el mundo» lo crea."
+                },
+                {
+                    "key": "D",
+                    "label": "Falso dilema",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_false_dilemma",
+                    "feedback": "No se plantean dos opciones excluyentes."
+                }
+            ],
+            "hints": [
+                "La única razón es el orden temporal: primero el logo, después las ventas.",
+                "¿Qué otras cosas pueden haber cambiado en ese tiempo?"
+            ],
+            "explanation": "Que B ocurra después de A no significa que A cause B. Las ventas pudieron subir por la temporada, una campaña de marketing o un competidor que cerró. Esto es la falacia post hoc.",
+            "solution_steps": [
+                "Identifica la relación usada: solo sucesión temporal.",
+                "Sin descartar otras causas, concluir causalidad es post hoc."
+            ],
+            "common_mistakes": [
+                "Tomar la secuencia temporal como prueba de causa."
+            ],
+            "tags": ["falacias", "post_hoc", "causalidad"]
+        },
+        {
+            "code": "ct-fall-005",
+            "type": "true_false",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Reconocer la apelación indebida a la autoridad.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "La frase «Lo dice un ingeniero senior de una gran empresa tecnológica, así que esta arquitectura es la correcta para nuestra startup de tres personas» es un ejemplo de apelación indebida a la autoridad.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "¿Se dan razones técnicas o solo quién lo dice?",
+                "¿El contexto de esa persona se parece al de una startup de tres personas?"
+            ],
+            "explanation": "Verdadero. Se apoya la conclusión solo en el prestigio de quien habla, no en razones. Además, la experiencia de esa persona viene de un contexto muy distinto (gran empresa) y puede no aplicarse a un equipo de tres.",
+            "solution_steps": [
+                "Busca las razones: solo hay una referencia a quién lo dice.",
+                "La autoridad no es relevante para este contexto concreto → apelación indebida."
+            ],
+            "common_mistakes": [
+                "Pensar que citar a un experto nunca es falaz, o que siempre lo es. Lo falaz es usarlo como única razón o fuera de su contexto."
+            ],
+            "tags": ["falacias", "apelación_a_la_autoridad"]
+        },
+        {
+            "code": "ct-fall-006",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 70,
+            "learning_objective": "Detectar el razonamiento circular.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«Nuestro framework es el más fiable porque es el que menos falla, y falla poco precisamente porque es muy fiable.»\n¿Qué falacia se comete?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Razonamiento circular (petición de principio)",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Generalización apresurada",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_hasty_generalization",
+                    "feedback": "No se parte de pocos casos."
+                },
+                {
+                    "key": "C",
+                    "label": "Ad hominem",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_ad_hominem",
+                    "feedback": "No se ataca a ninguna persona."
+                },
+                {
+                    "key": "D",
+                    "label": "Pendiente resbaladiza",
+                    "correct": false,
+                    "mistake_tag": "wrong_fallacy_slippery_slope",
+                    "feedback": "No hay cadena de consecuencias."
+                }
+            ],
+            "hints": [
+                "¿Qué prueba independiente se ofrece?",
+                "Compara la conclusión con la razón: ¿dicen cosas distintas?"
+            ],
+            "explanation": "«Fiable» y «falla poco» significan casi lo mismo. Se usa la conclusión para justificarse a sí misma: razonamiento circular. Haría falta un dato independiente, como la tasa de errores medida en producción.",
+            "solution_steps": [
+                "Compara premisa y conclusión: son la misma idea con otras palabras.",
+                "No hay evidencia externa → razonamiento circular."
+            ],
+            "common_mistakes": [
+                "Aceptar un argumento porque repite la idea con palabras distintas."
+            ],
+            "tags": ["falacias", "razonamiento_circular"]
+        },
+        {
+            "code": "ct-fall-007",
+            "type": "multiple_choice",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Distinguir argumentos falaces de argumentos razonables en discusiones técnicas.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "¿Cuáles de estas intervenciones contienen una falacia?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "«Ana propone usar TypeScript, pero ella trabaja con Windows, así que su opinión técnica no vale.»",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "«Según los benchmarks publicados y nuestras pruebas con datos reales, la opción X es un 30 % más rápida en nuestro caso; propongo X.»",
+                    "correct": false,
+                    "mistake_tag": "reasonable_as_fallacy",
+                    "feedback": "Se apoya en datos propios y relevantes: es un argumento razonable."
+                },
+                {
+                    "key": "C",
+                    "label": "«Si no aprobamos este presupuesto exacto, el proyecto fracasará; no hay otra opción.»",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "«Tres clientes se quejaron del rendimiento tras el release 4.2 y las métricas confirman que la latencia p95 se duplicó; conviene investigar el 4.2.»",
+                    "correct": false,
+                    "mistake_tag": "reasonable_as_fallacy",
+                    "feedback": "Las quejas están respaldadas por métricas y la conclusión es prudente."
+                },
+                {
+                    "key": "E",
+                    "label": "«Nadie ha demostrado que este módulo tenga fallos de seguridad, así que es seguro.»",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Busca ataques personales, opciones forzadas y la falta de pruebas usada como prueba.",
+                "Un argumento con datos relevantes y una conclusión prudente no es falaz."
+            ],
+            "explanation": "A es ad hominem (el sistema operativo de Ana no tiene relación con su argumento). C es un falso dilema (hay más opciones que «este presupuesto» o «fracaso»). E es una apelación a la ignorancia (que no se haya demostrado un fallo no prueba que no exista). B y D usan datos relevantes y conclusiones proporcionadas.",
+            "solution_steps": [
+                "Analiza cada intervención: ¿la razón es relevante y suficiente para la conclusión?",
+                "A, C y E fallan; B y D no."
+            ],
+            "common_mistakes": [
+                "Considerar falaz cualquier argumento que cite fuentes o quejas de clientes.",
+                "No reconocer la apelación a la ignorancia."
+            ],
+            "tags": ["falacias", "apelación_a_la_ignorancia", "evaluación"]
+        }
+    ]
+}

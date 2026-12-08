@@ -1,0 +1,284 @@
+{
+    "topic": "comp.algorithms_basic",
+    "exercises": [
+        {
+            "code": "comp-algo-001",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Detectar el efecto de inicializar mal el máximo cuando todos los valores son negativos.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "Este código busca el máximo de unas variaciones de temperatura. ¿Qué imprime?",
+            "payload": {
+                "language": "javascript",
+                "code": "const v = [-4, -9, -2, -7];\nlet max = 0;\nfor (const x of v) {\n  if (x > max) max = x;\n}\nconsole.log(max);"
+            },
+            "answer_key": {
+                "output": "0",
+                "accepted": ["0"]
+            },
+            "options": [],
+            "hints": [
+                "¿Algún elemento es mayor que 0?",
+                "Si la condición nunca se cumple, max conserva su valor inicial."
+            ],
+            "explanation": "Ningún valor negativo es mayor que 0, así que max nunca cambia e imprime 0, que ni siquiera está en la lista. La inicialización correcta es max = v[0] (el máximo real es -2).",
+            "solution_steps": [
+                "max empieza en 0.",
+                "-4, -9, -2 y -7 son todos < 0 → no se actualiza.",
+                "Imprime 0."
+            ],
+            "common_mistakes": [
+                "Responder -2 (el máximo real) sin trazar el código."
+            ],
+            "tags": ["máximo", "inicialización", "javascript"]
+        },
+        {
+            "code": "comp-algo-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Desarrollar intuición sobre el coste lineal: el tiempo crece en proporción al tamaño de la entrada.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un algoritmo recorre una lista una sola vez (un bucle simple). Con 1 000 elementos tarda 2 ms. ¿Cuánto esperas aproximadamente con 4 000 elementos?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "8 ms",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "32 ms",
+                    "correct": false,
+                    "mistake_tag": "assumes_quadratic",
+                    "feedback": "Eso sería si el coste creciera con el cuadrado (bucles anidados)."
+                },
+                {
+                    "key": "C",
+                    "label": "2 ms",
+                    "correct": false,
+                    "mistake_tag": "assumes_constant",
+                    "feedback": "El tiempo depende del número de elementos: hay que recorrer más."
+                },
+                {
+                    "key": "D",
+                    "label": "4 ms",
+                    "correct": false,
+                    "mistake_tag": "misreads_scale",
+                    "feedback": "Con el cuádruple de elementos, un recorrido simple hace el cuádruple de trabajo."
+                }
+            ],
+            "hints": [
+                "¿Cuántas veces más elementos hay?",
+                "En un recorrido simple, cada elemento cuesta lo mismo."
+            ],
+            "explanation": "Un bucle simple hace un trabajo proporcional a n (O(n)). 4 veces más elementos → unas 4 veces más tiempo: 2 · 4 = 8 ms.",
+            "solution_steps": [
+                "4 000 / 1 000 = 4.",
+                "Coste lineal: 2 ms · 4 = 8 ms."
+            ],
+            "common_mistakes": ["Confundir crecimiento lineal con cuadrático."],
+            "tags": ["complejidad", "intuición", "O(n)"]
+        },
+        {
+            "code": "comp-algo-003",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Calcular cuántas veces se ejecuta el cuerpo de dos bucles anidados completos.",
+            "instructions": "Escribe el número.",
+            "prompt": "Un script compara cada uno de 50 usuarios con cada uno de los 50 usuarios (incluido él mismo):\n\nfor (let i = 0; i < 50; i++) {\n  for (let j = 0; j < 50; j++) {\n    comparar(usuarios[i], usuarios[j]);\n  }\n}\n\n¿Cuántas veces se llama a comparar?",
+            "payload": {},
+            "answer_key": {
+                "value": 2500,
+                "tolerance": 0.001,
+                "expression": "50 * 50"
+            },
+            "options": [],
+            "hints": [
+                "¿Cuántas vueltas da el bucle interno por cada vuelta del externo?",
+                "Multiplica."
+            ],
+            "explanation": "Por cada uno de los 50 valores de i, el bucle interno da 50 vueltas: 50 · 50 = 2 500. Por eso los bucles anidados crecen con el cuadrado de n (O(n²)).",
+            "solution_steps": [
+                "Bucle externo: 50 vueltas.",
+                "Bucle interno: 50 vueltas por cada una.",
+                "50 × 50 = 2 500."
+            ],
+            "common_mistakes": ["Sumar en vez de multiplicar (100)."],
+            "tags": ["complejidad", "bucles anidados", "O(n²)"]
+        },
+        {
+            "code": "comp-algo-004",
+            "type": "short_programming",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Escribir el patrón de búsqueda del mínimo en PHP.",
+            "instructions": "Completa los huecos.",
+            "prompt": "Completa la función PHP que devuelve el precio mínimo de una lista no vacía.",
+            "payload": {
+                "language": "php",
+                "template": "function minimo(array $nums): int {\n    $min = $nums[0];\n    foreach ($nums as $n) {\n        if (___1___) {\n            $min = ___2___;\n        }\n    }\n    return $min;\n}",
+                "description": "minimo([7, 3, 9]) debe devolver 3."
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["$n < $min", "$min > $n"],
+                    "2": ["$n"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "¿Cuándo hay que actualizar el mínimo provisional?",
+                "Al encontrar uno menor, ese pasa a ser el nuevo mínimo."
+            ],
+            "explanation": "Se parte del primer elemento como mínimo provisional y se reemplaza cada vez que aparece un valor menor.",
+            "solution_steps": [
+                "Condición: $n < $min.",
+                "Actualización: $min = $n."
+            ],
+            "common_mistakes": [
+                "Usar > y obtener el máximo.",
+                "Asignar $min = $nums[0] dentro del bucle."
+            ],
+            "tags": ["mínimo", "php", "patrón"]
+        },
+        {
+            "code": "comp-algo-005",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Combinar un acumulador y un contador con filtro para calcular una media.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "Media de ventas en los días con alguna venta. ¿Qué imprime? (// es división entera.)",
+            "payload": {
+                "language": "python",
+                "code": "ventas = [120, 0, 75, 300, 0, 45]\ntotal = 0\ndias = 0\nfor v in ventas:\n    if v > 0:\n        total += v\n        dias += 1\nprint(total // dias)"
+            },
+            "answer_key": {
+                "output": "135",
+                "accepted": ["135"]
+            },
+            "options": [],
+            "hints": [
+                "Calcula por separado total y dias.",
+                "Los días con 0 no cuentan."
+            ],
+            "explanation": "Se suman solo las ventas positivas (120 + 75 + 300 + 45 = 540) y se cuentan esos días (4). 540 // 4 = 135.",
+            "solution_steps": ["total = 540.", "dias = 4.", "540 // 4 = 135."],
+            "common_mistakes": ["Dividir entre 6 (todos los días) → 90."],
+            "tags": ["acumulador", "contador", "media", "python"]
+        },
+        {
+            "code": "comp-algo-006",
+            "type": "algorithm_design",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Diseñar un algoritmo de frecuencias (contar y luego elegir el máximo).",
+            "instructions": "Ordena los pasos del algoritmo.",
+            "prompt": "Quieres saber qué código de estado HTTP aparece más veces en los logs del día. Ordena los pasos.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Recibir la lista de códigos de estado HTTP de los logs"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Recorrer el mapa quedándote con el código que tenga el mayor conteo"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Devolver ese código"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Crear un mapa vacío «conteo»"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Recorrer la lista sumando 1 a conteo[código] por cada aparición"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["a", "d", "e", "b", "c"]
+            },
+            "options": [],
+            "hints": [
+                "No puedes saber cuál es el más frecuente sin haber contado todos.",
+                "El mapa debe existir antes de sumar en él."
+            ],
+            "explanation": "Es un algoritmo en dos fases: primero se cuenta cada código en un mapa (un recorrido) y después se busca el máximo dentro del mapa.",
+            "solution_steps": [
+                "Entrada.",
+                "Crear el mapa.",
+                "Contar.",
+                "Buscar el máximo en el mapa.",
+                "Devolverlo."
+            ],
+            "common_mistakes": [
+                "Intentar elegir el máximo mientras aún se está contando."
+            ],
+            "tags": ["frecuencias", "mapa", "algoritmo"]
+        },
+        {
+            "code": "comp-algo-007",
+            "type": "multiple_choice",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Distinguir operaciones que necesitan revisar todos los elementos (O(n)) de las de acceso directo (O(1)).",
+            "instructions": "Marca todas las opciones correctas.",
+            "prompt": "Tienes un array desordenado de n elementos. ¿Qué tareas obligan a revisar todos los elementos?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Calcular la suma de todos los elementos",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Encontrar el valor máximo",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Obtener el primer elemento",
+                    "correct": false,
+                    "mistake_tag": "confuses_access_with_scan",
+                    "feedback": "Se accede directamente con arr[0]: no hay que recorrer nada."
+                },
+                {
+                    "key": "D",
+                    "label": "Obtener el elemento de la posición 500",
+                    "correct": false,
+                    "mistake_tag": "confuses_access_with_scan",
+                    "feedback": "El acceso por índice es directo (arr[500])."
+                },
+                {
+                    "key": "E",
+                    "label": "Contar cuántos elementos son pares",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "¿Puedes estar seguro del resultado sin mirar algún elemento?",
+                "Acceder por índice no requiere recorrer."
+            ],
+            "explanation": "Suma, máximo y conteo dependen de todos los elementos: si te saltas uno, el resultado puede cambiar. El acceso por índice es directo y no depende de n.",
+            "solution_steps": [
+                "Para cada tarea, pregúntate si un elemento no revisado podría cambiar el resultado.",
+                "Suma, máximo y conteo: sí. Acceso por índice: no."
+            ],
+            "common_mistakes": [
+                "Pensar que acceder a una posición alta es lento porque hay que «llegar» a ella."
+            ],
+            "tags": ["complejidad", "O(n)", "O(1)"]
+        }
+    ]
+}

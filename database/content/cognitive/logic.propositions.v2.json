@@ -1,0 +1,386 @@
+{
+    "topic": "logic.propositions",
+    "exercises": [
+        {
+            "code": "logic-propositions-v2-01",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "family": "logic.propositions-f01",
+            "context": "everyday",
+            "learning_objective": "Descomponer una proposición compuesta en sus proposiciones simples y contarlas.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "¿Cuántas proposiciones simples (que no se pueden dividir más) contiene esta frase?\n«Si llueve y hace frío, me quedo en casa.»",
+            "payload": {},
+            "answer_key": {
+                "value": 3,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Busca las palabras que unen frases: «y», «o», «si… entonces», «pero».",
+                "Cada trozo que queda entre conectores y que puede ser verdadero o falso es una proposición simple."
+            ],
+            "explanation": "Paso 1: marca los conectores: «si… entonces» y «y». Paso 2: lo que queda entre ellos son las proposiciones simples: p = «llueve», q = «hace frío», r = «me quedo en casa». La frase es (p ∧ q) → r. Hay 3 proposiciones simples.",
+            "solution_steps": [
+                "Marca los conectores: «si», «y» (el «entonces» va implícito tras la coma).",
+                "Separa los trozos: «llueve», «hace frío», «me quedo en casa».",
+                "Cuenta: 3. Forma: (p ∧ q) → r."
+            ],
+            "common_mistakes": [
+                "Contar «llueve y hace frío» como una sola proposición.",
+                "Contar la frase entera como una sola."
+            ],
+            "tags": ["proposiciones", "descomposición"]
+        },
+        {
+            "code": "logic-propositions-v2-02",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "family": "logic.propositions-f01",
+            "context": "abstract",
+            "learning_objective": "Descomponer una proposición compuesta en sus proposiciones simples y contarlas.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "¿Cuántas proposiciones simples (que no se pueden dividir más) contiene esta frase?\n«El tren sale a las 8 o el tren sale a las 9, y el andén es el 4.»",
+            "payload": {},
+            "answer_key": {
+                "value": 3,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Busca las palabras que unen frases: «y», «o», «si… entonces», «pero».",
+                "Cada trozo que queda entre conectores y que puede ser verdadero o falso es una proposición simple."
+            ],
+            "explanation": "Paso 1: marca los conectores: «o» y «y». Paso 2: separa los trozos: p = «el tren sale a las 8», q = «el tren sale a las 9», r = «el andén es el 4». La frase es (p ∨ q) ∧ r. Hay 3 proposiciones simples.",
+            "solution_steps": [
+                "Marca los conectores: «o», «y».",
+                "Separa: «sale a las 8», «sale a las 9», «el andén es el 4».",
+                "Cuenta: 3. Forma: (p ∨ q) ∧ r."
+            ],
+            "common_mistakes": [
+                "Ver «a las 8 o a las 9» como una única proposición."
+            ],
+            "tags": ["proposiciones", "descomposición"]
+        },
+        {
+            "code": "logic-propositions-v2-03",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "family": "logic.propositions-f01",
+            "context": "programming",
+            "learning_objective": "Descomponer una proposición compuesta en sus proposiciones simples y contarlas.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "¿Cuántas proposiciones simples (que no se pueden dividir más) contiene esta regla?\n«Si la petición tiene token y el token es válido, el servidor responde 200.»",
+            "payload": {},
+            "answer_key": {
+                "value": 3,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Busca las palabras que unen frases: «y», «o», «si… entonces», «pero».",
+                "Cada trozo que queda entre conectores y que puede ser verdadero o falso es una proposición simple."
+            ],
+            "explanation": "Paso 1: marca los conectores: «si… entonces» y «y». Paso 2: separa los trozos: p = «la petición tiene token», q = «el token es válido», r = «el servidor responde 200». La regla es (p ∧ q) → r. Hay 3 proposiciones simples.",
+            "solution_steps": [
+                "Marca los conectores: «si», «y».",
+                "Separa: «tiene token», «el token es válido», «responde 200».",
+                "Cuenta: 3. Forma: (p ∧ q) → r."
+            ],
+            "common_mistakes": [
+                "Juntar «tiene token y es válido» en una sola proposición."
+            ],
+            "tags": ["proposiciones", "descomposición"]
+        },
+        {
+            "code": "logic-propositions-v2-04",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "family": "logic.propositions-f02",
+            "context": "everyday",
+            "learning_objective": "Determinar el valor de verdad de proposiciones simples comparándolas con unos datos.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Datos: Ana tiene 30 años, Luis tiene 25 y Marta tiene 35.\n¿Cuál de estas proposiciones es verdadera?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Marta es mayor que Ana.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Ana es la menor de los tres.",
+                    "correct": false,
+                    "mistake_tag": "misread_data",
+                    "error_category": "attention",
+                    "feedback": "Luis (25) es menor que Ana (30)."
+                },
+                {
+                    "key": "C",
+                    "label": "Luis es el mayor de los tres.",
+                    "correct": false,
+                    "mistake_tag": "misread_data",
+                    "error_category": "attention",
+                    "feedback": "Luis tiene 25 años: es el menor, no el mayor."
+                },
+                {
+                    "key": "D",
+                    "label": "Todos tienen más de 26 años.",
+                    "correct": false,
+                    "mistake_tag": "universal_without_checking_all",
+                    "error_category": "reasoning",
+                    "feedback": "Para «todos» hay que revisar cada caso: Luis tiene 25, así que la frase es falsa."
+                }
+            ],
+            "hints": [
+                "Comprueba cada opción contra los datos, una por una.",
+                "Para una frase con «todos», basta un caso que no la cumpla para que sea falsa."
+            ],
+            "explanation": "Paso 1: haz una pequeña tabla: Ana 30, Luis 25, Marta 35. Paso 2: evalúa cada frase. «Luis es el mayor»: F. «Todos tienen más de 26»: F (Luis 25). «Marta es mayor que Ana»: 35 > 30, V. «Ana es la menor»: F (Luis es menor). Solo C es verdadera.",
+            "solution_steps": [
+                "Ordena los datos: Luis 25 < Ana 30 < Marta 35.",
+                "Evalúa cada opción contra el orden.",
+                "Para «todos», busca un contraejemplo: Luis.",
+                "Solo «Marta es mayor que Ana» es V."
+            ],
+            "common_mistakes": [
+                "Dar por buena una frase con «todos» sin revisar todos los casos."
+            ],
+            "tags": ["proposiciones", "valor_de_verdad"]
+        },
+        {
+            "code": "logic-propositions-v2-05",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "family": "logic.propositions-f02",
+            "context": "everyday",
+            "learning_objective": "Determinar el valor de verdad de proposiciones simples comparándolas con unos datos.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Inventario de una frutería: manzanas 12, peras 0, plátanos 7.\n¿Cuál de estas proposiciones es verdadera?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Hay al menos dos tipos de fruta con existencias.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Todas las frutas tienen existencias.",
+                    "correct": false,
+                    "mistake_tag": "universal_without_checking_all",
+                    "error_category": "reasoning",
+                    "feedback": "Para «todas» hay que revisar cada fruta: las peras están a 0."
+                },
+                {
+                    "key": "C",
+                    "label": "Hay peras en la tienda.",
+                    "correct": false,
+                    "mistake_tag": "misread_data",
+                    "error_category": "attention",
+                    "feedback": "El inventario indica 0 peras."
+                },
+                {
+                    "key": "D",
+                    "label": "Hay más plátanos que manzanas.",
+                    "correct": false,
+                    "mistake_tag": "misread_data",
+                    "error_category": "attention",
+                    "feedback": "Hay 7 plátanos y 12 manzanas: hay menos plátanos."
+                }
+            ],
+            "hints": [
+                "Comprueba cada opción contra los datos, una por una.",
+                "Para una frase con «todos», basta un caso que no la cumpla para que sea falsa."
+            ],
+            "explanation": "Paso 1: tabla: manzanas 12, peras 0, plátanos 7. Paso 2: evalúa cada frase. «Más plátanos que manzanas»: 7 > 12 es F. «Al menos dos tipos con existencias»: manzanas y plátanos, V. «Todas tienen existencias»: F (peras 0). «Hay peras»: F.",
+            "solution_steps": [
+                "Anota qué frutas tienen existencias (> 0): manzanas y plátanos.",
+                "Evalúa cada frase contra la tabla.",
+                "«Al menos dos» se cumple con manzanas y plátanos."
+            ],
+            "common_mistakes": ["Aceptar «todas» sin revisar cada caso."],
+            "tags": ["proposiciones", "valor_de_verdad"]
+        },
+        {
+            "code": "logic-propositions-v2-06",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "family": "logic.propositions-f03",
+            "context": "everyday",
+            "learning_objective": "Identificar las proposiciones simples de una frase compuesta que contiene negaciones.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Frase: «Ana no tiene coche, así que va en autobús.»\n¿Cuáles son sus proposiciones simples (sin conectores)?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una sola: «Ana no tiene coche, así que va en autobús».",
+                    "correct": false,
+                    "mistake_tag": "compound_as_atom",
+                    "error_category": "conceptual",
+                    "feedback": "«Así que» une dos proposiciones; la frase es compuesta."
+                },
+                {
+                    "key": "B",
+                    "label": "«Ana tiene coche» y «Ana va en autobús».",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "«Ana tiene coche» y «Ana no va en autobús».",
+                    "correct": false,
+                    "mistake_tag": "misplaced_negation",
+                    "error_category": "attention",
+                    "feedback": "La negación está en la primera parte, no en la segunda; y además las proposiciones simples no llevan «no»."
+                },
+                {
+                    "key": "D",
+                    "label": "«Ana no tiene coche» y «Ana va en autobús».",
+                    "correct": false,
+                    "mistake_tag": "negation_inside_atom",
+                    "error_category": "conceptual",
+                    "feedback": "«No» es un conector (negación); la proposición simple es la versión afirmativa."
+                }
+            ],
+            "hints": [
+                "En lógica, «no» es un conector: se quita para obtener la proposición simple.",
+                "Escribe cada trozo en forma afirmativa y comprueba que puede ser V o F por sí solo."
+            ],
+            "explanation": "Paso 1: marca los conectores: «no» (negación) y «así que» (equivale a un condicional: si no tiene coche, va en autobús). Paso 2: lo que queda, en afirmativo: p = «Ana tiene coche», q = «Ana va en autobús». La frase se escribe ¬p → q.",
+            "solution_steps": [
+                "Conectores: «no» y «así que».",
+                "Quita los conectores: «Ana tiene coche», «Ana va en autobús».",
+                "Formalización: ¬p → q."
+            ],
+            "common_mistakes": [
+                "Dejar la negación dentro de la proposición simple."
+            ],
+            "tags": ["proposiciones", "negación", "descomposición"]
+        },
+        {
+            "code": "logic-propositions-v2-07",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "family": "logic.propositions-f03",
+            "context": "everyday",
+            "learning_objective": "Identificar las proposiciones simples de una frase compuesta que contiene negaciones.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Frase: «El restaurante no abre los lunes o no tiene mesas libres.»\n¿Cuáles son sus proposiciones simples (sin conectores)?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "«El restaurante abre los lunes» y «El restaurante tiene mesas libres».",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "«El restaurante no abre los lunes» y «El restaurante no tiene mesas libres».",
+                    "correct": false,
+                    "mistake_tag": "negation_inside_atom",
+                    "error_category": "conceptual",
+                    "feedback": "Cada «no» es un conector (negación); las proposiciones simples son afirmativas."
+                },
+                {
+                    "key": "C",
+                    "label": "«El restaurante abre» y «los lunes» y «tiene mesas libres».",
+                    "correct": false,
+                    "mistake_tag": "over_split",
+                    "error_category": "conceptual",
+                    "feedback": "«Los lunes» no es una frase que pueda ser V o F; no es una proposición."
+                },
+                {
+                    "key": "D",
+                    "label": "Una sola, porque habla de un único restaurante.",
+                    "correct": false,
+                    "mistake_tag": "compound_as_atom",
+                    "error_category": "conceptual",
+                    "feedback": "Que hable de lo mismo no importa: el «o» une dos proposiciones."
+                }
+            ],
+            "hints": [
+                "En lógica, «no» es un conector: se quita para obtener la proposición simple.",
+                "Escribe cada trozo en forma afirmativa y comprueba que puede ser V o F por sí solo."
+            ],
+            "explanation": "Paso 1: marca los conectores: «no», «o», «no». Paso 2: quítalos y deja los trozos en afirmativo: p = «el restaurante abre los lunes», q = «el restaurante tiene mesas libres». La frase es ¬p ∨ ¬q.",
+            "solution_steps": [
+                "Conectores: dos «no» y un «o».",
+                "Trozos en afirmativo: p = «abre los lunes», q = «tiene mesas libres».",
+                "Formalización: ¬p ∨ ¬q."
+            ],
+            "common_mistakes": [
+                "Considerar «no abre» como proposición simple."
+            ],
+            "tags": ["proposiciones", "negación", "descomposición"]
+        },
+        {
+            "code": "logic-propositions-v2-08",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "family": "logic.propositions-f03",
+            "context": "programming",
+            "learning_objective": "Identificar las proposiciones simples de una frase compuesta que contiene negaciones.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Regla: «El usuario no está bloqueado y su contraseña no ha caducado.»\n¿Cuáles son sus proposiciones simples (sin conectores)?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "«El usuario está bloqueado» y «La contraseña ha caducado».",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "«El usuario no está bloqueado» y «La contraseña no ha caducado».",
+                    "correct": false,
+                    "mistake_tag": "negation_inside_atom",
+                    "error_category": "conceptual",
+                    "feedback": "Cada «no» es un conector; las proposiciones simples se escriben en afirmativo."
+                },
+                {
+                    "key": "C",
+                    "label": "«El usuario está bloqueado» y «La contraseña no ha caducado».",
+                    "correct": false,
+                    "mistake_tag": "misplaced_negation",
+                    "error_category": "attention",
+                    "feedback": "Has quitado una negación pero no la otra: las dos partes llevan «no»."
+                },
+                {
+                    "key": "D",
+                    "label": "Una sola: «El usuario puede entrar».",
+                    "correct": false,
+                    "mistake_tag": "adds_interpretation",
+                    "error_category": "interpretation",
+                    "feedback": "La frase no dice eso; además une dos proposiciones con «y»."
+                }
+            ],
+            "hints": [
+                "En lógica, «no» es un conector: se quita para obtener la proposición simple.",
+                "Escribe cada trozo en forma afirmativa y comprueba que puede ser V o F por sí solo."
+            ],
+            "explanation": "Paso 1: marca los conectores: «no», «y», «no». Paso 2: quítalos: p = «el usuario está bloqueado», q = «la contraseña ha caducado». La regla es ¬p ∧ ¬q.",
+            "solution_steps": [
+                "Conectores: «no», «y», «no».",
+                "Trozos en afirmativo: p = «está bloqueado», q = «ha caducado».",
+                "Formalización: ¬p ∧ ¬q."
+            ],
+            "common_mistakes": ["Olvidar quitar una de las dos negaciones."],
+            "tags": ["proposiciones", "negación", "descomposición"]
+        }
+    ]
+}

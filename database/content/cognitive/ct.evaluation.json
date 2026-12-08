@@ -1,0 +1,350 @@
+{
+    "topic": "ct.evaluation",
+    "exercises": [
+        {
+            "code": "ct-eval-001",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 80,
+            "learning_objective": "Detectar el supuesto oculto en una decisión técnica basada en un caso famoso.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«Vamos a dividir nuestra aplicación en microservicios porque Netflix lo hizo y escala muy bien.»\n¿Cuál es el supuesto oculto más importante de este argumento?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Que nuestro contexto (tráfico, tamaño del equipo, presupuesto) es comparable al de Netflix.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Que Netflix usa microservicios.",
+                    "correct": false,
+                    "mistake_tag": "stated_premise_as_assumption",
+                    "feedback": "Eso se dice explícitamente; no está oculto."
+                },
+                {
+                    "key": "C",
+                    "label": "Que los microservicios son más modernos que los monolitos.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_assumption",
+                    "feedback": "El argumento no se basa en la modernidad, sino en el ejemplo de Netflix."
+                },
+                {
+                    "key": "D",
+                    "label": "Que nuestra aplicación ya es lenta.",
+                    "correct": false,
+                    "mistake_tag": "unrelated_assumption",
+                    "feedback": "El argumento no menciona problemas de rendimiento actuales."
+                }
+            ],
+            "hints": [
+                "Un supuesto oculto es algo necesario para que el argumento funcione, pero que no se dice.",
+                "¿Qué tendría que ser cierto para que lo que funciona en Netflix funcione aquí?"
+            ],
+            "explanation": "El argumento solo funciona si lo que le sirve a Netflix también nos sirve a nosotros. Eso supone que los contextos son comparables. Para un equipo pequeño con poco tráfico, los microservicios pueden añadir complejidad sin beneficios.",
+            "solution_steps": [
+                "Separa lo dicho (Netflix lo hizo y escala) de la conclusión (debemos hacerlo).",
+                "El puente no dicho es «nuestro caso es como el de Netflix»."
+            ],
+            "common_mistakes": [
+                "Confundir una premisa explícita con un supuesto oculto."
+            ],
+            "tags": ["evaluación", "supuestos_ocultos", "decisiones_técnicas"]
+        },
+        {
+            "code": "ct-eval-002",
+            "type": "multiple_choice",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Evaluar la calidad de un benchmark informal.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "Un compañero dice: «La librería B es 3 veces más rápida que la A. Lo he medido ejecutando cada una una vez en mi portátil con 10 registros». En producción se procesan unos 2 millones de registros por hora en servidores Linux.\n¿Qué objeciones son válidas a esta conclusión?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una sola ejecución no tiene en cuenta la variabilidad (caché, calentamiento de la JIT, otros procesos).",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "10 registros no son representativos de la carga real de producción.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "El entorno de la prueba (portátil) es distinto del de producción.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "El compañero es junior, así que su medición no vale.",
+                    "correct": false,
+                    "mistake_tag": "ad_hominem_objection",
+                    "feedback": "Ataca a la persona, no al método de medida."
+                },
+                {
+                    "key": "E",
+                    "label": "La librería B es más nueva que la A.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_objection",
+                    "feedback": "La antigüedad no dice nada sobre la validez de la medición."
+                }
+            ],
+            "hints": [
+                "Fíjate en cuántas veces se midió, con cuántos datos y dónde.",
+                "Descarta objeciones que no traten el método."
+            ],
+            "explanation": "La medición tiene tres problemas de método: una sola repetición (A), una muestra minúscula frente a la carga real (B) y un entorno distinto del de producción (C). D es un ataque personal y E es irrelevante.",
+            "solution_steps": [
+                "Revisa repeticiones, tamaño de datos y entorno.",
+                "Las tres cosas fallan: A, B y C son válidas.",
+                "Descarta las objeciones que no tratan el método (D, E)."
+            ],
+            "common_mistakes": [
+                "Rechazar el resultado por quién lo presenta en lugar de por cómo se obtuvo."
+            ],
+            "tags": ["evaluación", "benchmarks", "método"]
+        },
+        {
+            "code": "ct-eval-003",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 100,
+            "learning_objective": "Identificar la información relevante que falta para evaluar una decisión.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "El equipo decide no añadir caché a la API porque «el 95 % de las peticiones ya responde en menos de 100 ms».\n¿Qué dato sería más relevante para evaluar esta decisión?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Cuánto tarda el 5 % restante y qué peticiones son (por ejemplo, si incluyen el pago).",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Cuántos desarrolladores prefieren no tocar el código.",
+                    "correct": false,
+                    "mistake_tag": "preference_as_evidence",
+                    "feedback": "Las preferencias del equipo no dicen nada sobre el problema técnico."
+                },
+                {
+                    "key": "C",
+                    "label": "El tiempo medio de respuesta de todas las peticiones.",
+                    "correct": false,
+                    "mistake_tag": "average_hides_tail",
+                    "feedback": "La media oculta los casos lentos, que son lo importante aquí."
+                },
+                {
+                    "key": "D",
+                    "label": "Cuántas peticiones recibe la API cuando no hay tráfico.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_metric",
+                    "feedback": "Sin tráfico no hay problema de rendimiento que evaluar."
+                }
+            ],
+            "hints": [
+                "La decisión se basa en el 95 %. ¿Qué queda fuera de ese dato?",
+                "Piensa en qué peticiones lentas podrían ser críticas para el negocio."
+            ],
+            "explanation": "El dato del 95 % no dice nada del 5 % restante. Si esas peticiones tardan 8 segundos y son las de pago, la decisión puede ser mala. La media (C) mezcla todo y esconde esos casos.",
+            "solution_steps": [
+                "Identifica qué parte de los datos no se ha considerado: el 5 % lento.",
+                "Pregunta cuánto tardan y qué importancia tienen esas peticiones."
+            ],
+            "common_mistakes": [
+                "Fijarse en la media o en la mayoría e ignorar la cola de peticiones lentas."
+            ],
+            "tags": ["evaluación", "métricas", "percentiles"]
+        },
+        {
+            "code": "ct-eval-004",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Evaluar una decisión técnica usando el valor esperado.",
+            "instructions": "Escribe la cantidad en euros.",
+            "prompt": "Opción 1: pagar un servidor redundante por 300 € al mes. Supón que con él no hay caídas.\nOpción 2: no pagarlo. Entonces la probabilidad de una caída grave en un mes es del 5 %, y cada caída cuesta 8.000 € (ventas perdidas y horas extra).\n¿Cuántos euros al mes se ahorran, en valor esperado, eligiendo la opción 1?",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 100,
+                "tolerance": 0.01,
+                "expression": "0.05*8000-300"
+            },
+            "options": [],
+            "hints": [
+                "Calcula el coste esperado mensual de la opción 2: probabilidad × coste.",
+                "Compara ese valor con los 300 € de la opción 1."
+            ],
+            "explanation": "Coste esperado de no tener redundancia: 0,05 × 8.000 = 400 € al mes. La redundancia cuesta 300 €. Ahorro esperado: 400 − 300 = 100 € al mes. Además, la opción 1 reduce el riesgo de un mes muy malo, algo que el valor esperado por sí solo no muestra.",
+            "solution_steps": [
+                "Coste esperado opción 2: 0,05 × 8.000 = 400 €.",
+                "Ahorro con la opción 1: 400 − 300 = 100 €."
+            ],
+            "common_mistakes": [
+                "Comparar 300 € con 8.000 € sin multiplicar por la probabilidad.",
+                "Restar al revés y obtener −100."
+            ],
+            "tags": ["evaluación", "valor_esperado", "decisiones_técnicas"]
+        },
+        {
+            "code": "ct-eval-005",
+            "type": "text_answer",
+            "difficulty": 5,
+            "estimated_seconds": 300,
+            "learning_objective": "Evaluar críticamente una propuesta técnica de gran alcance: supuestos, riesgos, evidencia y alternativas.",
+            "instructions": "Escribe tu evaluación en 4–6 frases.",
+            "prompt": "El CTO propone: «Vamos a reescribir desde cero nuestro monolito PHP en Java con Spring Boot. Lo haremos en 6 meses. El código actual es antiguo y Java es más rápido, así que el nuevo sistema será mejor».\nEvalúa este argumento: señala al menos un supuesto oculto, un riesgo importante, qué evidencia pedirías y una alternativa.",
+            "payload": {
+                "open": true
+            },
+            "answer_key": {
+                "accepted": [],
+                "rubric": [
+                    {
+                        "criterion": "Identifica un supuesto oculto (que el lenguaje es la causa de los problemas, que el plazo es realista, que «antiguo» significa «malo», que el equipo domina Java).",
+                        "any_of": [
+                            "supuesto",
+                            "supone",
+                            "asume",
+                            "da por hecho",
+                            "no demuestra",
+                            "antiguo no",
+                            "el lenguaje",
+                            "equipo sabe",
+                            "domina java",
+                            "realista"
+                        ],
+                        "weight": 2
+                    },
+                    {
+                        "criterion": "Señala riesgos de una reescritura completa (plazos, funcionalidades olvidadas, regresiones, migración de datos, congelar el producto).",
+                        "any_of": [
+                            "riesgo",
+                            "retraso",
+                            "plazo",
+                            "regresión",
+                            "regresiones",
+                            "funcionalidad",
+                            "funcionalidades",
+                            "migración de datos",
+                            "migracion de datos",
+                            "bugs",
+                            "congelar",
+                            "reescritura"
+                        ],
+                        "weight": 2
+                    },
+                    {
+                        "criterion": "Pide evidencia o métricas (dónde está el cuello de botella, benchmarks, incidencias, costes).",
+                        "any_of": [
+                            "medir",
+                            "métricas",
+                            "metricas",
+                            "datos",
+                            "evidencia",
+                            "benchmark",
+                            "cuello de botella",
+                            "profiling",
+                            "rendimiento actual",
+                            "incidencias"
+                        ],
+                        "weight": 2
+                    },
+                    {
+                        "criterion": "Propone una alternativa incremental (migración gradual, strangler fig, refactorizar por partes, empezar por un módulo).",
+                        "any_of": [
+                            "incremental",
+                            "gradual",
+                            "por partes",
+                            "strangler",
+                            "refactor",
+                            "refactorizar",
+                            "un módulo",
+                            "un modulo",
+                            "piloto",
+                            "poco a poco",
+                            "por fases"
+                        ],
+                        "weight": 2
+                    }
+                ]
+            },
+            "options": [],
+            "hints": [
+                "Pregúntate qué tiene que ser cierto para que «antiguo» y «Java es más rápido» lleven a «será mejor».",
+                "Piensa en qué puede salir mal al reescribir todo a la vez y en cómo reducir ese riesgo."
+            ],
+            "explanation": "Una buena evaluación señala supuestos (el lenguaje es la causa de los problemas; 6 meses es realista; el equipo domina Java), riesgos (las reescrituras completas suelen retrasarse, se pierden funcionalidades no documentadas, hay regresiones y una migración de datos compleja, y el producto se congela mientras tanto), pide evidencia (dónde está realmente el cuello de botella, métricas de rendimiento e incidencias) y propone una alternativa (migración incremental tipo strangler fig, empezando por un módulo piloto).",
+            "solution_steps": [
+                "Busca los supuestos entre las premisas («antiguo», «más rápido») y la conclusión («será mejor»).",
+                "Enumera los riesgos de hacerlo todo de golpe.",
+                "Indica qué datos pedirías y una alternativa con menos riesgo."
+            ],
+            "common_mistakes": [
+                "Opinar a favor o en contra del lenguaje sin evaluar el razonamiento.",
+                "Olvidar proponer cómo comprobar o reducir el riesgo."
+            ],
+            "tags": ["evaluación", "decisiones_técnicas", "respuesta_abierta"]
+        },
+        {
+            "code": "ct-eval-006",
+            "type": "single_choice",
+            "difficulty": 5,
+            "estimated_seconds": 150,
+            "learning_objective": "Detectar una comparación engañosa por cambio de denominador.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Tras introducir pair programming, los bugs por release bajaron de 20 a 12 (−40 %). En el mismo periodo, las releases pasaron de ser mensuales a semanales. El manager concluye: «El pair programming ha reducido los bugs un 40 %».\n¿Cuál es la mejor evaluación de esta conclusión?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Es correcta: los bugs por release bajaron un 40 %.",
+                    "correct": false,
+                    "mistake_tag": "ignores_denominator_change",
+                    "feedback": "Las releases ahora son más pequeñas; «por release» ya no mide lo mismo."
+                },
+                {
+                    "key": "B",
+                    "label": "Es engañosa: las releases semanales son más pequeñas; medido por mes, se ha pasado de unos 20 bugs a unos 50, así que habría que comparar por mes o por cambio realizado.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "No se puede decir absolutamente nada con estos datos.",
+                    "correct": false,
+                    "mistake_tag": "overly_skeptical",
+                    "feedback": "Sí se puede: al recalcular por mes se ve que la conclusión no se sostiene."
+                },
+                {
+                    "key": "D",
+                    "label": "Es correcta, porque más releases significan más calidad.",
+                    "correct": false,
+                    "mistake_tag": "unsupported_claim",
+                    "feedback": "Es una afirmación sin apoyo que no evalúa el dato."
+                }
+            ],
+            "hints": [
+                "Si las releases son 4 veces más frecuentes, ¿qué pasa con su tamaño?",
+                "Calcula los bugs por mes antes y después."
+            ],
+            "explanation": "Antes: 20 bugs por release mensual ≈ 20 bugs al mes. Después: 12 bugs por release semanal ≈ 12 × 4,3 ≈ 52 bugs al mes. Al cambiar el tamaño de la unidad (release), la comparación por release es engañosa. Hay que normalizar por tiempo o por volumen de cambios, y aun así controlar otros factores.",
+            "solution_steps": [
+                "Detecta el cambio de denominador: releases mensuales → semanales.",
+                "Recalcula por mes: ≈ 20 antes frente a ≈ 52 después.",
+                "Concluye que la afirmación no está justificada con estos datos."
+            ],
+            "common_mistakes": [
+                "Aceptar un porcentaje sin comprobar si la unidad de medida ha cambiado."
+            ],
+            "tags": ["evaluación", "métricas", "normalización"]
+        }
+    ]
+}

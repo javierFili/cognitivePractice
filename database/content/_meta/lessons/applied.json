@@ -1,0 +1,182 @@
+{
+    "lessons": [
+        {
+            "topic": "app.challenges",
+            "title": "Retos aplicados: combinar lectura, cálculo y lógica",
+            "summary": "Resolver problemas que mezclan un texto en inglés, datos numéricos y razonamiento, separando cada habilidad en un paso propio.",
+            "body": "Los retos aplicados se parecen a situaciones reales de trabajo: una nota del equipo en inglés con cifras, un log que hay que contar, una política de despliegue con condiciones. La dificultad está en que se mezclan varias habilidades a la vez.\n\nLa estrategia es no hacerlo todo a la vez. Primero comprende el texto y extrae los datos a una pequeña tabla, con unidades. Después decide qué cálculo o qué razonamiento lógico pide la pregunta. Resuelve, y al final vuelve al texto para comprobar que respondes exactamente lo que se pregunta (en la unidad pedida).\n\nEn los textos con condiciones (\"only if\", \"unless\", \"at least\"), escribe cada condición por separado y compruébala una a una: basta con que falle una para que la regla no se cumpla.\n\nError típico: confundir los datos al traducir (por ejemplo, tomar los aciertos de caché como fallos) o mezclar milisegundos y segundos.",
+            "method": {
+                "name": "Extraer, decidir, resolver, verificar",
+                "steps": [
+                    "Lee la pregunta y el texto; anota qué se pide.",
+                    "Extrae los datos a una tabla con unidades.",
+                    "Decide la operación o el razonamiento que necesitas.",
+                    "Resuelve paso a paso.",
+                    "Vuelve al texto y comprueba la respuesta y su unidad."
+                ]
+            },
+            "worked_example": {
+                "problem": "Nota del equipo: \"Yesterday the cache served 3,000 of 4,000 requests. A cache hit takes 5 ms. A cache miss takes 85 ms.\" ¿Cuál fue el tiempo medio por petición?",
+                "steps": [
+                    "Datos: 4.000 peticiones; aciertos (hits) = 3.000; fallos (misses) = 4.000 − 3.000 = 1.000; hit = 5 ms; miss = 85 ms.",
+                    "Decisión: media ponderada = tiempo total ÷ peticiones.",
+                    "Tiempo total: 3.000 × 5 + 1.000 × 85 = 15.000 + 85.000 = 100.000 ms.",
+                    "Media: 100.000 ÷ 4.000 = 25 ms. Comprobación con proporciones: 0,75 × 5 + 0,25 × 85 = 3,75 + 21,25 = 25 ms."
+                ],
+                "answer": "25 ms por petición."
+            },
+            "key_ideas": [
+                "Separa comprensión, datos y cálculo.",
+                "Las condiciones de una regla se comprueban una a una.",
+                "Revisa la unidad de la respuesta."
+            ],
+            "common_pitfalls": [
+                "Hacer la media simple (5 + 85) / 2 = 45 ms en lugar de la ponderada.",
+                "Confundir hits con misses."
+            ]
+        },
+        {
+            "topic": "app.integrated",
+            "title": "Retos integrados: decisiones técnicas con varios pasos",
+            "summary": "Encadenar varios cálculos y criterios (costes, tiempos, crecimiento, complejidad) para tomar una decisión técnica justificada.",
+            "body": "Los retos integrados piden una decisión: cuánto costará la infraestructura, cuándo se llenará un disco, qué algoritmo conviene. Implican varios pasos encadenados y un error en uno arrastra a todos los siguientes.\n\nPara controlarlo, divide el problema en bloques independientes, calcula cada bloque por separado con sus unidades y júntalos al final. Escribe los resultados intermedios con nombre (coste base, coste extra) para poder revisarlos.\n\nAlgunos modelos frecuentes: coste = unidades × horas × precio por hora; crecimiento compuesto = valor × (1 + r)^meses (no valor × (1 + r × meses)); comparar algoritmos por número de operaciones totales, incluida la preparación (ordenar una vez y luego hacer muchas búsquedas binarias puede salir más barato que muchas búsquedas lineales).\n\nAl final, haz una estimación grosera para comprobar el orden de magnitud y responde con la decisión, no solo con un número.\n\nError típico: aplicar un periodo a todo (24 horas al día) cuando el enunciado limita una parte a horario laboral.",
+            "method": {
+                "name": "Bloques independientes y suma final",
+                "steps": [
+                    "Escribe la decisión o cantidad que se pide.",
+                    "Divide el problema en bloques independientes.",
+                    "Calcula cada bloque con sus unidades y nómbralo.",
+                    "Combina los bloques.",
+                    "Estima el orden de magnitud y redacta la conclusión."
+                ]
+            },
+            "worked_example": {
+                "problem": "\"Each instance costs $0.10 per hour. We need 3 instances 24/7, plus 2 extra instances during business hours (10 hours a day, 22 working days a month).\" ¿Cuál es el coste mensual con un mes de 30 días?",
+                "steps": [
+                    "Bloque base: 3 instancias × 24 h × 30 días = 2.160 horas-instancia → 2.160 × 0,10 = 216 $.",
+                    "Bloque extra: 2 instancias × 10 h × 22 días = 440 horas-instancia → 440 × 0,10 = 44 $.",
+                    "Total: 216 + 44 = 260 $.",
+                    "Estimación: en un mes hay 30 × 24 = 720 h; de media funcionan algo más de 3,5 instancias → 3,6 × 720 × 0,10 ≈ 259 $. Coincide con 260 $."
+                ],
+                "answer": "260 $ al mes."
+            },
+            "key_ideas": [
+                "Divide en bloques y nómbralos.",
+                "Crecimiento compuesto: potencia, no multiplicación lineal.",
+                "Termina con una decisión justificada."
+            ],
+            "common_pitfalls": [
+                "Aplicar 24/7 a las instancias de horario laboral.",
+                "Usar crecimiento lineal en lugar de compuesto."
+            ]
+        },
+        {
+            "topic": "design.architecture",
+            "title": "Arquitectura por capas: cada responsabilidad en su sitio",
+            "summary": "Organizar una aplicación backend en capas (HTTP, servicios, acceso a datos) y decidir dónde va cada parte de una funcionalidad.",
+            "body": "Una arquitectura por capas separa el código según su responsabilidad, para que cada parte se pueda cambiar y probar sin romper las demás.\n\nCapa de entrada o HTTP (rutas, controladores, Form Requests en Laravel): recibe la petición, valida el formato de los datos y devuelve la respuesta con su código de estado. No contiene reglas de negocio.\nCapa de aplicación o servicios: orquesta el caso de uso y aplica las reglas de negocio (calcular el total, comprobar el stock, decidir si un pedido se puede cancelar).\nCapa de dominio y datos (modelos, repositorios, Eloquent): representa las entidades y las guarda o recupera de la base de datos.\nInfraestructura: correo, colas, APIs externas, normalmente detrás de interfaces y ejecutadas de forma asíncrona cuando no son críticas.\n\nRegla de dependencia: las capas de fuera usan a las de dentro, no al revés. Un servicio no debería saber nada de la petición HTTP, así se puede reutilizar desde un comando o un job.\n\nError típico: el controlador gordo, que valida, calcula, guarda y envía correos todo junto.",
+            "method": {
+                "name": "Asignar cada paso a una capa",
+                "steps": [
+                    "Escribe los pasos de la funcionalidad de principio a fin.",
+                    "Para cada paso, pregunta: ¿es HTTP, regla de negocio, datos o infraestructura?",
+                    "Asigna cada paso a su capa.",
+                    "Comprueba que las dependencias van de fuera hacia dentro.",
+                    "Decide qué partes pueden ir a una cola."
+                ]
+            },
+            "worked_example": {
+                "problem": "Funcionalidad: «Crear un pedido y enviar un email de confirmación». ¿Dónde va cada parte?",
+                "steps": [
+                    "Pasos: recibir datos, validar formato, comprobar stock y calcular total, guardar pedido y líneas, enviar email, responder.",
+                    "HTTP: el controlador recibe la petición; un Form Request valida el formato; se responde 201 con el pedido.",
+                    "Servicio (por ejemplo, CrearPedido): comprueba stock, calcula el total y coordina el guardado.",
+                    "Datos: los modelos o repositorios guardan el pedido y sus líneas, idealmente en una transacción.",
+                    "Infraestructura: el email se envía con un job en cola, para no retrasar la respuesta ni fallar el pedido si el correo falla."
+                ],
+                "answer": "Controlador y Form Request (HTTP), servicio CrearPedido (reglas de negocio), modelos o repositorio en transacción (datos) y job en cola para el email (infraestructura)."
+            },
+            "key_ideas": [
+                "Una responsabilidad por capa.",
+                "Las dependencias apuntan hacia dentro.",
+                "Lo no crítico y lento, a una cola."
+            ],
+            "common_pitfalls": [
+                "Controladores con lógica de negocio.",
+                "Servicios que dependen del objeto Request."
+            ]
+        },
+        {
+            "topic": "design.systems_thinking",
+            "title": "Pensamiento sistémico: flujos, bucles y cuellos de botella",
+            "summary": "Ver un sistema como etapas conectadas: el rendimiento lo marca la etapa más lenta y los bucles de realimentación pueden amplificar o frenar los problemas.",
+            "body": "Pensar de forma sistémica es mirar el sistema completo en lugar de una pieza aislada. Tres ideas sirven para casi todo:\n\n1) Cuello de botella: en una cadena de etapas, la capacidad total es la de la etapa más lenta. Mejorar otra etapa no aumenta el rendimiento; si entra más de lo que sale, se forma una cola que crece a ritmo constante (entrada − capacidad del cuello).\n\n2) Bucles de realimentación. Un bucle de refuerzo amplifica: más carga → más timeouts → más reintentos → más carga. Un bucle de equilibrio estabiliza: más carga → el autoescalado añade servidores → baja la carga por servidor.\n\n3) Retrasos: los efectos tardan en notarse (el autoescalado tarda minutos), lo que provoca oscilaciones o reacciones tardías.\n\nPara analizar, dibuja las etapas con su capacidad, marca los flujos de entrada y salida y busca bucles: una flecha que, tras varias etapas, vuelve a su origen.\n\nError típico: optimizar la etapa que no es el cuello de botella.",
+            "method": {
+                "name": "Mapa de etapas y capacidades",
+                "steps": [
+                    "Lista las etapas en orden con la capacidad de cada una.",
+                    "Identifica la etapa de menor capacidad: el cuello de botella.",
+                    "Compara la entrada con esa capacidad y calcula el crecimiento de la cola.",
+                    "Busca bucles que amplifiquen (refuerzo) o estabilicen (equilibrio).",
+                    "Propón actuar sobre el cuello de botella o romper el bucle de refuerzo."
+                ]
+            },
+            "worked_example": {
+                "problem": "Entran 120 peticiones/s. Etapas: validación (200/s), escritura en base de datos (80/s), notificación (150/s). ¿Cuál es el rendimiento real? ¿Cuánto crece la cola en un minuto? ¿Qué pasa si los clientes reintentan al recibir un timeout?",
+                "steps": [
+                    "Capacidades: 200, 80 y 150 por segundo. Cuello de botella: base de datos, 80/s.",
+                    "Rendimiento real: 80 peticiones/s, aunque la validación pueda con 200.",
+                    "Cola: 120 − 80 = 40 peticiones/s de exceso → 40 × 60 = 2.400 peticiones acumuladas en un minuto.",
+                    "Reintentos: la cola produce timeouts, los timeouts producen reintentos y los reintentos aumentan la entrada. Es un bucle de refuerzo que empeora el problema.",
+                    "Acción: ampliar o aliviar la base de datos (por ejemplo, escrituras en lote) y limitar reintentos con backoff."
+                ],
+                "answer": "Rendimiento de 80 peticiones/s; la cola crece en 2.400 peticiones por minuto; los reintentos forman un bucle de refuerzo que agrava la saturación."
+            },
+            "key_ideas": [
+                "El sistema rinde lo que su etapa más lenta.",
+                "Cola = entrada − capacidad del cuello.",
+                "Refuerzo amplifica; equilibrio estabiliza."
+            ],
+            "common_pitfalls": [
+                "Mejorar una etapa que no es el cuello de botella.",
+                "Ignorar los reintentos como carga adicional."
+            ]
+        },
+        {
+            "topic": "design.scenarios",
+            "title": "Análisis de escenarios: probabilidad × impacto",
+            "summary": "Priorizar riesgos técnicos estimando probabilidad e impacto de cada escenario y decidir si una mitigación compensa su coste.",
+            "body": "Ante una decisión técnica (lanzar una versión, elegir un proveedor, preparar una migración) conviene pensar en escenarios: ¿qué puede salir mal?, ¿con qué probabilidad?, ¿cuánto costaría?\n\nUna forma sencilla de priorizar es el riesgo esperado = probabilidad × impacto. Un fallo muy probable pero barato puede importar menos que uno raro pero carísimo, y al revés. Ordena los escenarios por ese producto.\n\nPara decidir si una mitigación compensa, compara su coste con la reducción del riesgo esperado: si una medida de 100 €/mes reduce el riesgo esperado en 150 €/mes, compensa.\n\nEste cálculo no lo es todo: revisa también el peor caso. Hay escenarios con riesgo esperado bajo pero impacto inasumible (pérdida total de datos), que justifican medidas aunque el número diga lo contrario.\n\nError típico: ordenar solo por probabilidad o solo por impacto, o considerar únicamente el escenario optimista.",
+            "method": {
+                "name": "Tabla de escenarios",
+                "steps": [
+                    "Lista los escenarios posibles, incluido el peor caso.",
+                    "Estima la probabilidad de cada uno en un periodo (por ejemplo, al mes).",
+                    "Estima su impacto en una misma unidad (euros, horas sin servicio).",
+                    "Calcula probabilidad × impacto y ordena.",
+                    "Compara cada mitigación con la reducción de riesgo que consigue y revisa el peor caso."
+                ]
+            },
+            "worked_example": {
+                "problem": "Riesgos al mes: A) caída de la base de datos, probabilidad 0,05, impacto 8.000 €. B) pico de tráfico que degrada el servicio, probabilidad 0,30, impacto 1.000 €. C) fuga de credenciales, probabilidad 0,01, impacto 50.000 €. Ordénalos. ¿Compensa una medida de 100 €/mes que reduce a la mitad la probabilidad de B?",
+                "steps": [
+                    "A: 0,05 × 8.000 = 400 €/mes.",
+                    "B: 0,30 × 1.000 = 300 €/mes.",
+                    "C: 0,01 × 50.000 = 500 €/mes.",
+                    "Orden: C (500) > A (400) > B (300).",
+                    "Mitigación de B: nueva probabilidad 0,15 → 0,15 × 1.000 = 150 €/mes. Reducción = 300 − 150 = 150 €/mes, mayor que su coste de 100 €/mes: compensa (ahorro neto esperado de 50 €/mes)."
+                ],
+                "answer": "Orden C, A, B; la medida para B compensa, porque ahorra 150 €/mes de riesgo esperado y cuesta 100 €/mes."
+            },
+            "key_ideas": [
+                "Riesgo esperado = probabilidad × impacto.",
+                "Una mitigación compensa si reduce más riesgo del que cuesta.",
+                "Revisa siempre el peor caso."
+            ],
+            "common_pitfalls": [
+                "Priorizar solo por probabilidad.",
+                "Analizar solo el escenario optimista."
+            ]
+        }
+    ]
+}

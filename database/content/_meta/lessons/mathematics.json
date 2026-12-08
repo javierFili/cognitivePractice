@@ -1,0 +1,422 @@
+{
+    "lessons": [
+        {
+            "topic": "math.arithmetic",
+            "title": "Aritmética con método: datos, incógnita, operaciones",
+            "summary": "Cómo resolver problemas de cálculo de varios pasos sin perder datos: anotar unidades, encadenar operaciones y comprobar con una estimación.",
+            "body": "La mayoría de los errores en aritmética no vienen de no saber multiplicar, sino de saltarse un paso: olvidar un dato, mezclar unidades (minutos con horas) o responder a otra pregunta distinta de la que se hace.\n\nPor eso conviene trabajar siempre igual. Primero anota los datos con su unidad (1.250 peticiones/min, 2 h 15 min). Después escribe la incógnita en una frase: «peticiones totales». Antes de operar, pasa todo a la misma unidad. Luego encadena las operaciones escribiendo cada resultado intermedio, para poder revisarlo.\n\nAl final, comprueba con una estimación rápida: redondea los datos y calcula de cabeza. Si tu resultado exacto y tu estimación no se parecen, hay un error.\n\nError típico: multiplicar 1.250 × 2,15 pensando que 2 h 15 min son 2,15 horas. En realidad 15 min = 0,25 h, así que son 2,25 h (o 135 min).",
+            "method": {
+                "name": "Datos → incógnita → operaciones → comprobación",
+                "steps": [
+                    "Escribe los datos con sus unidades y la incógnita (qué te piden exactamente).",
+                    "Elige la representación: operación, tabla o ecuación.",
+                    "Resuelve paso a paso, escribiendo cada resultado intermedio.",
+                    "Comprueba: estima el orden de magnitud y verifica que la respuesta encaja con el enunciado."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un servidor recibe 1.250 peticiones por minuto de forma constante. ¿Cuántas peticiones recibe en 2 horas y 15 minutos?",
+                "steps": [
+                    "Datos: 1.250 peticiones/min; tiempo = 2 h 15 min. Incógnita: peticiones totales.",
+                    "Misma unidad: 2 h = 120 min; 120 + 15 = 135 min.",
+                    "Operación: 1.250 × 135 = 1.250 × 100 + 1.250 × 35 = 125.000 + 43.750 = 168.750.",
+                    "Comprobación: unas 1.000 por minuto × unos 140 min ≈ 140.000; el resultado es del mismo orden y algo mayor, como debe ser."
+                ],
+                "answer": "168.750 peticiones."
+            },
+            "key_ideas": [
+                "Antes de operar, todas las cantidades en la misma unidad.",
+                "Escribe cada resultado intermedio.",
+                "Una estimación redondeada detecta errores grandes."
+            ],
+            "common_pitfalls": [
+                "Tratar 2 h 15 min como 2,15 h.",
+                "Responder un resultado intermedio en lugar de la incógnita."
+            ]
+        },
+        {
+            "topic": "math.order_operations",
+            "title": "Orden de operaciones: paréntesis, potencias, × ÷, + −",
+            "summary": "La regla de prioridad de las operaciones y cómo aplicarla por capas, de izquierda a derecha, sin saltarse niveles.",
+            "body": "Una expresión como 8 + 4 × 3 solo tiene un resultado correcto (20) porque existe un orden acordado:\n\n1) Paréntesis, de dentro hacia fuera. 2) Potencias. 3) Multiplicaciones y divisiones, con la misma prioridad, de izquierda a derecha. 4) Sumas y restas, con la misma prioridad, de izquierda a derecha.\n\nLa parte de «misma prioridad, de izquierda a derecha» es la que más falla. 48 ÷ 6 × 2 = 8 × 2 = 16, no 48 ÷ 12 = 4. Y 20 − 8 − 2 = 12 − 2 = 10, no 20 − 6 = 14.\n\nOtro error típico: −3² vale −9, porque la potencia se aplica solo al 3 y el signo menos va después. Solo (−3)² vale 9.\n\nTruco práctico: reescribe la expresión completa después de cada paso, resolviendo solo una capa cada vez.",
+            "method": {
+                "name": "Reescritura por capas",
+                "steps": [
+                    "Resuelve los paréntesis más internos y reescribe la expresión.",
+                    "Calcula las potencias y reescribe.",
+                    "Haz multiplicaciones y divisiones de izquierda a derecha, una a una.",
+                    "Haz sumas y restas de izquierda a derecha.",
+                    "Comprueba que no te has saltado ningún signo al reescribir."
+                ]
+            },
+            "worked_example": {
+                "problem": "Calcula 5 + 3 × (8 − 2)² ÷ 6.",
+                "steps": [
+                    "Paréntesis: 8 − 2 = 6 → 5 + 3 × 6² ÷ 6.",
+                    "Potencia: 6² = 36 → 5 + 3 × 36 ÷ 6.",
+                    "× y ÷ de izquierda a derecha: 3 × 36 = 108; 108 ÷ 6 = 18 → 5 + 18.",
+                    "Suma: 5 + 18 = 23."
+                ],
+                "answer": "23"
+            },
+            "key_ideas": [
+                "× y ÷ tienen la misma prioridad: se hacen de izquierda a derecha.",
+                "Igual con + y −.",
+                "−3² = −9; (−3)² = 9."
+            ],
+            "common_pitfalls": [
+                "Hacer siempre la multiplicación antes que la división.",
+                "Sumar antes de multiplicar porque aparece primero."
+            ]
+        },
+        {
+            "topic": "math.fractions",
+            "title": "Fracciones: operar y calcular la fracción de una cantidad",
+            "summary": "Las cuatro reglas de las fracciones y el paso clave en los problemas: identificar sobre qué total se aplica cada fracción.",
+            "body": "Reglas básicas:\n\nSumar o restar: lleva las fracciones a un denominador común. 1/3 + 1/4 = 4/12 + 3/12 = 7/12. Nunca sumes denominadores (1/3 + 1/4 no es 2/7).\n\nMultiplicar: numerador por numerador y denominador por denominador, y simplifica. 2/3 × 9/4 = 18/12 = 3/2.\n\nDividir: multiplica por la inversa de la segunda. 5/6 ÷ 2/3 = 5/6 × 3/2 = 15/12 = 5/4.\n\nComparar: pasa a denominador común o multiplica en cruz. 2/3 frente a 3/5: 2 × 5 = 10 y 3 × 3 = 9, luego 2/3 es mayor.\n\nFracción de una cantidad: divide la cantidad entre el denominador y multiplica por el numerador. 3/5 de 40 = 40 ÷ 5 × 3 = 24.\n\nEn los problemas, el error típico es aplicar una segunda fracción al total original cuando el enunciado dice «de lo que quedaba». Pregúntate siempre: ¿esta fracción es del total o del resto?",
+            "method": {
+                "name": "Fracción sobre el total correcto",
+                "steps": [
+                    "Anota el total inicial y la incógnita.",
+                    "Para cada fracción, decide si se aplica al total o a lo que queda.",
+                    "Calcula la parte: cantidad ÷ denominador × numerador.",
+                    "Actualiza lo que queda después de cada paso.",
+                    "Comprueba que las partes y el resto suman el total."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un sprint tiene 40 tickets. El lunes se completa 1/4 de los tickets y el martes 2/5 de los que quedaban. ¿Cuántos tickets quedan sin completar?",
+                "steps": [
+                    "Datos: total 40. Incógnita: tickets restantes tras el martes.",
+                    "Lunes: 1/4 de 40 = 40 ÷ 4 × 1 = 10. Quedan 40 − 10 = 30.",
+                    "Martes: 2/5 de lo que quedaba (30, no 40) = 30 ÷ 5 × 2 = 12. Quedan 30 − 12 = 18.",
+                    "Comprobación: 10 + 12 + 18 = 40."
+                ],
+                "answer": "18 tickets."
+            },
+            "key_ideas": [
+                "Denominador común para sumar y restar.",
+                "Dividir es multiplicar por la inversa.",
+                "Pregunta siempre: ¿fracción de qué total?"
+            ],
+            "common_pitfalls": [
+                "Sumar denominadores.",
+                "Aplicar la segunda fracción al total original en lugar del resto."
+            ]
+        },
+        {
+            "topic": "math.percentages",
+            "title": "Porcentajes: factores multiplicadores y porcentajes encadenados",
+            "summary": "Convertir cada porcentaje en un factor (×1,20, ×0,75) para calcular subidas, descuentos y cambios encadenados sin errores.",
+            "body": "Un porcentaje es una fracción sobre 100: 15 % = 0,15. Para hallar el 15 % de 240 haces 240 × 0,15 = 36.\n\nLa herramienta más útil es el factor multiplicador. Subir un 20 % es multiplicar por 1,20. Bajar un 25 % es multiplicar por 0,75 (te quedas con el 75 %). Así el precio final sale en una sola operación: 1.200 € con un 25 % de descuento = 1.200 × 0,75 = 900 €.\n\nPorcentajes encadenados: se multiplican los factores, no se suman los porcentajes. Un 30 % de descuento seguido de un 10 % adicional es 0,70 × 0,90 = 0,63, es decir, pagas el 63 % y el descuento total es del 37 %, no del 40 %. Una subida del 20 % y luego una bajada del 20 % da 1,20 × 0,80 = 0,96: el precio queda un 4 % por debajo del original.\n\nQué porcentaje es una parte: parte ÷ total × 100. 175 fallos de 2.500 peticiones = 175 ÷ 2.500 × 100 = 7 %.\n\nError típico: aplicar el segundo porcentaje sobre el precio original en lugar de sobre el precio ya modificado.",
+            "method": {
+                "name": "Factores multiplicadores",
+                "steps": [
+                    "Identifica la cantidad base y cada cambio porcentual en orden.",
+                    "Convierte cada cambio en factor: subida p % → 1 + p/100; bajada p % → 1 − p/100.",
+                    "Multiplica la base por todos los factores.",
+                    "Para el cambio total, compara el factor producto con 1.",
+                    "Comprueba con números redondos (por ejemplo, base 100)."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un monitor cuesta 80 €. Tiene un 30 % de descuento y, sobre el precio rebajado, un 10 % adicional. ¿Cuál es el precio final y cuál es el descuento total?",
+                "steps": [
+                    "Datos: base 80 €; cambios: −30 % y luego −10 %. Incógnitas: precio final y descuento total.",
+                    "Factores: −30 % → 0,70; −10 % → 0,90.",
+                    "Precio final: 80 × 0,70 = 56; 56 × 0,90 = 50,40 €.",
+                    "Factor total: 0,70 × 0,90 = 0,63 → se paga el 63 %, descuento total 37 %.",
+                    "Comprobación: 80 × 0,63 = 50,40 €, coincide."
+                ],
+                "answer": "50,40 € y un descuento total del 37 %."
+            },
+            "key_ideas": [
+                "Subir p % es ×(1 + p/100); bajar p % es ×(1 − p/100).",
+                "Porcentajes encadenados: se multiplican factores.",
+                "+20 % y −20 % no se anulan."
+            ],
+            "common_pitfalls": [
+                "Sumar porcentajes encadenados (30 % + 10 % = 40 %).",
+                "Calcular el porcentaje sobre la base equivocada."
+            ]
+        },
+        {
+            "topic": "math.proportions",
+            "title": "Proporciones: regla de tres directa e inversa",
+            "summary": "Decidir primero si la relación es directa o inversa y después aplicar la regla de tres o el producto constante.",
+            "body": "Dos magnitudes son directamente proporcionales si al duplicar una se duplica la otra: más registros, más tiempo de proceso; más personas, más huevos en la receta. Lo que se mantiene constante es el cociente (registros por segundo, precio por GB).\n\nSon inversamente proporcionales si al duplicar una la otra se reduce a la mitad: más servidores, menos horas para el mismo trabajo. Lo que se mantiene constante es el producto (servidores × horas = trabajo total).\n\nRegla de tres directa: si 240 registros tardan 8 s, 900 registros tardan 900 × 8 ÷ 240 = 30 s.\nRegla de tres inversa: si 4 workers tardan 9 h, 6 workers tardan 4 × 9 ÷ 6 = 6 h.\n\nLa pregunta clave antes de calcular: «si aumento esta magnitud, ¿la otra aumenta o disminuye?». Si te equivocas aquí, el cálculo sale perfecto pero la respuesta es absurda (más workers tardando más).\n\nCuidado: no todo es proporcional. Una receta para 4 con 3 huevos necesita 4,5 huevos para 6 (3 × 6 ÷ 4), no 5; y hay relaciones que ni siquiera son proporcionales (por ejemplo, una tarifa con cuota fija).",
+            "method": {
+                "name": "Regla de tres con chequeo de sentido",
+                "steps": [
+                    "Escribe en una tabla las dos magnitudes con el dato conocido y el que buscas.",
+                    "Pregunta: si una sube, ¿la otra sube (directa) o baja (inversa)?",
+                    "Directa: cociente constante → x = dato × nuevo ÷ viejo. Inversa: producto constante → x = viejo × dato ÷ nuevo.",
+                    "Comprueba que el resultado va en el sentido esperado."
+                ]
+            },
+            "worked_example": {
+                "problem": "4 workers procesan una cola de trabajos en 9 horas. Si se reparte igual, ¿cuánto tardan 6 workers?",
+                "steps": [
+                    "Tabla: 4 workers → 9 h; 6 workers → x h.",
+                    "Sentido: más workers → menos horas. Relación inversa.",
+                    "Producto constante: 4 × 9 = 36 worker-horas. x = 36 ÷ 6 = 6 h.",
+                    "Comprobación: 6 < 9, va en el sentido esperado; 6 × 6 = 36."
+                ],
+                "answer": "6 horas."
+            },
+            "key_ideas": [
+                "Directa: cociente constante. Inversa: producto constante.",
+                "Decide el tipo antes de calcular.",
+                "Comprueba el sentido del resultado."
+            ],
+            "common_pitfalls": [
+                "Usar regla de tres directa en una relación inversa.",
+                "Suponer proporcionalidad cuando hay una parte fija."
+            ]
+        },
+        {
+            "topic": "math.simple_equations",
+            "title": "Ecuaciones de primer grado: despejar con operaciones inversas",
+            "summary": "Despejar la incógnita haciendo la misma operación en los dos lados y comprobar sustituyendo.",
+            "body": "Una ecuación es una balanza: lo que hagas en un lado lo tienes que hacer en el otro para que siga equilibrada. Despejar consiste en deshacer, en orden inverso, lo que le han hecho a la x.\n\nEn 3x − 7 = 20, a la x primero la multiplicaron por 3 y luego le restaron 7. Para deshacerlo: suma 7 en ambos lados (3x = 27) y divide entre 3 (x = 9).\n\nSi hay x en los dos lados, primero agrupa: pasa los términos con x a un lado y los números al otro. «Pasar» es en realidad sumar o restar lo mismo en ambos lados, por eso cambia el signo.\n\nSiempre termina comprobando: sustituye el valor en la ecuación original y verifica que ambos lados dan lo mismo. Es la única forma de estar seguro.\n\nError típico: en 4x = 92, restar 4 en vez de dividir entre 4. El 4 está multiplicando, así que su inversa es dividir.",
+            "method": {
+                "name": "Despeje con balanza",
+                "steps": [
+                    "Agrupa: términos con x en un lado y números en el otro (sumando o restando lo mismo en ambos lados).",
+                    "Simplifica cada lado.",
+                    "Deshaz la multiplicación o división de la x con la operación inversa.",
+                    "Sustituye en la ecuación original y comprueba que ambos lados coinciden."
+                ]
+            },
+            "worked_example": {
+                "problem": "Resuelve 3x + 4 = 7x − 12.",
+                "steps": [
+                    "Agrupa: resta 3x en ambos lados → 4 = 4x − 12.",
+                    "Suma 12 en ambos lados → 16 = 4x.",
+                    "Divide entre 4 → x = 4.",
+                    "Comprobación: 3·4 + 4 = 16 y 7·4 − 12 = 16. Coinciden."
+                ],
+                "answer": "x = 4"
+            },
+            "key_ideas": [
+                "Lo que haces en un lado, lo haces en el otro.",
+                "Deshaz las operaciones en orden inverso.",
+                "Comprueba sustituyendo."
+            ],
+            "common_pitfalls": [
+                "Usar la operación que no es la inversa (restar en vez de dividir).",
+                "Olvidar cambiar el signo al pasar un término."
+            ]
+        },
+        {
+            "topic": "math.algebra",
+            "title": "Álgebra: distribuir, agrupar términos y sustituir",
+            "summary": "Simplificar expresiones aplicando la propiedad distributiva con cuidado del signo y agrupando términos semejantes.",
+            "body": "Simplificar una expresión es reescribirla de forma más corta sin cambiar su valor. Dos herramientas hacen casi todo el trabajo:\n\nPropiedad distributiva: a(b + c) = ab + ac. El número de fuera multiplica a cada término de dentro, incluido su signo. Si delante del paréntesis hay un signo menos, cambia el signo de todos los términos: −2(3x − 5) = −6x + 10.\n\nTérminos semejantes: solo se suman entre sí los que tienen la misma parte literal. 4x − 6x = −2x; −12 + 10 = −2; pero 3x + 2 no se puede juntar.\n\nProductos notables útiles: (x + a)² = x² + 2ax + a² (no x² + a²). Para factorizar x² − 5x + 6 busca dos números que sumen −5 y multipliquen 6: −2 y −3, así que es (x − 2)(x − 3).\n\nPara comprobar una simplificación, sustituye un valor sencillo (por ejemplo x = 1) en la expresión original y en la simplificada: deben dar lo mismo.\n\nError típico: multiplicar el número de fuera solo por el primer término del paréntesis.",
+            "method": {
+                "name": "Distribuir, agrupar, comprobar",
+                "steps": [
+                    "Distribuye cada factor sobre todos los términos de su paréntesis, con su signo.",
+                    "Reescribe la expresión sin paréntesis.",
+                    "Agrupa términos semejantes (x con x, números con números).",
+                    "Comprueba sustituyendo un valor sencillo en la original y en la simplificada."
+                ]
+            },
+            "worked_example": {
+                "problem": "Simplifica 4(x − 3) − 2(3x − 5).",
+                "steps": [
+                    "Distribuye: 4(x − 3) = 4x − 12; −2(3x − 5) = −6x + 10.",
+                    "Sin paréntesis: 4x − 12 − 6x + 10.",
+                    "Agrupa: 4x − 6x = −2x; −12 + 10 = −2 → −2x − 2.",
+                    "Comprobación con x = 1: original 4(−2) − 2(−2) = −8 + 4 = −4; simplificada −2 − 2 = −4."
+                ],
+                "answer": "−2x − 2"
+            },
+            "key_ideas": [
+                "El factor multiplica a todos los términos del paréntesis.",
+                "Un menos delante cambia todos los signos.",
+                "Comprueba sustituyendo x = 1."
+            ],
+            "common_pitfalls": [
+                "Distribuir solo sobre el primer término.",
+                "Escribir (x + 3)² = x² + 9."
+            ]
+        },
+        {
+            "topic": "math.sequences",
+            "title": "Secuencias: diferencias, razones y término general",
+            "summary": "Detectar si una secuencia es aritmética o geométrica y escribir la fórmula del término n-ésimo.",
+            "body": "Ante una secuencia, calcula primero las diferencias entre términos consecutivos. Si son siempre iguales, es aritmética: cada término suma una diferencia d. Si no, prueba los cocientes: si son iguales, es geométrica y cada término multiplica por una razón r.\n\nAritmética: a_n = a_1 + (n − 1)·d. En 2, 5, 8, 11… d = 3 y a_n = 2 + 3(n − 1) = 3n − 1.\nGeométrica: a_n = a_1 · r^(n − 1). En 3, 6, 12, 24… r = 2 y a_n = 3 · 2^(n − 1). Un ejemplo real: los reintentos con «exponential backoff» esperan 1, 2, 4, 8… segundos.\n\nEl (n − 1) aparece porque el primer término no ha sumado ninguna diferencia todavía. Olvidarlo es el error más frecuente: se obtiene un término desplazado una posición.\n\nComprueba siempre la fórmula con n = 1 y n = 2 antes de usarla para un término lejano.\n\nSi ni diferencias ni cocientes son constantes, mira las diferencias de las diferencias o patrones alternos.",
+            "method": {
+                "name": "Diferencias, cocientes, fórmula",
+                "steps": [
+                    "Calcula las diferencias entre términos consecutivos.",
+                    "Si no son constantes, calcula los cocientes.",
+                    "Escribe la fórmula: aritmética a_1 + (n − 1)d; geométrica a_1 · r^(n − 1).",
+                    "Comprueba la fórmula con n = 1 y n = 2.",
+                    "Calcula el término pedido."
+                ]
+            },
+            "worked_example": {
+                "problem": "Halla el término número 25 de la secuencia 4, 7, 10, 13, …",
+                "steps": [
+                    "Diferencias: 7 − 4 = 3, 10 − 7 = 3, 13 − 10 = 3. Constantes: aritmética con d = 3.",
+                    "Fórmula: a_n = 4 + (n − 1)·3.",
+                    "Comprobación: n = 1 → 4; n = 2 → 7. Correcto.",
+                    "a_25 = 4 + 24 · 3 = 4 + 72 = 76."
+                ],
+                "answer": "76"
+            },
+            "key_ideas": [
+                "Diferencias constantes: aritmética. Cocientes constantes: geométrica.",
+                "El exponente o multiplicador es n − 1.",
+                "Valida la fórmula con los primeros términos."
+            ],
+            "common_pitfalls": [
+                "Usar n en lugar de n − 1.",
+                "Suponer aritmética sin calcular todas las diferencias."
+            ]
+        },
+        {
+            "topic": "math.applied",
+            "title": "Matemáticas aplicadas: modelar costes y comparar opciones",
+            "summary": "Traducir tarifas y escenarios reales a fórmulas (parte fija + parte variable) para comparar opciones y hallar el punto de equilibrio.",
+            "body": "Muchas decisiones técnicas son en el fondo un cálculo: qué plan de hosting sale más barato, cuántos servidores hacen falta, cuánto tarda una migración. El reto no es la aritmética, sino modelar bien la situación.\n\nUn modelo muy frecuente es coste = parte fija + precio unitario × cantidad. Escribe una fórmula así para cada opción y evalúala con la cantidad del enunciado.\n\nPara saber a partir de qué cantidad conviene cada opción, iguala las dos fórmulas y despeja: es el punto de equilibrio. Por debajo gana una opción y por encima la otra.\n\nCuida las unidades (GB frente a TB, bits frente a bytes, horas frente a meses) y los detalles del enunciado: unidades incluidas, márgenes de seguridad («no pasar del 70 % de capacidad»), personas que se repiten en varios conceptos.\n\nError típico: comparar solo los precios unitarios e ignorar la parte fija, o al revés.",
+            "method": {
+                "name": "Modelo fijo + variable",
+                "steps": [
+                    "Anota los datos de cada opción con unidades y la incógnita.",
+                    "Escribe una fórmula por opción: fijo + unitario × cantidad.",
+                    "Evalúa cada fórmula con la cantidad del enunciado.",
+                    "Si piden a partir de cuándo conviene, iguala las fórmulas y despeja.",
+                    "Comprueba el punto de equilibrio sustituyendo en ambas fórmulas."
+                ]
+            },
+            "worked_example": {
+                "problem": "Plan A: 20 € al mes + 0,10 € por GB. Plan B: 50 € al mes + 0,04 € por GB. ¿Qué plan es más barato con 800 GB? ¿A partir de cuántos GB empieza a ser más barato B?",
+                "steps": [
+                    "Fórmulas: A = 20 + 0,10g; B = 50 + 0,04g.",
+                    "Con g = 800: A = 20 + 80 = 100 €; B = 50 + 32 = 82 €. Gana B.",
+                    "Equilibrio: 20 + 0,10g = 50 + 0,04g → 0,06g = 30 → g = 500 GB.",
+                    "Comprobación: con 500 GB, A = 20 + 50 = 70 € y B = 50 + 20 = 70 €. Por encima de 500 GB, B es más barato."
+                ],
+                "answer": "Con 800 GB es más barato B (82 € frente a 100 €); B es más barato a partir de 500 GB."
+            },
+            "key_ideas": [
+                "Coste = fijo + unitario × cantidad.",
+                "El punto de equilibrio sale de igualar fórmulas.",
+                "Revisa unidades y condiciones del enunciado."
+            ],
+            "common_pitfalls": [
+                "Comparar solo precios unitarios.",
+                "Mezclar unidades (GB y TB, bits y bytes)."
+            ]
+        },
+        {
+            "topic": "math.word_problems",
+            "title": "Planteamiento: del enunciado a la ecuación",
+            "summary": "Convertir un enunciado en una ecuación: elegir la incógnita, expresar las demás cantidades en función de ella y traducir cada frase.",
+            "body": "El paso más difícil de un problema verbal no es resolver la ecuación, sino escribirla. Para eso hay un método que funciona casi siempre.\n\nPrimero elige una sola incógnita y escribe qué representa, con unidades: «p = número de licencias Pro». Después expresa las otras cantidades desconocidas usando esa misma letra: si hay 15 licencias en total, las Basic son 15 − p. Así evitas tener dos incógnitas.\n\nLuego busca en el enunciado la frase que da una igualdad («en total paga 240 €», «entre los dos tienen 48») y tradúcela trozo a trozo: «el triple de x» es 3x; «5 más que x» es x + 5; «x supera a y en 4» es x = y + 4.\n\nResuelve y, sobre todo, comprueba en el enunciado (no en tu ecuación): si la ecuación estaba mal planteada, comprobar en ella no detecta el error.\n\nError típico: usar el total (15) como si fuera el número de un tipo, o confundir «el triple de» con «tres más que».",
+            "method": {
+                "name": "Incógnita única y traducción frase a frase",
+                "steps": [
+                    "Escribe qué representa la incógnita, con unidades.",
+                    "Expresa las demás cantidades desconocidas en función de esa incógnita.",
+                    "Localiza la frase que da la igualdad y tradúcela a una ecuación.",
+                    "Resuelve la ecuación.",
+                    "Comprueba el resultado en el enunciado original."
+                ]
+            },
+            "worked_example": {
+                "problem": "Una empresa compra 15 licencias: unas Pro a 25 € y otras Basic a 10 €. En total paga 240 €. ¿Cuántas licencias Pro compra?",
+                "steps": [
+                    "Incógnita: p = número de licencias Pro. Las Basic son 15 − p.",
+                    "Igualdad: coste Pro + coste Basic = 240 → 25p + 10(15 − p) = 240.",
+                    "Resuelve: 25p + 150 − 10p = 240 → 15p = 90 → p = 6.",
+                    "Comprobación en el enunciado: 6 Pro y 9 Basic suman 15; 6·25 + 9·10 = 150 + 90 = 240 €."
+                ],
+                "answer": "6 licencias Pro."
+            },
+            "key_ideas": [
+                "Una sola incógnita; el resto, en función de ella.",
+                "Traduce frase a frase.",
+                "Comprueba en el enunciado, no en tu ecuación."
+            ],
+            "common_pitfalls": [
+                "Introducir dos incógnitas sin relacionarlas.",
+                "Traducir «el triple de x» como x + 3."
+            ]
+        },
+        {
+            "topic": "math.probability",
+            "title": "Probabilidad básica: espacio muestral y casos favorables",
+            "summary": "Calcular probabilidades enumerando el espacio muestral, usando la regla favorables/posibles, el complemento y la multiplicación para sucesos independientes.",
+            "body": "Si todos los resultados son igual de probables, P(suceso) = casos favorables ÷ casos posibles. La clave es escribir bien el espacio muestral: la lista de todos los resultados posibles.\n\nCon dos dados no hay 11 resultados (las sumas 2 a 12), sino 6 × 6 = 36 parejas ordenadas, todas igual de probables. Por eso la suma 7 es más probable que la suma 2.\n\nReglas útiles:\nComplemento: P(no A) = 1 − P(A). Ideal para «al menos uno»: P(al menos un éxito) = 1 − P(ningún éxito).\nIndependientes: P(A y B) = P(A) × P(B). Si un servicio está disponible el 99 % y otro el 98 %, ambos a la vez: 0,99 × 0,98 = 0,9702.\n\nLos sucesos independientes no tienen memoria: tras cinco caras seguidas, una moneda justa sigue teniendo probabilidad 1/2 de salir cruz.\n\nError típico: contar resultados que no son igual de probables como si lo fueran (por ejemplo, las sumas de dos dados).",
+            "method": {
+                "name": "Enumerar el espacio muestral",
+                "steps": [
+                    "Describe un resultado elemental (por ejemplo, la pareja dado 1, dado 2).",
+                    "Cuenta todos los resultados posibles, asegurándote de que son igual de probables.",
+                    "Enumera o cuenta los favorables de forma ordenada.",
+                    "Calcula favorables ÷ posibles (o usa complemento o producto).",
+                    "Comprueba que el resultado está entre 0 y 1 y es razonable."
+                ]
+            },
+            "worked_example": {
+                "problem": "Se lanzan dos dados de seis caras. ¿Cuál es la probabilidad de que la suma sea 7?",
+                "steps": [
+                    "Resultado elemental: pareja (dado 1, dado 2).",
+                    "Posibles: 6 × 6 = 36 parejas igual de probables.",
+                    "Favorables, en orden: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6.",
+                    "P = 6/36 = 1/6 ≈ 0,167."
+                ],
+                "answer": "1/6"
+            },
+            "key_ideas": [
+                "P = favorables ÷ posibles, con resultados igual de probables.",
+                "«Al menos uno»: usa 1 − P(ninguno).",
+                "Independientes: se multiplican."
+            ],
+            "common_pitfalls": [
+                "Tomar las sumas posibles como resultados equiprobables.",
+                "Creer que los sucesos independientes «compensan» rachas."
+            ]
+        },
+        {
+            "topic": "math.applied_probability",
+            "title": "Probabilidad aplicada: tablas de frecuencias y valor esperado",
+            "summary": "Resolver probabilidades condicionadas imaginando 1.000 casos en una tabla y tomar decisiones con el valor esperado.",
+            "body": "En problemas reales (alertas, filtros, incidentes) la forma más segura de razonar es pasar de porcentajes a frecuencias: imagina 1.000 casos y reparte cuántos caen en cada casilla de una tabla.\n\nProbabilidad condicionada: P(A | B) es la proporción de casos A dentro de los casos B. Se calcula como casos (A y B) ÷ casos B. Atención: P(alerta | ataque) no es lo mismo que P(ataque | alerta). Un detector puede acertar el 99 % de los ataques y, aun así, la mayoría de sus alertas ser falsas si los ataques son raros.\n\nValor esperado: suma de cada resultado por su probabilidad. Si cada mes hay un 5 % de probabilidad de un incidente que cuesta 4.000 €, el coste esperado mensual es 0,05 × 4.000 = 200 €. Sirve para comparar con el precio de un seguro o un contrato de soporte.\n\nError típico: confundir la probabilidad de la alerta dado el ataque con la del ataque dada la alerta.",
+            "method": {
+                "name": "Tabla de 1.000 casos",
+                "steps": [
+                    "Parte de una población imaginaria (1.000 casos).",
+                    "Reparte los casos según la primera característica (por ejemplo, spam o no).",
+                    "Dentro de cada grupo, aplica el segundo porcentaje (marcado o no).",
+                    "Para P(A | B), divide los casos A y B entre el total de casos B.",
+                    "Comprueba que la tabla suma 1.000."
+                ]
+            },
+            "worked_example": {
+                "problem": "De 1.000 correos, el 10 % es spam. El filtro marca el 80 % del spam y, por error, también el 5 % del correo legítimo. Si un correo está marcado, ¿qué probabilidad hay de que sea spam?",
+                "steps": [
+                    "Spam: 10 % de 1.000 = 100. Legítimos: 900.",
+                    "Marcados entre spam: 80 % de 100 = 80. Marcados entre legítimos: 5 % de 900 = 45.",
+                    "Total marcados: 80 + 45 = 125.",
+                    "P(spam | marcado) = 80 / 125 = 0,64.",
+                    "Comprobación: 80 + 20 + 45 + 855 = 1.000."
+                ],
+                "answer": "0,64 (64 %)."
+            },
+            "key_ideas": [
+                "Pasa porcentajes a frecuencias con 1.000 casos.",
+                "P(A | B) = casos A y B ÷ casos B.",
+                "Valor esperado = suma de resultado × probabilidad."
+            ],
+            "common_pitfalls": [
+                "Confundir P(alerta | ataque) con P(ataque | alerta).",
+                "Olvidar los falsos positivos del grupo grande."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,353 @@
+{
+    "topic": "en.grammar_tenses",
+    "exercises": [
+        {
+            "code": "en-tense-001",
+            "type": "grammar",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "learning_objective": "Formar el pasado simple de verbos regulares.",
+            "instructions": "Escribe el verbo entre paréntesis en pasado simple.",
+            "prompt": "Write the verbs in the past simple.",
+            "payload": {
+                "text": "Yesterday we ___1___ (fix) the bug and ___2___ (deploy) the new version. Then the client ___3___ (call) us to say thank you.",
+                "blanks": [
+                    {
+                        "id": "1"
+                    },
+                    {
+                        "id": "2"
+                    },
+                    {
+                        "id": "3"
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["fixed"],
+                    "2": ["deployed"],
+                    "3": ["called"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Yesterday» indica una acción terminada en el pasado.",
+                "Los tres verbos son regulares: todos usan la misma terminación."
+            ],
+            "explanation": "Los verbos regulares forman el pasado con -ed: fix → fixed, deploy → deployed (vocal + y: se mantiene la y), call → called. El pasado es igual para todas las personas.",
+            "solution_steps": [
+                "Detecta el tiempo: «yesterday» → pasado simple.",
+                "Añade -ed a cada verbo regular.",
+                "deploy: vocal + y → solo añade -ed (deployed)."
+            ],
+            "common_mistakes": [
+                "Escribir «deploied».",
+                "Dejar el verbo en presente después de «yesterday»."
+            ],
+            "tags": ["gramática", "pasado_simple", "verbos_regulares"]
+        },
+        {
+            "code": "en-tense-002",
+            "type": "grammar",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Usar el pasado simple de verbos irregulares frecuentes.",
+            "instructions": "Escribe el verbo entre paréntesis en pasado simple. ¡Cuidado: son irregulares!",
+            "prompt": "Write the verbs in the past simple.",
+            "payload": {
+                "text": "Last week I ___1___ (write) the unit tests, Ana ___2___ (find) two bugs, and the whole team ___3___ (go) to a tech conference.",
+                "blanks": [
+                    {
+                        "id": "1"
+                    },
+                    {
+                        "id": "2"
+                    },
+                    {
+                        "id": "3"
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["wrote"],
+                    "2": ["found"],
+                    "3": ["went"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "Ninguno de estos verbos termina en -ed en pasado.",
+                "Uno de ellos cambia completamente (no se parece al infinitivo)."
+            ],
+            "explanation": "write → wrote, find → found, go → went. Son verbos irregulares: hay que memorizarlos. «Went» no se parece a «go».",
+            "solution_steps": [
+                "«Last week» → pasado simple.",
+                "write → wrote; find → found.",
+                "go → went (forma totalmente distinta)."
+            ],
+            "common_mistakes": [
+                "Regularizar: «writed», «finded», «goed».",
+                "Usar el participio «written» o «gone» en lugar del pasado."
+            ],
+            "tags": ["gramática", "pasado_simple", "verbos_irregulares"]
+        },
+        {
+            "code": "en-tense-003",
+            "type": "grammar",
+            "difficulty": 3,
+            "estimated_seconds": 70,
+            "learning_objective": "Distinguir presente simple (rutina) y presente continuo (ahora).",
+            "instructions": "Escribe el verbo en presente simple o presente continuo.",
+            "prompt": "Use the present simple or the present continuous.",
+            "payload": {
+                "text": "I usually ___1___ (work) from home, but today I ___2___ (work) at the office because the team ___3___ (have) a planning meeting right now.",
+                "blanks": [
+                    {
+                        "id": "1"
+                    },
+                    {
+                        "id": "2"
+                    },
+                    {
+                        "id": "3"
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["work"],
+                    "2": ["am working", "'m working"],
+                    "3": ["is having", "'s having"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Usually» habla de rutina; «today» y «right now» hablan de este momento.",
+                "El presente continuo necesita dos partes: una forma de «to be» + verbo con -ing."
+            ],
+            "explanation": "Rutina → presente simple: I usually work. Algo temporal o que pasa ahora → presente continuo: today I am working; the team is having a meeting right now. («Have» se usa en continuo cuando significa «hacer/celebrar», como «have a meeting»).",
+            "solution_steps": [
+                "Hueco 1: «usually» = rutina → work.",
+                "Hueco 2: «today», situación temporal → am working.",
+                "Hueco 3: «right now» → is having."
+            ],
+            "common_mistakes": [
+                "Olvidar «am/is»: «I working».",
+                "Usar presente simple para algo que pasa ahora: «the team has a meeting right now»."
+            ],
+            "tags": ["gramática", "presente_continuo", "presente_simple"]
+        },
+        {
+            "code": "en-tense-004",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 45,
+            "learning_objective": "Elegir entre pasado simple y presente perfecto con un tiempo terminado.",
+            "instructions": "Elige la frase correcta.",
+            "prompt": "Which sentence is correct?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "I have finished the migration yesterday.",
+                    "correct": false,
+                    "mistake_tag": "present_perfect_with_finished_time",
+                    "feedback": "Con un momento terminado (yesterday) no se usa el presente perfecto."
+                },
+                {
+                    "key": "B",
+                    "label": "I finished the migration yesterday.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "I finish the migration yesterday.",
+                    "correct": false,
+                    "mistake_tag": "missing_past_form",
+                    "feedback": "«Yesterday» exige pasado: falta -ed."
+                },
+                {
+                    "key": "D",
+                    "label": "I did finished the migration yesterday.",
+                    "correct": false,
+                    "mistake_tag": "double_past_marking",
+                    "feedback": "En afirmativa no se usa «did», y después de «did» el verbo iría sin -ed."
+                }
+            ],
+            "hints": [
+                "Busca la palabra que indica cuándo pasó la acción.",
+                "Si el momento está terminado y es concreto, se usa el tiempo «más simple» del pasado."
+            ],
+            "explanation": "«Yesterday» es un momento terminado y concreto → pasado simple: «I finished the migration yesterday». El presente perfecto (have finished) se usa sin tiempo concreto: «I have finished the migration» (ya está hecho).",
+            "solution_steps": [
+                "Localiza la expresión de tiempo: «yesterday».",
+                "Momento terminado → pasado simple (finished).",
+                "Descarta present perfect, presente y «did» + pasado."
+            ],
+            "common_mistakes": [
+                "Traducir del español «he terminado ayer» con present perfect.",
+                "Usar «did» en frases afirmativas."
+            ],
+            "tags": ["gramática", "pasado_simple", "presente_perfecto"]
+        },
+        {
+            "code": "en-tense-005",
+            "type": "grammar",
+            "difficulty": 3,
+            "estimated_seconds": 70,
+            "learning_objective": "Formar el presente perfecto en afirmativa y negativa (con «yet»).",
+            "instructions": "Escribe el verbo en presente perfecto (afirmativo o negativo según se indica).",
+            "prompt": "Use the present perfect.",
+            "payload": {
+                "text": "This week we ___1___ (fix) 12 bugs, but we ___2___ (not / find) the cause of the memory leak yet.",
+                "blanks": [
+                    {
+                        "id": "1"
+                    },
+                    {
+                        "id": "2"
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["have fixed", "'ve fixed"],
+                    "2": ["haven't found", "have not found", "'ve not found"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "El presente perfecto tiene dos partes: un auxiliar + participio.",
+                "«Find» es irregular: su participio es igual a su pasado."
+            ],
+            "explanation": "Presente perfecto = have/has + participio. «We have fixed 12 bugs» (esta semana, que aún no ha terminado). Negativa: «we haven't found the cause yet». «Yet» se usa en negativas y preguntas con presente perfecto. find → found.",
+            "solution_steps": [
+                "Sujeto «we» → auxiliar «have».",
+                "Hueco 1: have + fixed.",
+                "Hueco 2: negativa → haven't + found (participio irregular)."
+            ],
+            "common_mistakes": [
+                "Usar «has» con «we».",
+                "Usar el infinitivo: «have fix», «haven't find».",
+                "Escribir «didn't find» (pasado simple) con «yet» y «this week»."
+            ],
+            "tags": ["gramática", "presente_perfecto", "yet"]
+        },
+        {
+            "code": "en-tense-006",
+            "type": "grammar",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Elegir y formar el tiempo verbal correcto en un email que mezcla pasado, presente perfecto, presente continuo y futuro.",
+            "instructions": "Escribe el verbo en el tiempo correcto según el contexto. En el hueco 4 hay varias respuestas posibles.",
+            "prompt": "Complete the email with the correct form of the verbs.",
+            "payload": {
+                "text": "Hi Tom,\nI ___1___ (start) at the company last Monday. Since then I ___2___ (learn) a lot about our architecture. At the moment I ___3___ (study) the payment API. Tomorrow I ___4___ (meet) the product team.\nBest,\nIrene",
+                "blanks": [
+                    {
+                        "id": "1"
+                    },
+                    {
+                        "id": "2"
+                    },
+                    {
+                        "id": "3"
+                    },
+                    {
+                        "id": "4"
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["started"],
+                    "2": [
+                        "have learned",
+                        "have learnt",
+                        "'ve learned",
+                        "'ve learnt"
+                    ],
+                    "3": ["am studying", "'m studying"],
+                    "4": [
+                        "will meet",
+                        "'ll meet",
+                        "am meeting",
+                        "'m meeting",
+                        "am going to meet",
+                        "'m going to meet"
+                    ]
+                }
+            },
+            "options": [],
+            "hints": [
+                "Busca la expresión de tiempo de cada frase: «last Monday», «since then», «at the moment», «tomorrow».",
+                "«Since then» conecta el pasado con el presente; «at the moment» es ahora mismo.",
+                "Para el futuro con un plan concreto valen varias estructuras."
+            ],
+            "explanation": "1) «last Monday» = momento terminado → pasado simple: started. 2) «since then» = desde el pasado hasta ahora → presente perfecto: have learned/learnt. 3) «at the moment» → presente continuo: am studying. 4) «tomorrow» → futuro: will meet, am going to meet o am meeting (plan ya organizado).",
+            "solution_steps": [
+                "Hueco 1: last Monday → started.",
+                "Hueco 2: since then → have learned.",
+                "Hueco 3: at the moment → am studying.",
+                "Hueco 4: tomorrow → will meet / am going to meet / am meeting."
+            ],
+            "common_mistakes": [
+                "Usar pasado simple con «since then»: «I learned a lot since then».",
+                "Escribir «studing» (se mantiene la y: studying).",
+                "Usar presente simple para el futuro: «Tomorrow I meet...» (en este contexto suena incompleto)."
+            ],
+            "tags": ["gramática", "tiempos_verbales", "email", "repaso"]
+        },
+        {
+            "code": "en-tense-007",
+            "type": "grammar",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Usar «will» para decisiones espontáneas y formar correctamente «be going to» para planes.",
+            "instructions": "Elige la opción correcta para cada hueco.",
+            "prompt": "Choose the correct option for each blank.",
+            "payload": {
+                "text": "A: The build failed again.\nB: Don't worry, I ___1___ at it right now.\n\nC: Next month we ___2___ to a new office. It's already in the plan.",
+                "blanks": [
+                    {
+                        "id": "1",
+                        "options": ["'ll look", "look", "looked"]
+                    },
+                    {
+                        "id": "2",
+                        "options": [
+                            "are going to move",
+                            "going to move",
+                            "are going move"
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["'ll look", "will look"],
+                    "2": ["are going to move", "'re going to move"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "En el hueco 1, B decide ayudar en ese mismo momento.",
+                "«Be going to» tiene tres partes: am/is/are + going to + verbo."
+            ],
+            "explanation": "1) Decisión tomada en el momento de hablar → will: «I'll look at it right now». 2) Plan ya decidido → be going to, que necesita «are» + «going to» + verbo: «we are going to move».",
+            "solution_steps": [
+                "Hueco 1: decisión espontánea → 'll (will) + look.",
+                "Hueco 2: plan → be going to.",
+                "Comprueba que no falta ninguna parte: are + going to + move."
+            ],
+            "common_mistakes": [
+                "Usar presente simple para una decisión espontánea: «I look at it».",
+                "Olvidar «are» o «to» en «be going to»."
+            ],
+            "tags": ["gramática", "futuro", "will", "going_to"]
+        }
+    ]
+}

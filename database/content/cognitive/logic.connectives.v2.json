@@ -1,0 +1,351 @@
+{
+    "topic": "logic.connectives",
+    "exercises": [
+        {
+            "code": "logic-connectives-v2-01",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 50,
+            "family": "logic.connectives-f01",
+            "context": "everyday",
+            "learning_objective": "Evaluar una disyunción inclusiva en un caso concreto.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un museo hace descuento a quien es estudiante o tiene más de 65 años. Laura tiene 70 años y no es estudiante.\n¿Tiene descuento?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "No, porque no cumple las dos condiciones.",
+                    "correct": false,
+                    "mistake_tag": "or_as_and",
+                    "error_category": "conceptual",
+                    "feedback": "Lees «o» como si fuera «y». Con «o» basta que se cumpla una condición."
+                },
+                {
+                    "key": "B",
+                    "label": "Sí, porque basta con que se cumpla una de las dos condiciones.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "No, porque no es estudiante.",
+                    "correct": false,
+                    "mistake_tag": "checks_only_first",
+                    "error_category": "reasoning",
+                    "feedback": "Solo has mirado la primera condición; falta comprobar la segunda (más de 65 años)."
+                },
+                {
+                    "key": "D",
+                    "label": "No se puede saber.",
+                    "correct": false,
+                    "mistake_tag": "misses_valid_inference",
+                    "error_category": "reasoning",
+                    "feedback": "Tienes todos los datos: con los valores de las dos partes se calcula el resultado."
+                }
+            ],
+            "hints": [
+                "Escribe p = «es estudiante», q = «tiene más de 65» y da a cada una su valor.",
+                "p ∨ q es verdadera si al menos una es V."
+            ],
+            "explanation": "Paso 1: fila de la tabla de verdad: p = «es estudiante» = F, q = «más de 65» = V. Paso 2: p ∨ q con (F, V) es V, porque la disyunción solo es falsa si ambas son F. Laura tiene descuento.",
+            "solution_steps": [
+                "p = F (no es estudiante), q = V (70 > 65).",
+                "Tabla de ∨: solo es F en la fila (F, F).",
+                "(F, V) → V: tiene descuento."
+            ],
+            "common_mistakes": [
+                "Confundir «o» con «y».",
+                "Comprobar solo una condición."
+            ],
+            "tags": ["conectores", "disyunción"]
+        },
+        {
+            "code": "logic-connectives-v2-02",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 50,
+            "family": "logic.connectives-f01",
+            "context": "everyday",
+            "learning_objective": "Evaluar una conjunción en un caso concreto.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Para alquilar un coche hay que tener carné de conducir y ser mayor de 21 años. Pablo tiene 25 años y no tiene carné.\n¿Puede alquilar el coche?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "No, porque le falta una de las dos condiciones.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Sí, porque cumple una de las dos condiciones.",
+                    "correct": false,
+                    "mistake_tag": "and_as_or",
+                    "error_category": "conceptual",
+                    "feedback": "Lees «y» como si fuera «o». Con «y» deben cumplirse las dos."
+                },
+                {
+                    "key": "C",
+                    "label": "Sí, porque es mayor de 21 años.",
+                    "correct": false,
+                    "mistake_tag": "checks_only_one",
+                    "error_category": "reasoning",
+                    "feedback": "Solo has comprobado la edad; falta la otra condición (el carné)."
+                },
+                {
+                    "key": "D",
+                    "label": "No se puede saber.",
+                    "correct": false,
+                    "mistake_tag": "misses_valid_inference",
+                    "error_category": "reasoning",
+                    "feedback": "Conoces el valor de las dos partes, así que el resultado se puede calcular."
+                }
+            ],
+            "hints": [
+                "Escribe p = «tiene carné», q = «es mayor de 21» y da a cada una su valor.",
+                "p ∧ q solo es verdadera si las dos son V."
+            ],
+            "explanation": "Paso 1: fila de la tabla de verdad: p = «tiene carné» = F, q = «mayor de 21» = V. Paso 2: p ∧ q con (F, V) es F, porque la conjunción exige que ambas sean V. No puede alquilar.",
+            "solution_steps": [
+                "p = F (sin carné), q = V (25 > 21).",
+                "Tabla de ∧: solo es V en la fila (V, V).",
+                "(F, V) → F: no puede alquilar."
+            ],
+            "common_mistakes": [
+                "Confundir «y» con «o».",
+                "Comprobar solo una condición."
+            ],
+            "tags": ["conectores", "conjunción"]
+        },
+        {
+            "code": "logic-connectives-v2-03",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 50,
+            "family": "logic.connectives-f02",
+            "context": "everyday",
+            "learning_objective": "Formalizar una frase con «ni… ni…» usando negación y conjunción.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Sea p = «Juan vino» y q = «Pedro vino».\n¿Cómo se formaliza «Ni Juan ni Pedro vinieron»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "¬p ∧ q",
+                    "correct": false,
+                    "mistake_tag": "partial_negation",
+                    "error_category": "attention",
+                    "feedback": "«Ni… ni…» niega a los dos, no solo a Juan."
+                },
+                {
+                    "key": "B",
+                    "label": "¬p ∨ ¬q",
+                    "correct": false,
+                    "mistake_tag": "neither_as_or",
+                    "error_category": "conceptual",
+                    "feedback": "¬p ∨ ¬q significa «alguno no vino»; sería verdad aunque uno de los dos sí viniera."
+                },
+                {
+                    "key": "C",
+                    "label": "¬p ∧ ¬q",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "p ∧ q",
+                    "correct": false,
+                    "mistake_tag": "drops_negation",
+                    "error_category": "attention",
+                    "feedback": "Has olvidado las negaciones: p ∧ q dice que vinieron los dos."
+                }
+            ],
+            "hints": [
+                "Asigna p y q a las frases afirmativas y busca dónde hay «no».",
+                "«Ni… ni…» y «pero» se traducen con ∧ (y)."
+            ],
+            "explanation": "Paso 1: traduce por partes: «Juan no vino» = ¬p, «Pedro no vino» = ¬q. Paso 2: «ni… ni…» exige que las dos cosas pasen a la vez, así que se unen con ∧: ¬p ∧ ¬q. Comprobación: solo es V si ninguno vino.",
+            "solution_steps": [
+                "«Ni Juan…» = ¬p; «ni Pedro…» = ¬q.",
+                "Las dos se cumplen a la vez: ∧.",
+                "Resultado: ¬p ∧ ¬q."
+            ],
+            "common_mistakes": ["Traducir «ni… ni…» con ∨."],
+            "tags": ["conectores", "formalización", "negación"]
+        },
+        {
+            "code": "logic-connectives-v2-04",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 50,
+            "family": "logic.connectives-f02",
+            "context": "everyday",
+            "learning_objective": "Formalizar una frase con «pero» y una negación.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Sea p = «Ana vino» y q = «Luis vino».\n¿Cómo se formaliza «Ana no vino, pero Luis sí»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "¬p ∧ q",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "¬(p ∧ q)",
+                    "correct": false,
+                    "mistake_tag": "negation_scope",
+                    "error_category": "conceptual",
+                    "feedback": "¬(p ∧ q) solo dice que no vinieron los dos; también sería V si no viniera ninguno."
+                },
+                {
+                    "key": "C",
+                    "label": "¬p ∨ q",
+                    "correct": false,
+                    "mistake_tag": "but_as_or",
+                    "error_category": "conceptual",
+                    "feedback": "«Pero» afirma las dos partes a la vez; equivale a «y», no a «o»."
+                },
+                {
+                    "key": "D",
+                    "label": "p ∧ ¬q",
+                    "correct": false,
+                    "mistake_tag": "swapped_negation",
+                    "error_category": "attention",
+                    "feedback": "Has cambiado de persona la negación: quien no vino es Ana."
+                }
+            ],
+            "hints": [
+                "Asigna p y q a las frases afirmativas y busca dónde hay «no».",
+                "«Ni… ni…» y «pero» se traducen con ∧ (y)."
+            ],
+            "explanation": "Paso 1: traduce por partes: «Ana no vino» = ¬p, «Luis sí (vino)» = q. Paso 2: «pero» afirma las dos partes (añade un matiz de contraste), así que equivale a ∧: ¬p ∧ q.",
+            "solution_steps": [
+                "«Ana no vino» = ¬p.",
+                "«Luis sí» = q.",
+                "«Pero» = ∧ → ¬p ∧ q."
+            ],
+            "common_mistakes": ["Traducir «pero» como «o»."],
+            "tags": ["conectores", "formalización"]
+        },
+        {
+            "code": "logic-connectives-v2-05",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "family": "logic.connectives-f03",
+            "context": "everyday",
+            "learning_objective": "Identificar el único caso que incumple un condicional.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un padre promete: «Si apruebas el examen, te regalo una bici».\n¿En qué caso ha incumplido su promesa?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Su hijo no aprobó y no recibió la bici.",
+                    "correct": false,
+                    "mistake_tag": "false_antecedent_as_violation",
+                    "error_category": "reasoning",
+                    "feedback": "Si no aprobó, la condición no se activó: la promesa no se incumple."
+                },
+                {
+                    "key": "B",
+                    "label": "Su hijo aprobó y recibió la bici.",
+                    "correct": false,
+                    "mistake_tag": "misread_question",
+                    "error_category": "interpretation",
+                    "feedback": "Este es justo el caso en que la promesa se cumple."
+                },
+                {
+                    "key": "C",
+                    "label": "Su hijo no aprobó y recibió la bici.",
+                    "correct": false,
+                    "mistake_tag": "conditional_as_biconditional",
+                    "error_category": "reasoning",
+                    "feedback": "La promesa no dice nada de qué pasa si no aprueba; regalarla igualmente no la incumple."
+                },
+                {
+                    "key": "D",
+                    "label": "Su hijo aprobó y no recibió la bici.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Un condicional «si p, entonces q» solo se incumple en un caso. ¿Cuál?",
+                "Haz la tabla con las 4 combinaciones de p y q y marca la única fila falsa."
+            ],
+            "explanation": "Paso 1: tabla de p → q con p = «aprueba», q = «recibe bici»: (V,V) cumple; (V,F) incumple; (F,V) no incumple; (F,F) no incumple. Paso 2: el único caso que rompe la promesa es aprobar y no recibir la bici.",
+            "solution_steps": [
+                "p = «aprueba», q = «recibe la bici».",
+                "Revisa las 4 filas: solo (V, F) hace falso p → q.",
+                "Caso: aprobó y no recibió la bici."
+            ],
+            "common_mistakes": [
+                "Creer que el condicional también obliga cuando la condición es falsa."
+            ],
+            "tags": ["conectores", "condicional", "tabla_de_verdad"]
+        },
+        {
+            "code": "logic-connectives-v2-06",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "family": "logic.connectives-f03",
+            "context": "everyday",
+            "learning_objective": "Identificar el único caso que incumple un condicional.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una tienda online anuncia: «Si tu pedido supera 100 €, el envío es gratis».\n¿Qué pedido demuestra que la tienda NO cumple su anuncio?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Un pedido de 80 € con envío de 5 €.",
+                    "correct": false,
+                    "mistake_tag": "false_antecedent_as_violation",
+                    "error_category": "reasoning",
+                    "feedback": "Con 80 € la condición no se cumple, así que el anuncio no promete nada."
+                },
+                {
+                    "key": "B",
+                    "label": "Un pedido de 150 € con envío gratis.",
+                    "correct": false,
+                    "mistake_tag": "misread_question",
+                    "error_category": "interpretation",
+                    "feedback": "Este pedido cumple el anuncio; no lo contradice."
+                },
+                {
+                    "key": "C",
+                    "label": "Un pedido de 120 € con envío de 5 €.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Un pedido de 80 € con envío gratis.",
+                    "correct": false,
+                    "mistake_tag": "conditional_as_biconditional",
+                    "error_category": "reasoning",
+                    "feedback": "El anuncio no prohíbe regalar el envío en pedidos pequeños; no se incumple."
+                }
+            ],
+            "hints": [
+                "Un condicional «si p, entonces q» solo se incumple en un caso. ¿Cuál?",
+                "Haz la tabla con las 4 combinaciones de p y q y marca la única fila falsa."
+            ],
+            "explanation": "Paso 1: tabla de p → q con p = «supera 100 €», q = «envío gratis»: solo la fila (V, F) incumple. Paso 2: busca un pedido de más de 100 € que haya pagado envío: 120 € con 5 € de envío.",
+            "solution_steps": [
+                "p = «supera 100 €», q = «envío gratis».",
+                "Única fila falsa de p → q: p = V, q = F.",
+                "Pedido que encaja: 120 € y envío de 5 €."
+            ],
+            "common_mistakes": [
+                "Pensar que un pedido pequeño con envío gratis contradice el anuncio."
+            ],
+            "tags": ["conectores", "condicional", "tabla_de_verdad"]
+        }
+    ]
+}

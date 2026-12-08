@@ -1,0 +1,266 @@
+{
+    "topic": "comp.loops",
+    "exercises": [
+        {
+            "code": "comp-loop-001",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Contar cuántas veces se ejecuta un bucle for estándar.",
+            "instructions": "Escribe el número de iteraciones.",
+            "prompt": "for (let i = 0; i < 5; i++) {\n  enviarNotificacion(i);\n}\n\n¿Cuántas veces se llama a enviarNotificacion?",
+            "payload": {},
+            "answer_key": {
+                "value": 5,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Escribe los valores que toma i.",
+                "El bucle para cuando i < 5 deja de cumplirse."
+            ],
+            "explanation": "i toma los valores 0, 1, 2, 3 y 4: cinco valores. Cuando i llega a 5, la condición i < 5 es falsa y el bucle termina sin ejecutar el cuerpo.",
+            "solution_steps": [
+                "Valores de i: 0, 1, 2, 3, 4.",
+                "Cuéntalos: 5 iteraciones."
+            ],
+            "common_mistakes": [
+                "Contar también i = 5 (responder 6).",
+                "Pensar que empieza en 1 (responder 4)."
+            ],
+            "tags": ["bucles", "for", "conteo"]
+        },
+        {
+            "code": "comp-loop-002",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Contar iteraciones cuando el incremento no es 1 y la condición incluye el límite.",
+            "instructions": "Escribe el número de iteraciones.",
+            "prompt": "for (let i = 1; i <= 10; i += 3) {\n  procesarLote(i);\n}\n\n¿Cuántas veces se ejecuta procesarLote?",
+            "payload": {},
+            "answer_key": {
+                "value": 4,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Lista los valores de i sumando 3 cada vez.",
+                "Comprueba si el último valor cumple i <= 10."
+            ],
+            "explanation": "i vale 1, 4, 7 y 10 (10 <= 10 es verdadero). El siguiente sería 13, que ya no cumple: 4 iteraciones.",
+            "solution_steps": [
+                "i = 1, 4, 7, 10.",
+                "13 <= 10 es falso → termina.",
+                "Total: 4."
+            ],
+            "common_mistakes": [
+                "Dividir 10 / 3 ≈ 3 sin listar los valores.",
+                "Excluir 10 por confundir <= con <."
+            ],
+            "tags": ["bucles", "for", "conteo"]
+        },
+        {
+            "code": "comp-loop-003",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Seguir un acumulador dentro de un bucle.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código?",
+            "payload": {
+                "language": "javascript",
+                "code": "let s = 0;\nfor (let i = 1; i <= 4; i++) {\n  s += i * 2;\n}\nconsole.log(s);"
+            },
+            "answer_key": {
+                "output": "20",
+                "accepted": ["20"]
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con i y s en cada vuelta.",
+                "En cada vuelta se suma el doble de i."
+            ],
+            "explanation": "s acumula 2, 4, 6 y 8: 2 + 4 + 6 + 8 = 20.",
+            "solution_steps": [
+                "i=1: s = 2.",
+                "i=2: s = 6.",
+                "i=3: s = 12.",
+                "i=4: s = 20."
+            ],
+            "common_mistakes": [
+                "Sumar solo i (1+2+3+4 = 10) olvidando el * 2.",
+                "Reiniciar s en cada vuelta."
+            ],
+            "tags": ["bucles", "acumulador", "javascript"]
+        },
+        {
+            "code": "comp-loop-004",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Elegir la condición de un bucle que recorre todo un array sin salirse de él (off-by-one).",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "arr tiene n elementos (índices 0 a n-1). Quieres procesar todos con:\n\nfor (let i = 0; ______; i++) {\n  procesar(arr[i]);\n}\n\n¿Qué condición es correcta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "i <= n",
+                    "correct": false,
+                    "mistake_tag": "off_by_one_over",
+                    "feedback": "Con i = n se accede a arr[n], que no existe."
+                },
+                {
+                    "key": "B",
+                    "label": "i < n - 1",
+                    "correct": false,
+                    "mistake_tag": "off_by_one_under",
+                    "feedback": "El último elemento (índice n-1) no se procesa."
+                },
+                {
+                    "key": "C",
+                    "label": "i < n",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "i > n",
+                    "correct": false,
+                    "mistake_tag": "inverted_condition",
+                    "feedback": "Con i = 0 la condición es falsa y el bucle no se ejecuta nunca."
+                }
+            ],
+            "hints": [
+                "¿Cuál es el último índice válido?",
+                "La condición debe ser verdadera para ese índice y falsa justo después."
+            ],
+            "explanation": "El último índice válido es n-1. i < n es verdadero hasta i = n-1 y falso en i = n: se procesan exactamente los n elementos.",
+            "solution_steps": [
+                "Índices válidos: 0 … n-1.",
+                "i < n deja entrar i = n-1 y para en i = n."
+            ],
+            "common_mistakes": [
+                "Usar <= n por pensar en «n elementos» en vez de en «último índice»."
+            ],
+            "tags": ["bucles", "off-by-one", "arrays"]
+        },
+        {
+            "code": "comp-loop-005",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Seguir un bucle while cuya variable de control se divide en cada vuelta.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código Python? (// es división entera.)",
+            "payload": {
+                "language": "python",
+                "code": "n = 20\npasos = 0\nwhile n > 1:\n    n = n // 2\n    pasos += 1\nprint(pasos, n)"
+            },
+            "answer_key": {
+                "output": "4 1",
+                "accepted": ["4 1"]
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con n y pasos.",
+                "20 // 2 = 10, 10 // 2 = 5, 5 // 2 = …"
+            ],
+            "explanation": "n pasa por 20 → 10 → 5 → 2 → 1. Son 4 divisiones; cuando n = 1 la condición n > 1 es falsa. print con dos valores los separa con un espacio.",
+            "solution_steps": [
+                "20 → 10 (pasos 1).",
+                "10 → 5 (pasos 2).",
+                "5 → 2 (pasos 3).",
+                "2 → 1 (pasos 4).",
+                "1 > 1 es falso → imprime 4 1."
+            ],
+            "common_mistakes": [
+                "Calcular 5 // 2 como 2.5.",
+                "Hacer una vuelta más con n = 1."
+            ],
+            "tags": ["bucles", "while", "python"]
+        },
+        {
+            "code": "comp-loop-006",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Contar iteraciones de bucles anidados cuando el bucle interno depende del externo.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP?",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$c = 0;\nfor ($i = 0; $i < 3; $i++) {\n    for ($j = $i; $j < 3; $j++) {\n        $c++;\n    }\n}\necho $c;"
+            },
+            "answer_key": {
+                "output": "6",
+                "accepted": ["6"]
+            },
+            "options": [],
+            "hints": [
+                "Para cada valor de $i, cuenta cuántos valores toma $j.",
+                "El bucle interno empieza en $i, no en 0."
+            ],
+            "explanation": "Con $i = 0, $j va de 0 a 2 (3 vueltas); con $i = 1, de 1 a 2 (2); con $i = 2, solo 2 (1). Total 3 + 2 + 1 = 6.",
+            "solution_steps": [
+                "$i=0 → 3 iteraciones internas.",
+                "$i=1 → 2.",
+                "$i=2 → 1.",
+                "Suma: 6."
+            ],
+            "common_mistakes": [
+                "Multiplicar 3 × 3 = 9 como si $j empezara siempre en 0."
+            ],
+            "tags": ["bucles", "bucles anidados", "php"]
+        },
+        {
+            "code": "comp-loop-007",
+            "type": "short_programming",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Escribir la condición y la actualización de un acumulador con filtro dentro de un bucle.",
+            "instructions": "Completa los huecos para que total sea la suma de los números pares del array nums.",
+            "prompt": "Completa el código JavaScript.",
+            "payload": {
+                "language": "javascript",
+                "template": "let total = 0;\nfor (let i = 0; ___1___; i++) {\n  if (___2___) {\n    total ___3___ nums[i];\n  }\n}",
+                "description": "Suma solo los elementos pares de nums. Ejemplo: [3, 4, 7, 10] → 14."
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": [
+                        "i < nums.length",
+                        "nums.length > i",
+                        "i <= nums.length - 1"
+                    ],
+                    "2": [
+                        "nums[i] % 2 === 0",
+                        "nums[i] % 2 == 0",
+                        "0 === nums[i] % 2",
+                        "0 == nums[i] % 2",
+                        "nums[i] % 2 !== 1"
+                    ],
+                    "3": ["+="]
+                }
+            },
+            "options": [],
+            "hints": [
+                "El bucle debe recorrer todos los índices del array.",
+                "Un número es par si el resto de dividirlo entre 2 es 0.",
+                "Un acumulador suma sobre sí mismo."
+            ],
+            "explanation": "El bucle recorre los índices 0 … length-1; el if filtra los pares con el operador módulo; += añade el elemento al acumulador.",
+            "solution_steps": [
+                "Hueco 1: i < nums.length.",
+                "Hueco 2: nums[i] % 2 === 0.",
+                "Hueco 3: += para acumular."
+            ],
+            "common_mistakes": [
+                "Usar = en vez de +=, quedándose solo con el último par.",
+                "Usar i <= nums.length y leer un elemento inexistente."
+            ],
+            "tags": ["bucles", "acumulador", "filtro", "javascript"]
+        }
+    ]
+}

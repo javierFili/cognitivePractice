@@ -1,0 +1,348 @@
+{
+    "topic": "ct.claims_evidence",
+    "exercises": [
+        {
+            "code": "ct-claim-001",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Distinguir la afirmación (conclusión) de la evidencia que la apoya.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«Deberíamos migrar la base de datos a PostgreSQL, porque en las pruebas de carga las consultas principales fueron un 40 % más rápidas que con la base de datos actual.»\n¿Cuál es la afirmación principal (lo que se quiere demostrar)?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Deberíamos migrar la base de datos a PostgreSQL.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "En las pruebas de carga las consultas fueron un 40 % más rápidas.",
+                    "correct": false,
+                    "mistake_tag": "evidence_as_claim",
+                    "feedback": "Esto es la evidencia que se ofrece para apoyar la propuesta."
+                },
+                {
+                    "key": "C",
+                    "label": "Se hicieron pruebas de carga.",
+                    "correct": false,
+                    "mistake_tag": "background_as_claim",
+                    "feedback": "Es un dato de contexto, no lo que se intenta demostrar."
+                },
+                {
+                    "key": "D",
+                    "label": "La base de datos actual es mala.",
+                    "correct": false,
+                    "mistake_tag": "inferred_not_stated",
+                    "feedback": "No se dice eso; se habla de velocidad relativa."
+                }
+            ],
+            "hints": [
+                "La palabra «porque» separa dos partes. ¿Cuál justifica a la otra?",
+                "La afirmación es lo que alguien quiere que aceptes o hagas."
+            ],
+            "explanation": "La afirmación es la propuesta: «deberíamos migrar a PostgreSQL». Lo que sigue a «porque» es la evidencia (resultado de las pruebas de carga).",
+            "solution_steps": [
+                "Busca el indicador «porque»: lo que va detrás es la razón.",
+                "Lo que va antes es la afirmación que se quiere justificar."
+            ],
+            "common_mistakes": [
+                "Confundir el dato numérico con la conclusión."
+            ],
+            "tags": ["afirmación", "evidencia"]
+        },
+        {
+            "code": "ct-claim-002",
+            "type": "matching",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Clasificar enunciados según el tipo de apoyo que aportan a una conclusión.",
+            "instructions": "Relaciona cada enunciado con su tipo.",
+            "prompt": "En una reunión sobre un nuevo índice en la base de datos se dicen estas frases. Relaciona cada una con su tipo.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "El tiempo medio de respuesta bajó de 420 ms a 310 ms tras crear el índice."
+                    },
+                    {
+                        "id": "l2",
+                        "label": "Por tanto, el nuevo índice mejora el rendimiento."
+                    },
+                    {
+                        "id": "l3",
+                        "label": "A un amigo mío le funcionó muy bien un índice parecido en su proyecto personal."
+                    },
+                    {
+                        "id": "l4",
+                        "label": "El CTO dice que los índices siempre mejoran el rendimiento."
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "Dato medible"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "Conclusión"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "Anécdota"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "Apelación a la autoridad"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "Definición"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Busca el indicador «por tanto».",
+                "Distingue entre una medición propia, un caso aislado de otra persona y la opinión de alguien importante."
+            ],
+            "explanation": "l1 es una medición concreta (dato). l2 empieza con «por tanto»: es la conclusión. l3 es un caso aislado de otro contexto (anécdota). l4 apoya la idea en quién lo dice, no en datos (autoridad). Además, «siempre» es falso: los índices pueden ralentizar las escrituras.",
+            "solution_steps": [
+                "Identifica la conclusión por su indicador.",
+                "Clasifica el resto según su fuente: medición, caso aislado u opinión de autoridad."
+            ],
+            "common_mistakes": [
+                "Tratar una anécdota como si fuera un dato medible."
+            ],
+            "tags": ["evidencia", "tipos_de_apoyo"]
+        },
+        {
+            "code": "ct-claim-003",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 80,
+            "learning_objective": "Distinguir correlación de causalidad y detectar variables de confusión.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un manager observa que los equipos con más reuniones semanales tienen más bugs en producción. Concluye: «Las reuniones causan bugs; hay que eliminarlas».\n¿Cuál es la mejor explicación alternativa?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Los proyectos más complejos generan a la vez más reuniones y más bugs.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Los bugs son siempre culpa de los testers.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_blame",
+                    "feedback": "No explica la relación entre reuniones y bugs."
+                },
+                {
+                    "key": "C",
+                    "label": "Si hay correlación, siempre hay causalidad.",
+                    "correct": false,
+                    "mistake_tag": "correlation_as_causation",
+                    "feedback": "Precisamente el error del manager."
+                },
+                {
+                    "key": "D",
+                    "label": "Los equipos con más reuniones trabajan menos horas.",
+                    "correct": false,
+                    "mistake_tag": "unsupported_claim",
+                    "feedback": "Es una suposición sin datos y no ofrece una causa común."
+                }
+            ],
+            "hints": [
+                "¿Puede haber un tercer factor que cause las dos cosas?",
+                "Piensa en qué tipo de proyecto necesita más coordinación."
+            ],
+            "explanation": "Que dos cosas aparezcan juntas (correlación) no significa que una cause la otra. Una variable de confusión, como la complejidad del proyecto, puede aumentar tanto las reuniones como los bugs. Eliminar reuniones podría incluso empeorar las cosas.",
+            "solution_steps": [
+                "Reconoce que solo hay una correlación.",
+                "Busca una causa común (variable de confusión): la complejidad del proyecto."
+            ],
+            "common_mistakes": [
+                "Concluir causalidad a partir de una correlación."
+            ],
+            "tags": ["correlación_causalidad", "variables_de_confusión"]
+        },
+        {
+            "code": "ct-claim-004",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Valorar el tamaño de la muestra al interpretar un experimento.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Un A/B test con 12 usuarios por grupo muestra que el botón verde convierte un 50 % más que el azul. Esto basta para afirmar con seguridad que el botón verde es mejor para todos los usuarios.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "¿Cuántas conversiones reales puede haber con 12 usuarios?",
+                "Un 50 % más puede ser, por ejemplo, 3 conversiones frente a 2."
+            ],
+            "explanation": "Falso. Con 12 usuarios por grupo, un «50 % más» puede ser 3 conversiones frente a 2: una sola persona de diferencia. Ese resultado puede deberse al azar. Hace falta una muestra mucho mayor y comprobar la significación estadística.",
+            "solution_steps": [
+                "Traduce el porcentaje a números absolutos: con 12 usuarios, las diferencias son de muy pocas personas.",
+                "Con muestras tan pequeñas el azar puede explicar la diferencia: la conclusión no es segura."
+            ],
+            "common_mistakes": [
+                "Fijarse en el porcentaje relativo e ignorar el tamaño de la muestra."
+            ],
+            "tags": ["tamaño_muestral", "experimentos"]
+        },
+        {
+            "code": "ct-claim-005",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Identificar qué evidencias reforzarían de verdad una afirmación causal.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "Afirmación: «El nuevo proceso de code review reduce los bugs en producción».\n¿Qué evidencias la reforzarían de forma sólida?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Comparar los bugs por cada 100 cambios durante 6 meses antes y 6 meses después, con una carga de trabajo similar.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Comparar, en el mismo periodo, equipos que usan el proceso con equipos parecidos que no lo usan, y ver que los primeros tienen menos bugs.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Una encuesta en la que los desarrolladores dicen que les gusta el nuevo proceso.",
+                    "correct": false,
+                    "mistake_tag": "opinion_as_evidence",
+                    "feedback": "Que guste no demuestra que reduzca bugs."
+                },
+                {
+                    "key": "D",
+                    "label": "Una semana sin ningún bug después de introducirlo.",
+                    "correct": false,
+                    "mistake_tag": "small_sample",
+                    "feedback": "Una semana es muy poco: puede ser casualidad."
+                },
+                {
+                    "key": "E",
+                    "label": "Que una gran empresa tecnológica usa un proceso parecido.",
+                    "correct": false,
+                    "mistake_tag": "appeal_to_authority",
+                    "feedback": "Lo que funciona allí no demuestra lo que pasa en tu equipo."
+                }
+            ],
+            "hints": [
+                "Una buena evidencia compara situaciones parecidas con y sin el proceso.",
+                "Descarta opiniones, casos aislados y referencias a otras empresas."
+            ],
+            "explanation": "A compara antes y después, normalizando por número de cambios y durante un periodo largo. B usa un grupo de control en el mismo periodo, lo que elimina factores temporales. C es opinión, D es una muestra mínima y E es una apelación a la autoridad.",
+            "solution_steps": [
+                "Busca comparaciones con y sin el proceso: A y B.",
+                "Comprueba que sean largas y normalizadas: lo son.",
+                "Descarta opiniones (C), muestras pequeñas (D) y autoridad (E)."
+            ],
+            "common_mistakes": [
+                "Aceptar la satisfacción del equipo como prueba de eficacia."
+            ],
+            "tags": ["evidencia", "causalidad", "grupo_de_control"]
+        },
+        {
+            "code": "ct-claim-006",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Comparar tasas en lugar de cifras absolutas.",
+            "instructions": "Escribe un número.",
+            "prompt": "El equipo A tuvo 30 bugs en producción el último trimestre y el equipo B tuvo 12. Alguien dice: «El equipo B trabaja mejor». Pero el equipo A hizo 600 despliegues y el B solo 120.\n¿Cuántos bugs por cada 100 despliegues tuvo el equipo B?",
+            "payload": {},
+            "answer_key": {
+                "value": 10,
+                "tolerance": 0.001,
+                "expression": "12/120*100"
+            },
+            "options": [],
+            "hints": [
+                "Divide los bugs entre los despliegues.",
+                "Multiplica por 100 para expresarlo «por cada 100 despliegues»."
+            ],
+            "explanation": "Equipo B: 12 / 120 = 0,1 → 10 bugs por cada 100 despliegues. Equipo A: 30 / 600 = 0,05 → 5. Aunque B tiene menos bugs en total, su tasa es el doble que la de A. Comparar cifras absolutas llevaba a la conclusión contraria.",
+            "solution_steps": [
+                "Calcula la tasa de B: 12 / 120 × 100 = 10.",
+                "Compara con A: 30 / 600 × 100 = 5. B tiene peor tasa."
+            ],
+            "common_mistakes": [
+                "Comparar totales sin tener en cuenta el volumen de trabajo."
+            ],
+            "tags": ["evidencia", "tasas", "normalización"]
+        },
+        {
+            "code": "ct-claim-007",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Detectar el sesgo de supervivencia en una conclusión.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un artículo analiza 50 startups que han tenido mucho éxito y observa que el 80 % usaba microservicios. Concluye: «Los microservicios llevan al éxito».\n¿Cuál es el principal problema de este razonamiento?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Solo se han estudiado empresas exitosas; no sabemos cuántas startups fracasadas también usaban microservicios.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "50 empresas es una muestra demasiado grande.",
+                    "correct": false,
+                    "mistake_tag": "sample_size_inverted",
+                    "feedback": "Una muestra mayor no es un problema; el problema es cómo se eligió."
+                },
+                {
+                    "key": "C",
+                    "label": "El 80 % es un porcentaje demasiado bajo para concluir nada.",
+                    "correct": false,
+                    "mistake_tag": "misses_selection_bias",
+                    "feedback": "Aunque fuera el 100 %, el problema seguiría siendo el mismo."
+                },
+                {
+                    "key": "D",
+                    "label": "No hay ningún problema: el dato demuestra la relación.",
+                    "correct": false,
+                    "mistake_tag": "accepts_biased_sample",
+                    "feedback": "Sin comparar con las que fracasaron, el dato no demuestra nada."
+                }
+            ],
+            "hints": [
+                "¿Qué empresas faltan en el análisis?",
+                "Para saber si algo ayuda al éxito, hay que compararlo con quienes no lo tuvieron."
+            ],
+            "explanation": "Es un sesgo de supervivencia: solo se observan los «supervivientes». Si el 80 % de las startups fracasadas también usaba microservicios, el dato no indicaría nada. Además, sería solo una correlación.",
+            "solution_steps": [
+                "Pregúntate quién falta en la muestra: las startups que fracasaron.",
+                "Sin ese grupo de comparación, la conclusión no está justificada."
+            ],
+            "common_mistakes": [
+                "Sacar conclusiones mirando solo los casos de éxito."
+            ],
+            "tags": ["sesgo_de_supervivencia", "muestreo"]
+        }
+    ]
+}

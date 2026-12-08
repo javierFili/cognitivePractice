@@ -1,0 +1,212 @@
+{
+    "topic": "comp.code_tracing",
+    "exercises": [
+        {
+            "code": "comp-trace-v2-01",
+            "family": "comp.code-tracing-v2-f01",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Trazar asignaciones encadenadas en Java donde una variable se reutiliza.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código Java?",
+            "payload": {
+                "language": "java",
+                "code": "int a = 3;\nint b = a + 4;\na = b * 2;\nSystem.out.println(a + \" \" + b);"
+            },
+            "answer_key": {
+                "output": "14 7",
+                "accepted": ["14 7"]
+            },
+            "options": [],
+            "hints": [
+                "Al reasignar a, ¿cambia b?",
+                "Usa siempre el valor más reciente de cada variable."
+            ],
+            "explanation": "Método: tabla de variables. a = 3. b = 3 + 4 = 7. a = 7 · 2 = 14 (el valor antiguo de a se pierde; b no cambia). Se imprime «14 7».",
+            "solution_steps": [
+                "a = 3.",
+                "b = a + 4 = 7.",
+                "a = b * 2 = 14.",
+                "Imprime 14 7."
+            ],
+            "common_mistakes": [
+                "Pensar que b se recalcula al cambiar a.",
+                "Usar el valor antiguo de a (3) al imprimir."
+            ],
+            "tags": ["traza", "variables", "java"]
+        },
+        {
+            "code": "comp-trace-v2-02",
+            "family": "comp.code-tracing-v2-f01",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Trazar asignaciones en PHP con el operador resto (%).",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP? (% es el resto de la división entera.)",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$x = 10;\n$y = $x % 4;\n$x = $x - $y;\necho $x . \"-\" . $y;"
+            },
+            "answer_key": {
+                "output": "8-2",
+                "accepted": ["8-2"]
+            },
+            "options": [],
+            "hints": [
+                "% da el resto, no el cociente.",
+                "Actualiza $x con el valor de $y ya calculado."
+            ],
+            "explanation": "Método: tabla de variables. $x = 10. $y = 10 % 4 = 2 (10 = 2 · 4 + 2). $x = 10 − 2 = 8. Se imprime «8-2».",
+            "solution_steps": [
+                "$x = 10.",
+                "$y = 10 % 4 = 2.",
+                "$x = 10 - 2 = 8.",
+                "Imprime 8-2."
+            ],
+            "common_mistakes": [
+                "Confundir el resto (2) con el cociente (2,5 o 2).",
+                "Imprimir el $x original (10)."
+            ],
+            "tags": ["traza", "variables", "php"]
+        },
+        {
+            "code": "comp-trace-v2-03",
+            "family": "comp.code-tracing-v2-f01",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Trazar asignaciones en Java con división entera.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código Java?",
+            "payload": {
+                "language": "java",
+                "code": "int m = 7;\nint n = m / 2;\nm = m - n;\nSystem.out.println(m + \",\" + n);"
+            },
+            "answer_key": {
+                "output": "4,3",
+                "accepted": ["4,3"]
+            },
+            "options": [],
+            "hints": [
+                "¿Qué tipo tienen m y 2?",
+                "Entre enteros, Java descarta la parte decimal."
+            ],
+            "explanation": "Método: tabla de variables. m = 7. n = 7 / 2 = 3, porque entre dos int Java hace división entera y descarta los decimales. m = 7 − 3 = 4. Se imprime «4,3».",
+            "solution_steps": [
+                "m = 7.",
+                "n = 7 / 2 = 3 (división entera).",
+                "m = 7 - 3 = 4.",
+                "Imprime 4,3."
+            ],
+            "common_mistakes": ["Calcular 7 / 2 = 3.5.", "Redondear 3.5 a 4."],
+            "tags": ["traza", "división entera", "java"]
+        },
+        {
+            "code": "comp-trace-v2-04",
+            "family": "comp.code-tracing-v2-f02",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Trazar un bucle for con una condición que filtra los valores acumulados.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código Java?",
+            "payload": {
+                "language": "java",
+                "code": "int s = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 1) {\n        s += i;\n    }\n}\nSystem.out.println(s);"
+            },
+            "answer_key": {
+                "output": "9",
+                "accepted": ["9"]
+            },
+            "options": [],
+            "hints": [
+                "i <= 5 incluye el 5.",
+                "i % 2 == 1 es verdadero para los impares."
+            ],
+            "explanation": "Método: tabla con i, la condición y s. i = 1..5 (i <= 5 incluye el 5). Cumplen i % 2 == 1 los impares 1, 3 y 5. s = 1 + 3 + 5 = 9.",
+            "solution_steps": [
+                "i=1 → s=1; i=2 no; i=3 → s=4; i=4 no; i=5 → s=9.",
+                "Imprime 9."
+            ],
+            "common_mistakes": [
+                "Parar en i = 4 y obtener 4.",
+                "Sumar los pares (6)."
+            ],
+            "tags": ["traza", "bucles", "java"]
+        },
+        {
+            "code": "comp-trace-v2-05",
+            "family": "comp.code-tracing-v2-f02",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Trazar un foreach en PHP que concatena los valores que cumplen una condición.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP? (.= añade al final de la cadena.)",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$r = \"\";\nforeach ([4, 7, 2, 9] as $n) {\n    if ($n > 3) {\n        $r .= $n;\n    }\n}\necho $r;"
+            },
+            "answer_key": {
+                "output": "479",
+                "accepted": ["479"]
+            },
+            "options": [],
+            "hints": [
+                "$r es una cadena: .= pega texto.",
+                "Revisa cada valor con la condición > 3."
+            ],
+            "explanation": "Método: tabla con $n, la condición y $r. 4 > 3 sí → \"4\"; 7 sí → \"47\"; 2 no; 9 sí → \"479\". Se concatenan como texto, no se suman.",
+            "solution_steps": [
+                "$n=4 → \"4\"; $n=7 → \"47\"; $n=2 no; $n=9 → \"479\".",
+                "Imprime 479."
+            ],
+            "common_mistakes": ["Sumar los números (20).", "Incluir el 2."],
+            "tags": ["traza", "foreach", "php"]
+        },
+        {
+            "code": "comp-trace-v2-06",
+            "family": "comp.code-tracing-v2-f02",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Trazar un while que cuenta vueltas y obtener el valor final de la variable de control.",
+            "instructions": "Haz una tabla con el valor de cada variable después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código Java?",
+            "payload": {
+                "language": "java",
+                "code": "int i = 10;\nint c = 0;\nwhile (i > 0) {\n    i -= 3;\n    c++;\n}\nSystem.out.println(c + \" \" + i);"
+            },
+            "answer_key": {
+                "output": "4 -2",
+                "accepted": ["4 -2"]
+            },
+            "options": [],
+            "hints": [
+                "La condición se comprueba ANTES de cada vuelta, con el valor actual de i.",
+                "1 > 0 es verdadero: ¿qué ocurre en esa vuelta?"
+            ],
+            "explanation": "Método: tabla con i y c en cada vuelta. 10 > 0 → i=7, c=1; 7 > 0 → i=4, c=2; 4 > 0 → i=1, c=3; 1 > 0 → i=−2, c=4; −2 > 0 es falso → fin. Se imprime «4 -2».",
+            "solution_steps": [
+                "i=10 → i=7, c=1.",
+                "i=7 → i=4, c=2.",
+                "i=4 → i=1, c=3.",
+                "i=1 → i=-2, c=4.",
+                "-2 > 0 falso → imprime 4 -2."
+            ],
+            "common_mistakes": [
+                "Parar en i = 1 y responder 3 1.",
+                "Creer que i nunca baja de 0."
+            ],
+            "tags": ["traza", "while", "java"]
+        }
+    ]
+}

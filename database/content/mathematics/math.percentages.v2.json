@@ -1,0 +1,267 @@
+{
+    "topic": "math.percentages",
+    "exercises": [
+        {
+            "code": "math-pct-v2-01",
+            "family": "math.percentages-v2-f01",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Aplicar porcentajes encadenados multiplicando factores en lugar de sumar los porcentajes.",
+            "prompt": "Una chaqueta cuesta 80 €. Se rebaja un 25 % y, sobre ese precio ya rebajado, se aplica otro 20 % de descuento. ¿Cuál es el precio final?",
+            "hints": [
+                "Convierte cada porcentaje en un factor multiplicador (por ejemplo, −25 % → × 0,75).",
+                "El segundo porcentaje se aplica sobre el resultado del primero: multiplica los dos factores."
+            ],
+            "explanation": "Método: factores multiplicadores. Factor 1 = 0,75, factor 2 = 0,8. Paso 1: 80 × 0,75 = 60 €. Paso 2: 60 × 0,8 = 48 €. Sumar los porcentajes daría 44 €, que es incorrecto porque el segundo porcentaje se calcula sobre otra base.",
+            "solution_steps": [
+                "Factores: 0,75 y 0,8.",
+                "80 × 0,75 = 60.",
+                "60 × 0,8 = 48 €."
+            ],
+            "common_mistakes": [
+                "Sumar los porcentajes y aplicar uno solo (resultado 44 €).",
+                "Aplicar el segundo porcentaje sobre el precio original."
+            ],
+            "tags": [
+                "porcentajes",
+                "porcentajes encadenados",
+                "factor multiplicador"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 48.0,
+                "tolerance": 0.001,
+                "expression": "80*0.75*0.80"
+            },
+            "options": []
+        },
+        {
+            "code": "math-pct-v2-02",
+            "family": "math.percentages-v2-f01",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Aplicar porcentajes encadenados multiplicando factores en lugar de sumar los porcentajes.",
+            "prompt": "Un alquiler de 600 € sube un 10 % el primer año y, sobre el nuevo precio, un 5 % el segundo año. ¿Cuánto cuesta el alquiler tras las dos subidas?",
+            "hints": [
+                "Convierte cada porcentaje en un factor multiplicador (por ejemplo, −25 % → × 0,75).",
+                "El segundo porcentaje se aplica sobre el resultado del primero: multiplica los dos factores."
+            ],
+            "explanation": "Método: factores multiplicadores. Factor 1 = 1,1, factor 2 = 1,05. Paso 1: 600 × 1,1 = 660 €. Paso 2: 660 × 1,05 = 693 €. Sumar los porcentajes daría 690 €, que es incorrecto porque el segundo porcentaje se calcula sobre otra base.",
+            "solution_steps": [
+                "Factores: 1,1 y 1,05.",
+                "600 × 1,1 = 660.",
+                "660 × 1,05 = 693 €."
+            ],
+            "common_mistakes": [
+                "Sumar los porcentajes y aplicar uno solo (resultado 690 €).",
+                "Aplicar el segundo porcentaje sobre el precio original."
+            ],
+            "tags": [
+                "porcentajes",
+                "porcentajes encadenados",
+                "factor multiplicador"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 693.0,
+                "tolerance": 0.001,
+                "expression": "600*1.10*1.05"
+            },
+            "options": []
+        },
+        {
+            "code": "math-pct-v2-03",
+            "family": "math.percentages-v2-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Detectar el error de sumar porcentajes sucesivos comprobándolo con factores.",
+            "prompt": "Afirmación: «Si el precio de un producto sube un 10 % y después vuelve a subir otro 10 %, en total ha subido un 20 %».",
+            "hints": [
+                "Prueba con un precio concreto, por ejemplo 100 €.",
+                "La segunda subida se calcula sobre 110 €, no sobre 100 €."
+            ],
+            "explanation": "Método: comprobar con factores o con un ejemplo. 100 € × 1,10 = 110 €; 110 € × 1,10 = 121 €. La subida total es del 21 % (factor 1,10 × 1,10 = 1,21), no del 20 %. Los porcentajes sucesivos no se suman porque cada uno se aplica a una base distinta.",
+            "solution_steps": [
+                "Ejemplo: 100 → 110 → 121.",
+                "Factor total: 1,10 × 1,10 = 1,21 → subida del 21 %.",
+                "La afirmación es falsa."
+            ],
+            "common_mistakes": [
+                "Sumar porcentajes que se aplican sobre bases distintas."
+            ],
+            "tags": [
+                "porcentajes",
+                "porcentajes encadenados",
+                "error de sumar porcentajes"
+            ],
+            "type": "true_false",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": []
+        },
+        {
+            "code": "math-pct-v2-04",
+            "family": "math.percentages-v2-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Detectar el error de sumar porcentajes sucesivos comprobándolo con factores.",
+            "prompt": "Afirmación: «Si una tienda aplica un 50 % de descuento y después otro 50 % sobre el precio ya rebajado, el producto sale gratis».",
+            "hints": [
+                "Prueba con un precio concreto, por ejemplo 100 €.",
+                "El segundo 50 % se calcula sobre el precio ya rebajado."
+            ],
+            "explanation": "Método: comprobar con factores o con un ejemplo. 100 € × 0,50 = 50 €; 50 € × 0,50 = 25 €. El producto cuesta el 25 % del precio original: el descuento total es del 75 % (factor 0,5 × 0,5 = 0,25), no del 100 %.",
+            "solution_steps": [
+                "Ejemplo: 100 → 50 → 25.",
+                "Factor total: 0,50 × 0,50 = 0,25 → descuento total del 75 %.",
+                "La afirmación es falsa."
+            ],
+            "common_mistakes": [
+                "Sumar descuentos sucesivos como si se aplicaran todos al precio original."
+            ],
+            "tags": [
+                "porcentajes",
+                "porcentajes encadenados",
+                "error de sumar porcentajes"
+            ],
+            "type": "true_false",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": []
+        },
+        {
+            "code": "math-pct-v2-05",
+            "family": "math.percentages-v2-f03",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 100,
+            "learning_objective": "Recuperar la cantidad original dividiendo entre el factor multiplicador.",
+            "prompt": "Tras aplicar un descuento del 20 %, unos zapatos cuestan 64 €. ¿Cuál era el precio original?",
+            "hints": [
+                "Escribe la relación: precio original × factor = precio final.",
+                "Un descuento del 20 % significa pagar el 80 %: factor 0,80."
+            ],
+            "explanation": "Método: ecuación con factor. Sea P el precio original. P × 0,80 = 64 → P = 64 ÷ 0,80 = 80 €. Comprobación: el 20 % de 80 es 16 y 80 − 16 = 64 ✓.",
+            "solution_steps": [
+                "Factor del descuento: 1 − 0,20 = 0,80.",
+                "P × 0,80 = 64 → P = 64 ÷ 0,80 = 80.",
+                "Comprobar: 80 − 16 = 64 ✓."
+            ],
+            "common_mistakes": [
+                "Calcular el porcentaje sobre el precio final en lugar del original."
+            ],
+            "tags": ["porcentajes", "porcentaje inverso"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "80 €",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "76,80 €",
+                    "correct": false,
+                    "mistake_tag": "percent_of_wrong_base",
+                    "error_category": "conceptual",
+                    "feedback": "Sumaste el 20 % de 64 €, pero el 20 % se calculó sobre el precio original, no sobre el rebajado."
+                },
+                {
+                    "key": "C",
+                    "label": "84 €",
+                    "correct": false,
+                    "mistake_tag": "percent_as_absolute_amount",
+                    "error_category": "interpretation",
+                    "feedback": "Sumaste 20 € en lugar de un 20 %."
+                },
+                {
+                    "key": "D",
+                    "label": "320 €",
+                    "correct": false,
+                    "mistake_tag": "divided_by_discount_not_factor",
+                    "error_category": "procedural",
+                    "feedback": "Dividiste entre 0,20 (el descuento) en lugar de entre 0,80 (lo que se paga)."
+                }
+            ]
+        },
+        {
+            "code": "math-pct-v2-06",
+            "family": "math.percentages-v2-f03",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 100,
+            "learning_objective": "Recuperar la cantidad original dividiendo entre el factor multiplicador.",
+            "prompt": "Tras una subida del 25 %, una entrada de concierto cuesta 50 €. ¿Cuánto costaba antes de la subida?",
+            "hints": [
+                "Escribe la relación: precio anterior × factor = precio nuevo.",
+                "Una subida del 25 % equivale a multiplicar por 1,25."
+            ],
+            "explanation": "Método: ecuación con factor. Sea P el precio anterior. P × 1,25 = 50 → P = 50 ÷ 1,25 = 40 €. Comprobación: el 25 % de 40 es 10 y 40 + 10 = 50 ✓.",
+            "solution_steps": [
+                "Factor de la subida: 1 + 0,25 = 1,25.",
+                "P × 1,25 = 50 → P = 40.",
+                "Comprobar: 40 + 10 = 50 ✓."
+            ],
+            "common_mistakes": [
+                "Restar el porcentaje al precio nuevo en lugar de dividir entre el factor."
+            ],
+            "tags": ["porcentajes", "porcentaje inverso"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "40 €",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "37,50 €",
+                    "correct": false,
+                    "mistake_tag": "percent_of_wrong_base",
+                    "error_category": "conceptual",
+                    "feedback": "Restaste el 25 % de 50 €, pero el 25 % se calculó sobre el precio anterior, no sobre el nuevo."
+                },
+                {
+                    "key": "C",
+                    "label": "25 €",
+                    "correct": false,
+                    "mistake_tag": "percent_as_absolute_amount",
+                    "error_category": "interpretation",
+                    "feedback": "Restaste 25 € en lugar de deshacer una subida del 25 %."
+                },
+                {
+                    "key": "D",
+                    "label": "200 €",
+                    "correct": false,
+                    "mistake_tag": "divided_by_discount_not_factor",
+                    "error_category": "procedural",
+                    "feedback": "Dividiste entre 0,25 (la subida) en lugar de entre 1,25 (el factor total)."
+                }
+            ]
+        }
+    ]
+}

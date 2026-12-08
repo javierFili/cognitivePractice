@@ -1,0 +1,352 @@
+{
+    "topic": "comp.decomposition",
+    "exercises": [
+        {
+            "code": "comp-decomp-001",
+            "type": "algorithm_design",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Descomponer una funcionalidad conocida en pasos ordenados por dependencias.",
+            "instructions": "Ordena los pasos del algoritmo. Cada paso necesita el resultado de alguno de los anteriores.",
+            "prompt": "Funcionalidad: «He olvidado mi contraseña». Ordena los pasos del backend.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Buscar en la base de datos el usuario con ese email"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Recibir el email que introduce el usuario"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Enviar un email con un enlace que incluye el token"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Guardar el token asociado a ese usuario"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Generar un token aleatorio con fecha de caducidad"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "a", "e", "d", "c"]
+            },
+            "options": [],
+            "hints": [
+                "¿Qué dato necesitas para poder buscar al usuario?",
+                "No puedes enviar un enlace con un token que aún no existe ni está guardado."
+            ],
+            "explanation": "El email permite encontrar al usuario; con el usuario se genera un token y se guarda (para poder validarlo después); por último se envía el enlace con ese token.",
+            "solution_steps": [
+                "Entrada: email.",
+                "Buscar usuario.",
+                "Generar token.",
+                "Guardar token.",
+                "Enviar email con el enlace."
+            ],
+            "common_mistakes": [
+                "Enviar el email antes de guardar el token: el enlace no se podría validar."
+            ],
+            "tags": ["descomposición", "algoritmo", "backend"]
+        },
+        {
+            "code": "comp-decomp-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Elegir una descomposición completa y al mismo nivel de detalle para un problema real.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Debes automatizar «generar y enviar la factura mensual de cada cliente». ¿Qué descomposición en subproblemas es la mejor?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "1) Obtener los pedidos del mes del cliente 2) Calcular subtotal 3) Aplicar impuestos 4) Generar el PDF 5) Enviarlo por email",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "1) Hacer la factura 2) Enviarla",
+                    "correct": false,
+                    "mistake_tag": "too_coarse",
+                    "feedback": "Los pasos son tan generales que no dicen cómo resolver nada."
+                },
+                {
+                    "key": "C",
+                    "label": "1) Abrir el editor 2) Escribir la clase Factura 3) Hacer commit 4) Desplegar",
+                    "correct": false,
+                    "mistake_tag": "process_vs_problem",
+                    "feedback": "Describe cómo programar, no los pasos que resuelve el algoritmo."
+                },
+                {
+                    "key": "D",
+                    "label": "1) Calcular impuestos 2) Generar el PDF 3) Enviarlo por email",
+                    "correct": false,
+                    "mistake_tag": "missing_step",
+                    "feedback": "Falta obtener los pedidos: no hay datos sobre los que calcular."
+                }
+            ],
+            "hints": [
+                "Una buena descomposición cubre todo el problema, desde los datos de entrada hasta el resultado.",
+                "Cada subproblema debería poder resolverse por separado."
+            ],
+            "explanation": "La opción correcta cubre el flujo completo (datos → cálculos → documento → envío) con pasos concretos y del mismo nivel. Las demás son demasiado vagas, describen otra cosa u omiten un paso.",
+            "solution_steps": [
+                "Identifica la entrada (pedidos del mes) y la salida (factura enviada).",
+                "Comprueba que cada opción va de la entrada a la salida sin huecos."
+            ],
+            "common_mistakes": [
+                "Elegir una lista corta que parece simple pero no resuelve nada."
+            ],
+            "tags": ["descomposición", "subproblemas"]
+        },
+        {
+            "code": "comp-decomp-003",
+            "type": "ordering",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Ordenar los subproblemas de un proceso de importación de datos.",
+            "instructions": "Ordena los pasos de una importación de clientes desde CSV.",
+            "prompt": "Ordena los pasos del primero al último.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Mostrar un resumen: filas insertadas y filas rechazadas"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Insertar en la base de datos las filas válidas"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Abrir el archivo CSV"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Para cada fila restante: validar los campos"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Leer la primera fila (cabecera) para saber qué columna es cada campo"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["c", "e", "d", "b", "a"]
+            },
+            "options": [],
+            "hints": [
+                "Sin abrir el archivo no se puede leer nada.",
+                "El resumen necesita saber qué filas se insertaron."
+            ],
+            "explanation": "Abrir → interpretar la cabecera → validar cada fila → insertar las válidas → informar. Cada paso usa lo producido por el anterior.",
+            "solution_steps": [
+                "Abrir el archivo.",
+                "Leer la cabecera.",
+                "Validar filas.",
+                "Insertar válidas.",
+                "Mostrar resumen."
+            ],
+            "common_mistakes": ["Insertar antes de validar."],
+            "tags": ["descomposición", "importación", "csv"]
+        },
+        {
+            "code": "comp-decomp-004",
+            "type": "multiple_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Identificar qué subproblemas son relevantes para resolver un problema y descartar los que no.",
+            "instructions": "Marca todas las opciones correctas.",
+            "prompt": "Quieres escribir un programa que calcule el salario neto mensual de un empleado. ¿Qué subproblemas forman parte de la solución?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Calcular el salario bruto mensual",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Calcular y restar la retención de IRPF",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Calcular y restar la cotización a la Seguridad Social",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Ordenar la lista de empleados por apellido",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_subproblem",
+                    "feedback": "Ordenar no influye en el salario neto de un empleado."
+                },
+                {
+                    "key": "E",
+                    "label": "Elegir el color de la nómina en PDF",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_subproblem",
+                    "feedback": "Es presentación, no forma parte del cálculo."
+                }
+            ],
+            "hints": [
+                "Piensa qué datos necesitas para llegar al número final.",
+                "Descarta lo que no cambia el resultado."
+            ],
+            "explanation": "Neto = bruto − retenciones − cotizaciones. Ordenar empleados o el diseño del PDF no afectan al cálculo.",
+            "solution_steps": [
+                "Define la salida: salario neto.",
+                "Identifica las operaciones que la producen: bruto, IRPF, Seguridad Social.",
+                "Descarta tareas que no cambian ese valor."
+            ],
+            "common_mistakes": [
+                "Incluir tareas de presentación como parte del algoritmo de cálculo."
+            ],
+            "tags": ["descomposición", "relevancia"]
+        },
+        {
+            "code": "comp-decomp-005",
+            "type": "algorithm_design",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Diseñar un algoritmo para detectar duplicados descomponiéndolo en pasos.",
+            "instructions": "Ordena los pasos del algoritmo.",
+            "prompt": "Una lista de emails de clientes puede tener duplicados escritos de forma distinta (\"Ana@x.com\" y \" ana@x.com\"). Ordena los pasos para encontrar los duplicados.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Crear un conjunto vacío «vistos» y una lista vacía «duplicados»"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Tomar el siguiente email de la lista (repetir hasta terminarla)"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Al terminar la lista, devolver «duplicados»"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Si no estaba, añadirlo a «vistos»"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Normalizar el email: pasar a minúsculas y quitar espacios"
+                    },
+                    {
+                        "id": "f",
+                        "label": "Si el email normalizado ya está en «vistos», añadirlo a «duplicados»"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["a", "b", "e", "f", "d", "c"]
+            },
+            "options": [],
+            "hints": [
+                "Las estructuras de datos se crean antes de usarlas.",
+                "Hay que normalizar antes de comparar.",
+                "El caso «si no estaba» va justo después de la comprobación."
+            ],
+            "explanation": "Se preparan las estructuras, se recorre la lista, se normaliza cada email y se comprueba si ya se vio: si sí, es duplicado; si no, se marca como visto. Al final se devuelve la lista.",
+            "solution_steps": [
+                "Inicializar vistos y duplicados.",
+                "Recorrer la lista.",
+                "Normalizar.",
+                "Comprobar en vistos.",
+                "Si no estaba, añadir a vistos.",
+                "Devolver duplicados."
+            ],
+            "common_mistakes": [
+                "Comparar sin normalizar (no detecta \"Ana@x.com\" = \"ana@x.com\").",
+                "Añadir a vistos antes de comprobar (todos parecerían duplicados)."
+            ],
+            "tags": ["descomposición", "duplicados", "algoritmo"]
+        },
+        {
+            "code": "comp-decomp-006",
+            "type": "matching",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Asignar cada subproblema a una función con responsabilidad única.",
+            "instructions": "Relaciona cada subproblema con la función que lo resuelve. Sobra una función.",
+            "prompt": "Estás diseñando el backend de reservas de viajes. Relaciona cada subproblema con la función adecuada.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "Comprobar qué vuelos hay disponibles"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "Calcular el precio total con tasas"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "Cobrar al cliente"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "Enviar la confirmación"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "buscarVuelos(origen, destino, fecha)"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "calcularPrecio(vuelo, pasajeros)"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "procesarPago(importe, tarjeta)"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "enviarEmail(destinatario, contenido)"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "ordenarPorNombre(lista)"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Fíjate en los parámetros: indican qué datos necesita cada subproblema.",
+                "Una función, una responsabilidad."
+            ],
+            "explanation": "Cada función recibe justo los datos que su subproblema necesita. ordenarPorNombre no corresponde a ningún subproblema de la lista.",
+            "solution_steps": [
+                "Disponibilidad necesita origen, destino y fecha → buscarVuelos.",
+                "Precio necesita vuelo y pasajeros → calcularPrecio.",
+                "Cobro necesita importe y tarjeta → procesarPago.",
+                "Confirmación → enviarEmail."
+            ],
+            "common_mistakes": [
+                "Asignar funciones por el nombre sin mirar los datos que reciben."
+            ],
+            "tags": ["descomposición", "funciones", "diseño"]
+        }
+    ]
+}

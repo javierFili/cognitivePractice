@@ -1,0 +1,231 @@
+{
+    "topic": "logic.truth_tables",
+    "exercises": [
+        {
+            "code": "logic-tt-001",
+            "type": "sequence_completion",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Completar la columna de la disyunción en una tabla de verdad.",
+            "instructions": "Completa los huecos con V (verdadero) o F (falso).",
+            "prompt": "Completa la columna de p ∨ q. Las filas siguen el orden habitual: (p, q) = (V, V), (V, F), (F, V), (F, F).",
+            "payload": {
+                "sequence": ["V", null, null, "F"]
+            },
+            "answer_key": {
+                "values": ["V", "V"]
+            },
+            "options": [],
+            "hints": [
+                "p ∨ q es verdadera si al menos una es verdadera.",
+                "Mira las filas 2 y 3: en cada una hay exactamente una V."
+            ],
+            "explanation": "La disyunción solo es falsa cuando ambas son falsas (fila 4). En la fila 2 (V, F) y en la fila 3 (F, V) hay una verdadera, así que p ∨ q = V.",
+            "solution_steps": ["Fila 2: V ∨ F = V.", "Fila 3: F ∨ V = V."],
+            "common_mistakes": ["Tratar «o» como exclusivo o como «y»."],
+            "tags": ["tablas_de_verdad", "disyunción"]
+        },
+        {
+            "code": "logic-tt-002",
+            "type": "sequence_completion",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Completar la columna del condicional en una tabla de verdad.",
+            "instructions": "Completa los huecos con V (verdadero) o F (falso).",
+            "prompt": "Completa la columna de p → q. Las filas siguen el orden habitual: (p, q) = (V, V), (V, F), (F, V), (F, F).",
+            "payload": {
+                "sequence": ["V", null, null, null]
+            },
+            "answer_key": {
+                "values": ["F", "V", "V"]
+            },
+            "options": [],
+            "hints": [
+                "El condicional solo es falso en una fila.",
+                "Con el antecedente p falso, el condicional es verdadero."
+            ],
+            "explanation": "p → q es falso solo cuando p = V y q = F (fila 2). En las filas 3 y 4, p es falso, así que el condicional es verdadero.",
+            "solution_steps": [
+                "Fila 2: V → F = F.",
+                "Filas 3 y 4: antecedente falso → V."
+            ],
+            "common_mistakes": [
+                "Poner F en la fila 4 (F → F) pensando que «falso implica falso» es falso."
+            ],
+            "tags": ["tablas_de_verdad", "condicional"]
+        },
+        {
+            "code": "logic-tt-003",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Calcular el número de filas de una tabla de verdad.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "Una regla de feature flag depende de 4 condiciones booleanas independientes (usuario beta, país permitido, app actualizada, hora punta). ¿Cuántas filas tiene la tabla de verdad que recoge todas las combinaciones?",
+            "payload": {},
+            "answer_key": {
+                "value": 16,
+                "tolerance": 0.001,
+                "expression": "2^4"
+            },
+            "options": [],
+            "hints": [
+                "Cada condición puede tomar 2 valores.",
+                "Cada condición nueva duplica el número de filas."
+            ],
+            "explanation": "Con n variables booleanas hay 2^n combinaciones. Con 4: 2 × 2 × 2 × 2 = 16 filas.",
+            "solution_steps": [
+                "Cada variable tiene 2 valores (V/F).",
+                "Número de filas = 2^4 = 16."
+            ],
+            "common_mistakes": ["Calcular 4 × 2 = 8 en lugar de 2^4."],
+            "tags": ["tablas_de_verdad", "combinatoria"]
+        },
+        {
+            "code": "logic-tt-004",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Contar las filas en las que una fórmula con tres variables es verdadera.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "En la tabla de verdad de (p ∨ q) ∧ ¬r (8 filas), ¿en cuántas filas la fórmula es verdadera?",
+            "payload": {},
+            "answer_key": {
+                "value": 3,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Para que una conjunción sea verdadera, las dos partes deben serlo.",
+                "¬r es verdadera solo cuando r es falsa (4 filas). Entre ellas, ¿en cuántas es verdadera p ∨ q?"
+            ],
+            "explanation": "Necesitamos r = F (4 filas) y además p ∨ q = V. Entre las 4 combinaciones de p y q, p ∨ q es verdadera en 3 (todas salvo F, F). Total: 3 filas.",
+            "solution_steps": [
+                "¬r = V solo si r = F: quedan 4 filas.",
+                "En esas filas, p ∨ q es verdadera en 3 de 4 combinaciones.",
+                "Resultado: 3."
+            ],
+            "common_mistakes": [
+                "Contar las filas con r = V.",
+                "Multiplicar mal: pensar que hay 6 filas."
+            ],
+            "tags": ["tablas_de_verdad", "conteo"]
+        },
+        {
+            "code": "logic-tt-005",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Usar tablas de verdad para comprobar una equivalencia (De Morgan).",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Las fórmulas ¬(p ∧ q) y ¬p ∨ ¬q tienen exactamente la misma columna en la tabla de verdad.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "Calcula las dos columnas fila por fila.",
+                "Fíjate en la fila (V, V)."
+            ],
+            "explanation": "Verdadero. Es una de las leyes de De Morgan. ¬(p ∧ q) es F solo en la fila (V, V); ¬p ∨ ¬q también es F solo en esa fila. Las columnas son: F, V, V, V en ambos casos.",
+            "solution_steps": [
+                "¬(p ∧ q): p ∧ q = V, F, F, F → negada: F, V, V, V.",
+                "¬p ∨ ¬q: (F∨F), (F∨V), (V∨F), (V∨V) = F, V, V, V.",
+                "Las columnas coinciden."
+            ],
+            "common_mistakes": ["Pensar que ¬(p ∧ q) equivale a ¬p ∧ ¬q."],
+            "tags": ["tablas_de_verdad", "de_morgan", "equivalencia"]
+        },
+        {
+            "code": "logic-tt-006",
+            "type": "sequence_completion",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "learning_objective": "Completar la columna del bicondicional en un contexto real.",
+            "instructions": "Completa los huecos con V (verdadero) o F (falso).",
+            "prompt": "Regla de monitorización: «El modo silencioso está activo si y solo si es fin de semana». Sea p = «modo silencioso activo» y q = «es fin de semana». Completa la columna de p ↔ q (la regla se cumple = V). Las filas siguen el orden habitual: (p, q) = (V, V), (V, F), (F, V), (F, F).",
+            "payload": {
+                "sequence": ["V", null, null, null]
+            },
+            "answer_key": {
+                "values": ["F", "F", "V"]
+            },
+            "options": [],
+            "hints": [
+                "El bicondicional es verdadero cuando los dos lados coinciden.",
+                "Compara p y q en cada fila."
+            ],
+            "explanation": "p ↔ q es verdadero cuando p y q tienen el mismo valor: filas 1 (V, V) y 4 (F, F). En las filas 2 y 3 son distintos, así que es falso.",
+            "solution_steps": [
+                "Fila 2: V ↔ F = F.",
+                "Fila 3: F ↔ V = F.",
+                "Fila 4: F ↔ F = V."
+            ],
+            "common_mistakes": [
+                "Poner F en la fila 4 porque ambos son falsos."
+            ],
+            "tags": ["tablas_de_verdad", "bicondicional"]
+        },
+        {
+            "code": "logic-tt-007",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Identificar una tautología usando tablas de verdad.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál de estas fórmulas es una tautología (verdadera en todas las filas de su tabla de verdad)?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "p ∧ ¬p",
+                    "correct": false,
+                    "mistake_tag": "contradiction_as_tautology",
+                    "feedback": "Es falsa en todas las filas: es una contradicción."
+                },
+                {
+                    "key": "B",
+                    "label": "(p → q) → q",
+                    "correct": false,
+                    "mistake_tag": "contingent_as_tautology",
+                    "feedback": "Con p = F y q = F: (F → F) → F = V → F = F."
+                },
+                {
+                    "key": "C",
+                    "label": "(p ∧ (p → q)) → q",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "(p → q) → (q → p)",
+                    "correct": false,
+                    "mistake_tag": "converse_assumed_equivalent",
+                    "feedback": "Con p = F y q = V: V → (V → F) = V → F = F. El recíproco no se deduce."
+                },
+                {
+                    "key": "E",
+                    "label": "p ∨ q",
+                    "correct": false,
+                    "mistake_tag": "contingent_as_tautology",
+                    "feedback": "Es falsa cuando p y q son falsas."
+                }
+            ],
+            "hints": [
+                "Busca, para cada fórmula, una fila que la haga falsa.",
+                "La fórmula correcta representa una regla de deducción válida que ya conoces."
+            ],
+            "explanation": "(p ∧ (p → q)) → q es la forma del modus ponens. Solo podría ser falsa si q = F y el antecedente fuera V; pero con q = F, para que p → q sea V hace falta p = F, y entonces p ∧ (p → q) = F. Así que nunca es falsa. Las demás tienen al menos una fila falsa.",
+            "solution_steps": [
+                "Busca contraejemplos: A siempre F; B falla con p = F, q = F; D falla con p = F, q = V; E falla con p = F, q = F.",
+                "Para C, intenta hacerla falsa (q = F) y verás que el antecedente también se vuelve F.",
+                "C es la única tautología."
+            ],
+            "common_mistakes": [
+                "Creer que el recíproco (q → p) se deduce de p → q."
+            ],
+            "tags": ["tablas_de_verdad", "tautología"]
+        }
+    ]
+}

@@ -1,0 +1,260 @@
+{
+    "topic": "math.proportions",
+    "exercises": [
+        {
+            "code": "math-prop-001",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "learning_objective": "Calcular una tasa unitaria.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un script procesa 240 registros en 8 segundos a ritmo constante. ¿Cuántos registros procesa por segundo?",
+            "payload": {
+                "unit": "registros/s"
+            },
+            "answer_key": {
+                "value": 30,
+                "tolerance": 0.001,
+                "expression": "240/8"
+            },
+            "options": [],
+            "hints": [
+                "Una tasa unitaria es «cuánto por cada 1».",
+                "Divide registros entre segundos."
+            ],
+            "explanation": "240 ÷ 8 = 30 registros por segundo.",
+            "solution_steps": ["Tasa = registros ÷ tiempo.", "240 ÷ 8 = 30."],
+            "common_mistakes": ["Dividir al revés (8 ÷ 240)."],
+            "tags": ["tasa unitaria"]
+        },
+        {
+            "code": "math-prop-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Comparar ofertas mediante el precio por unidad.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Tres planes de almacenamiento: Plan A: 50 GB por 12 €. Plan B: 80 GB por 18 €. Plan C: 120 GB por 28,80 €. ¿Cuál tiene el menor precio por GB?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Plan A",
+                    "correct": false,
+                    "mistake_tag": "lowest_total_price",
+                    "feedback": "Tiene el menor precio total, pero 0,24 €/GB."
+                },
+                {
+                    "key": "B",
+                    "label": "Plan B",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Plan C",
+                    "correct": false,
+                    "mistake_tag": "bigger_is_cheaper_assumption",
+                    "feedback": "El plan más grande no siempre es el más barato: también sale a 0,24 €/GB."
+                },
+                {
+                    "key": "D",
+                    "label": "A y C empatan como los más baratos",
+                    "correct": false,
+                    "mistake_tag": "unit_rate_calculation_error",
+                    "feedback": "A y C empatan, pero a 0,24 €/GB, más caro que B."
+                }
+            ],
+            "hints": [
+                "Calcula el precio de 1 GB en cada plan.",
+                "Divide el precio entre los GB."
+            ],
+            "explanation": "A: 12 ÷ 50 = 0,24 €/GB. B: 18 ÷ 80 = 0,225 €/GB. C: 28,80 ÷ 120 = 0,24 €/GB. El más barato por GB es B.",
+            "solution_steps": [
+                "A = 0,24 €/GB.",
+                "B = 0,225 €/GB.",
+                "C = 0,24 €/GB → gana B."
+            ],
+            "common_mistakes": [
+                "Elegir el plan más grande pensando que siempre es más barato por unidad.",
+                "Elegir el de menor precio total."
+            ],
+            "tags": ["tasa unitaria", "comparación de precios"]
+        },
+        {
+            "code": "math-prop-003",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Resolver un problema de proporcionalidad inversa.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "6 servidores idénticos procesan un lote de datos en 10 horas. Si el trabajo se reparte perfectamente, ¿cuántas horas tardarían 15 servidores?",
+            "payload": {
+                "unit": "h"
+            },
+            "answer_key": {
+                "value": 4,
+                "tolerance": 0.001,
+                "expression": "6*10/15"
+            },
+            "options": [],
+            "hints": [
+                "Más servidores → menos tiempo: ¿directa o inversa?",
+                "Calcula el trabajo total en «servidor-horas»."
+            ],
+            "explanation": "Trabajo total: 6 × 10 = 60 servidor-horas. Con 15 servidores: 60 ÷ 15 = 4 horas.",
+            "solution_steps": [
+                "Trabajo total = 6 × 10 = 60 servidor-horas.",
+                "Tiempo = 60 ÷ 15 = 4 h."
+            ],
+            "common_mistakes": [
+                "Aplicar regla de tres directa: 10 × 15 ÷ 6 = 25 h."
+            ],
+            "tags": ["proporcionalidad inversa"]
+        },
+        {
+            "code": "math-prop-004",
+            "type": "multiple_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Identificar situaciones de proporcionalidad inversa.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "¿Cuáles de estas relaciones son de proporcionalidad inversa?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Velocidad de un coche y tiempo para recorrer 300 km.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Número de servidores idénticos y tiempo para procesar un lote fijo (reparto perfecto).",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Horas trabajadas y sueldo cobrado con tarifa fija por hora.",
+                    "correct": false,
+                    "mistake_tag": "direct_as_inverse",
+                    "feedback": "Al duplicar horas se duplica el sueldo: es proporcionalidad directa."
+                },
+                {
+                    "key": "D",
+                    "label": "Edad de una persona y su altura.",
+                    "correct": false,
+                    "mistake_tag": "correlation_as_proportion",
+                    "feedback": "Están relacionadas, pero no siguen una proporción constante."
+                }
+            ],
+            "hints": [
+                "En una relación inversa, si una magnitud se duplica, la otra se reduce a la mitad.",
+                "Comprueba si el producto de ambas magnitudes se mantiene constante."
+            ],
+            "explanation": "Velocidad × tiempo = distancia fija → inversa. Servidores × tiempo = trabajo fijo → inversa (en el caso ideal). Horas × tarifa = sueldo: al duplicar horas se duplica el sueldo → directa. Edad y altura están relacionadas pero no son proporcionales.",
+            "solution_steps": [
+                "Para cada par, imagina que duplicas la primera magnitud.",
+                "Si la otra se reduce a la mitad, es inversa; si se duplica, directa; si no sigue ninguna regla, no es proporcional."
+            ],
+            "common_mistakes": [
+                "Confundir «relacionado» con «proporcional».",
+                "Clasificar como inversa una relación directa."
+            ],
+            "tags": ["proporcionalidad inversa", "proporcionalidad directa"]
+        },
+        {
+            "code": "math-prop-005",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Evitar el razonamiento aditivo al escalar una receta.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Si una receta para 4 personas lleva 3 huevos, para 6 personas se necesitan 5 huevos.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "Pasar de 4 a 6 personas no es «sumar 2», es multiplicar por un factor.",
+                "¿Cuántos huevos corresponden a una persona?"
+            ],
+            "explanation": "Falso. El factor de escala es 6/4 = 1,5, así que se necesitan 3 × 1,5 = 4,5 huevos. El 5 sale de sumar 2 (porque 6 = 4 + 2), que es razonamiento aditivo.",
+            "solution_steps": [
+                "Factor: 6 ÷ 4 = 1,5.",
+                "3 × 1,5 = 4,5 huevos, no 5."
+            ],
+            "common_mistakes": [
+                "Sumar la diferencia de personas en lugar de multiplicar por el factor."
+            ],
+            "tags": ["proporcionalidad directa", "escalar recetas"]
+        },
+        {
+            "code": "math-prop-006",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Repartir una cantidad según una razón.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un presupuesto de 4.800 € se reparte entre frontend, backend y QA en la razón 3 : 4 : 1. ¿Cuántos euros recibe backend?",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 2400,
+                "tolerance": 0.01,
+                "expression": "4800*4/8"
+            },
+            "options": [],
+            "hints": [
+                "Suma las partes de la razón para saber en cuántas partes se divide el total.",
+                "Calcula el valor de una parte y multiplícalo por las partes de backend."
+            ],
+            "explanation": "Total de partes: 3 + 4 + 1 = 8. Una parte: 4.800 ÷ 8 = 600 €. Backend: 4 × 600 = 2.400 €.",
+            "solution_steps": [
+                "Partes: 8.",
+                "Una parte = 600 €.",
+                "Backend = 4 × 600 = 2.400 €."
+            ],
+            "common_mistakes": [
+                "Dividir entre 3 (número de equipos) en lugar de entre 8 partes.",
+                "Usar 4/3 como fracción del total."
+            ],
+            "tags": ["razones", "reparto proporcional"]
+        },
+        {
+            "code": "math-prop-007",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Combinar proporcionalidad directa e inversa usando una tasa por persona y día.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "4 desarrolladores escriben 60 tests en 3 días. Al mismo ritmo por persona, ¿cuántos días necesitarán 6 desarrolladores para escribir 150 tests?",
+            "payload": {
+                "unit": "días"
+            },
+            "answer_key": {
+                "value": 5,
+                "tolerance": 0.001,
+                "expression": "150/(6*60/(4*3))"
+            },
+            "options": [],
+            "hints": [
+                "Calcula cuántos tests escribe 1 desarrollador en 1 día.",
+                "Con esa tasa, divide el trabajo total entre la capacidad diaria del nuevo equipo."
+            ],
+            "explanation": "Persona-días iniciales: 4 × 3 = 12 → 60 ÷ 12 = 5 tests por persona y día. Con 6 personas: 30 tests/día. 150 ÷ 30 = 5 días.",
+            "solution_steps": [
+                "Tasa: 60 ÷ (4 × 3) = 5 tests/persona/día.",
+                "Capacidad nueva: 6 × 5 = 30 tests/día.",
+                "Días: 150 ÷ 30 = 5."
+            ],
+            "common_mistakes": [
+                "Aplicar solo una de las dos relaciones (más tests o más personas).",
+                "Tratar personas y días como directamente proporcionales."
+            ],
+            "tags": ["proporcionalidad compuesta", "tasas"]
+        }
+    ]
+}

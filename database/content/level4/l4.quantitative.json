@@ -1,0 +1,850 @@
+{
+    "topic": "l4.quantitative",
+    "exercises": [
+        {
+            "code": "l4-quant-01",
+            "family": "l4.quantitative-f01",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 3,
+            "estimated_seconds": 300,
+            "learning_objective": "Calcular el punto de pedido como la demanda durante el plazo de entrega.",
+            "instructions": "Ajusta los controles y usa las pruebas para ver la evolución del stock. Un pedido hecho al cierre de un día llega después de tantos días completos de venta como indique el plazo de entrega.",
+            "prompt": "Una tienda vende 5 unidades al día de un producto y empieza con 30. Cuando, al cerrar, las existencias más lo ya pedido no superan el punto de pedido, se encarga un pedido que tarda 2 días en llegar. Durante 30 días no debe haber ningún día sin existencias. Busca el punto de pedido más bajo que lo consiga.",
+            "payload": {
+                "model": "inventory",
+                "params": {
+                    "initial": 30,
+                    "demand": [5],
+                    "lead_time": 2
+                },
+                "steps": 30,
+                "max_runs": 4,
+                "controls": [
+                    {
+                        "id": "reorder_point",
+                        "label": "Punto de pedido",
+                        "min": 0,
+                        "max": 30,
+                        "step": 5,
+                        "initial": 0,
+                        "unit": "unidades"
+                    },
+                    {
+                        "id": "order_qty",
+                        "label": "Cantidad por pedido",
+                        "min": 10,
+                        "max": 40,
+                        "step": 10,
+                        "initial": 10,
+                        "unit": "unidades"
+                    }
+                ],
+                "goal": {
+                    "metric": "stockouts",
+                    "op": "<=",
+                    "value": 0,
+                    "description": "Ningún día sin existencias, con el punto de pedido más bajo posible.",
+                    "optimize": {
+                        "control": "reorder_point",
+                        "direction": "min"
+                    }
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "¿Cuántas unidades se venden mientras el pedido está en camino?"
+            ],
+            "explanation": "Mientras llega el pedido se venden 2 días × 5 = 10 unidades, así que al pedir hay que tener al menos 10. El stock baja de 5 en 5 desde 30 (25, 20, 15, 10…), de modo que con punto de pedido 10 se encarga justo cuando quedan 10 y el pedido llega a tiempo. Con 5 se encarga demasiado tarde y hay días sin existencias.",
+            "solution_steps": [
+                "Demanda durante el plazo: 2 × 5 = 10.",
+                "El stock pasa exactamente por 10, así que el pedido se lanza a tiempo.",
+                "Punto de pedido mínimo: 10."
+            ],
+            "common_mistakes": [
+                "Fijar el punto de pedido en la demanda de un solo día."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Integra razonamiento cuantitativo (demanda durante el plazo de entrega, escalones de stock) con la interpretación de una simulación y la optimización de una decisión con pruebas limitadas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-02",
+            "family": "l4.quantitative-f01",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 4,
+            "estimated_seconds": 300,
+            "learning_objective": "Relacionar demanda diaria, plazo de entrega y punto de pedido mínimo.",
+            "instructions": "Ajusta los controles y usa las pruebas para ver la evolución del stock. Un pedido hecho al cierre de un día llega después de tantos días completos de venta como indique el plazo de entrega.",
+            "prompt": "Un taller consume 8 piezas al día y empieza con 40. Los pedidos tardan 3 días en llegar. Durante 30 días no puede quedarse sin piezas. Encuentra el punto de pedido más bajo que lo garantiza (la cantidad por pedido también es ajustable).",
+            "payload": {
+                "model": "inventory",
+                "params": {
+                    "initial": 40,
+                    "demand": [8],
+                    "lead_time": 3
+                },
+                "steps": 30,
+                "max_runs": 4,
+                "controls": [
+                    {
+                        "id": "reorder_point",
+                        "label": "Punto de pedido",
+                        "min": 0,
+                        "max": 40,
+                        "step": 4,
+                        "initial": 0,
+                        "unit": "unidades"
+                    },
+                    {
+                        "id": "order_qty",
+                        "label": "Cantidad por pedido",
+                        "min": 16,
+                        "max": 48,
+                        "step": 8,
+                        "initial": 16,
+                        "unit": "unidades"
+                    }
+                ],
+                "goal": {
+                    "metric": "stockouts",
+                    "op": "<=",
+                    "value": 0,
+                    "description": "Ningún día sin existencias, con el punto de pedido más bajo posible.",
+                    "optimize": {
+                        "control": "reorder_point",
+                        "direction": "min"
+                    }
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Multiplica la demanda diaria por los días de plazo.",
+                "La cantidad pedida influye poco en este objetivo."
+            ],
+            "explanation": "Durante el plazo se consumen 3 × 8 = 24 piezas. El stock baja de 8 en 8 desde 40 (32, 24…), así que con punto de pedido 24 el pedido sale cuando quedan 24, justo lo necesario. Con 20 el pedido saldría con solo 16 piezas y faltarían. La cantidad por pedido no cambia el punto mínimo: solo la frecuencia de los pedidos.",
+            "solution_steps": [
+                "Demanda durante el plazo: 3 × 8 = 24.",
+                "El stock pasa por 24 → el pedido sale a tiempo.",
+                "Con menos de 24 se pide tarde; mínimo 24."
+            ],
+            "common_mistakes": [
+                "Pensar que pedir más cantidad permite un punto de pedido menor."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Integra razonamiento cuantitativo (demanda durante el plazo de entrega, escalones de stock) con la interpretación de una simulación y la optimización de una decisión con pruebas limitadas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-03",
+            "family": "l4.quantitative-f01",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 5,
+            "estimated_seconds": 420,
+            "learning_objective": "Ajustar el punto de pedido cuando el stock baja a escalones que no coinciden con la demanda del plazo.",
+            "instructions": "Ajusta los controles y usa las pruebas para ver la evolución del stock. Un pedido hecho al cierre de un día llega después de tantos días completos de venta como indique el plazo de entrega.",
+            "prompt": "Un almacén vende 6 unidades al día y empieza con 50. Los pedidos tardan 3 días. Durante 36 días no debe quedarse sin existencias. Busca el punto de pedido más bajo que lo consiga.",
+            "payload": {
+                "model": "inventory",
+                "params": {
+                    "initial": 50,
+                    "demand": [6],
+                    "lead_time": 3
+                },
+                "steps": 36,
+                "max_runs": 4,
+                "controls": [
+                    {
+                        "id": "reorder_point",
+                        "label": "Punto de pedido",
+                        "min": 0,
+                        "max": 40,
+                        "step": 2,
+                        "initial": 0,
+                        "unit": "unidades"
+                    },
+                    {
+                        "id": "order_qty",
+                        "label": "Cantidad por pedido",
+                        "min": 18,
+                        "max": 42,
+                        "step": 6,
+                        "initial": 18,
+                        "unit": "unidades"
+                    }
+                ],
+                "goal": {
+                    "metric": "stockouts",
+                    "op": "<=",
+                    "value": 0,
+                    "description": "Ningún día sin existencias, con el punto de pedido más bajo posible.",
+                    "optimize": {
+                        "control": "reorder_point",
+                        "direction": "min"
+                    }
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Escribe los niveles de stock día a día desde 50.",
+                "¿En qué nivel se lanzará el pedido con cada punto de pedido?"
+            ],
+            "explanation": "La demanda durante el plazo es 3 × 6 = 18, pero el stock baja de 6 en 6 desde 50: 44, 38, 32, 26, 20, 14… Nunca vale exactamente 18. Con punto de pedido 18, el pedido sale al llegar a 14, que no cubre 18 unidades: falta stock. Hace falta que el pedido salga con 20, el primer escalón que cubre la demanda del plazo. Punto de pedido mínimo: 20.",
+            "solution_steps": [
+                "Demanda durante el plazo: 18.",
+                "Escalones de stock: 50, 44, 38, 32, 26, 20, 14… (no pasan por 18).",
+                "Con 18 se pide al llegar a 14 → rotura; con 20 se pide a tiempo."
+            ],
+            "common_mistakes": [
+                "Responder 18 sin comprobar los escalones reales del stock."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Integra razonamiento cuantitativo (demanda durante el plazo de entrega, escalones de stock) con la interpretación de una simulación y la optimización de una decisión con pruebas limitadas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-04",
+            "family": "l4.quantitative-f02",
+            "context": "programming",
+            "type": "numeric",
+            "format": "table",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Plantear y resolver una ecuación lineal para encontrar el punto en que dos tarifas cuestan lo mismo.",
+            "instructions": "Escribe el coste de cada plan en función de los GB e iguálalos. Responde con un número.",
+            "prompt": "Tarifas de almacenamiento en la nube: Plan Básico, 0 € fijos + 0,08 € por GB al mes. Plan Pro, 12 € fijos + 0,02 € por GB al mes. ¿Con cuántos GB al mes cuestan exactamente lo mismo?",
+            "payload": {},
+            "answer_key": {
+                "value": 200
+            },
+            "options": [],
+            "hints": [
+                "La diferencia por GB es 0,06 €: ¿cuántos GB compensan los 12 € fijos?"
+            ],
+            "explanation": "Básico: 0,08 x. Pro: 12 + 0,02 x. Igualando: 0,08 x = 12 + 0,02 x → 0,06 x = 12 → x = 200 GB. Por debajo de 200 GB conviene el Básico; por encima, el Pro.",
+            "solution_steps": [
+                "Básico = 0,08x; Pro = 12 + 0,02x.",
+                "0,06x = 12 → x = 200."
+            ],
+            "common_mistakes": ["Dividir 12 entre 0,08."],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra álgebra (plantear y resolver una ecuación lineal) con la lectura de una tabla de tarifas y el razonamiento sobre qué plan conviene a cada lado del punto de corte.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-05",
+            "family": "l4.quantitative-f02",
+            "context": "everyday",
+            "type": "numeric",
+            "format": "table",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Plantear una ecuación por tramos cuando una tarifa incluye unidades gratuitas.",
+            "instructions": "Ten en cuenta las unidades incluidas antes de plantear la ecuación. Responde con un número.",
+            "prompt": "Dos tarifas de mensajes: Plan X, 9 € al mes con 100 SMS incluidos; cada SMS adicional cuesta 0,05 €. Plan Y, sin cuota, 0,07 € por SMS. ¿Con cuántos SMS al mes cuestan lo mismo?",
+            "payload": {},
+            "answer_key": {
+                "value": 200
+            },
+            "options": [],
+            "hints": [
+                "Comprueba primero si pueden igualarse con menos de 100 SMS."
+            ],
+            "explanation": "Hasta 100 SMS, X cuesta 9 € y Y como mucho 7 €: no se igualan. Por encima de 100: X = 9 + 0,05 (n − 100) = 4 + 0,05 n; Y = 0,07 n. Igualando: 4 + 0,05 n = 0,07 n → 0,02 n = 4 → n = 200 SMS.",
+            "solution_steps": [
+                "Tramo n ≤ 100: X = 9 > Y ≤ 7, sin corte.",
+                "Tramo n > 100: 9 + 0,05(n − 100) = 0,07n.",
+                "0,02n = 4 → n = 200."
+            ],
+            "common_mistakes": [
+                "Olvidar los 100 SMS incluidos y resolver 9 + 0,05n = 0,07n (n = 450)."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Combina álgebra por tramos con la interpretación cuidadosa de las condiciones de una tarifa y un razonamiento lógico sobre en qué tramo puede estar la solución.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-06",
+            "family": "l4.quantitative-f02",
+            "context": "everyday",
+            "type": "numeric",
+            "format": "table",
+            "difficulty": 4,
+            "estimated_seconds": 240,
+            "learning_objective": "Comparar tres funciones lineales para delimitar el intervalo en que una es la menor.",
+            "instructions": "Calcula los puntos de corte relevantes y cuenta los valores enteros. Responde con un número.",
+            "prompt": "Tarifas mensuales de un espacio de trabajo compartido: Plan A, 20 € + 0,50 € por hora. Plan B, 5 € + 1,25 € por hora. Plan C, tarifa plana de 50 €. ¿Para cuántos valores enteros de horas al mes es el Plan A estrictamente el más barato de los tres?",
+            "payload": {},
+            "answer_key": {
+                "value": 39
+            },
+            "options": [],
+            "hints": [
+                "Encuentra dónde A empata con B y dónde empata con C.",
+                "«Estrictamente» excluye los empates."
+            ],
+            "explanation": "A = B cuando 20 + 0,5h = 5 + 1,25h → 15 = 0,75h → h = 20. A = C cuando 20 + 0,5h = 50 → h = 60. Con menos de 20 horas gana B; con más de 60, C. A es estrictamente el más barato entre 21 y 59 horas: 59 − 21 + 1 = 39 valores.",
+            "solution_steps": [
+                "A = B en h = 20; A = C en h = 60.",
+                "A es el menor solo para 20 < h < 60.",
+                "Enteros de 21 a 59: 39."
+            ],
+            "common_mistakes": [
+                "Contar también los empates (41).",
+                "Restar 59 − 21 sin sumar 1."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Exige álgebra (dos ecuaciones lineales), interpretación de una tabla de tarifas y razonamiento lógico sobre desigualdades estrictas y conteo de enteros.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-07",
+            "family": "l4.quantitative-f03",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 3,
+            "estimated_seconds": 240,
+            "learning_objective": "Aplicar una proporción y recalcular cuando un recurso pasa a ser el limitante.",
+            "instructions": "Responde los pasos en orden. Un paso cambia los recursos disponibles.",
+            "prompt": "Prepara una mezcla de pintura manteniendo la proporción.",
+            "payload": {
+                "context": "Una pintura verde se obtiene mezclando pintura azul y amarilla en proporción 2:3 (2 partes de azul por cada 3 de amarilla). Se necesitan 15 litros de verde.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántos litros de azul hacen falta?",
+                        "unit": "L"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántos litros de verde puedes preparar como máximo con la misma proporción?",
+                        "unit": "L",
+                        "constraint_change": "Solo quedan 4 litros de azul (el amarillo sobra)."
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántos litros de amarillo usarás en esa mezcla?",
+                        "unit": "L"
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 6,
+                        "tolerance": 0.01
+                    },
+                    "s2": {
+                        "value": 10,
+                        "tolerance": 0.01
+                    },
+                    "s3": {
+                        "value": 6,
+                        "tolerance": 0.01
+                    }
+                }
+            },
+            "options": [],
+            "hints": ["2:3 significa 2 de cada 5 partes."],
+            "explanation": "Azul y amarillo van en proporción 2:3, es decir, el azul es 2/5 de la mezcla. Para 15 L: 2/5 × 15 = 6 L de azul. Si solo hay 4 L de azul, el azul limita: 4 / (2/5) = 10 L de verde, con 10 − 4 = 6 L de amarillo.",
+            "solution_steps": [
+                "Azul = 2/5 de la mezcla → 6 L para 15 L.",
+                "Con 4 L de azul: 4 ÷ 2/5 = 10 L de mezcla.",
+                "Amarillo = 3/5 × 10 = 6 L."
+            ],
+            "common_mistakes": ["Tomar el azul como 2/3 de la mezcla."],
+            "secondary_skills": [
+                {
+                    "skill": "fractions_ratios",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra álgebra de proporciones con el razonamiento sobre el recurso limitante y la adaptación a un cambio de condiciones.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-08",
+            "family": "l4.quantitative-f03",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 4,
+            "estimated_seconds": 360,
+            "learning_objective": "Combinar ritmos de trabajo y reevaluar el plan cuando cambian las condiciones.",
+            "instructions": "Responde en orden. Expresa el trabajo como fracción del lote por hora.",
+            "prompt": "Planifica la impresión de un lote con dos impresoras.",
+            "payload": {
+                "context": "Dos impresoras deben imprimir un lote. La impresora A sola tardaría 6 horas y la B sola, 3 horas. Pueden trabajar a la vez sobre el mismo lote.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "Si trabajan juntas desde el principio, ¿cuántas horas tardan?",
+                        "unit": "h"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántas horas dura en total la impresión del lote?",
+                        "unit": "h",
+                        "constraint_change": "B se avería después de 1 hora de trabajo conjunto y no vuelve a funcionar. A continúa sola."
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "choice",
+                        "prompt": "Otra opción: reparar B, lo que lleva 1 hora (A sigue imprimiendo mientras tanto), y después continuar juntas. ¿Qué es más rápido?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Reparar B"
+                            },
+                            {
+                                "key": "b",
+                                "label": "Seguir solo con A"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Tardan lo mismo"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "numeric",
+                        "prompt": "Si se repara B, ¿cuántos minutos dura en total la impresión del lote?",
+                        "unit": "min"
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 2,
+                        "tolerance": 0.01
+                    },
+                    "s2": {
+                        "value": 4,
+                        "tolerance": 0.01
+                    },
+                    "s3": {
+                        "choice": "a"
+                    },
+                    "s4": {
+                        "value": 160,
+                        "tolerance": 1
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Suma ritmos (lote por hora), no tiempos.",
+                "Lleva la cuenta de la fracción del lote ya impresa."
+            ],
+            "explanation": "A hace 1/6 del lote por hora y B 1/3. Juntas: 1/6 + 1/3 = 1/2 por hora → 2 horas. Si B se avería tras 1 hora, falta 1/2 y A sola tarda 3 horas más: 4 horas en total. Si se repara B en 1 hora mientras A sigue: tras 2 horas van 1/2 + 1/6 = 2/3; el 1/3 restante, juntas, lleva 2/3 de hora (40 min). Total: 2 h 40 min = 160 minutos, más rápido que 4 horas.",
+            "solution_steps": [
+                "Ritmos: A 1/6, B 1/3 → juntas 1/2 por hora → 2 h.",
+                "Avería: 1/2 hecho, A sola 3 h más → 4 h.",
+                "Reparación: 2/3 hecho a las 2 h; 1/3 a ritmo 1/2 → 40 min → 160 min."
+            ],
+            "common_mistakes": [
+                "Promediar los tiempos (4,5 h).",
+                "Olvidar que A sigue imprimiendo durante la reparación."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "fractions_ratios",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Exige álgebra de ritmos (sumar fracciones de trabajo), razonamiento lógico al comparar planes alternativos y adaptación a cambios de condiciones.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-09",
+            "family": "l4.quantitative-f03",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 5,
+            "estimated_seconds": 420,
+            "learning_objective": "Calcular puntos de equilibrio y evaluar el efecto conjunto de un cambio de precio sobre margen y ventas.",
+            "instructions": "Responde en orden. Hay dos cambios de condiciones. Usa números negativos para pérdidas.",
+            "prompt": "Analiza la rentabilidad de una tienda de camisetas.",
+            "payload": {
+                "context": "Una tienda compra camisetas a 8 € la unidad y las vende a 20 €. Sus costes fijos son de 1800 € al mes.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántas camisetas al mes debe vender para no perder dinero (beneficio 0)?",
+                        "unit": "camisetas"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántas debe vender ahora para no perder dinero?",
+                        "unit": "camisetas",
+                        "constraint_change": "El proveedor sube el coste a 10 € por camiseta."
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "Con el coste de 10 €, ¿a qué precio de venta el equilibrio volvería a estar en 150 camisetas?",
+                        "unit": "€"
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "numeric",
+                        "prompt": "¿Cuál sería el beneficio mensual a ese precio? (negativo si hay pérdidas)",
+                        "unit": "€",
+                        "constraint_change": "Un estudio indica que, a ese precio, las ventas bajarían a 140 camisetas al mes."
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 150
+                    },
+                    "s2": {
+                        "value": 180
+                    },
+                    "s3": {
+                        "value": 22,
+                        "tolerance": 0.01
+                    },
+                    "s4": {
+                        "value": -120
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "El equilibrio es costes fijos dividido por el margen de cada unidad."
+            ],
+            "explanation": "Margen inicial: 20 − 8 = 12 € por camiseta → 1800 / 12 = 150 al mes. Con coste 10 €, margen 10 → 180. Para volver a 150 hace falta un margen de 1800 / 150 = 12 €, es decir, precio 22 €. Si a 22 € solo se venden 140: 140 × 12 − 1800 = 1680 − 1800 = −120 €. Subir el precio compensa el coste solo si las ventas no bajan.",
+            "solution_steps": [
+                "Equilibrio: costes fijos / margen unitario = 1800 / 12 = 150.",
+                "Nuevo coste: 1800 / 10 = 180.",
+                "Margen necesario 12 → precio 22 €.",
+                "140 × 12 − 1800 = −120 €."
+            ],
+            "common_mistakes": [
+                "Dividir los costes fijos entre el precio en lugar del margen."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "fractions_ratios",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra álgebra (punto de equilibrio, despejar el precio), razonamiento sobre cómo interactúan margen y volumen y adaptación a dos cambios sucesivos.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-10",
+            "family": "l4.quantitative-f04",
+            "context": "programming",
+            "type": "single_choice",
+            "format": "estimation",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Estimar órdenes de magnitud encadenando conversiones de unidades de tiempo.",
+            "instructions": "Redondea con números cómodos y elige la estimación más cercana.",
+            "prompt": "Un servidor recibe de media unas 3 peticiones por segundo. ¿Cuál es la estimación más razonable del número de peticiones en un día?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Unas 26 000",
+                    "correct": false,
+                    "feedback": "Te has quedado un orden de magnitud por debajo: un día tiene 86 400 segundos.",
+                    "mistake_tag": "order_of_magnitude_error",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "B",
+                    "label": "Unas 260 000",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Unos 2,6 millones",
+                    "correct": false,
+                    "feedback": "Un orden de magnitud por encima.",
+                    "mistake_tag": "order_of_magnitude_error",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "D",
+                    "label": "Unas 2600",
+                    "correct": false,
+                    "feedback": "Parece calcularse con minutos en lugar de segundos.",
+                    "mistake_tag": "unit_conversion_error",
+                    "error_category": "procedural"
+                }
+            ],
+            "hints": ["¿Cuántos segundos tiene una hora?"],
+            "explanation": "Un día tiene 24 × 3600 = 86 400 segundos, unos 90 000. Por 3 peticiones por segundo: unas 260 000 (exactamente 259 200).",
+            "solution_steps": ["Segundos en un día: 86 400.", "× 3 ≈ 260 000."],
+            "common_mistakes": ["Olvidar convertir horas a segundos."],
+            "secondary_skills": [
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra álgebra elemental de proporciones con aritmética de conversión de unidades y el juicio de órdenes de magnitud.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-11",
+            "family": "l4.quantitative-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "estimation",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Encadenar varias multiplicaciones y conversiones para estimar una necesidad logística.",
+            "instructions": "Convierte a toneladas antes de dividir. Elige la estimación más cercana.",
+            "prompt": "Una ciudad de 600 000 habitantes genera de media 1,2 kg de residuos por persona y día. Un camión transporta 10 toneladas por viaje. ¿Cuántos viajes de camión hacen falta al día, aproximadamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Unos 7",
+                    "correct": false,
+                    "feedback": "Revisa la conversión: 720 000 kg son 720 t.",
+                    "mistake_tag": "unit_conversion_error",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "B",
+                    "label": "Unos 72",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Unos 720",
+                    "correct": false,
+                    "feedback": "Has olvidado dividir entre las 10 t por viaje.",
+                    "mistake_tag": "step_skipped",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "D",
+                    "label": "Unos 7200",
+                    "correct": false,
+                    "feedback": "Revisa la división: 720 t entre 10 t por viaje son 72 viajes.",
+                    "mistake_tag": "unit_conversion_error",
+                    "error_category": "procedural"
+                }
+            ],
+            "hints": ["1 tonelada = 1000 kg."],
+            "explanation": "Residuos diarios: 600 000 × 1,2 = 720 000 kg = 720 toneladas. Divididas entre 10 toneladas por viaje: unos 72 viajes.",
+            "solution_steps": [
+                "600 000 × 1,2 kg = 720 000 kg.",
+                "720 000 kg = 720 t.",
+                "720 / 10 = 72 viajes."
+            ],
+            "common_mistakes": ["Confundir kilos y toneladas."],
+            "secondary_skills": [
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Combina proporcionalidad, conversión de unidades (kg a t) y estimación de órdenes de magnitud en un problema logístico.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-quant-12",
+            "family": "l4.quantitative-f04",
+            "context": "programming",
+            "type": "single_choice",
+            "format": "estimation",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Estimar una necesidad de almacenamiento anual combinando porcentajes, ritmos y unidades de datos.",
+            "instructions": "Usa 1 TB = 1 000 000 MB y 1 PB = 1000 TB. Elige la estimación más cercana.",
+            "prompt": "Una aplicación tiene 2 millones de usuarios. Cada día la usa el 15 % y cada usuario activo sube de media 4 fotos de 2,5 MB. ¿Cuánto almacenamiento nuevo se necesita en un año, aproximadamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Unos 11 TB",
+                    "correct": false,
+                    "feedback": "Revisa la conversión de MB a TB y la multiplicación por 365.",
+                    "mistake_tag": "order_of_magnitude_error",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "B",
+                    "label": "Unos 110 TB",
+                    "correct": false,
+                    "feedback": "Un orden de magnitud por debajo: son 3 TB al día.",
+                    "mistake_tag": "order_of_magnitude_error",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "C",
+                    "label": "Algo más de 1 PB (unos 1100 TB)",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Unos 11 PB",
+                    "correct": false,
+                    "feedback": "Un orden de magnitud por encima: ¿has aplicado el 15 %?",
+                    "mistake_tag": "percent_ignored",
+                    "error_category": "procedural"
+                }
+            ],
+            "hints": ["Calcula primero los datos de un día."],
+            "explanation": "Usuarios activos al día: 15 % de 2 000 000 = 300 000. Datos diarios: 300 000 × 4 × 2,5 MB = 3 000 000 MB = 3 TB. En un año: 3 × 365 ≈ 1095 TB, algo más de 1 PB.",
+            "solution_steps": [
+                "Activos: 300 000 al día.",
+                "300 000 × 10 MB = 3 000 000 MB = 3 TB al día.",
+                "× 365 ≈ 1100 TB ≈ 1,1 PB."
+            ],
+            "common_mistakes": ["Olvidar el 15 % de usuarios activos."],
+            "secondary_skills": [
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra porcentajes, cadenas de multiplicaciones y conversión de unidades de datos, con juicio de orden de magnitud para elegir la opción.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        }
+    ]
+}

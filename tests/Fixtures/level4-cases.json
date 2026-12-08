@@ -1,0 +1,371 @@
+{
+    "simulation": [
+        {
+            "model": "queue",
+            "params": {
+                "initial": 4,
+                "arrivals": [6, 9, 12, 7],
+                "service_rate": 3
+            },
+            "controls": {
+                "servers": 3
+            },
+            "steps": 12,
+            "expected": {
+                "series": [1, 1, 4, 2, 0, 0, 3, 1, 0, 0, 3, 1],
+                "metrics": {
+                    "max_queue": 4,
+                    "final_queue": 1,
+                    "total_waiting": 16
+                }
+            }
+        },
+        {
+            "model": "queue",
+            "params": {
+                "initial": 0,
+                "arrivals": [2, 15, 1],
+                "service_rate": 4
+            },
+            "controls": {
+                "servers": 2
+            },
+            "steps": 9,
+            "expected": {
+                "series": [0, 7, 0, 0, 7, 0, 0, 7, 0],
+                "metrics": {
+                    "max_queue": 7,
+                    "final_queue": 0,
+                    "total_waiting": 21
+                }
+            }
+        },
+        {
+            "model": "stock_flow",
+            "params": {
+                "initial": 50
+            },
+            "controls": {
+                "inflow": 20,
+                "outflow_pct": 15
+            },
+            "steps": 25,
+            "expected": {
+                "series": [
+                    63, 74, 83, 91, 98, 104, 109, 113, 117, 120, 122, 124, 126,
+                    128, 129, 130, 131, 132, 133, 134, 134, 134, 134, 134, 134
+                ],
+                "metrics": {
+                    "final_stock": 134,
+                    "max_stock": 134,
+                    "min_stock": 63
+                }
+            }
+        },
+        {
+            "model": "inventory",
+            "params": {
+                "initial": 30,
+                "demand": [5, 8, 3, 9, 6],
+                "lead_time": 2
+            },
+            "controls": {
+                "reorder_point": 15,
+                "order_qty": 25
+            },
+            "steps": 20,
+            "expected": {
+                "series": [
+                    25, 17, 14, 5, 0, 20, 12, 9, 0, 19, 14, 6, 3, 19, 13, 8, 0,
+                    22, 13, 7
+                ],
+                "metrics": {
+                    "stockouts": 1,
+                    "max_stock": 25,
+                    "final_stock": 7,
+                    "orders": 5,
+                    "avg_stock": 11
+                }
+            }
+        },
+        {
+            "model": "population",
+            "params": {
+                "initial": 200,
+                "growth_pct": 40,
+                "capacity": 2000
+            },
+            "controls": {
+                "harvest": 60
+            },
+            "steps": 30,
+            "expected": {
+                "series": [
+                    212, 227, 247, 273, 307, 350, 405, 474, 558, 658, 774, 903,
+                    1041, 1180, 1313, 1433, 1535, 1617, 1680, 1727, 1761, 1785,
+                    1801, 1812, 1820, 1825, 1828, 1830, 1832, 1833
+                ],
+                "metrics": {
+                    "final_population": 1833,
+                    "min_population": 212,
+                    "total_harvest": 1800
+                }
+            }
+        },
+        {
+            "model": "population",
+            "params": {
+                "initial": 2500,
+                "growth_pct": 25,
+                "capacity": 2000
+            },
+            "controls": {
+                "harvest": 0
+            },
+            "steps": 6,
+            "expected": {
+                "series": [2344, 2244, 2176, 2129, 2095, 2071],
+                "metrics": {
+                    "final_population": 2071,
+                    "min_population": 2071,
+                    "total_harvest": 0
+                }
+            }
+        }
+    ],
+    "schedule": [
+        {
+            "tasks": [
+                {
+                    "id": "a",
+                    "duration": 3
+                },
+                {
+                    "id": "b",
+                    "duration": 2
+                },
+                {
+                    "id": "c",
+                    "duration": 2,
+                    "deps": ["a", "b"]
+                },
+                {
+                    "id": "d",
+                    "duration": 4,
+                    "deps": ["b"]
+                },
+                {
+                    "id": "e",
+                    "duration": 1,
+                    "deps": ["c", "d"]
+                }
+            ],
+            "workers": 2,
+            "order": ["a", "b", "c", "d", "e"],
+            "expected": {
+                "valid": true,
+                "makespan": 8,
+                "slots": [
+                    {
+                        "task": "a",
+                        "worker": 0,
+                        "start": 0,
+                        "end": 3
+                    },
+                    {
+                        "task": "b",
+                        "worker": 1,
+                        "start": 0,
+                        "end": 2
+                    },
+                    {
+                        "task": "c",
+                        "worker": 1,
+                        "start": 3,
+                        "end": 5
+                    },
+                    {
+                        "task": "d",
+                        "worker": 0,
+                        "start": 3,
+                        "end": 7
+                    },
+                    {
+                        "task": "e",
+                        "worker": 1,
+                        "start": 7,
+                        "end": 8
+                    }
+                ],
+                "error": null
+            }
+        },
+        {
+            "tasks": [
+                {
+                    "id": "a",
+                    "duration": 3
+                },
+                {
+                    "id": "b",
+                    "duration": 2
+                },
+                {
+                    "id": "c",
+                    "duration": 2,
+                    "deps": ["a", "b"]
+                },
+                {
+                    "id": "d",
+                    "duration": 4,
+                    "deps": ["b"]
+                },
+                {
+                    "id": "e",
+                    "duration": 1,
+                    "deps": ["c", "d"]
+                }
+            ],
+            "workers": 2,
+            "order": ["b", "d", "a", "c", "e"],
+            "expected": {
+                "valid": true,
+                "makespan": 8,
+                "slots": [
+                    {
+                        "task": "b",
+                        "worker": 0,
+                        "start": 0,
+                        "end": 2
+                    },
+                    {
+                        "task": "d",
+                        "worker": 1,
+                        "start": 2,
+                        "end": 6
+                    },
+                    {
+                        "task": "a",
+                        "worker": 0,
+                        "start": 2,
+                        "end": 5
+                    },
+                    {
+                        "task": "c",
+                        "worker": 0,
+                        "start": 5,
+                        "end": 7
+                    },
+                    {
+                        "task": "e",
+                        "worker": 1,
+                        "start": 7,
+                        "end": 8
+                    }
+                ],
+                "error": null
+            }
+        },
+        {
+            "tasks": [
+                {
+                    "id": "a",
+                    "duration": 3
+                },
+                {
+                    "id": "b",
+                    "duration": 2
+                },
+                {
+                    "id": "c",
+                    "duration": 2,
+                    "deps": ["a", "b"]
+                },
+                {
+                    "id": "d",
+                    "duration": 4,
+                    "deps": ["b"]
+                },
+                {
+                    "id": "e",
+                    "duration": 1,
+                    "deps": ["c", "d"]
+                }
+            ],
+            "workers": 1,
+            "order": ["b", "a", "d", "c", "e"],
+            "expected": {
+                "valid": true,
+                "makespan": 12,
+                "slots": [
+                    {
+                        "task": "b",
+                        "worker": 0,
+                        "start": 0,
+                        "end": 2
+                    },
+                    {
+                        "task": "a",
+                        "worker": 0,
+                        "start": 2,
+                        "end": 5
+                    },
+                    {
+                        "task": "d",
+                        "worker": 0,
+                        "start": 5,
+                        "end": 9
+                    },
+                    {
+                        "task": "c",
+                        "worker": 0,
+                        "start": 9,
+                        "end": 11
+                    },
+                    {
+                        "task": "e",
+                        "worker": 0,
+                        "start": 11,
+                        "end": 12
+                    }
+                ],
+                "error": null
+            }
+        },
+        {
+            "tasks": [
+                {
+                    "id": "a",
+                    "duration": 3
+                },
+                {
+                    "id": "b",
+                    "duration": 2
+                },
+                {
+                    "id": "c",
+                    "duration": 2,
+                    "deps": ["a", "b"]
+                },
+                {
+                    "id": "d",
+                    "duration": 4,
+                    "deps": ["b"]
+                },
+                {
+                    "id": "e",
+                    "duration": 1,
+                    "deps": ["c", "d"]
+                }
+            ],
+            "workers": 2,
+            "order": ["c", "a", "b", "d", "e"],
+            "expected": {
+                "valid": false,
+                "makespan": null,
+                "slots": [],
+                "error": "«c» va antes de su dependencia «a»."
+            }
+        }
+    ]
+}

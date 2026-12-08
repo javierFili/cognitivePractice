@@ -1,0 +1,247 @@
+{
+    "topic": "math.applied",
+    "exercises": [
+        {
+            "code": "math-app-001",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Construir un presupuesto con varios componentes y calcular el margen restante.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un equipo de 5 personas va a una conferencia. Costes: entrada 350 € por persona; vuelo 180 € por persona; hotel 120 € por habitación y noche, durante 2 noches. Se reservan habitaciones dobles para 4 personas (2 habitaciones) y 1 habitación individual para la quinta persona (mismo precio). El presupuesto es de 4.000 €. ¿Cuántos euros sobran?",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 630,
+                "tolerance": 0.01,
+                "expression": "4000-(5*350+5*180+3*2*120)"
+            },
+            "options": [],
+            "hints": [
+                "Calcula cada partida por separado: entradas, vuelos y hotel.",
+                "El hotel se paga por habitación, no por persona: ¿cuántas habitaciones hay?"
+            ],
+            "explanation": "Entradas: 5 · 350 = 1.750 €. Vuelos: 5 · 180 = 900 €. Hotel: 3 habitaciones · 2 noches · 120 = 720 €. Total: 3.370 €. Sobran 4.000 − 3.370 = 630 €.",
+            "solution_steps": [
+                "Entradas 1.750 €; vuelos 900 €.",
+                "Hotel: 3 × 2 × 120 = 720 €.",
+                "Total 3.370 € → sobran 630 €."
+            ],
+            "common_mistakes": [
+                "Pagar hotel por persona (5 × 2 × 120 = 1.200 €).",
+                "Contar solo una noche."
+            ],
+            "tags": ["presupuesto", "problema multipaso"]
+        },
+        {
+            "code": "math-app-002",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Dimensionar capacidad con margen de seguridad y redundancia.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Cada servidor soporta como máximo 800 peticiones/s, pero no queremos que ninguno pase del 70 % de su capacidad. El pico esperado es de 5.000 peticiones/s. Además queremos redundancia N+1 (un servidor extra por si uno cae). ¿Cuántos servidores necesitamos como mínimo?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "7",
+                    "correct": false,
+                    "mistake_tag": "ignored_utilization_limit",
+                    "feedback": "Has usado la capacidad máxima (800), no el 70 %."
+                },
+                {
+                    "key": "B",
+                    "label": "9",
+                    "correct": false,
+                    "mistake_tag": "forgot_redundancy",
+                    "feedback": "9 cubre el pico al 70 %, pero falta el servidor extra de N+1."
+                },
+                {
+                    "key": "C",
+                    "label": "10",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "8",
+                    "correct": false,
+                    "mistake_tag": "rounded_down_capacity",
+                    "feedback": "8 servidores dan 4.480 peticiones/s útiles, menos que el pico; hay que redondear hacia arriba."
+                }
+            ],
+            "hints": [
+                "Calcula la capacidad útil de un servidor al 70 %.",
+                "Divide el pico entre esa capacidad, redondea hacia arriba y añade el servidor de redundancia."
+            ],
+            "explanation": "Capacidad útil: 800 · 0,7 = 560 peticiones/s. 5.000 ÷ 560 ≈ 8,93 → 9 servidores. Con N+1: 10 servidores.",
+            "solution_steps": [
+                "800 × 0,70 = 560.",
+                "5.000 ÷ 560 ≈ 8,93 → 9.",
+                "9 + 1 = 10."
+            ],
+            "common_mistakes": [
+                "Ignorar el límite del 70 % (5.000/800 → 7).",
+                "Redondear 8,93 hacia abajo.",
+                "Olvidar el servidor de redundancia."
+            ],
+            "tags": ["capacidad", "redondeo", "infraestructura"]
+        },
+        {
+            "code": "math-app-003",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Comparar planes de precios con tramos incluidos y anualizar la diferencia.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una empresa transfiere 2.000 GB al mes. Plan A: 40 €/mes + 0,05 € por GB. Plan B: 100 €/mes con 1.500 GB incluidos y 0,02 € por cada GB extra. ¿Qué plan es más barato y cuánto se ahorra en un año?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Plan B, ahorrando 360 € al año",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Plan A, ahorrando 360 € al año",
+                    "correct": false,
+                    "mistake_tag": "inverted_comparison",
+                    "feedback": "El plan A cuesta 140 €/mes y el B 110 €/mes: es más barato B."
+                },
+                {
+                    "key": "C",
+                    "label": "Plan B, ahorrando 30 € al año",
+                    "correct": false,
+                    "mistake_tag": "forgot_to_annualize",
+                    "feedback": "30 € es el ahorro mensual; en un año son 12 veces más."
+                },
+                {
+                    "key": "D",
+                    "label": "Cuestan lo mismo",
+                    "correct": false,
+                    "mistake_tag": "ignored_included_quota",
+                    "feedback": "En el plan B los primeros 1.500 GB están incluidos; solo se pagan 500 GB extra."
+                }
+            ],
+            "hints": [
+                "Calcula el coste mensual de cada plan con 2.000 GB.",
+                "En el plan B solo se pagan los GB que exceden de 1.500. Al final, multiplica la diferencia por 12."
+            ],
+            "explanation": "A: 40 + 2.000 · 0,05 = 140 €/mes. B: 100 + 500 · 0,02 = 110 €/mes. Diferencia: 30 €/mes → 360 € al año a favor de B.",
+            "solution_steps": [
+                "A = 40 + 100 = 140 €/mes.",
+                "B = 100 + (2.000 − 1.500) · 0,02 = 110 €/mes.",
+                "Ahorro anual: 30 · 12 = 360 € con B."
+            ],
+            "common_mistakes": [
+                "Cobrar en B todos los GB (100 + 40 = 140, «empate»).",
+                "Dar la diferencia mensual sin anualizar."
+            ],
+            "tags": ["comparación de planes", "presupuesto", "tarifas"]
+        },
+        {
+            "code": "math-app-004",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Convertir unidades de datos y calcular un tiempo de transferencia.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Hay que migrar 1,8 TB de datos por un enlace de 200 Mbit/s usado al 100 %. Usa 1 TB = 1.000 GB, 1 GB = 1.000 MB y 1 byte = 8 bits. ¿Cuántas horas tarda la transferencia?",
+            "payload": {
+                "unit": "h"
+            },
+            "answer_key": {
+                "value": 20,
+                "tolerance": 0.001,
+                "expression": "1.8e6*8/200/3600"
+            },
+            "options": [],
+            "hints": [
+                "Pasa los datos a megabits (Mbit): cuidado con bytes frente a bits.",
+                "1,8 TB = 1.800.000 MB; multiplica por 8 para tener Mbit. Luego divide entre 200 y pasa segundos a horas."
+            ],
+            "explanation": "1,8 TB = 1.800.000 MB = 14.400.000 Mbit. Tiempo: 14.400.000 ÷ 200 = 72.000 s. 72.000 ÷ 3.600 = 20 horas.",
+            "solution_steps": [
+                "1,8 TB = 1.800.000 MB.",
+                "× 8 = 14.400.000 Mbit.",
+                "÷ 200 = 72.000 s = 20 h."
+            ],
+            "common_mistakes": [
+                "Olvidar el factor 8 entre bytes y bits (da 2,5 h).",
+                "Dividir segundos entre 60 en lugar de 3.600."
+            ],
+            "tags": ["conversión de unidades", "tasas", "red"]
+        },
+        {
+            "code": "math-app-005",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Calcular un punto de equilibrio entre dos opciones de coste.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Para 50 usuarios, un SaaS cuesta 12 € por usuario y mes. La alternativa autoalojada cuesta 6.000 € de instalación inicial, más 400 € al mes de infraestructura, más 2 € por usuario y mes. ¿Después de cuántos meses el coste acumulado de ambas opciones es exactamente igual?",
+            "payload": {
+                "unit": "meses"
+            },
+            "answer_key": {
+                "value": 60,
+                "tolerance": 0.001,
+                "expression": "6000/(600-500)"
+            },
+            "options": [],
+            "hints": [
+                "Calcula el coste mensual de cada opción para 50 usuarios.",
+                "El ahorro mensual de la opción autoalojada tiene que compensar la instalación inicial."
+            ],
+            "explanation": "SaaS: 50 · 12 = 600 €/mes. Autoalojado: 400 + 50 · 2 = 500 €/mes. Ahorro: 100 €/mes. 6.000 ÷ 100 = 60 meses. Comprobación: 600 · 60 = 36.000 y 6.000 + 500 · 60 = 36.000.",
+            "solution_steps": [
+                "SaaS = 600 €/mes.",
+                "Autoalojado = 500 €/mes + 6.000 € iniciales.",
+                "600m = 6.000 + 500m → m = 60."
+            ],
+            "common_mistakes": [
+                "Olvidar el coste por usuario del autoalojado.",
+                "Dividir 6.000 entre 600 (coste del SaaS) en lugar del ahorro."
+            ],
+            "tags": ["punto de equilibrio", "ecuaciones lineales", "costes"]
+        },
+        {
+            "code": "math-app-006",
+            "type": "numeric",
+            "difficulty": 5,
+            "estimated_seconds": 180,
+            "learning_objective": "Planificar un proyecto cuando la capacidad cambia a mitad de camino.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un backlog tiene 120 puntos de historia. Un equipo de 6 personas completa 18 puntos por sprint. Tras el sprint 2, una persona deja el equipo y la velocidad baja proporcionalmente al número de personas. Solo se cuentan sprints completos. ¿Cuántos sprints en total (contando los 2 primeros) hacen falta para terminar el backlog?",
+            "payload": {
+                "unit": "sprints"
+            },
+            "answer_key": {
+                "value": 8,
+                "tolerance": 0.001,
+                "expression": "2+ceil((120-36)/15)"
+            },
+            "options": [],
+            "hints": [
+                "Calcula los puntos hechos en los 2 primeros sprints y los que quedan.",
+                "Nueva velocidad = 18 · 5/6. Redondea hacia arriba el número de sprints restantes."
+            ],
+            "explanation": "Sprints 1–2: 36 puntos → quedan 84. Nueva velocidad: 18 · 5/6 = 15. 84 ÷ 15 = 5,6 → 6 sprints. Total: 2 + 6 = 8 sprints.",
+            "solution_steps": [
+                "Hecho: 2 · 18 = 36; quedan 84.",
+                "Velocidad: 15 puntos/sprint.",
+                "84/15 = 5,6 → 6; total 8."
+            ],
+            "common_mistakes": [
+                "Usar 18 puntos durante todo el proyecto (7 sprints).",
+                "No sumar los 2 sprints iniciales.",
+                "Redondear 5,6 hacia abajo."
+            ],
+            "tags": ["planificación", "proporcionalidad", "redondeo"]
+        }
+    ]
+}

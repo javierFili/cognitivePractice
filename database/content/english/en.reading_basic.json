@@ -1,0 +1,551 @@
+{
+    "topic": "en.reading_basic",
+    "exercises": [
+        {
+            "code": "en-read-001",
+            "type": "reading_comprehension",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Extraer datos concretos (hora, lugar, tarea) de un email corto de trabajo.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una.",
+            "prompt": "Read the email from your manager and answer the questions.",
+            "payload": {
+                "passage": "Subject: Change for tomorrow's meeting\n\nHi team,\n\nTomorrow's meeting is moved from 10:00 to 11:30. It will be in Room 4, not in Room 2. Please bring your laptops because we will look at the new dashboard together.\n\nThanks,\nSara",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "What time is the meeting now?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "10:00"
+                            },
+                            {
+                                "key": "B",
+                                "label": "11:30"
+                            },
+                            {
+                                "key": "C",
+                                "label": "4:00"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "Where is the meeting?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "In Room 2"
+                            },
+                            {
+                                "key": "B",
+                                "label": "In Room 4"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Online"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "Why do they need their laptops?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "To look at the new dashboard"
+                            },
+                            {
+                                "key": "B",
+                                "label": "To write a report"
+                            },
+                            {
+                                "key": "C",
+                                "label": "To take notes for Sara"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "B",
+                    "q3": "A"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Busca las palabras «moved from ... to ...»: la hora nueva va después de «to».",
+                "«Not in Room 2» significa que la sala 2 ya NO es la correcta. Para la pregunta 3 busca «because»."
+            ],
+            "explanation": "«Moved from 10:00 to 11:30» = cambiada de las 10:00 a las 11:30 (la nueva hora es la segunda). «In Room 4, not in Room 2» = en la sala 4. «Because we will look at the new dashboard» explica por qué llevar el portátil.",
+            "solution_steps": [
+                "Pregunta 1: «from» = hora antigua, «to» = hora nueva → 11:30.",
+                "Pregunta 2: «not in Room 2» descarta la sala 2 → Room 4.",
+                "Pregunta 3: la razón aparece después de «because» → mirar el nuevo dashboard."
+            ],
+            "common_mistakes": [
+                "Elegir la primera hora que aparece (10:00).",
+                "No ver la negación «not in Room 2»."
+            ],
+            "tags": ["lectura", "email", "horarios"]
+        },
+        {
+            "code": "en-read-002",
+            "type": "reading_comprehension",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Comprender un intercambio breve en el chat del equipo.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una.",
+            "prompt": "Read the team chat and answer the questions.",
+            "payload": {
+                "passage": "#dev-team\n\nLeo (9:02): Good morning! Is the staging server down? I can't log in.\nMia (9:04): Yes, sorry. We are updating it. It will be back at 9:30.\nLeo (9:05): OK, thanks. I'll work on the documentation until then.\nMia (9:06): Great. I'll send a message here when it's ready.",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "Why can't Leo log in?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "His password is wrong."
+                            },
+                            {
+                                "key": "B",
+                                "label": "The team is updating the staging server."
+                            },
+                            {
+                                "key": "C",
+                                "label": "His laptop is broken."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "What will Leo do before 9:30?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Update the server"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Work on the documentation"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Call Mia"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "How will Leo know that the server is ready?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Mia will write in the chat."
+                            },
+                            {
+                                "key": "B",
+                                "label": "Mia will call him."
+                            },
+                            {
+                                "key": "C",
+                                "label": "He will try every five minutes."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "B",
+                    "q3": "A"
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Down» aplicado a un servidor significa que no funciona.",
+                "«Until then» = hasta ese momento (las 9:30). «Here» se refiere al chat."
+            ],
+            "explanation": "Mia confirma que el servidor está caído porque lo están actualizando («We are updating it»). Leo dice que trabajará en la documentación «until then» (hasta las 9:30). Mia enviará un mensaje «here», es decir, en el chat del equipo.",
+            "solution_steps": [
+                "Pregunta 1: Mia responde «We are updating it» → el equipo actualiza el servidor.",
+                "Pregunta 2: «I'll work on the documentation until then».",
+                "Pregunta 3: «I'll send a message here» → escribirá en el chat."
+            ],
+            "common_mistakes": [
+                "Pensar que el problema es la contraseña porque Leo dice «I can't log in».",
+                "Confundir quién actualiza el servidor (Mia, no Leo)."
+            ],
+            "tags": ["lectura", "chat", "trabajo_en_equipo"]
+        },
+        {
+            "code": "en-read-003",
+            "type": "reading_comprehension",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Identificar responsables, plazos y decisiones en unas notas de reunión.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una.",
+            "prompt": "Read the meeting notes and answer the questions.",
+            "payload": {
+                "passage": "Sprint Planning – Notes (Monday)\n\nAttendees: Ana, Carlos, Wei, Laura\n\nDecisions:\n- The release date is still June 14.\n- We will not add new features to this release. Only bug fixes.\n\nAction items:\n- Carlos: write the tests for the login API by Wednesday.\n- Ana: talk to the client about the new design.\n- Wei: update the database documentation.\n\nNext meeting: Thursday at 9:00.",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "Who will talk to the client?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Carlos"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Ana"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Laura"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "What did the team decide about the release?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "The date changed to Wednesday."
+                            },
+                            {
+                                "key": "B",
+                                "label": "The date is the same, and it will only include bug fixes."
+                            },
+                            {
+                                "key": "C",
+                                "label": "They will add new features."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "When must the login tests be ready?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "By Monday"
+                            },
+                            {
+                                "key": "B",
+                                "label": "By Wednesday"
+                            },
+                            {
+                                "key": "C",
+                                "label": "By Thursday"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "B",
+                    "q3": "B"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Las «action items» son las tareas: cada línea empieza con el nombre del responsable.",
+                "«Still» significa «todavía / sigue siendo». «By Wednesday» = como tarde el miércoles."
+            ],
+            "explanation": "Ana tiene la tarea «talk to the client». La fecha de lanzamiento sigue igual («still June 14») y solo habrá correcciones de errores («Only bug fixes»). Los tests de Carlos deben estar «by Wednesday». El jueves es la próxima reunión, no el plazo.",
+            "solution_steps": [
+                "Pregunta 1: busca «client» en las tareas → Ana.",
+                "Pregunta 2: «still June 14» + «not add new features» → misma fecha, solo bugs.",
+                "Pregunta 3: «by Wednesday» en la tarea de Carlos."
+            ],
+            "common_mistakes": [
+                "Confundir el día de la próxima reunión (Thursday) con el plazo.",
+                "Interpretar «still» como un cambio de fecha."
+            ],
+            "tags": ["lectura", "notas_de_reunión", "tareas"]
+        },
+        {
+            "code": "en-read-004",
+            "type": "reading_comprehension",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Comprender un email de ausencia: motivo, estado del trabajo y a quién contactar.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una.",
+            "prompt": "Read the email and answer the questions.",
+            "payload": {
+                "passage": "Subject: Day off on Friday\n\nHi Daniel,\n\nI need to take Friday off because I have a doctor's appointment. I finished the monthly report yesterday and sent it to Marta, so she has the latest version.\n\nIf there are any problems with the production server on Friday, please call Jorge, not me. He knows the system well.\n\nI'll be back on Monday.\n\nThanks,\nPaula",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "Why is Paula not working on Friday?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "She is on holiday."
+                            },
+                            {
+                                "key": "B",
+                                "label": "She has a doctor's appointment."
+                            },
+                            {
+                                "key": "C",
+                                "label": "She is sick today."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "Who has the latest version of the report?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Daniel"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Jorge"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Marta"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "What should Daniel do if the production server has a problem on Friday?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Call Paula"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Call Jorge"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Wait until Monday"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "C",
+                    "q3": "B"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Busca «because» para encontrar el motivo.",
+                "Fíjate en «sent it to ...» y en «call ..., not me»."
+            ],
+            "explanation": "Paula se toma el viernes libre «because I have a doctor's appointment» (una cita médica, no está enferma hoy). Envió el informe a Marta («sent it to Marta»). Para problemas del servidor hay que llamar a Jorge («please call Jorge, not me»).",
+            "solution_steps": [
+                "Pregunta 1: motivo tras «because» → cita con el médico.",
+                "Pregunta 2: «sent it to Marta, so she has the latest version».",
+                "Pregunta 3: «call Jorge, not me»."
+            ],
+            "common_mistakes": [
+                "Elegir «Paula» en la pregunta 3 sin leer «not me».",
+                "Deducir que está enferma: una cita médica no lo dice."
+            ],
+            "tags": ["lectura", "email", "ausencias"]
+        },
+        {
+            "code": "en-read-005",
+            "type": "reading_comprehension",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Seguir el orden de actividades y requisitos en un email de bienvenida.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una.",
+            "prompt": "Read the welcome email and answer the questions.",
+            "payload": {
+                "passage": "Subject: Welcome to the team!\n\nHi Javier,\n\nWelcome! Here is the plan for your first day (Monday):\n\n- 9:00 – Meet Rosa at the reception. Please bring your ID card; you need it to get your access badge.\n- 9:30 – IT will give you your laptop and help you set up your accounts.\n- 12:30 – Lunch with the team in the cafeteria on the second floor. The company pays.\n- 14:00 – Introduction to our codebase with Ibrahim.\n\nYou don't need to bring a laptop. See you on Monday!\n\nRosa (HR)",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "What is the first thing Javier will do on Monday?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Get his laptop from IT"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Meet Rosa at the reception"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Have lunch with the team"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "Why does he need his ID card?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "To pay for lunch"
+                            },
+                            {
+                                "key": "B",
+                                "label": "To get his access badge"
+                            },
+                            {
+                                "key": "C",
+                                "label": "To set up his accounts"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "Which statement is true?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "He must bring his own laptop."
+                            },
+                            {
+                                "key": "B",
+                                "label": "Lunch is free for him."
+                            },
+                            {
+                                "key": "C",
+                                "label": "Lunch is on the first floor."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "B",
+                    "q3": "B"
+                }
+            },
+            "options": [],
+            "hints": [
+                "El horario está ordenado por horas: mira la primera línea.",
+                "«The company pays» significa que él no paga. Lee también la última frase antes de la despedida."
+            ],
+            "explanation": "A las 9:00 se reúne con Rosa en recepción (primera actividad). Necesita el DNI «to get your access badge». La comida es gratis para él («The company pays»). No necesita portátil («You don't need to bring a laptop») y la cafetería está en la segunda planta («second floor»).",
+            "solution_steps": [
+                "Pregunta 1: la hora más temprana es 9:00 → reunirse con Rosa.",
+                "Pregunta 2: «you need it to get your access badge».",
+                "Pregunta 3: comprueba cada afirmación con el texto: solo «Lunch is free» es verdad."
+            ],
+            "common_mistakes": [
+                "Pensar que debe llevar portátil (el texto dice lo contrario).",
+                "Confundir «second floor» con «first floor»."
+            ],
+            "tags": ["lectura", "email", "onboarding"]
+        },
+        {
+            "code": "en-read-006",
+            "type": "reading_comprehension",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Hacer inferencias sencillas a partir de un hilo de chat con un problema de cliente.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una. Algunas respuestas no están escritas literalmente: hay que deducirlas.",
+            "prompt": "Read the chat and answer the questions.",
+            "payload": {
+                "passage": "#support\n\nNora (14:10): A client from Lisbon says they can't download their invoices. They tried three times this morning.\nOmar (14:12): Is it only this client, or more people?\nNora (14:13): Only this client. Other clients downloaded invoices today with no problems.\nOmar (14:15): Then it's probably not the server. Can you ask them which browser they use?\nNora (14:25): They use a very old version of Internet Explorer.\nOmar (14:26): That explains it. Our invoice page doesn't support it. Please ask them to use Chrome or Firefox.",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "Why does Omar think the server is probably OK?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Because the client is in Lisbon."
+                            },
+                            {
+                                "key": "B",
+                                "label": "Because other clients had no problems today."
+                            },
+                            {
+                                "key": "C",
+                                "label": "Because the client tried three times."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "What is the most likely cause of the problem?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "The client's old browser"
+                            },
+                            {
+                                "key": "B",
+                                "label": "A bug in the invoice database"
+                            },
+                            {
+                                "key": "C",
+                                "label": "The client's internet connection"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "What will Nora probably do next?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Restart the server"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Tell the client to use a different browser"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Send the invoices by post"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "A",
+                    "q3": "B"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Omar dice «Then...»: su conclusión depende del mensaje anterior de Nora.",
+                "«That explains it» se refiere a lo último que ha dicho Nora."
+            ],
+            "explanation": "Omar razona: si solo falla un cliente y los demás descargan facturas sin problema, el servidor probablemente funciona. Cuando Nora dice que el cliente usa una versión muy antigua de Internet Explorer, Omar responde «That explains it» y que la página no lo soporta. Por eso lo siguiente lógico es pedir al cliente que use Chrome o Firefox.",
+            "solution_steps": [
+                "Pregunta 1: «Then it's probably not the server» viene justo después de «Other clients downloaded invoices... with no problems».",
+                "Pregunta 2: «That explains it. Our invoice page doesn't support it» → el navegador antiguo.",
+                "Pregunta 3: Omar pide «Please ask them to use Chrome or Firefox» → Nora se lo dirá al cliente."
+            ],
+            "common_mistakes": [
+                "Elegir una causa técnica (base de datos) que el texto no menciona.",
+                "Pensar que repetir tres veces indica un fallo del servidor."
+            ],
+            "tags": ["lectura", "chat", "inferencia", "soporte"]
+        }
+    ]
+}

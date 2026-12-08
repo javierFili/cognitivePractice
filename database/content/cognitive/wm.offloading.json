@@ -1,0 +1,457 @@
+{
+    "topic": "wm.offloading",
+    "exercises": [
+        {
+            "code": "wm-offloading-01",
+            "family": "wm-offloading-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Elegir la representación externa adecuada para seguir varias cantidades que cambian.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Tienes que seguir cómo cambian las existencias de 3 productos de un almacén tras 8 movimientos de entrada y salida, y al final decir cuánto queda de cada uno.\n¿Qué apoyo externo es el más adecuado?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una tabla de estados: una fila por movimiento y una columna por producto.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Un diagrama de Venn con los tres productos.",
+                    "correct": false,
+                    "mistake_tag": "representation_mismatch",
+                    "error_category": "strategy",
+                    "feedback": "Venn sirve para grupos que se solapan, no para cantidades que cambian paso a paso."
+                },
+                {
+                    "key": "C",
+                    "label": "Hacerlo de memoria, prestando mucha atención.",
+                    "correct": false,
+                    "mistake_tag": "no_offloading",
+                    "error_category": "strategy",
+                    "feedback": "Tres cantidades durante 8 pasos son demasiados datos para la memoria de trabajo: anotar evita errores."
+                },
+                {
+                    "key": "D",
+                    "label": "Una lista donde solo apuntas el resultado final.",
+                    "correct": false,
+                    "mistake_tag": "states_skipped",
+                    "error_category": "incomplete",
+                    "feedback": "Sin anotar los estados intermedios, tienes que llevarlos de cabeza igualmente."
+                }
+            ],
+            "hints": [
+                "¿Cuántos valores cambian y cuántas veces?",
+                "Una columna por cosa que cambia, una fila por paso."
+            ],
+            "explanation": "Método: cuando varias cantidades cambian en varios pasos, usa una tabla de estados. Columnas: los 3 productos. Filas: el estado tras cada movimiento. Cada fila se calcula solo a partir de la anterior, así no tienes que recordar nada.",
+            "solution_steps": [
+                "Paso 1: identifica qué cambia: 3 cantidades.",
+                "Paso 2: identifica los pasos: 8 movimientos.",
+                "Paso 3: tabla de 3 columnas y una fila por movimiento."
+            ],
+            "common_mistakes": [
+                "Confiar en la memoria para muchas cantidades que cambian."
+            ],
+            "tags": ["descarga-cognitiva", "tabla-de-estados"]
+        },
+        {
+            "code": "wm-offloading-02",
+            "family": "wm-offloading-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Elegir la representación externa adecuada para un problema de grupos que se solapan.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "De 40 invitados a una boda, tienes que saber cuántos son vegetarianos, cuántos tienen alergia al gluten, cuántos ambas cosas y cuántos ninguna.\n¿Qué apoyo externo es el más adecuado?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una tabla de estados con una fila por invitado.",
+                    "correct": false,
+                    "mistake_tag": "representation_too_detailed",
+                    "error_category": "strategy",
+                    "feedback": "40 filas son mucho trabajo y no muestran directamente las zonas de solapamiento."
+                },
+                {
+                    "key": "B",
+                    "label": "Una línea temporal.",
+                    "correct": false,
+                    "mistake_tag": "representation_mismatch",
+                    "error_category": "strategy",
+                    "feedback": "Aquí no hay sucesos en el tiempo; hay grupos que se solapan."
+                },
+                {
+                    "key": "C",
+                    "label": "Un diagrama de Venn con dos círculos que se solapan.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Hacerlo de memoria sumando los dos grupos.",
+                    "correct": false,
+                    "mistake_tag": "no_offloading",
+                    "error_category": "reasoning",
+                    "feedback": "Sumar los grupos sin representar el solapamiento cuenta dos veces a quien está en ambos."
+                }
+            ],
+            "hints": [
+                "¿Hay personas que pertenecen a dos grupos a la vez?",
+                "Dos grupos con elementos comunes → círculos solapados."
+            ],
+            "explanation": "Método: para grupos que se solapan, un diagrama de Venn muestra las cuatro zonas a la vez: solo vegetarianos, solo alergia, ambas cosas y ninguna (fuera de los círculos).",
+            "solution_steps": [
+                "Paso 1: hay dos grupos con posible solapamiento.",
+                "Paso 2: un diagrama de Venn muestra las 4 zonas.",
+                "Paso 3: rellena primero la intersección y luego el resto."
+            ],
+            "common_mistakes": [
+                "Sumar grupos solapados sin restar la intersección."
+            ],
+            "tags": ["descarga-cognitiva", "venn"]
+        },
+        {
+            "code": "wm-offloading-03",
+            "family": "wm-offloading-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Elegir la representación externa adecuada para un problema de orden relativo.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Tienes que deducir el orden de llegada de 5 corredores a partir de pistas como «Ana llegó antes que Bea pero después de Carlos».\n¿Qué apoyo externo es el más adecuado?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Un diagrama de Venn con los corredores.",
+                    "correct": false,
+                    "mistake_tag": "representation_mismatch",
+                    "error_category": "strategy",
+                    "feedback": "Venn representa pertenencia a grupos, no un orden."
+                },
+                {
+                    "key": "B",
+                    "label": "Una línea con posiciones de 1.º a 5.º donde vas colocando y moviendo a cada corredor.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Una tabla de estados con una columna por corredor y una fila por minuto de carrera.",
+                    "correct": false,
+                    "mistake_tag": "representation_too_detailed",
+                    "error_category": "strategy",
+                    "feedback": "No tienes tiempos, solo relaciones de antes y después."
+                },
+                {
+                    "key": "D",
+                    "label": "Hacerlo de memoria leyendo las pistas varias veces.",
+                    "correct": false,
+                    "mistake_tag": "no_offloading",
+                    "error_category": "strategy",
+                    "feedback": "Con 5 personas y varias pistas es fácil perder una relación. Dibujar el orden libera memoria."
+                }
+            ],
+            "hints": [
+                "¿Qué tipo de relación dan las pistas: grupo, cantidad u orden?",
+                "Para relaciones «antes / después», dibuja una línea."
+            ],
+            "explanation": "Método: para relaciones de orden, una línea (de primero a último) es la mejor representación. Cada pista coloca o desplaza a alguien en la línea; así ves todas las relaciones a la vez.",
+            "solution_steps": [
+                "Paso 1: las pistas son de tipo «antes / después».",
+                "Paso 2: dibuja una línea con 5 posiciones.",
+                "Paso 3: coloca a los corredores pista a pista."
+            ],
+            "common_mistakes": [
+                "Intentar retener todas las relaciones de orden de cabeza."
+            ],
+            "tags": ["descarga-cognitiva", "diagrama-lineal"]
+        },
+        {
+            "code": "wm-offloading-04",
+            "family": "wm-offloading-f02",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Seguir el estado de varias variables a lo largo de varios pasos con una tabla de estados.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Tres cajas A, B y C contienen 5, 3 y 8 bolas. Haz estos movimientos en orden:\n1. Pasa 2 bolas de A a B.\n2. Pasa la mitad de las bolas de C a A.\n3. Pasa 4 bolas de B a C.\n4. Pasa 3 bolas de A a C.\n¿Cuántas bolas tiene C al final?\nConsejo: anota el estado de las tres cajas después de cada paso.",
+            "payload": {},
+            "answer_key": {
+                "value": 11,
+                "tolerance": 0.001,
+                "expression": "8-4+4+3"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con columnas A, B, C y una fila por paso.",
+                "En el paso 2, «la mitad de C» se calcula con lo que tiene C en ese momento."
+            ],
+            "explanation": "Método: tabla de estados (A, B, C). Inicio: 5, 3, 8. Paso 1: 3, 5, 8. Paso 2: la mitad de 8 es 4 → 7, 5, 4. Paso 3: 7, 1, 8. Paso 4: 4, 1, 11. C tiene 11. Comprobación: el total se mantiene en 16 (4 + 1 + 11).",
+            "solution_steps": [
+                "Paso 1: tabla con fila inicial 5 | 3 | 8.",
+                "Paso 2: aplica los movimientos: 3|5|8 → 7|5|4 → 7|1|8 → 4|1|11.",
+                "Paso 3: C = 11; el total sigue siendo 16 ✓."
+            ],
+            "common_mistakes": [
+                "Calcular «la mitad de C» con el valor inicial de otra caja o del principio."
+            ],
+            "tags": ["descarga-cognitiva", "tabla-de-estados"]
+        },
+        {
+            "code": "wm-offloading-05",
+            "family": "wm-offloading-f02",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Seguir el estado de varias variables a lo largo de varios pasos con una tabla de estados.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Variables iniciales: x = 2, y = 5, z = 1. Ejecuta en orden:\n1. x = x + y\n2. y = x − z\n3. z = y × 2\n4. x = z − x\n¿Cuánto vale x al final?\nConsejo: anota los valores de x, y, z después de cada paso.",
+            "payload": {},
+            "answer_key": {
+                "value": 5,
+                "tolerance": 0.001,
+                "expression": "12-7"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con columnas x, y, z y una fila por instrucción.",
+                "Cada instrucción usa los valores actuales, no los iniciales."
+            ],
+            "explanation": "Método: tabla de estados (x, y, z). Inicio: 2, 5, 1. Paso 1: x = 7 → 7, 5, 1. Paso 2: y = 7 − 1 = 6 → 7, 6, 1. Paso 3: z = 12 → 7, 6, 12. Paso 4: x = 12 − 7 = 5 → 5, 6, 12. x = 5.",
+            "solution_steps": [
+                "Paso 1: fila inicial 2 | 5 | 1.",
+                "Paso 2: 7|5|1 → 7|6|1 → 7|6|12 → 5|6|12.",
+                "Paso 3: x = 5."
+            ],
+            "common_mistakes": [
+                "Usar el valor inicial de una variable que ya había cambiado."
+            ],
+            "tags": ["descarga-cognitiva", "tabla-de-estados"]
+        },
+        {
+            "code": "wm-offloading-06",
+            "family": "wm-offloading-f02",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Seguir el estado de varias variables a lo largo de varios pasos con una tabla de estados.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Ana tiene 20 €, Beto 10 € y Ciro 15 €. En orden:\n1. Ana paga 6 € a Beto.\n2. Beto da la mitad de lo que tiene a Ciro.\n3. Ciro paga 9 € a Ana.\n4. Ana da 5 € a Beto.\n¿Cuánto dinero tiene Ciro al final?\nConsejo: anota el dinero de los tres después de cada paso.",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 14,
+                "tolerance": 0.001,
+                "expression": "15+8-9"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con columnas Ana, Beto, Ciro y una fila por paso.",
+                "En el paso 2, la mitad se calcula con lo que Beto tiene en ese momento."
+            ],
+            "explanation": "Método: tabla de estados (Ana, Beto, Ciro). Inicio: 20, 10, 15. Paso 1: 14, 16, 15. Paso 2: Beto da 8 → 14, 8, 23. Paso 3: 23, 8, 14. Paso 4: 18, 13, 14. Ciro tiene 14 €. Comprobación: total 45 € en todas las filas.",
+            "solution_steps": [
+                "Paso 1: fila inicial 20 | 10 | 15.",
+                "Paso 2: 14|16|15 → 14|8|23 → 23|8|14 → 18|13|14.",
+                "Paso 3: Ciro = 14 €; total 45 ✓."
+            ],
+            "common_mistakes": [
+                "Calcular la mitad con los 10 € iniciales de Beto en lugar de los 16 que tiene en ese momento."
+            ],
+            "tags": ["descarga-cognitiva", "tabla-de-estados"]
+        },
+        {
+            "code": "wm-offloading-07",
+            "family": "wm-offloading-f03",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Aplicar el agrupamiento (chunking) para reducir la carga de memoria.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Tienes que recordar durante unos minutos el número 659214873, sin poder apuntarlo.\n¿Qué estrategia lo hace más fácil?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Repetir las nueve cifras sueltas una a una: 6, 5, 9, 2, 1, 4, 8, 7, 3.",
+                    "correct": false,
+                    "mistake_tag": "no_chunking",
+                    "error_category": "strategy",
+                    "feedback": "Nueve elementos sueltos superan lo que se retiene con comodidad; agruparlos reduce los elementos a recordar."
+                },
+                {
+                    "key": "B",
+                    "label": "Memorizar solo las tres primeras cifras y deducir el resto después.",
+                    "correct": false,
+                    "mistake_tag": "partial_encoding",
+                    "error_category": "incomplete",
+                    "feedback": "El resto no se puede deducir: las cifras no siguen ningún patrón."
+                },
+                {
+                    "key": "C",
+                    "label": "Leerlo de un tirón muchas veces sin hacer pausas.",
+                    "correct": false,
+                    "mistake_tag": "no_chunking",
+                    "error_category": "strategy",
+                    "feedback": "Repetir sin estructura aprovecha poco la memoria; las pausas que crean grupos ayudan."
+                },
+                {
+                    "key": "D",
+                    "label": "Agruparlo en tres bloques de tres cifras: 659 214 873.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "¿Cuántos elementos tendrías que recordar en cada caso?",
+                "Agrupar convierte varios elementos en uno solo."
+            ],
+            "explanation": "Método: agrupamiento (chunking). Nueve cifras sueltas son nueve elementos; tres bloques de tres cifras son solo tres elementos, mucho más manejables para la memoria de trabajo. Es la misma técnica que usamos con los números de teléfono.",
+            "solution_steps": [
+                "Paso 1: cuenta los elementos sueltos: 9.",
+                "Paso 2: agrupa en bloques de 3: quedan 3 elementos.",
+                "Paso 3: repasa los bloques, no las cifras."
+            ],
+            "common_mistakes": [
+                "Intentar retener muchos elementos sueltos en lugar de agruparlos."
+            ],
+            "tags": ["descarga-cognitiva", "agrupamiento"]
+        },
+        {
+            "code": "wm-offloading-08",
+            "family": "wm-offloading-f03",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Aplicar el agrupamiento (chunking) para reducir la carga de memoria.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Te dictan una lista de la compra y no puedes apuntarla: leche, manzanas, jabón, pan, peras, lejía, queso, plátanos, esponjas.\n¿Qué estrategia ayuda más a recordarla?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Agruparla por categorías: fruta (manzanas, peras, plátanos), limpieza (jabón, lejía, esponjas) y desayuno (leche, pan, queso).",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Repetirla muchas veces en el orden dictado.",
+                    "correct": false,
+                    "mistake_tag": "no_chunking",
+                    "error_category": "strategy",
+                    "feedback": "Nueve elementos en un orden arbitrario son difíciles de retener; agruparlos por significado reduce la carga."
+                },
+                {
+                    "key": "C",
+                    "label": "Recordar solo la primera letra de cada producto.",
+                    "correct": false,
+                    "mistake_tag": "partial_encoding",
+                    "error_category": "incomplete",
+                    "feedback": "Nueve letras sueltas siguen siendo nueve elementos, y además hay que reconstruir cada palabra."
+                },
+                {
+                    "key": "D",
+                    "label": "Memorizar los tres primeros y confiar en acordarse del resto en la tienda.",
+                    "correct": false,
+                    "mistake_tag": "partial_encoding",
+                    "error_category": "incomplete",
+                    "feedback": "Dejas sin codificar seis de los nueve productos."
+                }
+            ],
+            "hints": [
+                "¿Qué tienen en común algunos de los productos?",
+                "Si haces 3 grupos de 3, ¿cuántas cosas tienes que recordar primero?"
+            ],
+            "explanation": "Método: agrupamiento por significado. Al formar 3 categorías de 3 productos, recuerdas primero 3 grupos y cada grupo te ayuda a recuperar sus elementos. Es más fácil que retener 9 palabras sueltas.",
+            "solution_steps": [
+                "Paso 1: busca categorías: fruta, limpieza, desayuno.",
+                "Paso 2: coloca cada producto en su grupo.",
+                "Paso 3: repasa los grupos y, dentro de cada uno, sus productos."
+            ],
+            "common_mistakes": [
+                "Memorizar en el orden en que llega la información en lugar de reorganizarla."
+            ],
+            "tags": ["descarga-cognitiva", "agrupamiento"]
+        },
+        {
+            "code": "wm-offloading-09",
+            "family": "wm-offloading-f04",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Seguir varias variables con cambios condicionales usando una tabla de estados.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Un ascensor empieza vacío en la planta 0. Hace estas paradas en orden:\n- Planta 3: suben 6 personas.\n- Planta 5: bajan 2 y suben 3.\n- Planta 2: bajan 3.\n- Planta 6: suben 4 y bajan 2.\n- Planta 1: baja la mitad de las personas que van dentro.\n¿Cuántas personas quedan dentro al final?\nConsejo: anota planta y personas tras cada parada.",
+            "payload": {},
+            "answer_key": {
+                "value": 3,
+                "tolerance": 0.001,
+                "expression": "(6-2+3-3+4-2)/2"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con columnas parada, planta y personas dentro.",
+                "En la última parada, la mitad se calcula con las personas que hay en ese momento."
+            ],
+            "explanation": "Método: tabla de estados (planta, personas). Inicio: 0, 0. Planta 3: 6. Planta 5: 6 − 2 + 3 = 7. Planta 2: 4. Planta 6: 4 + 4 − 2 = 6. Planta 1: baja la mitad (3) → quedan 3.",
+            "solution_steps": [
+                "Paso 1: tabla con el estado inicial: planta 0, 0 personas.",
+                "Paso 2: personas tras cada parada: 6 → 7 → 4 → 6 → 3.",
+                "Paso 3: quedan 3 personas."
+            ],
+            "common_mistakes": [
+                "Calcular la mitad sobre un total anterior o sobre todas las personas que han subido."
+            ],
+            "tags": ["descarga-cognitiva", "tabla-de-estados"]
+        },
+        {
+            "code": "wm-offloading-10",
+            "family": "wm-offloading-f04",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Seguir varias variables con cambios condicionales usando una tabla de estados.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Una tienda tiene 50 unidades de un producto el lunes por la mañana. Cada día, por la mañana llegan unidades y por la tarde se venden:\n- Lunes: no llega nada; se venden 12.\n- Martes: llegan 20; se venden 15.\n- Miércoles: si al empezar el día hay menos de 50 unidades, llegan 30; se venden 18.\n- Jueves: llegan 10; se vende el doble de lo vendido el martes.\n¿Cuántas unidades quedan el jueves por la noche?\nConsejo: anota el stock por la mañana y por la noche de cada día, y las ventas.",
+            "payload": {},
+            "answer_key": {
+                "value": 35,
+                "tolerance": 0.001,
+                "expression": "50-12+20-15+30-18+10-2*15"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con columnas día, stock al empezar, llegadas, ventas y stock final.",
+                "Para el miércoles, mira el stock con que empieza el día; para el jueves, busca en tu tabla las ventas del martes."
+            ],
+            "explanation": "Método: tabla de estados con una fila por día. Lunes: 50 − 12 = 38. Martes: 38 + 20 − 15 = 43. Miércoles: empieza con 43 (< 50) → llegan 30 → 73 − 18 = 55. Jueves: 55 + 10 = 65; ventas = 2 × 15 = 30 → 35.",
+            "solution_steps": [
+                "Paso 1: lunes 38; martes 43 (ventas 15, apúntalas).",
+                "Paso 2: miércoles: 43 < 50 → +30; 73 − 18 = 55.",
+                "Paso 3: jueves: 65 − 30 = 35."
+            ],
+            "common_mistakes": [
+                "No apuntar las ventas del martes y tener que recordarlas dos días después."
+            ],
+            "tags": ["descarga-cognitiva", "tabla-de-estados"]
+        }
+    ]
+}

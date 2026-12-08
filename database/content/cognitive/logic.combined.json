@@ -1,0 +1,308 @@
+{
+    "topic": "logic.combined",
+    "exercises": [
+        {
+            "code": "logic-comb-001",
+            "type": "logic_grid",
+            "difficulty": 4,
+            "estimated_seconds": 300,
+            "learning_objective": "Resolver una cuadrícula lógica de tres atributos que combina comparaciones numéricas, condicionales y eliminación.",
+            "instructions": "Usa las pistas para asignar a cada persona un lenguaje, una ciudad y unos años de experiencia. Cada valor se usa exactamente una vez.",
+            "prompt": "Cuatro desarrolladores (Iker, Julia, Kevin y Laura) trabajan en remoto desde ciudades distintas, con lenguajes distintos y distinta experiencia. Deduce el lenguaje, la ciudad y los años de experiencia de cada uno.",
+            "payload": {
+                "entities": ["Iker", "Julia", "Kevin", "Laura"],
+                "attributes": [
+                    {
+                        "key": "lenguaje",
+                        "label": "Lenguaje",
+                        "values": ["Java", "Go", "PHP", "Kotlin"]
+                    },
+                    {
+                        "key": "ciudad",
+                        "label": "Ciudad",
+                        "values": ["Bilbao", "Sevilla", "Valencia", "Zaragoza"]
+                    },
+                    {
+                        "key": "experiencia",
+                        "label": "Años de experiencia",
+                        "values": ["2", "4", "6", "8"]
+                    }
+                ],
+                "clues": [
+                    "Quien vive en Sevilla tiene 8 años de experiencia.",
+                    "Julia programa en Kotlin y tiene menos experiencia que Iker.",
+                    "Quien programa en PHP vive en Bilbao.",
+                    "Kevin tiene exactamente 2 años más de experiencia que Laura.",
+                    "Iker no vive en Sevilla ni programa en Java.",
+                    "Quien vive en Valencia tiene 2 años de experiencia.",
+                    "Laura no programa en PHP.",
+                    "Quien programa en Go no vive en Sevilla."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "Iker": {
+                        "lenguaje": "PHP",
+                        "ciudad": "Bilbao",
+                        "experiencia": "4"
+                    },
+                    "Julia": {
+                        "lenguaje": "Kotlin",
+                        "ciudad": "Valencia",
+                        "experiencia": "2"
+                    },
+                    "Kevin": {
+                        "lenguaje": "Java",
+                        "ciudad": "Sevilla",
+                        "experiencia": "8"
+                    },
+                    "Laura": {
+                        "lenguaje": "Go",
+                        "ciudad": "Zaragoza",
+                        "experiencia": "6"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Empieza por averiguar quién tiene 8 años: descarta a quien tenga a alguien con más experiencia.",
+                "Con Kevin y Laura colocados en experiencia, la pista 2 reparte el resto. Luego usa Sevilla para los lenguajes."
+            ],
+            "explanation": "Alguien vive en Sevilla y, por la pista 1, esa persona tiene 8 años; como cada valor se usa una vez, quien tiene 8 años es quien vive en Sevilla. No es Iker (pista 5), ni Julia (Iker tiene más experiencia), ni Laura (Kevin tiene más). Luego Kevin tiene 8 y vive en Sevilla, y Laura tiene 6. Julia 2 e Iker 4 (pista 2). Valencia tiene 2 años: Julia vive en Valencia. Kevin (Sevilla) no programa en PHP (PHP es Bilbao) ni en Go (pista 8), ni en Kotlin (Julia): Java. Laura no usa PHP: Go. Iker: PHP y vive en Bilbao. Laura: Zaragoza.",
+            "solution_steps": [
+                "Alguien vive en Sevilla y tiene 8 años; no puede ser Iker (pista 5), Julia ni Laura (ambas tienen a alguien con más experiencia) → Kevin, Sevilla, 8; Laura 6.",
+                "Pista 2 → Julia 2, Iker 4; pista 6 → Julia en Valencia.",
+                "Kevin no PHP, no Go, no Kotlin → Java; Laura no PHP → Go; Iker PHP → Bilbao; Laura → Zaragoza."
+            ],
+            "common_mistakes": [
+                "No aprovechar que alguien tiene que vivir en Sevilla y que eso fija los 8 años.",
+                "Leer la pista 4 como «al menos 2 años más»."
+            ],
+            "tags": ["combinado", "cuadrícula_lógica", "restricciones"]
+        },
+        {
+            "code": "logic-comb-002",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Razonar por casos con la condición «exactamente una afirmación es verdadera».",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un bug está en exactamente uno de tres módulos: A, B o C. Tres compañeros opinan:\n• Rosa: «El bug está en A».\n• Samuel: «El bug no está en B».\n• Teo: «El bug no está en A».\nSe sabe que exactamente una de las tres afirmaciones es verdadera. ¿Dónde está el bug?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En el módulo A.",
+                    "correct": false,
+                    "mistake_tag": "case_analysis_incomplete",
+                    "feedback": "Si estuviera en A, Rosa y Samuel dirían la verdad: serían dos."
+                },
+                {
+                    "key": "B",
+                    "label": "En el módulo B.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "En el módulo C.",
+                    "correct": false,
+                    "mistake_tag": "case_analysis_incomplete",
+                    "feedback": "Si estuviera en C, Samuel y Teo dirían la verdad: serían dos."
+                },
+                {
+                    "key": "D",
+                    "label": "No se puede determinar.",
+                    "correct": false,
+                    "mistake_tag": "misses_contradiction_pair",
+                    "feedback": "Rosa y Teo se contradicen: eso fija cuál de las tres es la verdadera."
+                }
+            ],
+            "hints": [
+                "Dos de las afirmaciones son contradictorias entre sí: exactamente una de ellas es verdadera.",
+                "Entonces, ¿qué valor tiene la tercera?"
+            ],
+            "explanation": "Rosa y Teo dicen cosas opuestas, así que exactamente uno de ellos acierta. Como solo hay una afirmación verdadera, la de Samuel es falsa: el bug está en B. Comprobación: en B, Rosa (F), Samuel (F), Teo (V) → una verdadera.",
+            "solution_steps": [
+                "Rosa y Teo se contradicen: uno de los dos dice la verdad.",
+                "Como solo hay una verdadera, Samuel miente → el bug está en B.",
+                "Comprueba el caso B: solo Teo dice la verdad."
+            ],
+            "common_mistakes": [
+                "Probar casos sin comprobar el número exacto de afirmaciones verdaderas."
+            ],
+            "tags": ["combinado", "razonamiento_por_casos"]
+        },
+        {
+            "code": "logic-comb-003",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Contar las combinaciones que activan una regla con conectores combinados.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "Una alerta se dispara según esta regla: (cpu_alta ∧ ¬mantenimiento) ∨ disco_lleno.\nLas tres variables son booleanas e independientes. ¿En cuántas de las 8 combinaciones posibles se dispara la alerta?",
+            "payload": {},
+            "answer_key": {
+                "value": 5,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Separa en dos casos: disco_lleno verdadero o falso.",
+                "Si disco_lleno es falso, la alerta depende solo del paréntesis."
+            ],
+            "explanation": "Si disco_lleno = V, la alerta se dispara siempre: 4 combinaciones. Si disco_lleno = F, se necesita cpu_alta = V y mantenimiento = F: 1 combinación. Total: 5.",
+            "solution_steps": [
+                "disco_lleno = V → 4 combinaciones (las otras dos variables libres).",
+                "disco_lleno = F → solo cpu_alta = V, mantenimiento = F → 1.",
+                "4 + 1 = 5."
+            ],
+            "common_mistakes": [
+                "Olvidar la negación de mantenimiento.",
+                "Contar dos veces combinaciones que cumplen ambas partes."
+            ],
+            "tags": ["combinado", "tablas_de_verdad", "conteo"]
+        },
+        {
+            "code": "logic-comb-004",
+            "type": "multiple_choice",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Combinar cuantificadores y condicionales para identificar conclusiones válidas.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "Premisas:\n1. Todos los servicios críticos tienen réplica.\n2. Si un servicio tiene réplica, su caída no provoca downtime.\n3. Ayer la caída del servicio de facturación provocó downtime.\n¿Qué conclusiones se siguen necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El servicio de facturación no tiene réplica.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El servicio de facturación no es crítico.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Si el servicio de autenticación es crítico, su caída no provoca downtime.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Todos los servicios con réplica son críticos.",
+                    "correct": false,
+                    "mistake_tag": "converse_universal",
+                    "feedback": "Es el recíproco de la premisa 1; no se deduce."
+                },
+                {
+                    "key": "E",
+                    "label": "Los servicios no críticos provocan downtime cuando caen.",
+                    "correct": false,
+                    "mistake_tag": "denying_antecedent",
+                    "feedback": "Negar «crítico» no permite concluir nada sobre el downtime."
+                }
+            ],
+            "hints": [
+                "Aplica modus tollens a la premisa 2 con el dato de facturación.",
+                "Encadena 1 y 2: crítico → réplica → sin downtime."
+            ],
+            "explanation": "Por 2 y 3 (modus tollens): facturación no tiene réplica (A). Por 1 y A (modus tollens): facturación no es crítico (B). Encadenando 1 y 2: todo servicio crítico no provoca downtime al caer, así que C vale para autenticación. D invierte la premisa 1 y E niega el antecedente.",
+            "solution_steps": [
+                "2 + 3 → facturación sin réplica.",
+                "1 + sin réplica → facturación no crítico.",
+                "1 + 2 → crítico → sin downtime (vale para cualquier servicio, incluido autenticación)."
+            ],
+            "common_mistakes": [
+                "Aceptar recíprocos de las premisas.",
+                "Olvidar la conclusión encadenada C."
+            ],
+            "tags": ["combinado", "modus_tollens", "cuantificadores"]
+        },
+        {
+            "code": "logic-comb-005",
+            "type": "ordering",
+            "difficulty": 5,
+            "estimated_seconds": 300,
+            "learning_objective": "Resolver un problema de ordenación con varias restricciones de adyacencia y precedencia.",
+            "instructions": "Ordena las charlas de la primera a la última.",
+            "prompt": "En una jornada técnica interna hay seis charlas, una detrás de otra: Docker, Kafka, Seguridad, Testing, Spring y Vue. Restricciones:\n• Docker va inmediatamente antes que Kafka.\n• Seguridad no es la primera.\n• Vue va después de Spring y después de Testing.\n• Kafka va antes que Spring.\n• Seguridad va antes que Testing.\n• Spring va inmediatamente después de Testing.\nOrdena las charlas.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Docker"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Kafka"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Seguridad"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Testing"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Spring"
+                    },
+                    {
+                        "id": "f",
+                        "label": "Vue"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["a", "b", "c", "d", "e", "f"]
+            },
+            "options": [],
+            "hints": [
+                "Averigua qué charla puede ser la primera descartando las que deben ir después de otra.",
+                "Una vez colocados los dos primeros, ordena el resto con las restricciones de precedencia."
+            ],
+            "explanation": "Solo Docker puede ser la primera: Kafka va después de Docker, Testing después de Seguridad, Spring después de Testing, Vue después de Spring y Seguridad no es la primera. Kafka va justo después: posición 2. Quedan Seguridad, Testing, Spring y Vue: Seguridad antes que Testing, Testing-Spring juntas y Vue después de ambas → Seguridad, Testing, Spring, Vue.",
+            "solution_steps": [
+                "Posición 1: Docker (todas las demás tienen alguna charla que debe ir antes o están prohibidas).",
+                "Posición 2: Kafka (inmediatamente después de Docker).",
+                "Posiciones 3–6: Seguridad, Testing, Spring, Vue."
+            ],
+            "common_mistakes": [
+                "Separar Testing y Spring.",
+                "Poner Seguridad la primera."
+            ],
+            "tags": ["combinado", "restricciones", "orden"]
+        },
+        {
+            "code": "logic-comb-006",
+            "type": "true_false",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Combinar la negación de un universal con un condicional sin sacar conclusiones de más.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Se sabe que «Todo PR aprobado se fusiona» es FALSA y que «Todo PR fusionado ha pasado el CI» es VERDADERA.\nAfirmación: por tanto, necesariamente existe un PR aprobado que no ha pasado el CI.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "Niega la primera frase: ¿qué tipo de PR existe?",
+                "¿Dice la segunda frase algo sobre los PR que no se fusionan?"
+            ],
+            "explanation": "Falso. Negar la primera da: existe un PR aprobado que no se ha fusionado. La segunda solo habla de PR fusionados; sobre ese PR no fusionado no sabemos si pasó el CI o no. Concluir que no lo pasó sería negar el antecedente.",
+            "solution_steps": [
+                "¬(todo aprobado se fusiona) = existe un aprobado no fusionado.",
+                "La regla «fusionado → CI» no dice nada de los no fusionados.",
+                "La conclusión no es necesaria."
+            ],
+            "common_mistakes": [
+                "Aplicar «no fusionado → no pasó CI» (negación del antecedente)."
+            ],
+            "tags": ["combinado", "negación", "condicional"]
+        }
+    ]
+}

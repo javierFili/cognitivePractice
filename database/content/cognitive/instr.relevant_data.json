@@ -1,0 +1,540 @@
+{
+    "topic": "instr.relevant_data",
+    "exercises": [
+        {
+            "code": "instr-relevant-data-01",
+            "family": "instr-relevant-data-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Identificar los datos de un enunciado que no intervienen en la respuesta.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Pedro tiene 34 años y mide 1,80 m. Compra 3 camisas a 15 € cada una y un cinturón de 12 €. ¿Cuánto gasta en total?\n\n¿Qué datos sobran para responder?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El precio del cinturón.",
+                    "correct": false,
+                    "mistake_tag": "needed_as_irrelevant",
+                    "error_category": "interpretation",
+                    "feedback": "El cinturón forma parte de la compra: su precio entra en el total."
+                },
+                {
+                    "key": "B",
+                    "label": "El número de camisas.",
+                    "correct": false,
+                    "mistake_tag": "needed_as_irrelevant",
+                    "error_category": "interpretation",
+                    "feedback": "Sin saber cuántas camisas compra no puedes calcular lo que paga por ellas."
+                },
+                {
+                    "key": "C",
+                    "label": "La edad y la altura de Pedro.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Ninguno: todos los datos se usan.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_not_detected",
+                    "error_category": "attention",
+                    "feedback": "Pregúntate en qué operación usarías la edad o la altura."
+                }
+            ],
+            "hints": [
+                "Escribe la operación que responde a la pregunta y marca qué datos aparecen en ella.",
+                "Total = 3 × 15 + 12."
+            ],
+            "explanation": "Método: reformula la pregunta como una operación y marca los datos que usa. Total = 3 × 15 + 12 = 57 €. La edad (34) y la altura (1,80 m) no aparecen en la operación: sobran.",
+            "solution_steps": [
+                "Paso 1: la pregunta pide el gasto total.",
+                "Paso 2: operación: 3 × 15 + 12 = 57 €.",
+                "Paso 3: los datos que no se usan (edad y altura) sobran."
+            ],
+            "common_mistakes": [
+                "Intentar usar todos los números del enunciado."
+            ],
+            "tags": ["datos-irrelevantes"]
+        },
+        {
+            "code": "instr-relevant-data-02",
+            "family": "instr-relevant-data-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Identificar los datos de un enunciado que no intervienen en la respuesta.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un autobús azul sale a las 8:00 con 25 pasajeros. En la primera parada bajan 7 y suben 4. En la segunda parada suben 6. ¿Cuántos pasajeros lleva después de la segunda parada?\n\n¿Qué datos sobran para responder?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La hora de salida y el color del autobús.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Los pasajeros que bajan en la primera parada.",
+                    "correct": false,
+                    "mistake_tag": "needed_as_irrelevant",
+                    "error_category": "interpretation",
+                    "feedback": "Los que bajan cambian el número de pasajeros: hay que restarlos."
+                },
+                {
+                    "key": "C",
+                    "label": "El número de pasajeros al salir.",
+                    "correct": false,
+                    "mistake_tag": "needed_as_irrelevant",
+                    "error_category": "interpretation",
+                    "feedback": "Es el punto de partida del cálculo: sin él no hay respuesta."
+                },
+                {
+                    "key": "D",
+                    "label": "Ninguno: todos los datos se usan.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_not_detected",
+                    "error_category": "attention",
+                    "feedback": "¿En qué cuenta usarías la hora o el color?"
+                }
+            ],
+            "hints": [
+                "Escribe la operación completa.",
+                "Pasajeros = 25 − 7 + 4 + 6."
+            ],
+            "explanation": "Método: traduce la pregunta a una operación. Pasajeros = 25 − 7 + 4 + 6 = 28. La hora (8:00) y el color (azul) no intervienen: sobran.",
+            "solution_steps": [
+                "Paso 1: operación: 25 − 7 + 4 + 6.",
+                "Paso 2: resultado: 28 pasajeros.",
+                "Paso 3: hora y color no se usan: sobran."
+            ],
+            "common_mistakes": [
+                "Creer que un número (la hora) tiene que usarse por ser un número."
+            ],
+            "tags": ["datos-irrelevantes"]
+        },
+        {
+            "code": "instr-relevant-data-03",
+            "family": "instr-relevant-data-f01",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Identificar los datos de un enunciado que no intervienen en la respuesta.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una API responde en 120 ms de media, está escrita en Go y recibe 300 peticiones por minuto. Cada petición genera 2 KB de log. ¿Cuántos KB de log se generan en una hora?\n\n¿Qué datos sobran para responder?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Las peticiones por minuto.",
+                    "correct": false,
+                    "mistake_tag": "needed_as_irrelevant",
+                    "error_category": "interpretation",
+                    "feedback": "El volumen de log depende de cuántas peticiones hay."
+                },
+                {
+                    "key": "B",
+                    "label": "Los KB de log por petición.",
+                    "correct": false,
+                    "mistake_tag": "needed_as_irrelevant",
+                    "error_category": "interpretation",
+                    "feedback": "Sin el tamaño por petición no puedes calcular el total."
+                },
+                {
+                    "key": "C",
+                    "label": "Solo el lenguaje; el tiempo de respuesta también hace falta.",
+                    "correct": false,
+                    "mistake_tag": "partial_irrelevant",
+                    "error_category": "incomplete",
+                    "feedback": "El tiempo de respuesta no aparece en la operación 300 × 60 × 2."
+                },
+                {
+                    "key": "D",
+                    "label": "El tiempo de respuesta y el lenguaje en que está escrita.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Escribe la operación que da los KB por hora.",
+                "KB/hora = peticiones/minuto × 60 × KB/petición."
+            ],
+            "explanation": "Método: reformula como operación. KB por hora = 300 × 60 × 2 = 36 000 KB. El tiempo de respuesta (120 ms) y el lenguaje (Go) no intervienen.",
+            "solution_steps": [
+                "Paso 1: operación: 300 × 60 × 2.",
+                "Paso 2: resultado: 36 000 KB.",
+                "Paso 3: tiempo de respuesta y lenguaje sobran."
+            ],
+            "common_mistakes": [
+                "Usar un dato técnico solo porque parece importante."
+            ],
+            "tags": ["datos-irrelevantes"]
+        },
+        {
+            "code": "instr-relevant-data-04",
+            "family": "instr-relevant-data-f02",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Calcular un resultado usando solo los datos relevantes e ignorando los que sobran.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "En una caja hay 12 lápices rojos, 8 lápices azules y 5 gomas. La caja pesa 300 g. Ana regala 4 lápices rojos y después mete en la caja 3 lápices azules más. ¿Cuántos lápices hay ahora en la caja?",
+            "payload": {},
+            "answer_key": {
+                "value": 19,
+                "tolerance": 0.001,
+                "expression": "12-4+8+3"
+            },
+            "options": [],
+            "hints": [
+                "Subraya solo lo que habla de lápices.",
+                "Las gomas y el peso no son lápices."
+            ],
+            "explanation": "Método: subraya los datos que responden a la pregunta (lápices) y tacha el resto (gomas, peso). Rojos: 12 − 4 = 8. Azules: 8 + 3 = 11. Total: 8 + 11 = 19.",
+            "solution_steps": [
+                "Paso 1: datos útiles: 12 rojos, 8 azules, −4 rojos, +3 azules.",
+                "Paso 2: 12 − 4 + 8 + 3 = 19.",
+                "Paso 3: las 5 gomas y los 300 g sobran."
+            ],
+            "common_mistakes": ["Sumar también las gomas."],
+            "tags": ["datos-irrelevantes"]
+        },
+        {
+            "code": "instr-relevant-data-05",
+            "family": "instr-relevant-data-f02",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Calcular un resultado usando solo los datos relevantes e ignorando los que sobran.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Una receta para 4 personas lleva 200 g de arroz y 1 litro de caldo, y tarda 25 minutos en hacerse. ¿Cuántos gramos de arroz necesitas para 10 personas?",
+            "payload": {
+                "unit": "g"
+            },
+            "answer_key": {
+                "value": 500,
+                "tolerance": 0.001,
+                "expression": "200/4*10"
+            },
+            "options": [],
+            "hints": [
+                "¿Qué datos hablan del arroz y de las personas?",
+                "Calcula primero el arroz por persona."
+            ],
+            "explanation": "Método: quédate con los datos que relacionan arroz y personas (200 g para 4) y tacha el resto (caldo, tiempo). Arroz por persona: 200 ÷ 4 = 50 g. Para 10 personas: 50 × 10 = 500 g.",
+            "solution_steps": [
+                "Paso 1: datos útiles: 200 g para 4 personas.",
+                "Paso 2: 200 ÷ 4 = 50 g por persona.",
+                "Paso 3: 50 × 10 = 500 g."
+            ],
+            "common_mistakes": [
+                "Escalar también el tiempo de cocción, que no se pregunta."
+            ],
+            "tags": ["datos-irrelevantes", "proporción"]
+        },
+        {
+            "code": "instr-relevant-data-06",
+            "family": "instr-relevant-data-f03",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Detectar qué dato imprescindible falta en un enunciado.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un depósito de agua se llena con un grifo que aporta 12 litros por minuto. El depósito es de color gris y ya contiene 40 litros. ¿Cuánto tarda en llenarse?\n\n¿Qué dato falta para poder responder?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El caudal del grifo.",
+                    "correct": false,
+                    "mistake_tag": "missing_data_given_one",
+                    "error_category": "attention",
+                    "feedback": "El caudal sí aparece: 12 litros por minuto."
+                },
+                {
+                    "key": "B",
+                    "label": "La capacidad total del depósito.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Los litros que ya contiene.",
+                    "correct": false,
+                    "mistake_tag": "missing_data_given_one",
+                    "error_category": "attention",
+                    "feedback": "Ese dato aparece: 40 litros."
+                },
+                {
+                    "key": "D",
+                    "label": "No falta nada.",
+                    "correct": false,
+                    "mistake_tag": "missing_not_detected",
+                    "error_category": "haste",
+                    "feedback": "Para saber cuánto falta por llenar necesitas saber hasta dónde se llena."
+                }
+            ],
+            "hints": [
+                "Escribe la operación: tiempo = litros que faltan ÷ caudal.",
+                "¿Puedes calcular los litros que faltan?"
+            ],
+            "explanation": "Método: escribe la relación y comprueba qué datos tienes. Tiempo = (capacidad − 40) ÷ 12. La capacidad no aparece, así que no se puede responder. El color es un dato que sobra.",
+            "solution_steps": [
+                "Paso 1: relación: tiempo = (capacidad − 40) ÷ 12.",
+                "Paso 2: tienes 40 y 12, pero no la capacidad.",
+                "Paso 3: falta la capacidad total."
+            ],
+            "common_mistakes": [
+                "Confundir «sobra un dato» con «tengo todo lo necesario»."
+            ],
+            "tags": ["datos-que-faltan"]
+        },
+        {
+            "code": "instr-relevant-data-07",
+            "family": "instr-relevant-data-f03",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Detectar qué dato imprescindible falta en un enunciado.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "En un equipo de soporte, el 40 % de los tickets son errores y el resto son peticiones. Cada error tarda de media 3 horas en resolverse. ¿Cuántos tickets de errores hubo esta semana?\n\n¿Qué dato falta para poder responder?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El número total de tickets de esta semana.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El porcentaje de errores.",
+                    "correct": false,
+                    "mistake_tag": "missing_data_given_one",
+                    "error_category": "attention",
+                    "feedback": "El porcentaje aparece: 40 %."
+                },
+                {
+                    "key": "C",
+                    "label": "El tiempo medio de resolución.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_as_missing",
+                    "error_category": "interpretation",
+                    "feedback": "El tiempo aparece, pero además no hace falta para contar tickets."
+                },
+                {
+                    "key": "D",
+                    "label": "El porcentaje de peticiones.",
+                    "correct": false,
+                    "mistake_tag": "missing_data_given_one",
+                    "error_category": "reasoning",
+                    "feedback": "Se deduce: es el 60 % restante. Y tampoco es lo que necesitas."
+                }
+            ],
+            "hints": ["¿El 40 % de qué cantidad?", "Errores = 40 % × total."],
+            "explanation": "Método: escribe la relación. Errores = 0,40 × total. El total de tickets no aparece: es el dato que falta. El tiempo medio sobra.",
+            "solution_steps": [
+                "Paso 1: relación: errores = 0,40 × total.",
+                "Paso 2: el total no está en el enunciado.",
+                "Paso 3: falta el número total de tickets."
+            ],
+            "common_mistakes": [
+                "Olvidar que un porcentaje necesita una cantidad de referencia."
+            ],
+            "tags": ["datos-que-faltan", "porcentajes"]
+        },
+        {
+            "code": "instr-relevant-data-08",
+            "family": "instr-relevant-data-f04",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Resolver un problema con datos que distraen, decidiendo cuáles intervienen según lo que pide exactamente la pregunta.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Marta trabaja 5 días a la semana, 7 horas al día, y cobra 14 € por hora. Gasta 3 € al día en transporte y lleva 6 años en la empresa. ¿Cuánto gana bruto a la semana (sin descontar ningún gasto)?",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 490,
+                "tolerance": 0.001,
+                "expression": "5*7*14"
+            },
+            "options": [],
+            "hints": [
+                "Fíjate en la palabra «bruto» y en el paréntesis.",
+                "Ganancia semanal = días × horas por día × euros por hora."
+            ],
+            "explanation": "Método: reformula la pregunta: «ingresos semanales sin descontar nada». Datos útiles: 5 días, 7 h/día, 14 €/h. 5 × 7 × 14 = 490 €. El transporte no se descuenta (se pide el bruto) y la antigüedad no interviene.",
+            "solution_steps": [
+                "Paso 1: reformula: ingresos de una semana, sin restar gastos.",
+                "Paso 2: 5 × 7 = 35 h; 35 × 14 = 490 €.",
+                "Paso 3: transporte y años en la empresa sobran."
+            ],
+            "common_mistakes": [
+                "Restar el transporte aunque la pregunta pide el bruto."
+            ],
+            "tags": ["datos-irrelevantes"]
+        },
+        {
+            "code": "instr-relevant-data-09",
+            "family": "instr-relevant-data-f04",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Resolver un problema con datos que distraen, decidiendo cuáles intervienen según lo que pide exactamente la pregunta.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Un gimnasio cobra una matrícula de 30 € (solo se paga el primer mes) y una cuota de 25 € al mes. Abre 14 horas al día y tiene 40 máquinas. Luis se apunta en enero. ¿Cuánto habrá pagado en total al terminar junio?",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 180,
+                "tolerance": 0.001,
+                "expression": "30+25*6"
+            },
+            "options": [],
+            "hints": [
+                "Cuenta los meses de enero a junio, ambos incluidos.",
+                "Total = matrícula una vez + cuota × número de meses."
+            ],
+            "explanation": "Método: reformula: pagos de enero a junio. Meses: 6. Total = 30 + 25 × 6 = 180 €. Horario y número de máquinas sobran.",
+            "solution_steps": [
+                "Paso 1: meses pagados: enero a junio = 6.",
+                "Paso 2: 30 + 25 × 6 = 180 €.",
+                "Paso 3: horario y máquinas no intervienen."
+            ],
+            "common_mistakes": [
+                "Cobrar la matrícula cada mes o contar 5 meses en lugar de 6."
+            ],
+            "tags": ["datos-irrelevantes"]
+        },
+        {
+            "code": "instr-relevant-data-10",
+            "family": "instr-relevant-data-f05",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Determinar qué conjunto mínimo de datos es suficiente para responder y cuál sobra.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Pregunta: ¿cuántos años tiene Ana?\nDatos:\n(1) Ana tiene el doble de años que Bea.\n(2) Dentro de 5 años, Bea tendrá 15.\n(3) Carla es 3 años mayor que Ana.\n¿Qué datos son necesarios y suficientes para responder?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Los tres datos.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_not_detected",
+                    "error_category": "attention",
+                    "feedback": "El dato (3) habla de Carla y no ayuda a hallar la edad de Ana."
+                },
+                {
+                    "key": "B",
+                    "label": "Solo (2).",
+                    "correct": false,
+                    "mistake_tag": "insufficient_data",
+                    "error_category": "incomplete",
+                    "feedback": "Con (2) sabes la edad de Bea, pero no cómo se relaciona con la de Ana."
+                },
+                {
+                    "key": "C",
+                    "label": "Solo (1) y (2); el (3) sobra.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Solo (1) y (3).",
+                    "correct": false,
+                    "mistake_tag": "insufficient_data",
+                    "error_category": "reasoning",
+                    "feedback": "(1) y (3) relacionan a Ana con otras personas, pero ninguno da una edad concreta."
+                }
+            ],
+            "hints": [
+                "Prueba con cada dato: ¿qué aprendes de él por separado?",
+                "Necesitas al menos un dato que dé un número concreto."
+            ],
+            "explanation": "Método: comprueba qué permite deducir cada dato. (2): Bea tiene 15 − 5 = 10 años. (1): Ana = 2 × 10 = 20 años. Con (1) y (2) basta. (3) solo da la edad de Carla (23) una vez conocida la de Ana: sobra.",
+            "solution_steps": [
+                "Paso 1: (2) → Bea tiene 10 años.",
+                "Paso 2: (1) → Ana tiene 20 años.",
+                "Paso 3: (3) no hace falta: sobra."
+            ],
+            "common_mistakes": [
+                "Creer que hay que usar todos los datos disponibles."
+            ],
+            "tags": ["suficiencia-de-datos"]
+        },
+        {
+            "code": "instr-relevant-data-11",
+            "family": "instr-relevant-data-f05",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Determinar qué conjunto mínimo de datos es suficiente para responder y cuál sobra.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Pregunta: ¿cuánto cuesta un bocadillo?\nDatos:\n(1) Un bocadillo y un zumo cuestan 6 € en total.\n(2) El bocadillo es de jamón y cuesta más que el zumo.\n(3) Dos zumos y un bocadillo cuestan 8 € en total.\n¿Qué datos son necesarios y suficientes para responder?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Solo (1) y (2).",
+                    "correct": false,
+                    "mistake_tag": "insufficient_data",
+                    "error_category": "reasoning",
+                    "feedback": "«Cuesta más que el zumo» no da un valor concreto: hay muchos precios posibles."
+                },
+                {
+                    "key": "B",
+                    "label": "Solo (1) y (3); el (2) sobra.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Solo (3).",
+                    "correct": false,
+                    "mistake_tag": "insufficient_data",
+                    "error_category": "incomplete",
+                    "feedback": "Con un solo dato hay dos incógnitas (bocadillo y zumo): no basta."
+                },
+                {
+                    "key": "D",
+                    "label": "Los tres datos.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_not_detected",
+                    "error_category": "attention",
+                    "feedback": "Comprueba si llegas al precio sin usar (2)."
+                }
+            ],
+            "hints": [
+                "Hay dos incógnitas: el precio del bocadillo y el del zumo. ¿Cuántas igualdades necesitas?",
+                "Compara (1) y (3): ¿qué diferencia hay entre las dos compras?"
+            ],
+            "explanation": "Método: cuenta incógnitas y ecuaciones. Incógnitas: b y z. (1) b + z = 6. (3) b + 2z = 8. Restando: z = 2, luego b = 4 €. (2) es una desigualdad y no fija ningún precio: sobra.",
+            "solution_steps": [
+                "Paso 1: dos incógnitas → necesitas dos igualdades.",
+                "Paso 2: (3) − (1): z = 2; b = 6 − 2 = 4 €.",
+                "Paso 3: (2) no aporta un valor: sobra."
+            ],
+            "common_mistakes": [
+                "Tratar una comparación («cuesta más») como si fuera un dato numérico."
+            ],
+            "tags": ["suficiencia-de-datos"]
+        }
+    ]
+}

@@ -1,0 +1,643 @@
+{
+    "topic": "ct.evidence_bias",
+    "exercises": [
+        {
+            "code": "ct-evidence-bias-01",
+            "family": "ct-evidence-bias-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Reconocer el sesgo de supervivencia en un razonamiento cotidiano.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«Los edificios antiguos estaban mucho mejor construidos que los de ahora: mira cuántos siguen en pie después de 200 años.»\n¿Qué sesgo contiene este razonamiento?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Sesgo de supervivencia: solo vemos los edificios antiguos que resistieron; los mal construidos ya desaparecieron.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Sesgo de confirmación.",
+                    "correct": false,
+                    "mistake_tag": "bias_misnamed",
+                    "error_category": "conceptual",
+                    "feedback": "La confirmación consiste en buscar o recordar solo lo que encaja con lo que ya crees. Aquí el problema es qué casos han llegado hasta nosotros."
+                },
+                {
+                    "key": "C",
+                    "label": "Anclaje.",
+                    "correct": false,
+                    "mistake_tag": "bias_misnamed",
+                    "error_category": "conceptual",
+                    "feedback": "El anclaje es dejarse llevar por una primera cifra de referencia. Aquí no hay ninguna."
+                },
+                {
+                    "key": "D",
+                    "label": "Conclusión a partir de una muestra pequeña.",
+                    "correct": false,
+                    "mistake_tag": "bias_misnamed",
+                    "error_category": "conceptual",
+                    "feedback": "Puede haber muchos edificios en la muestra; el problema es que faltan los que se derrumbaron."
+                }
+            ],
+            "hints": [
+                "Pregúntate: ¿qué casos no estamos viendo?",
+                "¿Dónde están los edificios antiguos que no resistieron?"
+            ],
+            "explanation": "Método: pregunta qué casos faltan en la muestra. Solo observamos los edificios que han sobrevivido 200 años; los que estaban mal construidos se cayeron o se derribaron. La muestra está filtrada por el propio resultado: es sesgo de supervivencia.",
+            "solution_steps": [
+                "Paso 1: ¿qué se observa? Edificios antiguos en pie.",
+                "Paso 2: ¿qué falta? Los antiguos que desaparecieron.",
+                "Paso 3: muestra filtrada por el resultado → sesgo de supervivencia."
+            ],
+            "common_mistakes": [
+                "Sacar conclusiones solo de los casos que han «sobrevivido» a un filtro."
+            ],
+            "tags": ["sesgos", "supervivencia"]
+        },
+        {
+            "code": "ct-evidence-bias-02",
+            "family": "ct-evidence-bias-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Reconocer el sesgo de confirmación en un razonamiento cotidiano.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Marta cree que su equipo gana más cuando ella lleva su camiseta de la suerte. Recuerda con detalle todas las victorias en las que la llevaba, pero apenas se acuerda de las derrotas en las que también la llevaba.\n¿Qué sesgo describe mejor su razonamiento?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Sesgo de supervivencia.",
+                    "correct": false,
+                    "mistake_tag": "bias_misnamed",
+                    "error_category": "conceptual",
+                    "feedback": "En la supervivencia, los casos faltan porque un filtro externo los elimina. Aquí los casos existen, pero ella los olvida porque no le convienen."
+                },
+                {
+                    "key": "B",
+                    "label": "Anclaje.",
+                    "correct": false,
+                    "mistake_tag": "bias_misnamed",
+                    "error_category": "conceptual",
+                    "feedback": "No hay una cifra inicial que condicione su juicio."
+                },
+                {
+                    "key": "C",
+                    "label": "Correlación confundida con causa, demostrada con datos fiables.",
+                    "correct": false,
+                    "mistake_tag": "bias_misnamed",
+                    "error_category": "reasoning",
+                    "feedback": "Ni siquiera tiene datos fiables: su recuerdo es selectivo. El sesgo principal es la selección de lo que confirma su idea."
+                },
+                {
+                    "key": "D",
+                    "label": "Sesgo de confirmación: recuerda los casos que apoyan su creencia y olvida los que la contradicen.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "¿Qué casos recuerda y cuáles olvida?",
+                "¿Coinciden los casos recordados con lo que ella ya creía?"
+            ],
+            "explanation": "Método: compara qué evidencia se tiene en cuenta y cuál se descarta. Marta recuerda las victorias con la camiseta (confirman su idea) y olvida las derrotas con la camiseta (la contradicen). Eso es sesgo de confirmación. Para comprobarlo de verdad habría que contar todos los partidos con y sin camiseta.",
+            "solution_steps": [
+                "Paso 1: creencia previa: la camiseta da suerte.",
+                "Paso 2: recuerda solo lo que la confirma.",
+                "Paso 3: selección de la evidencia según la creencia → confirmación."
+            ],
+            "common_mistakes": [
+                "Confundir el recuerdo selectivo con una muestra objetiva."
+            ],
+            "tags": ["sesgos", "confirmación"]
+        },
+        {
+            "code": "ct-evidence-bias-03",
+            "family": "ct-evidence-bias-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Reconocer el efecto anclaje en una decisión cotidiana.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una chaqueta tiene una etiqueta con «300 €» tachado y, al lado, «Ahora 150 €». Juan piensa que es una ganga, aunque chaquetas parecidas cuestan 120 € en otras tiendas.\n¿Qué sesgo influye en Juan?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Sesgo de supervivencia.",
+                    "correct": false,
+                    "mistake_tag": "bias_misnamed",
+                    "error_category": "conceptual",
+                    "feedback": "No hay casos eliminados por un filtro; hay una cifra inicial que condiciona la valoración."
+                },
+                {
+                    "key": "B",
+                    "label": "Anclaje: el precio tachado de 300 € sirve de referencia y hace que 150 € parezca barato.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Sesgo de confirmación.",
+                    "correct": false,
+                    "mistake_tag": "bias_misnamed",
+                    "error_category": "conceptual",
+                    "feedback": "Juan no busca datos que confirmen una creencia previa; reacciona a la primera cifra que ve."
+                },
+                {
+                    "key": "D",
+                    "label": "Conclusión a partir de una muestra pequeña.",
+                    "correct": false,
+                    "mistake_tag": "bias_misnamed",
+                    "error_category": "conceptual",
+                    "feedback": "No está generalizando a partir de pocos casos."
+                }
+            ],
+            "hints": [
+                "¿Con qué número compara Juan los 150 €?",
+                "¿Es ese número una buena referencia del precio real?"
+            ],
+            "explanation": "Método: identifica la cifra de referencia que usa la persona. Juan compara 150 € con los 300 € tachados (el ancla), no con el precio de mercado (120 €). Respecto al mercado, la chaqueta es más cara. Es efecto anclaje.",
+            "solution_steps": [
+                "Paso 1: referencia usada: 300 €.",
+                "Paso 2: referencia adecuada: 120 € en otras tiendas.",
+                "Paso 3: la primera cifra condiciona el juicio → anclaje."
+            ],
+            "common_mistakes": [
+                "Valorar un precio por comparación con una cifra inicial arbitraria."
+            ],
+            "tags": ["sesgos", "anclaje"]
+        },
+        {
+            "code": "ct-evidence-bias-04",
+            "family": "ct-evidence-bias-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Explicar una correlación mediante una tercera variable en lugar de suponer causalidad.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "En los días en que se venden más helados también hay más rescates de bañistas en las playas.\n¿Cuál es la explicación más razonable?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Comer helado provoca accidentes en el agua.",
+                    "correct": false,
+                    "mistake_tag": "correlation_as_causation",
+                    "error_category": "reasoning",
+                    "feedback": "Que dos cosas aumenten juntas no significa que una cause la otra."
+                },
+                {
+                    "key": "B",
+                    "label": "Los rescates hacen que la gente compre más helados.",
+                    "correct": false,
+                    "mistake_tag": "reverse_causation",
+                    "error_category": "reasoning",
+                    "feedback": "Es causalidad inversa sin ninguna base. Busca algo que afecte a ambas cosas."
+                },
+                {
+                    "key": "C",
+                    "label": "El calor hace que aumenten las dos cosas: se venden más helados y se baña más gente.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Es pura casualidad: no hay ninguna relación.",
+                    "correct": false,
+                    "mistake_tag": "dismiss_correlation",
+                    "error_category": "reasoning",
+                    "feedback": "La relación es real y se repite; lo que falla es suponer que una cosa causa la otra directamente."
+                }
+            ],
+            "hints": [
+                "¿Hay algún factor que haga aumentar las dos cosas a la vez?",
+                "Piensa en el tiempo que hace esos días."
+            ],
+            "explanation": "Método: ante una correlación, busca una tercera variable antes de aceptar una causa. Los días de calor se venden más helados y va más gente a la playa, así que hay más rescates. El calor explica ambas cosas.",
+            "solution_steps": [
+                "Paso 1: correlación observada: helados ↔ rescates.",
+                "Paso 2: busca un factor común: el calor.",
+                "Paso 3: el calor aumenta las dos cosas; no hay causa directa entre ellas."
+            ],
+            "common_mistakes": [
+                "Interpretar una correlación como causa directa."
+            ],
+            "tags": ["correlación", "causalidad"]
+        },
+        {
+            "code": "ct-evidence-bias-05",
+            "family": "ct-evidence-bias-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Explicar una correlación mediante una tercera variable en lugar de suponer causalidad.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un estudio observa que los alumnos que tienen más libros en casa sacan mejores notas. Un ayuntamiento decide regalar 50 libros a cada familia para que suban las notas.\n¿Cuál es el principal problema de este razonamiento?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Supone que los libros causan las buenas notas, cuando probablemente un tercer factor (como los hábitos de lectura de la familia) explica ambas cosas.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "La muestra del estudio es demasiado pequeña.",
+                    "correct": false,
+                    "mistake_tag": "unsupported_objection",
+                    "error_category": "interpretation",
+                    "feedback": "El enunciado no dice nada sobre el tamaño de la muestra. El problema está en la conclusión causal."
+                },
+                {
+                    "key": "C",
+                    "label": "50 libros son pocos; deberían regalar 100.",
+                    "correct": false,
+                    "mistake_tag": "accepts_causation",
+                    "error_category": "reasoning",
+                    "feedback": "Esto sigue suponiendo que los libros causan las notas, que es justo lo que no está demostrado."
+                },
+                {
+                    "key": "D",
+                    "label": "No hay ningún problema: más libros, más notas.",
+                    "correct": false,
+                    "mistake_tag": "correlation_as_causation",
+                    "error_category": "reasoning",
+                    "feedback": "Que dos cosas vayan juntas no prueba que una cause la otra."
+                }
+            ],
+            "hints": [
+                "¿Qué tipo de familias suelen tener muchos libros en casa?",
+                "¿Ese factor podría influir también en las notas?"
+            ],
+            "explanation": "Método: busca una tercera variable. Las familias con muchos libros suelen leer más, tener más estudios o dar más apoyo escolar. Esos factores pueden explicar a la vez los libros y las notas. Regalar libros no cambia esos hábitos, así que puede no tener efecto.",
+            "solution_steps": [
+                "Paso 1: correlación: libros en casa ↔ notas.",
+                "Paso 2: posible factor común: hábitos y entorno familiar.",
+                "Paso 3: la intervención supone una causa no demostrada."
+            ],
+            "common_mistakes": [
+                "Diseñar una intervención a partir de una simple correlación."
+            ],
+            "tags": ["correlación", "causalidad"]
+        },
+        {
+            "code": "ct-evidence-bias-06",
+            "family": "ct-evidence-bias-f03",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Identificar la debilidad principal de una evidencia: muestra pequeña, autoseleccionada o sin grupo de control.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una app de meditación anuncia: «El 100 % de nuestros usuarios duerme mejor tras una semana». El dato procede de 4 voluntarios que ya meditaban antes de usar la app.\n¿Cuál es la debilidad principal de esta evidencia?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Un 100 % es imposible en cualquier estudio.",
+                    "correct": false,
+                    "mistake_tag": "wrong_weakness",
+                    "error_category": "reasoning",
+                    "feedback": "Un 100 % es posible; el problema es que con 4 personas elegidas así el dato apenas dice nada."
+                },
+                {
+                    "key": "B",
+                    "label": "La muestra es muy pequeña y autoseleccionada, y no hay grupo de comparación.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Una semana es demasiado tiempo para medir el sueño.",
+                    "correct": false,
+                    "mistake_tag": "wrong_weakness",
+                    "error_category": "interpretation",
+                    "feedback": "La duración no es el problema principal. Mira cuántas personas hay y cómo se eligieron."
+                },
+                {
+                    "key": "D",
+                    "label": "La app debería ser gratuita para que el estudio valga.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_objection",
+                    "error_category": "interpretation",
+                    "feedback": "El precio no afecta a la calidad de la evidencia."
+                }
+            ],
+            "hints": [
+                "Pregunta: ¿cuántas personas? ¿Cómo se eligieron? ¿Con quién se comparan?",
+                "Gente que ya meditaba, ¿es representativa de un usuario nuevo?"
+            ],
+            "explanation": "Método: revisa tres preguntas de calidad: tamaño de la muestra, cómo se eligió y si hay grupo de control. Aquí: 4 personas (muy pocas), voluntarias que ya meditaban (autoseleccionadas) y sin comparación con quien no usa la app. El 100 % no permite generalizar.",
+            "solution_steps": [
+                "Paso 1: tamaño: 4 personas → muy pequeño.",
+                "Paso 2: selección: voluntarios que ya meditaban → sesgada.",
+                "Paso 3: sin grupo de control → no se sabe qué habría pasado sin la app."
+            ],
+            "common_mistakes": [
+                "Dejarse impresionar por un porcentaje sin mirar de cuántos casos sale."
+            ],
+            "tags": ["calidad-evidencia", "muestra"]
+        },
+        {
+            "code": "ct-evidence-bias-07",
+            "family": "ct-evidence-bias-f03",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Identificar la debilidad principal de una evidencia: muestra pequeña, autoseleccionada o sin grupo de control.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un equipo activa una nueva caché el lunes y esa semana el tiempo medio de respuesta baja un 30 %. Esa misma semana hubo un festivo y el tráfico fue la mitad de lo normal. El equipo concluye: «La caché ha reducido el tiempo de respuesta un 30 %».\n¿Cuál es la debilidad principal de esta conclusión?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una semana es una muestra demasiado pequeña.",
+                    "correct": false,
+                    "mistake_tag": "wrong_weakness",
+                    "error_category": "reasoning",
+                    "feedback": "Puede ser poco tiempo, pero el problema principal es que otro cambio ocurrió a la vez."
+                },
+                {
+                    "key": "B",
+                    "label": "Un 30 % de mejora es imposible con una caché.",
+                    "correct": false,
+                    "mistake_tag": "wrong_weakness",
+                    "error_category": "conceptual",
+                    "feedback": "Una caché puede mejorar mucho los tiempos. El problema es atribuirle toda la mejora."
+                },
+                {
+                    "key": "C",
+                    "label": "Hay un factor de confusión: el tráfico bajó a la mitad esa misma semana, lo que también reduce el tiempo de respuesta.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "No hay ningún problema: la caché se activó y el tiempo bajó.",
+                    "correct": false,
+                    "mistake_tag": "post_hoc",
+                    "error_category": "reasoning",
+                    "feedback": "Que algo ocurra después no prueba que sea la causa, sobre todo si cambió otra cosa a la vez."
+                }
+            ],
+            "hints": [
+                "¿Cambió algo más esa semana, además de la caché?",
+                "¿Cómo afecta menos tráfico al tiempo de respuesta?"
+            ],
+            "explanation": "Método: antes de atribuir un efecto, lista qué más cambió en el mismo periodo. El tráfico se redujo a la mitad, y eso por sí solo baja los tiempos. No se puede separar el efecto de la caché del efecto del tráfico. Habría que comparar con tráfico similar.",
+            "solution_steps": [
+                "Paso 1: cambio introducido: la caché.",
+                "Paso 2: otro cambio simultáneo: tráfico a la mitad.",
+                "Paso 3: los dos explican la bajada → factor de confusión."
+            ],
+            "common_mistakes": [
+                "Atribuir todo el efecto al último cambio realizado."
+            ],
+            "tags": ["calidad-evidencia", "confusión"]
+        },
+        {
+            "code": "ct-evidence-bias-08",
+            "family": "ct-evidence-bias-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Elegir el diseño de estudio que aporta la evidencia más sólida para una afirmación causal.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Se quiere saber si un nuevo método de estudio mejora las notas. ¿Qué estudio aporta la mejor evidencia?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "1 000 estudiantes que eligieron voluntariamente el método mejoran respecto al año anterior.",
+                    "correct": false,
+                    "mistake_tag": "self_selection",
+                    "error_category": "reasoning",
+                    "feedback": "Quien elige un método nuevo suele estar más motivado, y no hay grupo de comparación del mismo año."
+                },
+                {
+                    "key": "B",
+                    "label": "50 profesores aseguran que el método funciona muy bien.",
+                    "correct": false,
+                    "mistake_tag": "testimony_as_evidence",
+                    "error_category": "conceptual",
+                    "feedback": "Las opiniones, aunque sean muchas, no son una medición controlada."
+                },
+                {
+                    "key": "C",
+                    "label": "El autor del método lo probó con su propia clase de 25 alumnos y las notas subieron.",
+                    "correct": false,
+                    "mistake_tag": "small_biased_sample",
+                    "error_category": "reasoning",
+                    "feedback": "Muestra pequeña, sin grupo de control y evaluada por alguien interesado en el resultado."
+                },
+                {
+                    "key": "D",
+                    "label": "Se asigna al azar a 300 estudiantes al método nuevo o al habitual, y corrigen los exámenes personas que no saben a qué grupo pertenece cada uno.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "¿Qué estudio compara dos grupos parecidos que solo se diferencian en el método?",
+                "¿Cuál evita que las expectativas de alguien influyan en el resultado?"
+            ],
+            "explanation": "Método: busca grupo de control, asignación al azar, tamaño suficiente y evaluación a ciegas. Solo el primer estudio cumple todo: los grupos son comparables (azar), hay comparación y los correctores no saben el grupo.",
+            "solution_steps": [
+                "Paso 1: ¿hay grupo de control? Solo en el estudio aleatorizado.",
+                "Paso 2: ¿asignación al azar y evaluación a ciegas? Solo en ese estudio.",
+                "Paso 3: es la mejor evidencia."
+            ],
+            "common_mistakes": [
+                "Valorar más la cantidad de personas o de opiniones que el diseño del estudio."
+            ],
+            "tags": ["calidad-evidencia", "diseño"]
+        },
+        {
+            "code": "ct-evidence-bias-09",
+            "family": "ct-evidence-bias-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Elegir el diseño de estudio que aporta la evidencia más sólida para una afirmación causal.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una tienda online quiere saber si su nuevo diseño de página aumenta las compras. ¿Qué prueba aporta la mejor evidencia?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Durante el mismo mes, cada visitante ve al azar el diseño antiguo o el nuevo, y se compara el porcentaje de compra de cada grupo.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Lanzar el nuevo diseño en diciembre y comparar las ventas con las de noviembre.",
+                    "correct": false,
+                    "mistake_tag": "confounded_period",
+                    "error_category": "reasoning",
+                    "feedback": "En diciembre se compra más por las fiestas: no se puede separar el efecto del diseño."
+                },
+                {
+                    "key": "C",
+                    "label": "Preguntar a 10 empleados si el nuevo diseño les gusta más.",
+                    "correct": false,
+                    "mistake_tag": "testimony_as_evidence",
+                    "error_category": "conceptual",
+                    "feedback": "Gustar no es lo mismo que comprar, y 10 empleados no representan a los clientes."
+                },
+                {
+                    "key": "D",
+                    "label": "Comparar las ventas con las de un competidor que tiene otro diseño.",
+                    "correct": false,
+                    "mistake_tag": "uncontrolled_comparison",
+                    "error_category": "reasoning",
+                    "feedback": "El competidor se diferencia en muchas cosas además del diseño."
+                }
+            ],
+            "hints": [
+                "¿Qué prueba compara grupos que solo se diferencian en el diseño?",
+                "¿Qué pasa si los dos grupos se miden en momentos distintos?"
+            ],
+            "explanation": "Método: busca grupo de control, asignación al azar y mismo periodo. La prueba A/B asigna al azar a los visitantes en el mismo mes: la única diferencia sistemática entre grupos es el diseño. Las demás opciones mezclan el diseño con la época del año, con opiniones o con otra empresa.",
+            "solution_steps": [
+                "Paso 1: ¿se comparan grupos equivalentes? Solo en la prueba A/B.",
+                "Paso 2: ¿mismo periodo? Sí: se evita el efecto de la temporada.",
+                "Paso 3: es la mejor evidencia."
+            ],
+            "common_mistakes": [
+                "Comparar periodos distintos sin tener en cuenta la estacionalidad."
+            ],
+            "tags": ["calidad-evidencia", "diseño"]
+        },
+        {
+            "code": "ct-evidence-bias-10",
+            "family": "ct-evidence-bias-f05",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Tener en cuenta la tasa base al interpretar el resultado de un detector, usando una tabla de frecuencias.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "En una empresa, el 2 % de los correos recibidos son fraudulentos. Un filtro marca correctamente el 90 % de los fraudulentos, pero también marca por error el 10 % de los legítimos.\nPensando en 1 000 correos, ¿qué afirmación es correcta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El 90 % de los correos marcados son fraudulentos.",
+                    "correct": false,
+                    "mistake_tag": "base_rate_neglect",
+                    "error_category": "conceptual",
+                    "feedback": "El 90 % es el porcentaje de fraudulentos que se detectan, no el porcentaje de marcados que son fraudulentos."
+                },
+                {
+                    "key": "B",
+                    "label": "La mayoría de los correos marcados son legítimos: unos 98 de 116.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Se marcan unos 20 correos, todos fraudulentos.",
+                    "correct": false,
+                    "mistake_tag": "false_positives_ignored",
+                    "error_category": "incomplete",
+                    "feedback": "Hay 20 fraudulentos, pero el filtro también marca el 10 % de los 980 legítimos."
+                },
+                {
+                    "key": "D",
+                    "label": "Se marcan unos 18 correos, y el filtro casi no se equivoca.",
+                    "correct": false,
+                    "mistake_tag": "false_positives_ignored",
+                    "error_category": "incomplete",
+                    "feedback": "18 son los fraudulentos detectados; faltan los 98 legítimos marcados por error."
+                }
+            ],
+            "hints": [
+                "Convierte los porcentajes en cantidades: ¿cuántos de los 1 000 son fraudulentos y cuántos legítimos?",
+                "Calcula cuántos de cada grupo se marcan y súmalos."
+            ],
+            "explanation": "Método: tabla de frecuencias con 1 000 casos. Fraudulentos: 2 % = 20; marcados: 90 % de 20 = 18. Legítimos: 980; marcados por error: 10 % de 980 = 98. Total marcados: 116. De ellos, solo 18 (≈ 16 %) son fraudulentos: la mayoría son legítimos, porque hay muchísimos más correos legítimos.",
+            "solution_steps": [
+                "Paso 1: 1 000 correos → 20 fraudulentos y 980 legítimos.",
+                "Paso 2: marcados: 18 fraudulentos + 98 legítimos = 116.",
+                "Paso 3: 98 de 116 marcados son legítimos."
+            ],
+            "common_mistakes": [
+                "Olvidar la tasa base: cuando un caso es raro, incluso un filtro bueno da muchos falsos positivos."
+            ],
+            "tags": ["tasa-base", "frecuencias"]
+        },
+        {
+            "code": "ct-evidence-bias-11",
+            "family": "ct-evidence-bias-f05",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Tener en cuenta la tasa base al interpretar el resultado de un detector, usando una tabla de frecuencias.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "En una fábrica, el 1 % de las piezas son defectuosas. Un detector señala el 95 % de las piezas defectuosas, pero también señala por error el 5 % de las correctas.\nPensando en 10 000 piezas, ¿qué afirmación es correcta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Si el detector señala una pieza, hay un 95 % de probabilidad de que sea defectuosa.",
+                    "correct": false,
+                    "mistake_tag": "base_rate_neglect",
+                    "error_category": "conceptual",
+                    "feedback": "El 95 % es el porcentaje de defectuosas que se detectan, no el de señaladas que son defectuosas."
+                },
+                {
+                    "key": "B",
+                    "label": "Se señalan unas 100 piezas, todas defectuosas.",
+                    "correct": false,
+                    "mistake_tag": "false_positives_ignored",
+                    "error_category": "incomplete",
+                    "feedback": "Hay 100 defectuosas, pero también se señala el 5 % de las 9 900 correctas."
+                },
+                {
+                    "key": "C",
+                    "label": "Solo el 5 % de las piezas señaladas son correctas.",
+                    "correct": false,
+                    "mistake_tag": "percent_reversed",
+                    "error_category": "conceptual",
+                    "feedback": "El 5 % se aplica a las piezas correctas, no a las señaladas."
+                },
+                {
+                    "key": "D",
+                    "label": "De unas 590 piezas señaladas, solo unas 95 son defectuosas (alrededor del 16 %).",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Convierte los porcentajes en cantidades para 10 000 piezas.",
+                "Calcula las señaladas de cada grupo y súmalas."
+            ],
+            "explanation": "Método: tabla de frecuencias con 10 000 casos. Defectuosas: 1 % = 100; señaladas: 95. Correctas: 9 900; señaladas por error: 5 % = 495. Total señaladas: 590. Defectuosas entre las señaladas: 95 ÷ 590 ≈ 16 %.",
+            "solution_steps": [
+                "Paso 1: 10 000 piezas → 100 defectuosas y 9 900 correctas.",
+                "Paso 2: señaladas: 95 + 495 = 590.",
+                "Paso 3: 95 ÷ 590 ≈ 0,16 → alrededor del 16 %."
+            ],
+            "common_mistakes": [
+                "Confundir «porcentaje de defectuosas detectadas» con «porcentaje de señaladas que son defectuosas»."
+            ],
+            "tags": ["tasa-base", "frecuencias"]
+        }
+    ]
+}

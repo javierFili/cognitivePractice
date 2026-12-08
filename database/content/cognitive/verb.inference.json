@@ -1,0 +1,273 @@
+{
+    "topic": "verb.inference",
+    "exercises": [
+        {
+            "code": "verb-inf-001",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Extraer la conclusión que se sigue necesariamente de una regla y un hecho.",
+            "instructions": "Elige la conclusión que se deduce con certeza del texto.",
+            "prompt": "«En nuestra empresa, todos los despliegues que se hacen en viernes requieren la aprobación del jefe técnico. El despliegue de hoy no ha requerido esa aprobación.»",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El despliegue de hoy no se ha hecho en viernes.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Hoy se ha incumplido la norma de aprobación.",
+                    "correct": false,
+                    "mistake_tag": "assumed_rule_violation",
+                    "feedback": "Nada indica que hoy sea viernes; si no lo es, la norma no se aplica."
+                },
+                {
+                    "key": "C",
+                    "label": "Hoy es jueves.",
+                    "correct": false,
+                    "mistake_tag": "overly_specific_conclusion",
+                    "feedback": "Solo sabemos que no es viernes; podría ser cualquier otro día."
+                },
+                {
+                    "key": "D",
+                    "label": "El jefe técnico no estaba hoy en la oficina.",
+                    "correct": false,
+                    "mistake_tag": "unsupported_explanation",
+                    "feedback": "Es una explicación inventada; el texto no da esa información."
+                }
+            ],
+            "hints": [
+                "Si hoy fuera viernes, ¿qué tendría que haber pasado?",
+                "Si la consecuencia de una regla no se cumple, la condición tampoco."
+            ],
+            "explanation": "La regla dice: viernes → requiere aprobación. Hoy no se requirió aprobación, así que hoy no es viernes (modus tollens). No sabemos qué día es exactamente ni si el despliegue fue bien.",
+            "solution_steps": [
+                "Regla: si es viernes, entonces requiere aprobación.",
+                "No requirió aprobación → no es viernes."
+            ],
+            "common_mistakes": [
+                "Concluir algo que el texto no dice (que el despliegue falló o que la regla se incumplió)."
+            ],
+            "tags": ["inferencia", "modus tollens"]
+        },
+        {
+            "code": "verb-inf-002",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Distinguir lo que se sigue de un enunciado con «algunos» de lo que no.",
+            "instructions": "Indica si la conclusión se deduce con certeza del texto.",
+            "prompt": "Texto: «Algunos desarrolladores del equipo saben Java. Marta es desarrolladora del equipo.»\n\nConclusión: Marta sabe Java.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "«Algunos» no significa «todos».",
+                "¿Podría Marta ser de las personas del equipo que no saben Java?"
+            ],
+            "explanation": "«Algunos» indica que al menos una persona del equipo sabe Java, pero no todas necesariamente. Marta puede saber Java o no; el texto no permite concluirlo. La conclusión no se deduce: falso.",
+            "solution_steps": [
+                "Identifica el cuantificador: «algunos» (no todos).",
+                "Marta pertenece al grupo, pero no sabemos a qué subgrupo."
+            ],
+            "common_mistakes": ["Leer «algunos» como «todos»."],
+            "tags": ["inferencia", "cuantificadores"]
+        },
+        {
+            "code": "verb-inf-003",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Aplicar el modus tollens a un texto técnico.",
+            "instructions": "Indica si la conclusión se deduce con certeza del texto.",
+            "prompt": "Texto: «Si algún test falla, el pipeline de integración continua se detiene. Esta mañana el pipeline no se detuvo.»\n\nConclusión: esta mañana no falló ningún test.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "Si un test hubiera fallado, ¿qué habría pasado con el pipeline?",
+                "Compara esa consecuencia con lo que realmente ocurrió."
+            ],
+            "explanation": "Si algún test fallara, el pipeline se detendría. No se detuvo, luego ningún test falló (modus tollens). La conclusión es verdadera.",
+            "solution_steps": [
+                "Regla: test falla → pipeline se detiene.",
+                "El pipeline no se detuvo → ningún test falló."
+            ],
+            "common_mistakes": [
+                "Pensar que no se puede concluir nada porque la regla «solo habla de cuando fallan»."
+            ],
+            "tags": ["inferencia", "modus tollens", "CI"]
+        },
+        {
+            "code": "verb-inf-004",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Ordenar información relacional y extraer la única conclusión segura.",
+            "instructions": "Elige la afirmación que es necesariamente verdadera.",
+            "prompt": "«En la reunión de las 9:00, Ana llegó antes que Luis. Luis llegó antes que Marta. Pedro llegó después que Ana.»",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Pedro fue el último en llegar.",
+                    "correct": false,
+                    "mistake_tag": "order_of_mention_bias",
+                    "feedback": "Pedro solo va después de Ana; podría haber llegado antes que Luis."
+                },
+                {
+                    "key": "B",
+                    "label": "Ana llegó antes que Marta.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Pedro llegó antes que Marta.",
+                    "correct": false,
+                    "mistake_tag": "unsupported_order",
+                    "feedback": "Es posible, pero no seguro."
+                },
+                {
+                    "key": "D",
+                    "label": "Luis fue el segundo en llegar.",
+                    "correct": false,
+                    "mistake_tag": "unsupported_order",
+                    "feedback": "Pedro podría haber llegado entre Ana y Luis."
+                }
+            ],
+            "hints": [
+                "Ordena primero a las personas de las que tienes una cadena completa.",
+                "De Pedro solo sabemos su relación con Ana: ¿dónde puede estar respecto a Luis y Marta?"
+            ],
+            "explanation": "De las dos primeras frases: Ana < Luis < Marta, así que Ana llegó antes que Marta con seguridad. Pedro llegó después de Ana, pero puede estar en cualquier posición posterior: antes de Luis, entre Luis y Marta, o después de Marta.",
+            "solution_steps": [
+                "Cadena segura: Ana → Luis → Marta.",
+                "Pedro: solo sabemos que va después de Ana; su posición respecto a Luis y Marta es desconocida.",
+                "Única afirmación segura: Ana llegó antes que Marta."
+            ],
+            "common_mistakes": [
+                "Suponer que Pedro llegó el último por ser el último mencionado."
+            ],
+            "tags": ["inferencia", "orden", "relaciones"]
+        },
+        {
+            "code": "verb-inf-005",
+            "type": "multiple_choice",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Separar las conclusiones necesarias de las plausibles en un texto con varias condiciones.",
+            "instructions": "Selecciona todas las afirmaciones que se deducen con certeza.",
+            "prompt": "«Todas las incidencias críticas se atienden en menos de una hora. Ninguna incidencia atendida en menos de una hora genera penalización en el contrato. La incidencia #512 es crítica. La incidencia #530 generó penalización.»",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La incidencia #512 no generó penalización.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "La incidencia #530 no es crítica.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Todas las incidencias no críticas generan penalización.",
+                    "correct": false,
+                    "mistake_tag": "inverse_error",
+                    "feedback": "Las reglas no dicen nada de lo que ocurre con las no críticas."
+                },
+                {
+                    "key": "D",
+                    "label": "La incidencia #530 se atendió en menos de una hora.",
+                    "correct": false,
+                    "mistake_tag": "contradiction_with_text",
+                    "feedback": "Si se hubiera atendido en menos de una hora, no habría penalización."
+                },
+                {
+                    "key": "E",
+                    "label": "La incidencia #530 es de prioridad baja.",
+                    "correct": false,
+                    "mistake_tag": "overly_specific_conclusion",
+                    "feedback": "Solo sabemos que no es crítica; podría ser media, alta…"
+                }
+            ],
+            "hints": [
+                "Encadena las dos primeras reglas: crítica → menos de una hora → sin penalización.",
+                "Para #530, recorre la cadena al revés: si hubo penalización, ¿qué no puede ser cierto?"
+            ],
+            "explanation": "#512 es crítica → se atendió en menos de una hora → no genera penalización. #530 generó penalización → no se atendió en menos de una hora → no es crítica. No sabemos si todas las incidencias no críticas generan penalización, ni nada sobre su prioridad exacta.",
+            "solution_steps": [
+                "#512: crítica → < 1 h → sin penalización.",
+                "#530: con penalización → no < 1 h → no crítica.",
+                "Descarta lo que el texto no permite afirmar."
+            ],
+            "common_mistakes": [
+                "Invertir una regla: pensar que «no crítica» implica «penalización».",
+                "Aceptar afirmaciones plausibles pero no demostradas."
+            ],
+            "tags": ["inferencia", "encadenamiento", "contrapositivo"]
+        },
+        {
+            "code": "verb-inf-006",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Identificar la suposición implícita que necesita un argumento.",
+            "instructions": "Elige la suposición sin la cual el argumento no se sostiene.",
+            "prompt": "«Desde que migramos el servicio de pagos a Spring Boot, los tiempos de respuesta han bajado un 30 %. Por tanto, la migración a Spring Boot es la causa de la mejora.»",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Spring Boot es el framework Java más usado.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_support",
+                    "feedback": "Su popularidad no prueba que haya causado esta mejora."
+                },
+                {
+                    "key": "B",
+                    "label": "En el mismo periodo no hubo otros cambios que pudieran reducir los tiempos de respuesta.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "El equipo prefiere Java a PHP.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_support",
+                    "feedback": "Las preferencias del equipo no afectan a la relación causal."
+                },
+                {
+                    "key": "D",
+                    "label": "Los tiempos de respuesta seguirán bajando.",
+                    "correct": false,
+                    "mistake_tag": "conclusion_extrapolation",
+                    "feedback": "Es una predicción, no una suposición necesaria del argumento."
+                }
+            ],
+            "hints": [
+                "Pregúntate qué otra cosa podría haber cambiado en ese mismo periodo.",
+                "Busca la afirmación que, si fuera falsa, destruiría la conclusión."
+            ],
+            "explanation": "El argumento pasa de «después de» a «a causa de». Para que funcione, debe suponer que ningún otro cambio relevante (más servidores, menos tráfico, una caché nueva…) ocurrió a la vez. Si otro factor cambió, la mejora podría deberse a él.",
+            "solution_steps": [
+                "Detecta el salto: correlación temporal → causalidad.",
+                "La suposición necesaria es que no hubo otras causas posibles en ese periodo."
+            ],
+            "common_mistakes": [
+                "Elegir una afirmación que apoya la conclusión pero no es necesaria (por ejemplo, que Spring Boot sea popular)."
+            ],
+            "tags": ["inferencia", "suposiciones", "causalidad"]
+        }
+    ]
+}

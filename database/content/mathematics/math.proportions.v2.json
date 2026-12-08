@@ -1,0 +1,348 @@
+{
+    "topic": "math.proportions",
+    "exercises": [
+        {
+            "code": "math-prop-v2-01",
+            "family": "math.proportions-v2-f01",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Resolver una proporcionalidad directa con una tabla de dos columnas y reducción a la unidad.",
+            "prompt": "5 kg de naranjas cuestan 7,50 €. Al mismo precio por kilo, ¿cuánto cuestan 8 kg?",
+            "hints": [
+                "Paso 1: haz una tabla con dos columnas (kg | €) y coloca los datos.",
+                "Paso 2: calcula cuánto corresponde a 1 kg y multiplica."
+            ],
+            "explanation": "Método: tabla de proporcionalidad directa (si una magnitud se multiplica, la otra también). 5 kg → 7,5 €. Reducción a la unidad: 1 kg → 7,5 ÷ 5 = 1,5. Entonces 8 kg → 1,5 × 8 = 12 €.",
+            "solution_steps": [
+                "Tabla: 5 → 7,5; 8 → ?",
+                "Valor por unidad: 7,5 ÷ 5 = 1,5.",
+                "1,5 × 8 = 12."
+            ],
+            "common_mistakes": [
+                "Colocar mal los datos en la tabla y dividir al revés.",
+                "Sumar la diferencia en lugar de multiplicar por el factor."
+            ],
+            "tags": [
+                "proporcionalidad directa",
+                "regla de tres",
+                "reducción a la unidad"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 12.0,
+                "tolerance": 0.001,
+                "expression": "7.5/5*8"
+            },
+            "options": []
+        },
+        {
+            "code": "math-prop-v2-02",
+            "family": "math.proportions-v2-f01",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Resolver una proporcionalidad directa con una tabla de dos columnas y reducción a la unidad.",
+            "prompt": "Un coche gasta 6 litros de gasolina cada 100 km. Con el mismo consumo, ¿cuántos litros gasta en 250 km?",
+            "hints": [
+                "Paso 1: haz una tabla con dos columnas (km | litros) y coloca los datos.",
+                "Paso 2: calcula cuánto corresponde a 1 km y multiplica."
+            ],
+            "explanation": "Método: tabla de proporcionalidad directa (si una magnitud se multiplica, la otra también). 100 km → 6 litros. Reducción a la unidad: 1 km → 6 ÷ 100 = 0,06. Entonces 250 km → 0,06 × 250 = 15 litros.",
+            "solution_steps": [
+                "Tabla: 100 → 6; 250 → ?",
+                "Valor por unidad: 6 ÷ 100 = 0,06.",
+                "0,06 × 250 = 15."
+            ],
+            "common_mistakes": [
+                "Colocar mal los datos en la tabla y dividir al revés.",
+                "Sumar la diferencia en lugar de multiplicar por el factor."
+            ],
+            "tags": [
+                "proporcionalidad directa",
+                "regla de tres",
+                "reducción a la unidad"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "L"
+            },
+            "answer_key": {
+                "value": 15.0,
+                "tolerance": 0.001,
+                "expression": "6/100*250"
+            },
+            "options": []
+        },
+        {
+            "code": "math-prop-v2-03",
+            "family": "math.proportions-v2-f01",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Resolver una proporcionalidad directa con una tabla de dos columnas y reducción a la unidad.",
+            "prompt": "Con 3 latas de pintura se pintan 45 m² de pared. Con la misma pintura, ¿cuántos m² se pueden pintar con 5 latas?",
+            "hints": [
+                "Paso 1: haz una tabla con dos columnas (latas | m²) y coloca los datos.",
+                "Paso 2: calcula cuánto corresponde a 1 lata y multiplica."
+            ],
+            "explanation": "Método: tabla de proporcionalidad directa (si una magnitud se multiplica, la otra también). 3 latas → 45 m². Reducción a la unidad: 1 lata → 45 ÷ 3 = 15. Entonces 5 latas → 15 × 5 = 75 m².",
+            "solution_steps": [
+                "Tabla: 3 → 45; 5 → ?",
+                "Valor por unidad: 45 ÷ 3 = 15.",
+                "15 × 5 = 75."
+            ],
+            "common_mistakes": [
+                "Colocar mal los datos en la tabla y dividir al revés.",
+                "Sumar la diferencia en lugar de multiplicar por el factor."
+            ],
+            "tags": [
+                "proporcionalidad directa",
+                "regla de tres",
+                "reducción a la unidad"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "m²"
+            },
+            "answer_key": {
+                "value": 75.0,
+                "tolerance": 0.001,
+                "expression": "45/3*5"
+            },
+            "options": []
+        },
+        {
+            "code": "math-prop-v2-04",
+            "family": "math.proportions-v2-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Reconocer una proporcionalidad inversa y resolverla con el producto constante.",
+            "prompt": "4 grifos iguales llenan un depósito en 6 horas. ¿Cuántas horas tardarán 3 grifos iguales en llenar el mismo depósito?",
+            "hints": [
+                "Pregúntate primero: si aumentan los/las grifos, ¿aumentan o disminuyen las/los horas?",
+                "Si una sube y la otra baja, el producto grifos × horas se mantiene constante."
+            ],
+            "explanation": "Método: identificar el tipo de proporcionalidad. Más grifos → menos horas: es inversa, así que el producto es constante. 4 × 6 = 24. Con 3 grifos: horas = 24 ÷ 3 = 8. Comprobación lógica: menos grifos → más horas (8 frente a 6).",
+            "solution_steps": [
+                "Tipo: inversa (si sube una magnitud, baja la otra).",
+                "Producto constante: 4 × 6 = 24.",
+                "24 ÷ 3 = 8.",
+                "Comprueba que el sentido del cambio es lógico."
+            ],
+            "common_mistakes": [
+                "Tratarlo como directa y obtener 4,5.",
+                "No comprobar si el resultado tiene sentido (más recursos no pueden tardar más)."
+            ],
+            "tags": ["proporcionalidad inversa", "producto constante"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "h"
+            },
+            "answer_key": {
+                "value": 8,
+                "tolerance": 0.001,
+                "expression": "4*6/3"
+            },
+            "options": []
+        },
+        {
+            "code": "math-prop-v2-05",
+            "family": "math.proportions-v2-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Reconocer una proporcionalidad inversa y resolverla con el producto constante.",
+            "prompt": "Un viaje a 90 km/h de media dura 4 horas. ¿Cuántas horas dura el mismo viaje a 120 km/h de media?",
+            "hints": [
+                "Pregúntate primero: si aumentan los/las km/h, ¿aumentan o disminuyen las/los horas?",
+                "Si una sube y la otra baja, el producto km/h × horas se mantiene constante."
+            ],
+            "explanation": "Método: identificar el tipo de proporcionalidad. Más km/h → menos horas: es inversa, así que el producto es constante. 90 × 4 = 360. Con 120 km/h: horas = 360 ÷ 120 = 3. Comprobación lógica: más km/h → menos horas (3 frente a 4).",
+            "solution_steps": [
+                "Tipo: inversa (si sube una magnitud, baja la otra).",
+                "Producto constante: 90 × 4 = 360.",
+                "360 ÷ 120 = 3.",
+                "Comprueba que el sentido del cambio es lógico."
+            ],
+            "common_mistakes": [
+                "Tratarlo como directa y obtener 5,33.",
+                "No comprobar si el resultado tiene sentido (más recursos no pueden tardar más)."
+            ],
+            "tags": ["proporcionalidad inversa", "producto constante"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "h"
+            },
+            "answer_key": {
+                "value": 3,
+                "tolerance": 0.001,
+                "expression": "90*4/120"
+            },
+            "options": []
+        },
+        {
+            "code": "math-prop-v2-06",
+            "family": "math.proportions-v2-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Reconocer una proporcionalidad inversa y resolverla con el producto constante.",
+            "prompt": "La comida de un campamento alcanza para 15 personas durante 12 días. Si en lugar de 15 van 20 personas (que comen lo mismo), ¿para cuántos días alcanza?",
+            "hints": [
+                "Pregúntate primero: si aumentan los/las personas, ¿aumentan o disminuyen las/los días?",
+                "Si una sube y la otra baja, el producto personas × días se mantiene constante."
+            ],
+            "explanation": "Método: identificar el tipo de proporcionalidad. Más personas → menos días: es inversa, así que el producto es constante. 15 × 12 = 180. Con 20 personas: días = 180 ÷ 20 = 9. Comprobación lógica: más personas → menos días (9 frente a 12).",
+            "solution_steps": [
+                "Tipo: inversa (si sube una magnitud, baja la otra).",
+                "Producto constante: 15 × 12 = 180.",
+                "180 ÷ 20 = 9.",
+                "Comprueba que el sentido del cambio es lógico."
+            ],
+            "common_mistakes": [
+                "Tratarlo como directa y obtener 16.",
+                "No comprobar si el resultado tiene sentido (más recursos no pueden tardar más)."
+            ],
+            "tags": ["proporcionalidad inversa", "producto constante"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "días"
+            },
+            "answer_key": {
+                "value": 9,
+                "tolerance": 0.001,
+                "expression": "15*12/20"
+            },
+            "options": []
+        },
+        {
+            "code": "math-prop-v2-07",
+            "family": "math.proportions-v2-f03",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Repartir una cantidad en partes proporcionales sumando primero las partes de la razón.",
+            "prompt": "Tres socios aportan 2.000 €, 3.000 € y 5.000 € a un negocio y reparten 1.500 € de beneficio en proporción a lo que aportó cada uno. ¿Cuánto recibe el socio que aportó 3.000 €?",
+            "hints": [
+                "Escribe la razón simplificada de las aportaciones y suma sus partes.",
+                "Calcula cuánto vale una parte: beneficio ÷ número total de partes."
+            ],
+            "explanation": "Método: razón → total de partes → valor de una parte. Aportaciones 2.000 : 3.000 : 5.000 = 2 : 3 : 5. Total de partes: 10. Una parte = 1.500 ÷ 10 = 150 €. El socio de 3.000 € tiene 3 partes: 3 × 150 = 450 €. Comprobación: 300 + 450 + 750 = 1.500.",
+            "solution_steps": [
+                "Razón 2 : 3 : 5 → 10 partes.",
+                "1 parte = 1.500 ÷ 10 = 150 €.",
+                "3 partes = 450 €; comprobar 300 + 450 + 750 = 1.500."
+            ],
+            "common_mistakes": [
+                "Repartir a partes iguales.",
+                "Usar como total de partes un número distinto de la suma de la razón."
+            ],
+            "tags": ["reparto proporcional", "razones"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "450 €",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "500 €",
+                    "correct": false,
+                    "mistake_tag": "equal_split_instead_of_proportional",
+                    "error_category": "conceptual",
+                    "feedback": "Eso es un reparto a partes iguales; el enunciado pide repartir en proporción a lo aportado."
+                },
+                {
+                    "key": "C",
+                    "label": "300 €",
+                    "correct": false,
+                    "mistake_tag": "wrong_partner_share",
+                    "error_category": "interpretation",
+                    "feedback": "Esa es la parte del socio que aportó 2.000 €, no la del que aportó 3.000 €."
+                },
+                {
+                    "key": "D",
+                    "label": "900 €",
+                    "correct": false,
+                    "mistake_tag": "ratio_total_parts_wrong",
+                    "error_category": "procedural",
+                    "feedback": "Dividiste entre 5 partes, pero el total de partes es 2 + 3 + 5 = 10."
+                }
+            ]
+        },
+        {
+            "code": "math-prop-v2-08",
+            "family": "math.proportions-v2-f03",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Repartir una cantidad en partes proporcionales sumando primero las partes de la razón.",
+            "prompt": "Tres amigos compran un boleto de lotería: uno pone 4 €, otro 6 € y otro 10 €. Ganan 300 € y los reparten en proporción a lo que puso cada uno. ¿Cuánto le toca al que puso 6 €?",
+            "hints": [
+                "Escribe la razón de lo que puso cada uno y suma sus partes.",
+                "Calcula cuánto vale una parte: premio ÷ número total de partes."
+            ],
+            "explanation": "Método: razón → total de partes → valor de una parte. Razón 4 : 6 : 10, total 20 partes. Una parte = 300 ÷ 20 = 15 €. Al que puso 6 € le tocan 6 × 15 = 90 €. Comprobación: 60 + 90 + 150 = 300.",
+            "solution_steps": [
+                "Razón 4 : 6 : 10 → 20 partes.",
+                "1 parte = 300 ÷ 20 = 15 €.",
+                "6 partes = 90 €; comprobar 60 + 90 + 150 = 300."
+            ],
+            "common_mistakes": [
+                "Repartir a partes iguales.",
+                "Usar como total de partes un número distinto de la suma de la razón."
+            ],
+            "tags": ["reparto proporcional", "razones"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "90 €",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "100 €",
+                    "correct": false,
+                    "mistake_tag": "equal_split_instead_of_proportional",
+                    "error_category": "conceptual",
+                    "feedback": "Eso es un reparto a partes iguales; el enunciado pide repartir en proporción a lo que puso cada uno."
+                },
+                {
+                    "key": "C",
+                    "label": "60 €",
+                    "correct": false,
+                    "mistake_tag": "wrong_partner_share",
+                    "error_category": "interpretation",
+                    "feedback": "Esa es la parte del amigo que puso 4 €, no la del que puso 6 €."
+                },
+                {
+                    "key": "D",
+                    "label": "180 €",
+                    "correct": false,
+                    "mistake_tag": "ratio_total_parts_wrong",
+                    "error_category": "procedural",
+                    "feedback": "Dividiste entre 10 partes, pero el total de partes es 4 + 6 + 10 = 20."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,572 @@
+{
+    "topic": "logic.constraints",
+    "exercises": [
+        {
+            "code": "logic-constraints-v2-01",
+            "type": "logic_grid",
+            "difficulty": 1,
+            "estimated_seconds": 90,
+            "family": "logic.constraints-f01",
+            "context": "everyday",
+            "learning_objective": "Resolver una asignación 3×3 solo con pistas negativas usando una tabla de doble entrada.",
+            "instructions": "Usa las pistas para asignar a cada persona o elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Ana, Bea y Carlos tienen cada uno una mascota distinta: perro, gato o pez. Deduce la mascota de cada uno.",
+            "payload": {
+                "entities": ["Ana", "Bea", "Carlos"],
+                "attributes": [
+                    {
+                        "key": "mascota",
+                        "label": "Mascota",
+                        "values": ["perro", "gato", "pez"]
+                    }
+                ],
+                "clues": ["Ana no tiene perro ni gato.", "Bea no tiene perro."]
+            },
+            "answer_key": {
+                "solution": {
+                    "Ana": {
+                        "mascota": "pez"
+                    },
+                    "Bea": {
+                        "mascota": "gato"
+                    },
+                    "Carlos": {
+                        "mascota": "perro"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Dibuja una tabla de doble entrada: personas en filas, valores en columnas. Marca con X lo que las pistas prohíben.",
+                "Busca una fila (o columna) con una sola casilla libre: ese valor es obligatorio. Después tacha ese valor en las demás filas."
+            ],
+            "explanation": "Paso 1: tabla de doble entrada (filas Ana, Bea, Carlos; columnas perro, gato, pez). Pista 1: X en Ana-perro y Ana-gato → a Ana solo le queda el pez. Tacha «pez» en Bea y Carlos. Paso 2: Bea no tiene perro (pista 2) ni pez → gato. Paso 3: a Carlos le queda el perro.",
+            "solution_steps": [
+                "Tabla 3×3; pista 1 → Ana = pez.",
+                "Tacha pez en las demás filas; pista 2 → Bea = gato.",
+                "Carlos = perro (única casilla libre)."
+            ],
+            "common_mistakes": [
+                "Dejar de tachar en las demás filas cuando un valor ya está asignado."
+            ],
+            "tags": ["restricciones", "tabla_doble_entrada", "eliminación"]
+        },
+        {
+            "code": "logic-constraints-v2-02",
+            "type": "logic_grid",
+            "difficulty": 1,
+            "estimated_seconds": 90,
+            "family": "logic.constraints-f01",
+            "context": "everyday",
+            "learning_objective": "Resolver una asignación 3×3 solo con pistas negativas usando una tabla de doble entrada.",
+            "instructions": "Usa las pistas para asignar a cada persona o elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Diego, Eva y Félix practican cada uno un deporte distinto: tenis, natación o ciclismo. Deduce el deporte de cada uno.",
+            "payload": {
+                "entities": ["Diego", "Eva", "Félix"],
+                "attributes": [
+                    {
+                        "key": "deporte",
+                        "label": "Deporte",
+                        "values": ["tenis", "natación", "ciclismo"]
+                    }
+                ],
+                "clues": [
+                    "Eva no practica natación ni ciclismo.",
+                    "Félix no practica ciclismo."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "Diego": {
+                        "deporte": "ciclismo"
+                    },
+                    "Eva": {
+                        "deporte": "tenis"
+                    },
+                    "Félix": {
+                        "deporte": "natación"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Dibuja una tabla de doble entrada: personas en filas, valores en columnas. Marca con X lo que las pistas prohíben.",
+                "Busca una fila (o columna) con una sola casilla libre: ese valor es obligatorio. Después tacha ese valor en las demás filas."
+            ],
+            "explanation": "Paso 1: tabla de doble entrada (filas Diego, Eva, Félix; columnas tenis, natación, ciclismo). Pista 1: a Eva solo le queda tenis. Tacha «tenis» en Diego y Félix. Paso 2: Félix no hace ciclismo (pista 2) ni tenis → natación. Paso 3: Diego hace ciclismo.",
+            "solution_steps": [
+                "Pista 1 → Eva = tenis.",
+                "Tacha tenis; pista 2 → Félix = natación.",
+                "Diego = ciclismo."
+            ],
+            "common_mistakes": [
+                "Dejar de tachar en las demás filas cuando un valor ya está asignado."
+            ],
+            "tags": ["restricciones", "tabla_doble_entrada", "eliminación"]
+        },
+        {
+            "code": "logic-constraints-v2-03",
+            "type": "logic_grid",
+            "difficulty": 1,
+            "estimated_seconds": 90,
+            "family": "logic.constraints-f01",
+            "context": "abstract",
+            "learning_objective": "Resolver una asignación 3×3 solo con pistas negativas usando una tabla de doble entrada.",
+            "instructions": "Usa las pistas para asignar a cada persona o elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Tres fichas, X, Y y Z, tienen cada una un color distinto: rojo, verde o azul. Deduce el color de cada ficha.",
+            "payload": {
+                "entities": ["X", "Y", "Z"],
+                "attributes": [
+                    {
+                        "key": "color",
+                        "label": "Color",
+                        "values": ["rojo", "verde", "azul"]
+                    }
+                ],
+                "clues": ["Y no es roja ni azul.", "Z no es azul."]
+            },
+            "answer_key": {
+                "solution": {
+                    "X": {
+                        "color": "azul"
+                    },
+                    "Y": {
+                        "color": "verde"
+                    },
+                    "Z": {
+                        "color": "rojo"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Dibuja una tabla de doble entrada: personas en filas, valores en columnas. Marca con X lo que las pistas prohíben.",
+                "Busca una fila (o columna) con una sola casilla libre: ese valor es obligatorio. Después tacha ese valor en las demás filas."
+            ],
+            "explanation": "Paso 1: tabla de doble entrada (filas X, Y, Z; columnas rojo, verde, azul). Pista 1: Y solo puede ser verde. Tacha «verde» en X y Z. Paso 2: Z no es azul (pista 2) ni verde → rojo. Paso 3: X es azul.",
+            "solution_steps": [
+                "Pista 1 → Y = verde.",
+                "Tacha verde; pista 2 → Z = rojo.",
+                "X = azul."
+            ],
+            "common_mistakes": [
+                "Dejar de tachar en las demás filas cuando un valor ya está asignado."
+            ],
+            "tags": ["restricciones", "tabla_doble_entrada", "eliminación"]
+        },
+        {
+            "code": "logic-constraints-v2-04",
+            "type": "logic_grid",
+            "difficulty": 1,
+            "estimated_seconds": 90,
+            "family": "logic.constraints-f02",
+            "context": "everyday",
+            "learning_objective": "Resolver una asignación 3×3 combinando una pista directa y una negativa en una tabla de doble entrada.",
+            "instructions": "Usa las pistas para asignar a cada persona o elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Gema, Hugo e Irene toman cada uno una bebida distinta: té, café o zumo. Deduce la bebida de cada uno.",
+            "payload": {
+                "entities": ["Gema", "Hugo", "Irene"],
+                "attributes": [
+                    {
+                        "key": "bebida",
+                        "label": "Bebida",
+                        "values": ["té", "café", "zumo"]
+                    }
+                ],
+                "clues": ["Hugo toma café.", "Irene no toma té."]
+            },
+            "answer_key": {
+                "solution": {
+                    "Gema": {
+                        "bebida": "té"
+                    },
+                    "Hugo": {
+                        "bebida": "café"
+                    },
+                    "Irene": {
+                        "bebida": "zumo"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Dibuja una tabla de doble entrada y marca primero la pista que asigna algo directamente (con un ✓).",
+                "Un ✓ tacha el resto de su fila y de su columna. Luego aplica la pista negativa."
+            ],
+            "explanation": "Paso 1: tabla de doble entrada (filas Gema, Hugo, Irene; columnas té, café, zumo). Pista 1: ✓ en Hugo-café; tacha café para Gema e Irene. Paso 2: Irene no toma té (pista 2) ni café → zumo. Paso 3: Gema toma té.",
+            "solution_steps": [
+                "Pista 1 → Hugo = café; tacha café en las otras filas.",
+                "Pista 2 → Irene = zumo.",
+                "Gema = té."
+            ],
+            "common_mistakes": [
+                "Olvidar que un valor asignado queda prohibido para los demás."
+            ],
+            "tags": ["restricciones", "tabla_doble_entrada"]
+        },
+        {
+            "code": "logic-constraints-v2-05",
+            "type": "logic_grid",
+            "difficulty": 1,
+            "estimated_seconds": 90,
+            "family": "logic.constraints-f02",
+            "context": "everyday",
+            "learning_objective": "Resolver una asignación 3×3 combinando una pista directa y una negativa en una tabla de doble entrada.",
+            "instructions": "Usa las pistas para asignar a cada persona o elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Julia, Kike y Lola viven cada uno en una ciudad distinta: Sevilla, Bilbao o Valencia. Deduce la ciudad de cada uno.",
+            "payload": {
+                "entities": ["Julia", "Kike", "Lola"],
+                "attributes": [
+                    {
+                        "key": "ciudad",
+                        "label": "Ciudad",
+                        "values": ["Sevilla", "Bilbao", "Valencia"]
+                    }
+                ],
+                "clues": ["Lola vive en Bilbao.", "Julia no vive en Valencia."]
+            },
+            "answer_key": {
+                "solution": {
+                    "Julia": {
+                        "ciudad": "Sevilla"
+                    },
+                    "Kike": {
+                        "ciudad": "Valencia"
+                    },
+                    "Lola": {
+                        "ciudad": "Bilbao"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Dibuja una tabla de doble entrada y marca primero la pista que asigna algo directamente (con un ✓).",
+                "Un ✓ tacha el resto de su fila y de su columna. Luego aplica la pista negativa."
+            ],
+            "explanation": "Paso 1: tabla de doble entrada (filas Julia, Kike, Lola; columnas Sevilla, Bilbao, Valencia). Pista 1: ✓ en Lola-Bilbao; tacha Bilbao para Julia y Kike. Paso 2: Julia no vive en Valencia (pista 2) ni en Bilbao → Sevilla. Paso 3: Kike vive en Valencia.",
+            "solution_steps": [
+                "Pista 1 → Lola = Bilbao.",
+                "Pista 2 → Julia = Sevilla.",
+                "Kike = Valencia."
+            ],
+            "common_mistakes": [
+                "Olvidar que un valor asignado queda prohibido para los demás."
+            ],
+            "tags": ["restricciones", "tabla_doble_entrada"]
+        },
+        {
+            "code": "logic-constraints-v2-06",
+            "type": "logic_grid",
+            "difficulty": 1,
+            "estimated_seconds": 90,
+            "family": "logic.constraints-f02",
+            "context": "programming",
+            "learning_objective": "Resolver una asignación 3×3 combinando una pista directa y una negativa en una tabla de doble entrada.",
+            "instructions": "Usa las pistas para asignar a cada persona o elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Tres servidores, S1, S2 y S3, tienen cada uno un rol distinto: base de datos, web o caché. Deduce el rol de cada servidor.",
+            "payload": {
+                "entities": ["S1", "S2", "S3"],
+                "attributes": [
+                    {
+                        "key": "rol",
+                        "label": "Rol",
+                        "values": ["base de datos", "web", "caché"]
+                    }
+                ],
+                "clues": [
+                    "S2 es el servidor de caché.",
+                    "S1 no es el servidor web."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "S1": {
+                        "rol": "base de datos"
+                    },
+                    "S2": {
+                        "rol": "caché"
+                    },
+                    "S3": {
+                        "rol": "web"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Dibuja una tabla de doble entrada y marca primero la pista que asigna algo directamente (con un ✓).",
+                "Un ✓ tacha el resto de su fila y de su columna. Luego aplica la pista negativa."
+            ],
+            "explanation": "Paso 1: tabla de doble entrada (filas S1, S2, S3; columnas base de datos, web, caché). Pista 1: ✓ en S2-caché; tacha caché para S1 y S3. Paso 2: S1 no es web (pista 2) ni caché → base de datos. Paso 3: S3 es el servidor web.",
+            "solution_steps": [
+                "Pista 1 → S2 = caché.",
+                "Pista 2 → S1 = base de datos.",
+                "S3 = web."
+            ],
+            "common_mistakes": [
+                "Olvidar que un valor asignado queda prohibido para los demás."
+            ],
+            "tags": ["restricciones", "tabla_doble_entrada"]
+        },
+        {
+            "code": "logic-constraints-v2-07",
+            "type": "logic_grid",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "family": "logic.constraints-f03",
+            "context": "everyday",
+            "learning_objective": "Resolver una asignación 3×3 con dos atributos enlazando pistas mediante tablas de doble entrada.",
+            "instructions": "Usa las pistas para asignar a cada persona o elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Marta, Nico y Olga van al trabajo cada uno en un transporte distinto (bus, bici o metro) y llegan a horas distintas (8:00, 8:30 o 9:00). Deduce el transporte y la hora de llegada de cada uno.",
+            "payload": {
+                "entities": ["Marta", "Nico", "Olga"],
+                "attributes": [
+                    {
+                        "key": "transporte",
+                        "label": "Transporte",
+                        "values": ["bus", "bici", "metro"]
+                    },
+                    {
+                        "key": "hora",
+                        "label": "Hora de llegada",
+                        "values": ["8:00", "8:30", "9:00"]
+                    }
+                ],
+                "clues": [
+                    "Nico va en metro.",
+                    "Marta no va en bus.",
+                    "Quien va en bici llega a las 8:00.",
+                    "Olga llega a las 9:00."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "Marta": {
+                        "transporte": "bici",
+                        "hora": "8:00"
+                    },
+                    "Nico": {
+                        "transporte": "metro",
+                        "hora": "8:30"
+                    },
+                    "Olga": {
+                        "transporte": "bus",
+                        "hora": "9:00"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla por cada par de atributos (persona-transporte, persona-hora…) o una tabla grande con las tres dimensiones.",
+                "Resuelve primero el atributo que tiene más pistas; después usa la pista que une los dos atributos («quien… »).",
+                "Cuando una persona tenga un valor fijado, traslada la información a la otra tabla."
+            ],
+            "explanation": "Paso 1: tabla persona-transporte. Pista 1: Nico = metro. Pista 2: Marta no va en bus ni en metro → bici. Olga = bus. Paso 2: tabla persona-hora. Pista 3: quien va en bici (Marta) llega a las 8:00. Pista 4: Olga llega a las 9:00. A Nico le queda las 8:30.",
+            "solution_steps": [
+                "Persona-transporte: Nico = metro (pista 1).",
+                "Marta = bici (pista 2 + eliminación); Olga = bus.",
+                "Persona-hora: Marta = 8:00 (pista 3), Olga = 9:00 (pista 4), Nico = 8:30."
+            ],
+            "common_mistakes": [
+                "Aplicar la pista que une atributos («quien X hace Y») antes de saber quién es X.",
+                "Dejar un hueco sin cerrar por no revisar la última pista."
+            ],
+            "tags": ["restricciones", "tabla_doble_entrada", "dos_atributos"]
+        },
+        {
+            "code": "logic-constraints-v2-08",
+            "type": "logic_grid",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "family": "logic.constraints-f03",
+            "context": "everyday",
+            "learning_objective": "Resolver una asignación 3×3 con dos atributos enlazando pistas mediante tablas de doble entrada.",
+            "instructions": "Usa las pistas para asignar a cada persona o elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Pablo, Quique y Rosa comen cada uno una fruta distinta (manzana, pera o uva) y llevan una mochila de color distinto (roja, azul o verde). Deduce la fruta y el color de la mochila de cada uno.",
+            "payload": {
+                "entities": ["Pablo", "Quique", "Rosa"],
+                "attributes": [
+                    {
+                        "key": "fruta",
+                        "label": "Fruta",
+                        "values": ["manzana", "pera", "uva"]
+                    },
+                    {
+                        "key": "mochila",
+                        "label": "Mochila",
+                        "values": ["roja", "azul", "verde"]
+                    }
+                ],
+                "clues": [
+                    "Rosa come uva.",
+                    "Pablo no come manzana.",
+                    "Quien come manzana lleva la mochila azul.",
+                    "Rosa no lleva la mochila verde."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "Pablo": {
+                        "fruta": "pera",
+                        "mochila": "verde"
+                    },
+                    "Quique": {
+                        "fruta": "manzana",
+                        "mochila": "azul"
+                    },
+                    "Rosa": {
+                        "fruta": "uva",
+                        "mochila": "roja"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla por cada par de atributos (persona-transporte, persona-hora…) o una tabla grande con las tres dimensiones.",
+                "Resuelve primero el atributo que tiene más pistas; después usa la pista que une los dos atributos («quien… »).",
+                "Cuando una persona tenga un valor fijado, traslada la información a la otra tabla."
+            ],
+            "explanation": "Paso 1: tabla persona-fruta. Pista 1: Rosa = uva. Pista 2: Pablo no come manzana ni uva → pera. Quique = manzana. Paso 2: tabla persona-mochila. Pista 3: quien come manzana (Quique) lleva la azul. Pista 4: Rosa no lleva verde ni azul → roja. Pablo lleva la verde.",
+            "solution_steps": [
+                "Persona-fruta: Rosa = uva; Pablo = pera; Quique = manzana.",
+                "Pista 3: Quique = azul.",
+                "Pista 4: Rosa = roja; Pablo = verde."
+            ],
+            "common_mistakes": [
+                "Aplicar la pista que une atributos («quien X hace Y») antes de saber quién es X.",
+                "Dejar un hueco sin cerrar por no revisar la última pista."
+            ],
+            "tags": ["restricciones", "tabla_doble_entrada", "dos_atributos"]
+        },
+        {
+            "code": "logic-constraints-v2-09",
+            "type": "logic_grid",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "family": "logic.constraints-f04",
+            "context": "programming",
+            "learning_objective": "Resolver una asignación 3×3 con dos atributos en la que una pista enlazada obliga a razonar por eliminación inversa.",
+            "instructions": "Usa las pistas para asignar a cada persona o elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Sara, Tomás y Úrsula programan cada uno en un lenguaje distinto (Java, PHP o Go) y hacen guardia un día distinto (lunes, martes o miércoles). Deduce el lenguaje y el día de guardia de cada uno.",
+            "payload": {
+                "entities": ["Sara", "Tomás", "Úrsula"],
+                "attributes": [
+                    {
+                        "key": "lenguaje",
+                        "label": "Lenguaje",
+                        "values": ["Java", "PHP", "Go"]
+                    },
+                    {
+                        "key": "dia",
+                        "label": "Día de guardia",
+                        "values": ["lunes", "martes", "miércoles"]
+                    }
+                ],
+                "clues": [
+                    "Tomás no programa en Java ni en Go.",
+                    "Quien programa en Java hace guardia el lunes.",
+                    "Sara no hace guardia el lunes.",
+                    "Sara no hace guardia el miércoles."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "Sara": {
+                        "lenguaje": "Go",
+                        "dia": "martes"
+                    },
+                    "Tomás": {
+                        "lenguaje": "PHP",
+                        "dia": "miércoles"
+                    },
+                    "Úrsula": {
+                        "lenguaje": "Java",
+                        "dia": "lunes"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla por cada par de atributos (persona-transporte, persona-hora…) o una tabla grande con las tres dimensiones.",
+                "Resuelve primero el atributo que tiene más pistas; después usa la pista que une los dos atributos («quien… »).",
+                "Cuando una persona tenga un valor fijado, traslada la información a la otra tabla."
+            ],
+            "explanation": "Paso 1: tabla persona-lenguaje. Pista 1: Tomás = PHP. Paso 2: tabla persona-día. Pistas 3 y 4: Sara = martes. Paso 3: pista 2 al revés: quien usa Java hace guardia el lunes; Sara no hace guardia el lunes, así que Sara no usa Java → Sara = Go y Úrsula = Java. Úrsula hace guardia el lunes y a Tomás le queda el miércoles.",
+            "solution_steps": [
+                "Tomás = PHP (pista 1).",
+                "Sara = martes (pistas 3 y 4).",
+                "Sara no está el lunes → no usa Java (pista 2) → Sara = Go, Úrsula = Java.",
+                "Úrsula = lunes (pista 2); Tomás = miércoles."
+            ],
+            "common_mistakes": [
+                "Aplicar la pista que une atributos («quien X hace Y») antes de saber quién es X.",
+                "Dejar un hueco sin cerrar por no revisar la última pista."
+            ],
+            "tags": ["restricciones", "tabla_doble_entrada", "dos_atributos"]
+        },
+        {
+            "code": "logic-constraints-v2-10",
+            "type": "logic_grid",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "family": "logic.constraints-f04",
+            "context": "everyday",
+            "learning_objective": "Resolver una asignación 3×3 con dos atributos en la que una pista enlazada obliga a razonar por eliminación inversa.",
+            "instructions": "Usa las pistas para asignar a cada persona o elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Víctor, Wendy y Ximena tocan cada uno un instrumento distinto (piano, guitarra o violín) y van a clase en un turno distinto (mañana, tarde o noche). Deduce el instrumento y el turno de cada uno.",
+            "payload": {
+                "entities": ["Víctor", "Wendy", "Ximena"],
+                "attributes": [
+                    {
+                        "key": "instrumento",
+                        "label": "Instrumento",
+                        "values": ["piano", "guitarra", "violín"]
+                    },
+                    {
+                        "key": "turno",
+                        "label": "Turno",
+                        "values": ["mañana", "tarde", "noche"]
+                    }
+                ],
+                "clues": [
+                    "Wendy no toca piano ni violín.",
+                    "Quien toca piano va a clase por la noche.",
+                    "Víctor no va a clase por la noche.",
+                    "Wendy no va a clase por la mañana."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "Víctor": {
+                        "instrumento": "violín",
+                        "turno": "mañana"
+                    },
+                    "Wendy": {
+                        "instrumento": "guitarra",
+                        "turno": "tarde"
+                    },
+                    "Ximena": {
+                        "instrumento": "piano",
+                        "turno": "noche"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla por cada par de atributos (persona-transporte, persona-hora…) o una tabla grande con las tres dimensiones.",
+                "Resuelve primero el atributo que tiene más pistas; después usa la pista que une los dos atributos («quien… »).",
+                "Cuando una persona tenga un valor fijado, traslada la información a la otra tabla."
+            ],
+            "explanation": "Paso 1: tabla persona-instrumento. Pista 1: Wendy = guitarra. Paso 2: pista 2 al revés: quien toca piano va por la noche; Víctor no va por la noche (pista 3), así que Víctor no toca piano → Víctor = violín y Ximena = piano. Paso 3: tabla persona-turno. Ximena = noche (pista 2). Wendy no va por la mañana (pista 4) → tarde. Víctor = mañana.",
+            "solution_steps": [
+                "Wendy = guitarra (pista 1).",
+                "Víctor no va de noche → no toca piano → Víctor = violín, Ximena = piano.",
+                "Ximena = noche; Wendy = tarde (pista 4); Víctor = mañana."
+            ],
+            "common_mistakes": [
+                "Aplicar la pista que une atributos («quien X hace Y») antes de saber quién es X.",
+                "Dejar un hueco sin cerrar por no revisar la última pista."
+            ],
+            "tags": ["restricciones", "tabla_doble_entrada", "dos_atributos"]
+        }
+    ]
+}

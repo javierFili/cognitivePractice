@@ -1,0 +1,299 @@
+{
+    "topic": "math.fractions",
+    "exercises": [
+        {
+            "code": "math-frac-v2-01",
+            "family": "math.fractions-v2-f01",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular la fracción de lo que queda (no del total) en problemas de dos etapas.",
+            "prompt": "Tienes 120 €. Gastas 1/3 en comida y después 1/4 de lo que te queda en un libro. ¿Cuántos euros te quedan al final?",
+            "hints": [
+                "Paso 1: dibuja una barra con el total y marca la primera parte.",
+                "Paso 2: la segunda fracción se aplica sobre lo que queda, no sobre el total inicial."
+            ],
+            "explanation": "Método: barra o tabla por etapas. Etapa 1: 1/3 de 120 = 40; quedan 120 − 40 = 80. Etapa 2: 1/4 de lo que queda = 1/4 × 80 = 20; quedan 80 − 20 = 60 euros.",
+            "solution_steps": [
+                "Etapa 1: 1/3 × 120 = 40 → quedan 80.",
+                "Etapa 2: 1/4 × 80 = 20 (sobre lo que queda).",
+                "Quedan 80 − 20 = 60."
+            ],
+            "common_mistakes": [
+                "Aplicar 1/4 al total inicial (120) y obtener 50.",
+                "Responder con lo gastado/usado en vez de con lo que queda."
+            ],
+            "tags": [
+                "fracciones",
+                "fracción de una cantidad",
+                "problemas por etapas"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 60,
+                "tolerance": 0.001,
+                "expression": "120*(1-1/3)*(1-1/4)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-frac-v2-02",
+            "family": "math.fractions-v2-f01",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular la fracción de lo que queda (no del total) en problemas de dos etapas.",
+            "prompt": "Un depósito tiene 200 litros de agua. Se usan 2/5 para regar y después la mitad de lo que queda para limpiar. ¿Cuántos litros quedan en el depósito?",
+            "hints": [
+                "Paso 1: dibuja una barra con el total y marca la primera parte.",
+                "Paso 2: la segunda fracción se aplica sobre lo que queda, no sobre el total inicial."
+            ],
+            "explanation": "Método: barra o tabla por etapas. Etapa 1: 2/5 de 200 = 80; quedan 200 − 80 = 120. Etapa 2: 1/2 de lo que queda = 1/2 × 120 = 60; quedan 120 − 60 = 60 litros.",
+            "solution_steps": [
+                "Etapa 1: 2/5 × 200 = 80 → quedan 120.",
+                "Etapa 2: 1/2 × 120 = 60 (sobre lo que queda).",
+                "Quedan 120 − 60 = 60."
+            ],
+            "common_mistakes": [
+                "Aplicar 1/2 al total inicial (200) y obtener 20.",
+                "Responder con lo gastado/usado en vez de con lo que queda."
+            ],
+            "tags": [
+                "fracciones",
+                "fracción de una cantidad",
+                "problemas por etapas"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "L"
+            },
+            "answer_key": {
+                "value": 60,
+                "tolerance": 0.001,
+                "expression": "200*(1-2/5)*(1-1/2)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-frac-v2-03",
+            "family": "math.fractions-v2-f01",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular la fracción de lo que queda (no del total) en problemas de dos etapas.",
+            "prompt": "Un libro tiene 240 páginas. El lunes lees 3/8 del libro y el martes 1/3 de las páginas que te faltaban. ¿Cuántas páginas te quedan por leer?",
+            "hints": [
+                "Paso 1: dibuja una barra con el total y marca la primera parte.",
+                "Paso 2: la segunda fracción se aplica sobre lo que queda, no sobre el total inicial."
+            ],
+            "explanation": "Método: barra o tabla por etapas. Etapa 1: 3/8 de 240 = 90; quedan 240 − 90 = 150. Etapa 2: 1/3 de lo que queda = 1/3 × 150 = 50; quedan 150 − 50 = 100 páginas.",
+            "solution_steps": [
+                "Etapa 1: 3/8 × 240 = 90 → quedan 150.",
+                "Etapa 2: 1/3 × 150 = 50 (sobre lo que queda).",
+                "Quedan 150 − 50 = 100."
+            ],
+            "common_mistakes": [
+                "Aplicar 1/3 al total inicial (240) y obtener 70.",
+                "Responder con lo gastado/usado en vez de con lo que queda."
+            ],
+            "tags": [
+                "fracciones",
+                "fracción de una cantidad",
+                "problemas por etapas"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "páginas"
+            },
+            "answer_key": {
+                "value": 100,
+                "tolerance": 0.001,
+                "expression": "240*(1-3/8)*(1-1/3)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-frac-v2-04",
+            "family": "math.fractions-v2-f02",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Sumar fracciones de distinto denominador pasando a denominador común.",
+            "prompt": "Ana se come 1/4 de una pizza y Luis 2/3 de la misma pizza. ¿Qué fracción de la pizza se han comido entre los dos?",
+            "hints": [
+                "Solo se pueden sumar partes del mismo tamaño: busca un denominador común.",
+                "Usa 12 como denominador y ajusta cada numerador."
+            ],
+            "explanation": "Método: denominador común. 1/4 = 3/12 y 2/3 = 8/12. Suma: 11/12.",
+            "solution_steps": [
+                "Denominador común: 4 × 3 = 12.",
+                "1/4 = 3/12; 2/3 = 8/12.",
+                "Suma: 11/12."
+            ],
+            "common_mistakes": [
+                "Sumar numeradores y denominadores por separado.",
+                "Cambiar el denominador sin ajustar el numerador."
+            ],
+            "tags": ["fracciones", "suma de fracciones", "denominador común"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "11/12",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "3/7",
+                    "correct": false,
+                    "mistake_tag": "fraction_add_numerators_denominators",
+                    "error_category": "conceptual",
+                    "feedback": "Sumar numeradores entre sí y denominadores entre sí no es válido: las partes deben ser del mismo tamaño antes de sumarlas."
+                },
+                {
+                    "key": "C",
+                    "label": "3/12",
+                    "correct": false,
+                    "mistake_tag": "common_denominator_without_scaling",
+                    "error_category": "procedural",
+                    "feedback": "Pusiste denominador común, pero no multiplicaste los numeradores por el mismo factor que los denominadores."
+                },
+                {
+                    "key": "D",
+                    "label": "1/12",
+                    "correct": false,
+                    "mistake_tag": "answered_remaining_part",
+                    "error_category": "interpretation",
+                    "feedback": "Esa es la parte que falta, no la que se ha hecho/comido."
+                }
+            ]
+        },
+        {
+            "code": "math-frac-v2-05",
+            "family": "math.fractions-v2-f02",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Sumar fracciones de distinto denominador pasando a denominador común.",
+            "prompt": "Una receta lleva 1/2 taza de leche y 1/3 taza de agua. ¿Cuánto líquido lleva en total, en tazas?",
+            "hints": [
+                "Solo se pueden sumar partes del mismo tamaño: busca un denominador común.",
+                "Usa 6 como denominador y ajusta cada numerador."
+            ],
+            "explanation": "Método: denominador común. 1/2 = 3/6 y 1/3 = 2/6. Suma: 5/6.",
+            "solution_steps": [
+                "Denominador común: 2 × 3 = 6.",
+                "1/2 = 3/6; 1/3 = 2/6.",
+                "Suma: 5/6."
+            ],
+            "common_mistakes": [
+                "Sumar numeradores y denominadores por separado.",
+                "Cambiar el denominador sin ajustar el numerador."
+            ],
+            "tags": ["fracciones", "suma de fracciones", "denominador común"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "5/6",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "2/5",
+                    "correct": false,
+                    "mistake_tag": "fraction_add_numerators_denominators",
+                    "error_category": "conceptual",
+                    "feedback": "Sumar numeradores entre sí y denominadores entre sí no es válido: las partes deben ser del mismo tamaño antes de sumarlas."
+                },
+                {
+                    "key": "C",
+                    "label": "2/6",
+                    "correct": false,
+                    "mistake_tag": "common_denominator_without_scaling",
+                    "error_category": "procedural",
+                    "feedback": "Pusiste denominador común, pero no multiplicaste los numeradores por el mismo factor que los denominadores."
+                },
+                {
+                    "key": "D",
+                    "label": "1/6",
+                    "correct": false,
+                    "mistake_tag": "subtracted_instead_of_added",
+                    "error_category": "interpretation",
+                    "feedback": "Has calculado la diferencia entre las dos cantidades; el enunciado pide el total."
+                }
+            ]
+        },
+        {
+            "code": "math-frac-v2-06",
+            "family": "math.fractions-v2-f02",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Sumar fracciones de distinto denominador pasando a denominador común.",
+            "prompt": "Una corredora hace 2/5 de un recorrido por la mañana y 1/3 del recorrido por la tarde. ¿Qué fracción del recorrido ha hecho en total?",
+            "hints": [
+                "Solo se pueden sumar partes del mismo tamaño: busca un denominador común.",
+                "Usa 15 como denominador y ajusta cada numerador."
+            ],
+            "explanation": "Método: denominador común. 2/5 = 6/15 y 1/3 = 5/15. Suma: 11/15.",
+            "solution_steps": [
+                "Denominador común: 5 × 3 = 15.",
+                "2/5 = 6/15; 1/3 = 5/15.",
+                "Suma: 11/15."
+            ],
+            "common_mistakes": [
+                "Sumar numeradores y denominadores por separado.",
+                "Cambiar el denominador sin ajustar el numerador."
+            ],
+            "tags": ["fracciones", "suma de fracciones", "denominador común"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "11/15",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "3/8",
+                    "correct": false,
+                    "mistake_tag": "fraction_add_numerators_denominators",
+                    "error_category": "conceptual",
+                    "feedback": "Sumar numeradores entre sí y denominadores entre sí no es válido: las partes deben ser del mismo tamaño antes de sumarlas."
+                },
+                {
+                    "key": "C",
+                    "label": "3/15",
+                    "correct": false,
+                    "mistake_tag": "common_denominator_without_scaling",
+                    "error_category": "procedural",
+                    "feedback": "Pusiste denominador común, pero no multiplicaste los numeradores por el mismo factor que los denominadores."
+                },
+                {
+                    "key": "D",
+                    "label": "4/15",
+                    "correct": false,
+                    "mistake_tag": "answered_remaining_part",
+                    "error_category": "interpretation",
+                    "feedback": "Esa es la parte que falta, no la que se ha hecho/comido."
+                }
+            ]
+        }
+    ]
+}

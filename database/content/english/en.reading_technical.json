@@ -1,0 +1,675 @@
+{
+    "topic": "en.reading_technical",
+    "exercises": [
+        {
+            "code": "en-tread-001",
+            "type": "reading_comprehension",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Seguir las instrucciones de instalación de un README y entender una advertencia.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una.",
+            "prompt": "Read the README excerpt and answer the questions.",
+            "payload": {
+                "passage": "## Installation\n\n**Requirements:** PHP 8.2 or higher, Composer, MySQL 8.\n\n1. Clone the repository.\n2. Run `composer install` to install the dependencies.\n3. Copy `.env.example` to `.env` and set your database credentials.\n4. Run `php artisan key:generate`.\n5. Run `php artisan migrate` to create the tables.\n\n> **Warning:** Never run migrations on production without a recent backup.\n\nIf `composer install` fails, check that the PHP extensions `mbstring` and `pdo_mysql` are enabled.",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "Which PHP version can you use?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "PHP 8.0"
+                            },
+                            {
+                                "key": "B",
+                                "label": "PHP 8.1"
+                            },
+                            {
+                                "key": "C",
+                                "label": "PHP 8.3"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "What should you do right after installing the dependencies?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Run the migrations"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Create the .env file from .env.example"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Generate the key"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "What does the warning say?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Do not use migrations on production."
+                            },
+                            {
+                                "key": "B",
+                                "label": "Make a backup before you run migrations on production."
+                            },
+                            {
+                                "key": "C",
+                                "label": "Make a backup after every deploy."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q4",
+                        "prompt": "`composer install` shows an error. What should you check first, according to the README?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "That the PHP extensions mbstring and pdo_mysql are enabled"
+                            },
+                            {
+                                "key": "B",
+                                "label": "That the tables exist"
+                            },
+                            {
+                                "key": "C",
+                                "label": "That the key is generated"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "C",
+                    "q2": "B",
+                    "q3": "B",
+                    "q4": "A"
+                }
+            },
+            "options": [],
+            "hints": [
+                "«8.2 or higher» = 8.2 o una versión mayor.",
+                "Los pasos están numerados: busca el que va justo después de «install the dependencies».",
+                "«Never ... without a backup» = nunca sin copia de seguridad."
+            ],
+            "explanation": "«PHP 8.2 or higher» → de las opciones solo vale 8.3. El paso 2 instala dependencias y el paso 3 es copiar .env.example a .env. La advertencia no prohíbe las migraciones: dice que no se hagan en producción SIN un backup reciente. La última frase indica qué revisar si falla composer install: las extensiones mbstring y pdo_mysql.",
+            "solution_steps": [
+                "Pregunta 1: «or higher» → versión ≥ 8.2 → 8.3.",
+                "Pregunta 2: paso siguiente al 2 → paso 3 (.env).",
+                "Pregunta 3: «never ... without a recent backup» → hacer backup antes.",
+                "Pregunta 4: frase final «If composer install fails, check...»."
+            ],
+            "common_mistakes": [
+                "Leer «Never run migrations» y no seguir leyendo «without a recent backup».",
+                "Pensar que «higher» excluye versiones más nuevas."
+            ],
+            "tags": ["lectura_técnica", "readme", "instalación", "laravel"]
+        },
+        {
+            "code": "en-tread-002",
+            "type": "reading_comprehension",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Interpretar un mensaje de error de base de datos y deducir su causa.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una.",
+            "prompt": "A user tries to register on your web app and the log shows this error. Read it and answer the questions.",
+            "payload": {
+                "passage": "[2026-11-18 10:42:07] production.ERROR: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'ana@example.com' for key 'users_email_unique' (SQL: insert into `users` (`name`, `email`, `password`) values (Ana, ana@example.com, ...))",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "What is the problem?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "The email address is not valid."
+                            },
+                            {
+                                "key": "B",
+                                "label": "A user with this email address already exists."
+                            },
+                            {
+                                "key": "C",
+                                "label": "The database server is down."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "Which column has the unique rule?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "name"
+                            },
+                            {
+                                "key": "B",
+                                "label": "email"
+                            },
+                            {
+                                "key": "C",
+                                "label": "password"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "Which is the best fix in the application?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Delete the unique index from the email column."
+                            },
+                            {
+                                "key": "B",
+                                "label": "Check if the email exists before the insert and show a clear message to the user."
+                            },
+                            {
+                                "key": "C",
+                                "label": "Restart the production server."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "B",
+                    "q3": "B"
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Duplicate entry» = entrada duplicada.",
+                "El nombre de la clave «users_email_unique» indica tabla y columna.",
+                "Una buena solución no elimina la regla que protege los datos."
+            ],
+            "explanation": "«Duplicate entry 'ana@example.com' for key 'users_email_unique'» significa que ya existe un usuario con ese email y la columna email tiene un índice único. La buena solución es validar antes (en Laravel, la regla de validación «unique:users,email») y mostrar un mensaje claro; borrar el índice permitiría usuarios duplicados.",
+            "solution_steps": [
+                "Traduce las palabras clave: «integrity constraint violation», «duplicate entry».",
+                "Mira la clave: users_email_unique → columna email única.",
+                "Elige la solución que respeta la regla: validar antes de insertar."
+            ],
+            "common_mistakes": [
+                "Pensar que el email tiene un formato incorrecto.",
+                "Eliminar la restricción única para «arreglar» el error."
+            ],
+            "tags": [
+                "lectura_técnica",
+                "mensajes_de_error",
+                "sql",
+                "base_de_datos"
+            ]
+        },
+        {
+            "code": "en-tread-003",
+            "type": "reading_comprehension",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Extraer autenticación, paginación y límites de uso de la documentación de una API.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una.",
+            "prompt": "Read the API documentation and answer the questions.",
+            "payload": {
+                "passage": "### GET /api/v1/orders\n\nReturns a list of orders for the authenticated user.\n\n**Authentication:** Send your token in the header: `Authorization: Bearer <token>`. Requests without a valid token return `401 Unauthorized`.\n\n**Query parameters:**\n- `status` (optional): `pending`, `paid` or `cancelled`. If you don't send it, all orders are returned.\n- `page` (optional, default `1`): each page contains 20 orders.\n\n**Rate limit:** 100 requests per minute per token. If you exceed the limit, the API returns `429 Too Many Requests`. Wait for the number of seconds in the `Retry-After` header before you try again.",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "How do you authenticate?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Send the token as a query parameter"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Send the token in the Authorization header"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Send your password in the body"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "You send GET /api/v1/orders with no parameters. What do you get?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "The first 20 orders, with all statuses"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Only pending orders"
+                            },
+                            {
+                                "key": "C",
+                                "label": "An error, because status is required"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "Your script sends its 101st request in the same minute with the same token. What happens?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "You get 401 Unauthorized"
+                            },
+                            {
+                                "key": "B",
+                                "label": "You get 429 and should wait for the time in Retry-After"
+                            },
+                            {
+                                "key": "C",
+                                "label": "The API returns the next page"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q4",
+                        "prompt": "Which request returns orders 41 to 60?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "GET /api/v1/orders?page=2"
+                            },
+                            {
+                                "key": "B",
+                                "label": "GET /api/v1/orders?page=3"
+                            },
+                            {
+                                "key": "C",
+                                "label": "GET /api/v1/orders?page=41"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "A",
+                    "q3": "B",
+                    "q4": "B"
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Optional» y «default» explican qué pasa si no envías un parámetro.",
+                "«Exceed the limit» = superar el límite.",
+                "Página 1 = pedidos 1–20; calcula las siguientes."
+            ],
+            "explanation": "La autenticación va en la cabecera «Authorization: Bearer <token>». Sin parámetros: status es opcional (devuelve todos) y page vale 1 por defecto → los primeros 20 pedidos. La petición 101 en el mismo minuto supera el límite de 100 → 429 Too Many Requests y hay que esperar lo que indique Retry-After. Página 1 = 1–20, página 2 = 21–40, página 3 = 41–60.",
+            "solution_steps": [
+                "Pregunta 1: sección Authentication → header Authorization.",
+                "Pregunta 2: status opcional + page por defecto 1 → primeros 20 de todos los estados.",
+                "Pregunta 3: 101 > 100 por minuto → 429 + Retry-After.",
+                "Pregunta 4: 20 por página → 41–60 es la página 3."
+            ],
+            "common_mistakes": [
+                "Confundir 401 (sin autenticación) con 429 (demasiadas peticiones).",
+                "Pensar que page=41 empieza en el pedido 41."
+            ],
+            "tags": ["lectura_técnica", "api", "documentación", "http"]
+        },
+        {
+            "code": "en-tread-004",
+            "type": "reading_comprehension",
+            "difficulty": 4,
+            "estimated_seconds": 200,
+            "learning_objective": "Comprender la causa raíz, el impacto y las acciones de un informe de incidente.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una.",
+            "prompt": "Read the incident report and answer the questions.",
+            "payload": {
+                "passage": "**Incident report – Checkout unavailable**\n\n**Summary:** On November 3, customers could not complete payments for 18 minutes (15:02–15:20 UTC).\n\n**Timeline:**\n- 14:55 – We deployed version 5.8.0. It included a database migration that added an index to the `orders` table.\n- 15:02 – The migration locked the `orders` table. Checkout requests started to fail with timeouts.\n- 15:10 – The on-call engineer received an alert and started to investigate.\n- 15:20 – The migration finished, the table was unlocked, and checkout worked again.\n\n**Root cause:** The migration ran on a very large table during peak hours and blocked writes.\n\n**Impact:** About 1,200 checkout attempts failed. No data was lost.\n\n**Action items:**\n- Run migrations on large tables only outside peak hours.\n- Test long migrations on a copy of the production database first.\n- Add an alert when checkout errors go above 2%.",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "What was the root cause?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "A bug in the payment provider"
+                            },
+                            {
+                                "key": "B",
+                                "label": "A migration that locked a large table during peak hours"
+                            },
+                            {
+                                "key": "C",
+                                "label": "The on-call engineer deployed the wrong version"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "How long was checkout unavailable?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "8 minutes"
+                            },
+                            {
+                                "key": "B",
+                                "label": "18 minutes"
+                            },
+                            {
+                                "key": "C",
+                                "label": "25 minutes"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "Which statement is true?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Some orders were deleted."
+                            },
+                            {
+                                "key": "B",
+                                "label": "No data was lost, but about 1,200 checkout attempts failed."
+                            },
+                            {
+                                "key": "C",
+                                "label": "The team rolled back version 5.8.0."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q4",
+                        "prompt": "Which action will help the team detect the problem earlier next time?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Run migrations outside peak hours"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Test migrations on a copy of the database"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Add an alert when checkout errors go above 2%"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "B",
+                    "q3": "B",
+                    "q4": "C"
+                }
+            },
+            "options": [],
+            "hints": [
+                "La sección «Root cause» responde directamente a la pregunta 1.",
+                "Calcula desde 15:02 hasta 15:20, no desde el deploy.",
+                "Pregunta 4: distingue «prevenir» un problema de «detectarlo» antes."
+            ],
+            "explanation": "Causa raíz: una migración en una tabla muy grande, en hora punta, bloqueó las escrituras. La caída fue de 15:02 a 15:20 = 18 minutos. No se perdieron datos y fallaron unos 1.200 intentos de pago; no hubo rollback (la migración terminó sola a las 15:20). Las dos primeras acciones previenen; la alerta del 2% sirve para detectar el problema antes (la alerta llegó 8 minutos tarde).",
+            "solution_steps": [
+                "Pregunta 1: lee «Root cause».",
+                "Pregunta 2: 15:20 − 15:02 = 18 minutos.",
+                "Pregunta 3: «No data was lost» + «About 1,200 checkout attempts failed»; no aparece ningún rollback.",
+                "Pregunta 4: detectar = alerta → la acción de la alerta."
+            ],
+            "common_mistakes": [
+                "Calcular la duración desde el deploy (14:55).",
+                "Suponer que hubo rollback porque es lo habitual.",
+                "Confundir acciones preventivas con acciones de detección."
+            ],
+            "tags": [
+                "lectura_técnica",
+                "incidentes",
+                "postmortem",
+                "migraciones"
+            ]
+        },
+        {
+            "code": "en-tread-005",
+            "type": "reading_comprehension",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Leer una excepción de Java y localizar el archivo, la línea y la variable que provoca el error.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una.",
+            "prompt": "Your Spring Boot app throws this exception. Read it and answer the questions.",
+            "payload": {
+                "passage": "java.lang.NullPointerException: Cannot invoke \"String.length()\" because \"name\" is null\n    at com.shop.user.UserService.validate(UserService.java:42)\n    at com.shop.user.UserService.register(UserService.java:27)\n    at com.shop.user.UserController.create(UserController.java:19)\n\nRequest body sent by the client:\n{ \"email\": \"leo@example.com\", \"password\": \"s3cret!\" }",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "Where did the exception happen first (the top of the stack trace)?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "UserController.java, line 19"
+                            },
+                            {
+                                "key": "B",
+                                "label": "UserService.java, line 27"
+                            },
+                            {
+                                "key": "C",
+                                "label": "UserService.java, line 42"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "Which variable is null?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "email"
+                            },
+                            {
+                                "key": "B",
+                                "label": "name"
+                            },
+                            {
+                                "key": "C",
+                                "label": "password"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "What is the most likely reason?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "The client did not send a name in the request body."
+                            },
+                            {
+                                "key": "B",
+                                "label": "The password is too short."
+                            },
+                            {
+                                "key": "C",
+                                "label": "The email already exists."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q4",
+                        "prompt": "What does \"Cannot invoke String.length()\" mean?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "The program cannot call the length() method on that variable."
+                            },
+                            {
+                                "key": "B",
+                                "label": "The string is too long."
+                            },
+                            {
+                                "key": "C",
+                                "label": "The method length() does not exist in Java."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "C",
+                    "q2": "B",
+                    "q3": "A",
+                    "q4": "A"
+                }
+            },
+            "options": [],
+            "hints": [
+                "En un stack trace, la primera línea «at ...» es donde ocurrió el error; las de abajo son quién llamó a quién.",
+                "Lee la parte «because ... is null».",
+                "Compara los campos del JSON con el nombre de la variable nula."
+            ],
+            "explanation": "La primera línea «at» indica el punto exacto del fallo: UserService.validate, línea 42. El mensaje dice «because \"name\" is null»: la variable name es null. El JSON del cliente no incluye el campo «name», así que llega null. «Cannot invoke» = no se puede llamar al método length() sobre un valor null.",
+            "solution_steps": [
+                "Pregunta 1: primera línea «at» → UserService.java:42.",
+                "Pregunta 2: «because \"name\" is null».",
+                "Pregunta 3: el body solo tiene email y password → falta name.",
+                "Pregunta 4: invoke = llamar/ejecutar un método."
+            ],
+            "common_mistakes": [
+                "Elegir la última línea del stack trace (el controller) como origen del error.",
+                "Pensar que «invoke» significa que el método no existe."
+            ],
+            "tags": ["lectura_técnica", "java", "excepciones", "spring_boot"]
+        },
+        {
+            "code": "en-tread-006",
+            "type": "reading_comprehension",
+            "difficulty": 5,
+            "estimated_seconds": 220,
+            "learning_objective": "Interpretar una nota de deprecación y planificar los cambios necesarios en el código cliente.",
+            "instructions": "Lee el texto y responde a las preguntas eligiendo una opción en cada una. Hay que leer con atención la diferencia entre «deprecated» y «removed».",
+            "prompt": "You maintain a service that uses this API. Read the release notes and answer the questions.",
+            "payload": {
+                "passage": "## Release notes – v3.0.0 (released 2026-12-01)\n\n### Breaking changes\n- The field `user_name` is renamed to `username` in all responses.\n- Dates are now returned in ISO 8601 format in UTC (for example `2026-12-01T09:30:00Z`). Before, they were returned in the server's local time.\n\n### Deprecations\n- The `/v1/users` endpoint is **deprecated**. It still works, but it will be **removed on 2027-03-01**. Please use `/v2/users` instead.\n\n### Fixes\n- Fixed a bug where `/v2/users?page=0` returned a 500 error. It now returns `400 Bad Request`.",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "Today is 2026-12-04. Your service calls /v1/users. What happens now?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "It fails with an error."
+                            },
+                            {
+                                "key": "B",
+                                "label": "It still works, but you should move to /v2/users before March 1, 2027."
+                            },
+                            {
+                                "key": "C",
+                                "label": "It is automatically redirected to /v2/users."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "Which change in your code is needed because of the breaking changes?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Read `username` instead of `user_name`"
+                            },
+                            {
+                                "key": "B",
+                                "label": "Stop using pagination"
+                            },
+                            {
+                                "key": "C",
+                                "label": "Send dates in the server's local time"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "Your code shows dates to users in Madrid. What should you do?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Nothing; the dates are already in Madrid time."
+                            },
+                            {
+                                "key": "B",
+                                "label": "Convert the UTC dates to the Madrid time zone before showing them."
+                            },
+                            {
+                                "key": "C",
+                                "label": "Remove the letter Z from the dates."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q4",
+                        "prompt": "What does /v2/users?page=0 return now?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "500 Internal Server Error"
+                            },
+                            {
+                                "key": "B",
+                                "label": "400 Bad Request"
+                            },
+                            {
+                                "key": "C",
+                                "label": "The first page of users"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "A",
+                    "q3": "B",
+                    "q4": "B"
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Deprecated» no es lo mismo que «removed»: lee «It still works, but...».",
+                "«Renamed to» = renombrado a: el nombre nuevo va después de «to».",
+                "La «Z» al final de una fecha ISO 8601 significa UTC."
+            ],
+            "explanation": "Deprecated = obsoleto pero todavía funciona; se eliminará el 1 de marzo de 2027, así que hay que migrar a /v2/users antes. El campo «user_name» se renombra a «username»: el cliente debe leer el nombre nuevo. Las fechas llegan en UTC (la Z lo indica), así que para mostrarlas en Madrid hay que convertirlas a esa zona horaria. El bug de page=0 ahora devuelve 400 Bad Request en lugar de 500.",
+            "solution_steps": [
+                "Pregunta 1: deprecated + «still works» + fecha de eliminación futura → funciona, pero hay que migrar.",
+                "Pregunta 2: «renamed to username» → leer username.",
+                "Pregunta 3: UTC ≠ hora de Madrid → convertir antes de mostrar.",
+                "Pregunta 4: sección Fixes → ahora 400 Bad Request."
+            ],
+            "common_mistakes": [
+                "Pensar que «deprecated» significa que ya no funciona.",
+                "Leer «renamed to» al revés.",
+                "Quitar la «Z» en lugar de convertir la zona horaria."
+            ],
+            "tags": [
+                "lectura_técnica",
+                "release_notes",
+                "api",
+                "versionado",
+                "fechas"
+            ]
+        }
+    ]
+}

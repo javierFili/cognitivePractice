@@ -1,0 +1,294 @@
+{
+    "topic": "math.simple_equations",
+    "exercises": [
+        {
+            "code": "math-eq-001",
+            "type": "true_false",
+            "difficulty": 1,
+            "estimated_seconds": 30,
+            "learning_objective": "Aplicar la operación inversa correcta en una ecuación de un paso.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Si 4x = 92, entonces x = 88.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "¿Qué operación une el 4 con la x?",
+                "La operación inversa de multiplicar es dividir."
+            ],
+            "explanation": "Falso. 4x significa 4 × x; para despejar x se divide entre 4: x = 92 ÷ 4 = 23. El 88 sale de restar 4.",
+            "solution_steps": ["4x = 4 · x.", "x = 92 ÷ 4 = 23."],
+            "common_mistakes": [
+                "Restar el coeficiente en lugar de dividir entre él."
+            ],
+            "tags": ["ecuaciones de un paso"]
+        },
+        {
+            "code": "math-eq-002",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 30,
+            "learning_objective": "Resolver una ecuación de un paso con resta.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Resuelve: x − 17 = 42",
+            "payload": {},
+            "answer_key": {
+                "value": 59,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "¿Qué le pasa a x? Se le resta 17.",
+                "Haz la operación contraria en ambos lados."
+            ],
+            "explanation": "Sumamos 17 a ambos lados: x = 42 + 17 = 59. Comprobación: 59 − 17 = 42.",
+            "solution_steps": ["Suma 17 a ambos lados.", "x = 59."],
+            "common_mistakes": ["Restar 17 en lugar de sumarlo (x = 25)."],
+            "tags": ["ecuaciones de un paso"]
+        },
+        {
+            "code": "math-eq-003",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Resolver una ecuación lineal de dos pasos.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Resuelve: 3x − 7 = 20",
+            "payload": {},
+            "answer_key": {
+                "value": 9,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Primero deshaz la resta, después la multiplicación.",
+                "Suma 7 a ambos lados."
+            ],
+            "explanation": "3x − 7 = 20 → 3x = 27 → x = 9. Comprobación: 3 · 9 − 7 = 20.",
+            "solution_steps": ["Suma 7: 3x = 27.", "Divide entre 3: x = 9."],
+            "common_mistakes": [
+                "Dividir antes de mover el −7 sin dividirlo también.",
+                "Restar 7 en lugar de sumarlo (x = 13/3)."
+            ],
+            "tags": ["ecuaciones de dos pasos"]
+        },
+        {
+            "code": "math-eq-004",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Resolver una ecuación con división y suma.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Resuelve: x/5 + 3 = 11",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "x = 40",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "x = 1,6",
+                    "correct": false,
+                    "mistake_tag": "inverse_operation_wrong",
+                    "feedback": "Has dividido 8 entre 5; para deshacer «÷ 5» hay que multiplicar por 5."
+                },
+                {
+                    "key": "C",
+                    "label": "x = 70",
+                    "correct": false,
+                    "mistake_tag": "sign_error_moving_term",
+                    "feedback": "Has sumado 3 a 11; el +3 pasa restando."
+                },
+                {
+                    "key": "D",
+                    "label": "x = 52",
+                    "correct": false,
+                    "mistake_tag": "wrong_operation_order",
+                    "feedback": "Has multiplicado 11 por 5 y restado 3; primero hay que restar 3."
+                }
+            ],
+            "hints": [
+                "Aísla primero el término x/5.",
+                "Después multiplica por 5."
+            ],
+            "explanation": "x/5 = 11 − 3 = 8 → x = 8 × 5 = 40. Comprobación: 40/5 + 3 = 11.",
+            "solution_steps": [
+                "Resta 3: x/5 = 8.",
+                "Multiplica por 5: x = 40."
+            ],
+            "common_mistakes": [
+                "Dividir entre 5 en lugar de multiplicar.",
+                "Sumar 3 en lugar de restarlo."
+            ],
+            "tags": ["ecuaciones de dos pasos"]
+        },
+        {
+            "code": "math-eq-005",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Resolver una ecuación con la incógnita en ambos lados.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Resuelve: 2x + 5 = 5x − 13",
+            "payload": {},
+            "answer_key": {
+                "value": 6,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Agrupa los términos con x en un lado y los números en el otro.",
+                "Resta 2x a ambos lados y suma 13."
+            ],
+            "explanation": "2x + 5 = 5x − 13 → 5 + 13 = 5x − 2x → 18 = 3x → x = 6. Comprobación: 2·6 + 5 = 17 y 5·6 − 13 = 17.",
+            "solution_steps": [
+                "Resta 2x: 5 = 3x − 13.",
+                "Suma 13: 18 = 3x.",
+                "x = 6."
+            ],
+            "common_mistakes": [
+                "Cambiar mal los signos al mover términos.",
+                "Sumar 2x y 5x en lugar de restarlos."
+            ],
+            "tags": ["ecuaciones lineales", "incógnita en ambos lados"]
+        },
+        {
+            "code": "math-eq-006",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Traducir un enunciado a una ecuación lineal.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un proveedor cloud cobra una cuota fija de 50 € al mes más 0,08 € por cada GB transferido. Este mes la factura fue de 82 €. Si x es el número de GB, ¿qué ecuación describe la situación?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "50x + 0,08 = 82",
+                    "correct": false,
+                    "mistake_tag": "swapped_coefficients",
+                    "feedback": "Has multiplicado x por la cuota fija; la x va con el precio por GB."
+                },
+                {
+                    "key": "B",
+                    "label": "50 + 0,08x = 82",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "0,08(50 + x) = 82",
+                    "correct": false,
+                    "mistake_tag": "fixed_term_inside_product",
+                    "feedback": "La cuota fija no se multiplica por 0,08."
+                },
+                {
+                    "key": "D",
+                    "label": "50 − 0,08x = 82",
+                    "correct": false,
+                    "mistake_tag": "sign_error_modelling",
+                    "feedback": "Los GB aumentan la factura, así que se suman."
+                }
+            ],
+            "hints": [
+                "Identifica la parte fija y la parte que depende de x.",
+                "La parte variable es «precio por GB × número de GB»."
+            ],
+            "explanation": "Factura = fijo + precio por GB × GB → 50 + 0,08x = 82. Resolviéndola: 0,08x = 32 → x = 400 GB.",
+            "solution_steps": [
+                "Parte fija: 50.",
+                "Parte variable: 0,08 · x.",
+                "Ecuación: 50 + 0,08x = 82 (x = 400)."
+            ],
+            "common_mistakes": [
+                "Multiplicar la cuota fija por el precio por GB.",
+                "Intercambiar el coeficiente y el término fijo."
+            ],
+            "tags": ["modelado", "ecuaciones lineales"]
+        },
+        {
+            "code": "math-eq-007",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Plantear y resolver una ecuación a partir de un texto.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Ana tiene el doble de años de experiencia que Luis. Entre los dos suman 18 años de experiencia. ¿Cuántos años de experiencia tiene Luis?",
+            "payload": {
+                "unit": "años"
+            },
+            "answer_key": {
+                "value": 6,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Llama x a los años de Luis. ¿Cómo expresas los de Ana?",
+                "Ana = 2x; la suma es x + 2x."
+            ],
+            "explanation": "Luis = x, Ana = 2x. x + 2x = 18 → 3x = 18 → x = 6. Luis tiene 6 años y Ana 12.",
+            "solution_steps": [
+                "Luis = x; Ana = 2x.",
+                "x + 2x = 18 → 3x = 18.",
+                "x = 6."
+            ],
+            "common_mistakes": [
+                "Dividir 18 entre 2 (9), ignorando que Ana tiene el doble.",
+                "Responder los años de Ana (12)."
+            ],
+            "tags": ["modelado", "ecuaciones lineales"]
+        },
+        {
+            "code": "math-eq-008",
+            "type": "ordering",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Ordenar los pasos de resolución de una ecuación con paréntesis.",
+            "instructions": "Ordena los pasos de primero a último.",
+            "prompt": "Ordena los pasos para resolver 3(x + 4) = 2x + 19.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Restar 12 a ambos lados: x = 7"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Expandir el paréntesis: 3x + 12 = 2x + 19"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Comprobar: 3(7 + 4) = 33 y 2·7 + 19 = 33"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Restar 2x a ambos lados: x + 12 = 19"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "d", "a", "c"]
+            },
+            "options": [],
+            "hints": [
+                "Lo primero es eliminar el paréntesis.",
+                "Agrupa las x antes de despejar; la comprobación va al final."
+            ],
+            "explanation": "Se expande el paréntesis, se agrupan las x en un lado, se despeja x y finalmente se comprueba sustituyendo.",
+            "solution_steps": [
+                "Expandir el paréntesis.",
+                "Agrupar las x y despejar.",
+                "Comprobar en la ecuación original."
+            ],
+            "common_mistakes": [
+                "Mover términos antes de quitar el paréntesis y multiplicar solo la x por 3."
+            ],
+            "tags": ["ecuaciones lineales", "procedimiento"]
+        }
+    ]
+}

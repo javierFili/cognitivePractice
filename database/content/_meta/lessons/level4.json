@@ -1,0 +1,292 @@
+{
+    "lessons": [
+        {
+            "topic": "l4.complex_reasoning",
+            "title": "Razonamiento complejo: casos, contrarrecíprocos y datos que cambian",
+            "summary": "Resolver problemas con muchas reglas a la vez: elegir por dónde empezar, descartar casos por contradicción y revisar las conclusiones cuando llega información nueva.",
+            "body": "Los problemas de razonamiento complejo combinan varias reglas, datos parciales y, a veces, información que llega por etapas. La dificultad no está en ninguna regla concreta, sino en sostenerlas todas a la vez sin perder la pista.\n\nUna buena estrategia es empezar por la restricción que deja menos posibilidades (una persona que solo puede ir en dos sitios, un nodo por el que pasan casi todos los caminos) y abrir casos a partir de ella. En cada caso se aplican las demás reglas hasta encontrar una contradicción o una disposición válida.\n\nLas condicionales merecen atención especial. De «si A, entonces B» y «no B» se deduce «no A» (contrarrecíproco), pero de «B» no se deduce nada sobre A. Y «solo si» expresa una condición necesaria, no suficiente.\n\nCuando un problema pregunta qué debe ser verdad, no basta con encontrar una disposición donde se cumpla: tiene que cumplirse en todas. Para descartar una opción basta con un contraejemplo.\n\nPor último, si una premisa cambia, revisa solo las conclusiones que dependían de ella: lo que se dedujo por otra vía sigue en pie. Anotar de dónde sale cada conclusión facilita esta revisión.",
+            "method": {
+                "name": "Ramificar, aplicar, verificar y revisar",
+                "steps": [
+                    "Lista todas las reglas y datos.",
+                    "Elige la restricción con menos posibilidades y abre casos.",
+                    "En cada caso, aplica las demás reglas hasta llegar a una contradicción o a una solución.",
+                    "Para «debe ser verdad», busca contraejemplos de cada opción.",
+                    "Si cambia un dato, revisa solo las conclusiones que dependían de él."
+                ]
+            },
+            "worked_example": {
+                "problem": "Tres paquetes (P, Q y R) se entregan en las paradas 1, 2 y 3. Si P va antes que Q, entonces R va en la parada 3. R no va en la parada 3. Q no va en la parada 1. ¿En qué parada va cada paquete?",
+                "steps": [
+                    "Por el contrarrecíproco: como R no va en la 3, P no va antes que Q, es decir, Q va antes que P.",
+                    "Q no va en la 1 y debe ir antes que P → Q en la 2 y P en la 3.",
+                    "R ocupa la parada que queda: la 1. Comprobación: R no está en la 3 y Q no está en la 1."
+                ],
+                "answer": "R en la parada 1, Q en la 2 y P en la 3."
+            },
+            "key_ideas": [
+                "Empieza por la restricción más fuerte.",
+                "Contrarrecíproco: de «si A entonces B» y «no B» se sigue «no A».",
+                "«Debe ser verdad» exige que se cumpla en todos los casos.",
+                "Al cambiar un dato, revisa solo lo que dependía de él."
+            ],
+            "common_pitfalls": [
+                "Invertir una condicional («si B entonces A»).",
+                "Dar por buena una opción que solo se cumple en un caso.",
+                "Olvidar una regla al cerrar un caso."
+            ]
+        },
+        {
+            "topic": "l4.systems",
+            "title": "Pensamiento sistémico: stocks, flujos, equilibrios y bucles",
+            "summary": "Entender sistemas que cambian con el tiempo: qué se acumula, qué entra y qué sale, hacia dónde tiende y qué efectos vuelven sobre sus causas.",
+            "body": "Muchos sistemas técnicos y organizativos se describen con tres piezas: stocks (lo que se acumula: una cola, un embalse, usuarios activos), flujos (lo que entra y sale por unidad de tiempo) y bucles de realimentación (efectos que vuelven sobre su causa).\n\nUn stock crece si la entrada supera la salida y baja en caso contrario. Cuando la salida es un porcentaje del stock, el sistema tiende a un equilibrio: el nivel en que lo que sale iguala lo que entra. Si entran 30 unidades y sale el 5 %, el equilibrio está en 30 / 0,05 = 600. Calcular el equilibrio permite predecir el comportamiento sin simular paso a paso.\n\nEn las colas, comparar la demanda media con la capacidad es el primer paso: si la capacidad es menor, la cola crece sin límite. Pero no basta con igualar la media: los picos dejan cola, y la capacidad que no se usa cuando la cola está vacía se pierde.\n\nLos bucles de refuerzo amplifican un cambio (reintentos que saturan aún más un servicio lento); los de equilibrio lo frenan. Ante una medida, pregúntate siempre qué efecto secundario puede volver sobre el sistema.\n\nEn una red, el recorrido más corto en saltos no tiene por qué ser el más barato: suma los costes de cada tramo.",
+            "method": {
+                "name": "Modelar, equilibrar, comprobar",
+                "steps": [
+                    "Identifica los stocks, los flujos y sus unidades.",
+                    "Compara entrada y salida: ¿hacia dónde se mueve el stock?",
+                    "Calcula el equilibrio (entrada = salida) si la salida es proporcional.",
+                    "Busca bucles: ¿algún efecto vuelve sobre su causa?",
+                    "Comprueba con una simulación o un cálculo paso a paso."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un servicio de mensajería tiene 200 mensajes pendientes. Cada minuto llegan 50 y se procesa el 20 % de los pendientes. ¿Hacia qué número de pendientes tiende el sistema?",
+                "steps": [
+                    "Stock: mensajes pendientes. Entrada: 50/min. Salida: 20 % del stock.",
+                    "Equilibrio: 0,20 × P = 50 → P = 250.",
+                    "Como 200 < 250, la salida (40) es menor que la entrada (50): el stock sube hacia 250."
+                ],
+                "answer": "Tiende a unos 250 mensajes pendientes."
+            },
+            "key_ideas": [
+                "Stock = acumulación; flujo = cambio por unidad de tiempo.",
+                "Con salida proporcional, el equilibrio es entrada / porcentaje.",
+                "La capacidad debe cubrir los picos, no solo la media.",
+                "Los bucles de refuerzo amplifican los problemas."
+            ],
+            "common_pitfalls": [
+                "Sumar entradas sin descontar salidas.",
+                "Dimensionar solo para la media.",
+                "Elegir el camino con menos saltos sin sumar los costes."
+            ]
+        },
+        {
+            "topic": "l4.memory_processing",
+            "title": "Memoria y procesamiento: seguir instrucciones sin perder el estado",
+            "summary": "Mantener y actualizar varios datos a la vez mientras se siguen instrucciones con condiciones, cambios de regla y excepciones.",
+            "body": "Muchas tareas exigen retener información mientras se transforma: actualizar contadores, recalcular un inventario tras una corrección, ordenar con varios criterios o aplicar una norma con excepciones. La memoria de trabajo tiene poca capacidad, así que la clave es organizar la información para no sobrecargarla.\n\nPrimero, separa el estado de las instrucciones: escribe los valores actuales en una pequeña tabla y actualízala después de cada paso. Usa siempre el valor más reciente; el error más frecuente es operar con un valor ya modificado como si fuera el inicial.\n\nCuando una regla cambia a mitad de tarea, decide desde qué punto se aplica. Si es una corrección de un dato pasado, vuelve al estado inicial y rehaz el cálculo; si es una regla nueva, aplícala desde ese momento.\n\nEn las ordenaciones con varios criterios, aplica primero el criterio principal y usa los secundarios solo para desempatar. Si hay excepciones, apártalas antes de ordenar.\n\nCon normas largas, localiza qué cláusula se aplica al caso: regla general, caso especial o excepción. Comprueba cada condición una a una; basta con que falle una para que la norma no se cumpla.",
+            "method": {
+                "name": "Estado, paso, actualización y revisión",
+                "steps": [
+                    "Escribe el estado inicial (valores, lista o datos del caso).",
+                    "Lee una instrucción cada vez.",
+                    "Aplícala con los valores actuales y actualiza el estado.",
+                    "Si una regla cambia, decide si rehaces desde el principio o sigues desde ahí.",
+                    "Al final, comprueba que respondes exactamente lo que se pregunta."
+                ]
+            },
+            "worked_example": {
+                "problem": "Empiezas con P = 3 y Q = 8. (1) P pasa a valer P + Q. (2) Si P es impar, Q pasa a valer Q − 2; si no, Q pasa a valer Q + 2. (3) Intercambia P y Q. ¿Cuánto vale P al final?",
+                "steps": [
+                    "(1) P = 3 + 8 = 11.",
+                    "(2) P = 11 es impar → Q = 8 − 2 = 6.",
+                    "(3) Intercambio: P = 6, Q = 11."
+                ],
+                "answer": "P vale 6."
+            },
+            "key_ideas": [
+                "Separa el estado de las instrucciones.",
+                "Usa siempre el valor actualizado.",
+                "Una corrección exige rehacer desde el dato corregido.",
+                "Los criterios secundarios solo desempatan."
+            ],
+            "common_pitfalls": [
+                "Usar un valor inicial que ya ha cambiado.",
+                "Aplicar una regla nueva a pasos anteriores (o al revés).",
+                "Olvidar una excepción al ordenar."
+            ]
+        },
+        {
+            "topic": "l4.critical_analysis",
+            "title": "Pensamiento crítico con datos: tasas, sesgos y causas alternativas",
+            "summary": "Evaluar afirmaciones basadas en datos: comparar tasas en lugar de totales, detectar sesgos de selección, buscar explicaciones alternativas y tener en cuenta la frecuencia de base.",
+            "body": "Un dato correcto puede llevar a una conclusión equivocada. Antes de aceptar una afirmación basada en cifras, conviene hacerse cuatro preguntas.\n\n¿Se comparan tasas o totales? Un equipo con más incidencias puede tener la menor tasa si gestiona mucho más trabajo. Divide siempre por el tamaño del grupo.\n\n¿Quién está en los datos? Si una encuesta solo llega a quienes terminaron un curso, mide la opinión de los más satisfechos. Si se eligen los casos más extremos, tenderán a mejorar aunque no se haga nada: es la regresión a la media.\n\n¿Hay otra explicación? Que dos cosas vayan juntas no prueba que una cause la otra. Puede haber una tercera variable que cause ambas, o la causa puede ir en sentido contrario. La forma de separarlas es comparar grupos parecidos que solo difieran en la causa propuesta. Al agrupar datos, una tendencia puede invertirse (paradoja de Simpson): compara también por subgrupos.\n\n¿Cuál es la frecuencia de base? Una prueba con un 95 % de acierto da muchas falsas alarmas si lo que busca es raro. Imagina 1000 o 10 000 casos y reparte las cifras: las frecuencias naturales evitan errores con porcentajes.\n\nRevisa también los gráficos: un eje que no empieza en cero exagera los cambios.",
+            "method": {
+                "name": "Cuatro preguntas ante un dato",
+                "steps": [
+                    "¿Tasas o totales? Divide por el tamaño de cada grupo.",
+                    "¿Quién está en los datos y quién falta?",
+                    "¿Qué otras explicaciones hay (tercera variable, causa inversa, azar)?",
+                    "¿Cuál es la frecuencia de base? Usa frecuencias naturales.",
+                    "¿Qué comparación separaría las explicaciones?"
+                ]
+            },
+            "worked_example": {
+                "problem": "Un detector de defectos acierta en el 90 % de las piezas defectuosas y da falsa alarma en el 10 % de las correctas. El 5 % de las piezas son defectuosas. Si una pieza da alarma, ¿qué probabilidad hay de que sea defectuosa?",
+                "steps": [
+                    "Imagina 1000 piezas: 50 defectuosas y 950 correctas.",
+                    "Alarmas: 0,90 × 50 = 45 verdaderas y 0,10 × 950 = 95 falsas.",
+                    "Probabilidad: 45 / (45 + 95) = 45 / 140 ≈ 32 %."
+                ],
+                "answer": "Aproximadamente un 32 %: la mayoría de las alarmas son falsas."
+            },
+            "key_ideas": [
+                "Compara tasas, no totales.",
+                "Correlación no es causa: busca alternativas y comparaciones justas.",
+                "La frecuencia de base cambia el significado de una alarma.",
+                "Revisa la escala de los gráficos."
+            ],
+            "common_pitfalls": [
+                "Aceptar la causa más evidente sin buscar otras.",
+                "Confundir el acierto de una prueba con la probabilidad de que una alarma sea cierta.",
+                "Fiarse de la impresión visual de un gráfico recortado."
+            ]
+        },
+        {
+            "topic": "l4.quantitative",
+            "title": "Razonamiento cuantitativo: modelar, igualar y estimar",
+            "summary": "Traducir situaciones a ecuaciones, ritmos y proporciones; encontrar puntos de corte y equilibrio, y estimar órdenes de magnitud con números cómodos.",
+            "body": "Los problemas cuantitativos aplicados empiezan por traducir el texto a relaciones: qué depende de qué y en qué unidades. Muchas situaciones se resuelven con unas pocas herramientas.\n\nPuntos de corte: cuando dos opciones tienen un coste fijo y otro variable, escribe el coste de cada una como función y luego iguálalas. Si una tarifa incluye unidades gratuitas, trabaja por tramos y comprueba en qué tramo puede estar la solución.\n\nRitmos de trabajo: suma ritmos (lotes por hora), no tiempos. Si A tarda 6 h y B 3 h, juntas hacen 1/6 + 1/3 = 1/2 de lote por hora.\n\nProporciones y recurso limitante: en una mezcla 2:3, la primera parte es 2/5 del total. Si falta un ingrediente, ese marca el máximo que se puede preparar.\n\nPunto de equilibrio: los costes fijos se cubren con el margen de cada unidad (precio − coste variable). Un cambio de precio afecta al margen y, a menudo, también al volumen.\n\nInventario: el punto de pedido debe cubrir la demanda durante el plazo de entrega. Revisa si el stock baja a escalones que no coinciden con esa cifra.\n\nEstimación: redondea a números cómodos, encadena multiplicaciones y vigila las conversiones de unidades. El objetivo es acertar el orden de magnitud.",
+            "method": {
+                "name": "Traducir, plantear, resolver, comprobar",
+                "steps": [
+                    "Identifica las cantidades y sus unidades.",
+                    "Escribe las relaciones (funciones, ritmos o proporciones).",
+                    "Plantea la condición pedida (igualdad, desigualdad, máximo).",
+                    "Resuelve y comprueba con un valor concreto.",
+                    "Revisa unidades y orden de magnitud."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un gimnasio ofrece dos opciones: cuota de 30 € al mes con clases ilimitadas, o 4 € por clase sin cuota. ¿A partir de cuántas clases al mes conviene la cuota?",
+                "steps": [
+                    "Cuota: 30 €. Por clase: 4n €.",
+                    "Igualdad: 4n = 30 → n = 7,5.",
+                    "Con 8 o más clases al mes la cuota es más barata (8 × 4 = 32 > 30)."
+                ],
+                "answer": "A partir de 8 clases al mes."
+            },
+            "key_ideas": [
+                "Escribe cada opción como función e iguala.",
+                "Suma ritmos, no tiempos.",
+                "El recurso escaso fija el máximo.",
+                "En estimaciones, cuida las unidades y el orden de magnitud."
+            ],
+            "common_pitfalls": [
+                "Olvidar las unidades incluidas en una tarifa.",
+                "Promediar tiempos en lugar de sumar ritmos.",
+                "Dividir los costes fijos entre el precio en lugar del margen."
+            ]
+        },
+        {
+            "topic": "l4.spatial_planning",
+            "title": "Espacial y planificación: rutas, giros y transformaciones",
+            "summary": "Planificar recorridos en cuadrículas y grafos, encajar piezas girándolas y seguir transformaciones y desplazamientos sin perder la orientación.",
+            "body": "Las tareas espaciales avanzadas combinan visualización con planificación. Tres ideas ayudan en casi todas.\n\nDivide las rutas en tramos. Si un recorrido debe pasar por puntos obligatorios en orden, el camino más corto total es la suma de los caminos más cortos de cada tramo. Antes de trazar, localiza los huecos de los obstáculos largos: deciden por dónde hay que pasar.\n\nCompara formas por sus rasgos distintivos. Para encajar una pieza girándola, fíjate en la parte más larga y en los salientes. Prueba las rotaciones de forma ordenada (0°, 90°, 180°, 270°) y recuerda que girar no es voltear: una pieza girada nunca se convierte en su imagen en el espejo.\n\nEncadena transformaciones con cuidado. Dos giros se pueden sumar (90° antihorario más 180° equivalen a 90° horario). En una cuadrícula de n × n, un giro de 90° horario lleva la casilla (fila f, columna c) a (c, n + 1 − f). Aplica las transformaciones de una en una y anota el resultado intermedio.\n\nCon giros relativos («gira a la derecha»), la nueva dirección depende de hacia dónde mira el móvil en ese momento. Lleva una pequeña tabla con la dirección y la posición; en tres dimensiones, trata la altura por separado.",
+            "method": {
+                "name": "Tramos, rasgos, pasos",
+                "steps": [
+                    "Divide el problema: tramos de ruta o transformaciones individuales.",
+                    "Localiza los rasgos clave: huecos, salientes, la parte más larga.",
+                    "Aplica cada paso y anota el estado (posición, dirección, orientación).",
+                    "Combina transformaciones cuando sea posible (sumar giros).",
+                    "Comprueba el resultado final con un punto de referencia."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un robot empieza mirando al sur. Instrucciones: avanza 2, gira a la izquierda, avanza 3, gira a la izquierda, avanza 5. ¿Dónde termina respecto al punto de partida?",
+                "steps": [
+                    "Mirando al sur, avanza 2: 2 al sur.",
+                    "Izquierda desde el sur → este; avanza 3: 3 al este, 2 al sur.",
+                    "Izquierda desde el este → norte; avanza 5: 3 al este y 3 al norte."
+                ],
+                "answer": "Termina 3 casillas al este y 3 al norte del punto de partida."
+            },
+            "key_ideas": [
+                "Ruta mínima con puntos obligatorios = suma de tramos mínimos.",
+                "Girar no es reflejar.",
+                "Los giros se pueden sumar antes de aplicarlos.",
+                "Los giros relativos dependen de la dirección actual."
+            ],
+            "common_pitfalls": [
+                "Interpretar «izquierda» respecto al norte fijo.",
+                "Confundir el sentido horario con el antihorario.",
+                "Saltarse un punto obligatorio o cambiar su orden."
+            ]
+        },
+        {
+            "topic": "l4.novel_problems",
+            "title": "Problemas nuevos: explorar, acotar y construir",
+            "summary": "Abordar problemas sin un método conocido: trabajar hacia atrás, buscar invariantes, combinar una cota con una construcción y aplicar estrategias voraces cuando están justificadas.",
+            "body": "Ante un problema que no se parece a nada conocido, conviene tener un repertorio de estrategias generales.\n\nExplorar con casos pequeños. Probar con pocas fichas, pocas lámparas o pocos pasos revela patrones que luego se generalizan.\n\nTrabajar hacia atrás. Si conoces el objetivo, pregunta de qué estado puede venir. Un número impar no puede salir de una duplicación; un 5 en un juego de restar de 1 a 4 es una posición perdedora para quien mueve.\n\nBuscar invariantes. Algo que no cambia en ninguna jugada (la paridad de una cantidad, el equilibrio de colores en un tablero) permite predecir el final o demostrar que algo es imposible sin simularlo.\n\nCota más construcción. Para demostrar que un número es el mínimo, haz dos cosas: muestra que con menos no se puede (cota inferior) y presenta una solución que lo alcanza. Una sola de las dos no basta.\n\nEstrategias voraces y planificación. A veces la decisión localmente mejor es globalmente óptima (parar en la estación más lejana alcanzable), pero hay que justificarlo. En planificación con dependencias, la ruta crítica marca el mínimo: empieza por ella y rellena los huecos con lo demás.",
+            "method": {
+                "name": "Explorar, acotar, construir, verificar",
+                "steps": [
+                    "Prueba casos pequeños y busca patrones.",
+                    "Trabaja hacia atrás desde el objetivo.",
+                    "Busca algo que no cambie (invariante).",
+                    "Demuestra que con menos no se puede (cota).",
+                    "Construye una solución que alcance la cota y verifícala."
+                ]
+            },
+            "worked_example": {
+                "problem": "Cinco interruptores están en fila, todos apagados. Pulsar uno cambia su estado y el de sus vecinos inmediatos. ¿Cuál es el mínimo de pulsaciones para encenderlos todos?",
+                "steps": [
+                    "Cota: una pulsación cambia como mucho 3 interruptores, así que una sola no basta para 5.",
+                    "Construcción: pulsar el 1.º (cambia 1 y 2) y el 4.º (cambia 3, 4 y 5).",
+                    "Cada interruptor cambia una sola vez: todos encendidos con 2 pulsaciones."
+                ],
+                "answer": "2 pulsaciones."
+            },
+            "key_ideas": [
+                "Mínimo demostrado = cota inferior + construcción.",
+                "Trabajar hacia atrás reduce la búsqueda.",
+                "Un invariante puede demostrar imposibilidad.",
+                "La ruta crítica fija el plazo mínimo de un plan."
+            ],
+            "common_pitfalls": [
+                "Dar una solución sin demostrar que es mínima.",
+                "Simular a ciegas en lugar de buscar una propiedad que no cambie.",
+                "Aplicar una estrategia voraz sin comprobar que funciona."
+            ]
+        },
+        {
+            "topic": "l4.interdisciplinary",
+            "title": "Integración interdisciplinaria: decidir con conocimientos de varios ámbitos",
+            "summary": "Resolver situaciones reales que mezclan ciencia, economía, tecnología, normas y lectura en inglés, separando cada parte y recomponiendo una decisión justificada.",
+            "body": "Los problemas reales rara vez pertenecen a una sola disciplina. Decidir si compensa una instalación solar exige física, economía y entender un contrato; publicar datos abiertos exige estadística y criterios de privacidad; gestionar un recurso natural exige ecología y cálculo.\n\nEl primer paso es descomponer: ¿qué parte de la pregunta es técnica, cuál es económica, cuál es normativa? Resuelve cada parte con su herramienta y anota el resultado con sus unidades.\n\nDespués, recompón. La decisión suele depender de cómo encajan las partes: un periodo de recuperación de 8 años no significa lo mismo si el contrato de alquiler dura 5. Busca la restricción que manda, igual que la ruta crítica manda en un plan.\n\nEn sistemas naturales, el crecimiento suele frenarse cerca del límite del medio y ser máximo hacia la mitad de su capacidad. Extraer más de lo que crece en ese punto lleva al colapso.\n\nCuando la información llega en otro idioma (normas técnicas, documentación de una API), lee con atención las palabras que fijan condiciones: «whichever comes first», «do not count», «at least».\n\nTermina con una recomendación clara y, si hace falta, condicionada: «sí, si se consigue X».",
+            "method": {
+                "name": "Descomponer, resolver, recomponer, recomendar",
+                "steps": [
+                    "Separa la pregunta en partes por disciplina.",
+                    "Resuelve cada parte con su herramienta y anota unidades.",
+                    "Busca la restricción que domina la decisión.",
+                    "Comprueba las condiciones normativas o contractuales.",
+                    "Formula una recomendación clara, condicionada si hace falta."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un comercio quiere cambiar su furgoneta diésel por una eléctrica. La eléctrica cuesta 9000 € más, pero ahorra 1500 € al año en combustible y mantenimiento. La empresa planea cerrar ese local dentro de 4 años y no podría usar la furgoneta en otro sitio. ¿Conviene el cambio?",
+                "steps": [
+                    "Economía: 9000 / 1500 = 6 años para recuperar la diferencia.",
+                    "Restricción: el negocio solo usará la furgoneta 4 años → ahorro 6000 €.",
+                    "Decisión: no compensa salvo que pueda revenderse por más de 3000 € de diferencia o el plan de cierre cambie."
+                ],
+                "answer": "No conviene en esas condiciones; solo si la reventa cubre al menos 3000 € o el local sigue abierto más años."
+            },
+            "key_ideas": [
+                "Descompón por disciplinas y recompón al final.",
+                "La restricción dominante decide.",
+                "Los recursos naturales crecen más a media capacidad.",
+                "En textos técnicos, las palabras de condición son decisivas."
+            ],
+            "common_pitfalls": [
+                "Decidir con una sola parte del problema (por ejemplo, solo el ahorro).",
+                "Ignorar una condición contractual o normativa.",
+                "Leer por encima una condición en inglés."
+            ]
+        }
+    ]
+}

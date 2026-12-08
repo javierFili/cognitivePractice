@@ -1,0 +1,627 @@
+{
+    "topic": "design.architecture",
+    "exercises": [
+        {
+            "code": "design-arch-01",
+            "family": "design.architecture-f01",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Ubicar una regla de negocio en la capa de dominio/servicio y no en controladores o vistas.",
+            "instructions": "Pregúntate quién es el dueño de la regla y desde cuántos sitios se usa. Elige la mejor opción.",
+            "prompt": "Aplicación Laravel de pedidos. Regla: «Un pedido con total superior a 1 000 € queda pendiente de aprobación manual». Los pedidos se crean desde la web y desde una API móvil. ¿Dónde debe vivir esta regla?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En el controlador web, dentro del método store()",
+                    "correct": false,
+                    "mistake_tag": "arch_rule_in_controller",
+                    "error_category": "conceptual",
+                    "feedback": "El controlador traduce HTTP a llamadas; si la regla vive ahí, la API móvil no la aplica o tendrás que duplicarla."
+                },
+                {
+                    "key": "B",
+                    "label": "En la vista Blade que muestra el resumen del pedido",
+                    "correct": false,
+                    "mistake_tag": "arch_rule_in_view",
+                    "error_category": "conceptual",
+                    "feedback": "La vista solo muestra datos. Una regla en la vista no impide que el pedido se guarde mal por otra vía."
+                },
+                {
+                    "key": "C",
+                    "label": "En una clase de dominio o servicio (p. ej. CrearPedidoService) que usan los dos controladores",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "En el JavaScript del formulario, para avisar antes de enviar",
+                    "correct": false,
+                    "mistake_tag": "arch_rule_in_frontend",
+                    "error_category": "reasoning",
+                    "feedback": "El frontend se puede saltar (la API móvil ni lo usa). Puede avisar al usuario, pero la regla debe aplicarse en el servidor."
+                }
+            ],
+            "hints": [
+                "¿Esta regla cambia si cambias de framework web o de vista?",
+                "Si la pones en un controlador, ¿qué pasa con el otro punto de entrada?"
+            ],
+            "explanation": "Método: 1) clasifica la regla: ¿es de presentación, de transporte HTTP, de persistencia o de negocio? 2) cuenta los puntos de entrada que la necesitan. Es una regla de negocio y la usan dos entradas (web y API). Debe vivir en una sola clase de dominio o servicio (p. ej. un método en el modelo Pedido o un CrearPedidoService) que ambos controladores llaman. Así hay una única fuente de verdad.",
+            "solution_steps": [
+                "Paso 1: tipo de regla → negocio (decide el estado de un pedido).",
+                "Paso 2: la usan web y API → debe estar en un sitio compartido.",
+                "Paso 3: servicio o modelo de dominio llamado por ambos controladores."
+            ],
+            "common_mistakes": [
+                "Ponerla en el controlador web y olvidarla en el de la API.",
+                "Confiar en una validación del frontend que se puede saltar."
+            ],
+            "tags": ["arquitectura", "capas", "reglas de negocio", "laravel"]
+        },
+        {
+            "code": "design-arch-02",
+            "family": "design.architecture-f01",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Ubicar una regla de negocio en la capa de servicio en una aplicación Spring.",
+            "instructions": "Pregúntate quién es el dueño de la regla y desde cuántos sitios se usa. Elige la mejor opción.",
+            "prompt": "Aplicación Spring Boot. Regla: «Un usuario no puede tener más de 3 suscripciones activas». Se crean suscripciones desde un endpoint REST y desde un proceso programado que renueva suscripciones. ¿Dónde debe vivir la regla?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En el @RestController, antes de llamar al servicio",
+                    "correct": false,
+                    "mistake_tag": "arch_rule_in_controller",
+                    "error_category": "conceptual",
+                    "feedback": "El proceso programado no pasa por el controlador, así que podría crear una cuarta suscripción."
+                },
+                {
+                    "key": "B",
+                    "label": "En SuscripcionService, el servicio que usan el controlador y el proceso programado",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "En el repositorio JPA, como parte de save()",
+                    "correct": false,
+                    "mistake_tag": "arch_rule_in_repository",
+                    "error_category": "conceptual",
+                    "feedback": "El repositorio se ocupa de persistir y consultar. Mezclar ahí decisiones de negocio lo hace difícil de entender y de probar."
+                },
+                {
+                    "key": "D",
+                    "label": "En el DTO de la petición, con una anotación de validación",
+                    "correct": false,
+                    "mistake_tag": "arch_rule_in_dto",
+                    "error_category": "interpretation",
+                    "feedback": "Las anotaciones del DTO validan el formato de la entrada (campos vacíos, longitudes), no reglas que requieren consultar cuántas suscripciones tiene el usuario."
+                }
+            ],
+            "hints": [
+                "¿Qué capa conocen tanto el controlador como el proceso programado?",
+                "¿Qué responsabilidad tiene un repositorio: decidir o guardar?"
+            ],
+            "explanation": "Método: 1) clasifica la regla; 2) cuenta los puntos de entrada. Es una regla de negocio y la necesitan el endpoint REST y el proceso programado. Debe vivir en la capa de servicio (p. ej. SuscripcionService.crear), que usan ambos. El repositorio solo guarda y consulta datos; el controlador solo traduce HTTP; el DTO solo transporta datos.",
+            "solution_steps": [
+                "Paso 1: tipo de regla → negocio.",
+                "Paso 2: entradas → REST y proceso programado.",
+                "Paso 3: SuscripcionService, usado por las dos entradas."
+            ],
+            "common_mistakes": [
+                "Poner la regla en el controlador REST: el proceso programado se la salta.",
+                "Esconder la regla en una consulta del repositorio."
+            ],
+            "tags": ["arquitectura", "capas", "reglas de negocio", "spring"]
+        },
+        {
+            "code": "design-arch-03",
+            "family": "design.architecture-f01",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Evitar la duplicación de una regla de negocio centralizándola en una clase reutilizable.",
+            "instructions": "Pregúntate quién es el dueño de la regla y desde cuántos sitios se usa. Elige la mejor opción.",
+            "prompt": "Laravel. Regla: «Los clientes VIP tienen un 15 % de descuento». El precio se calcula en el carrito web, en la API y en un comando Artisan nocturno que genera facturas. ¿Dónde debe vivir el cálculo?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Copiado en cada controlador y en el comando, para que cada uno sea independiente",
+                    "correct": false,
+                    "mistake_tag": "arch_duplicated_rule",
+                    "error_category": "strategy",
+                    "feedback": "Tres copias significan tres sitios que cambiar; tarde o temprano una se queda con el valor antiguo y las facturas no coinciden con el carrito."
+                },
+                {
+                    "key": "B",
+                    "label": "En la vista Blade del carrito, que es donde lo ve el cliente",
+                    "correct": false,
+                    "mistake_tag": "arch_rule_in_view",
+                    "error_category": "conceptual",
+                    "feedback": "La API y el comando no usan esa vista; además la vista solo debe mostrar, no decidir precios."
+                },
+                {
+                    "key": "C",
+                    "label": "Solo en el comando nocturno, porque es el que genera las facturas",
+                    "correct": false,
+                    "mistake_tag": "arch_rule_partial_location",
+                    "error_category": "incomplete",
+                    "feedback": "El carrito y la API también muestran precios; sin la regla mostrarían un precio distinto al facturado."
+                },
+                {
+                    "key": "D",
+                    "label": "En una única clase (p. ej. CalculadoraPrecios) que usan el carrito, la API y el comando",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "¿Qué pasa el día que el descuento pase del 15 % al 20 %?",
+                "Busca la opción con una única fuente de verdad."
+            ],
+            "explanation": "Método: 1) clasifica la regla; 2) cuenta los puntos de entrada. Es una regla de negocio usada en tres sitios. Si se copia en cada uno, al cambiar el 15 % alguno quedará desactualizado. Va en una única clase (p. ej. CalculadoraPrecios o un método del modelo Cliente) que llaman el carrito, la API y el comando.",
+            "solution_steps": [
+                "Paso 1: tipo de regla → negocio.",
+                "Paso 2: entradas → carrito, API y comando nocturno.",
+                "Paso 3: una sola clase reutilizada por las tres."
+            ],
+            "common_mistakes": [
+                "Copiar el cálculo en cada controlador y en el comando.",
+                "Calcular el descuento solo en la vista."
+            ],
+            "tags": [
+                "arquitectura",
+                "duplicación",
+                "reglas de negocio",
+                "laravel"
+            ]
+        },
+        {
+            "code": "design-arch-04",
+            "family": "design.architecture-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Detectar acoplamiento a una implementación concreta y proponer la inversión de dependencias.",
+            "instructions": "Identifica de qué depende directamente la clase y qué cambio la haría más fácil de sustituir y de probar.",
+            "prompt": "class PedidoController extends Controller\n{\n    public function pagar(Pedido $pedido)\n    {\n        $stripe = new StripeClient(config('services.stripe.key'));\n        $stripe->charges->create(['amount' => $pedido->total_centimos]);\n        $pedido->update(['estado' => 'pagado']);\n    }\n}\n\nEl negocio quiere poder cambiar a otro proveedor de pago y el equipo quiere tests sin llamar a Stripe. ¿Qué cambio resuelve mejor ambas cosas?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Mover la clave de Stripe a una variable de entorno distinta",
+                    "correct": false,
+                    "mistake_tag": "arch_config_not_decoupling",
+                    "error_category": "interpretation",
+                    "feedback": "La clave ya viene de config; cambiar dónde se guarda no permite cambiar de proveedor ni evitar la llamada real en los tests."
+                },
+                {
+                    "key": "B",
+                    "label": "Definir una interfaz PasarelaPago, implementarla con Stripe e inyectarla en lugar de crear StripeClient dentro del método",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Envolver la llamada en try/catch para que los tests no fallen",
+                    "correct": false,
+                    "mistake_tag": "arch_trycatch_hides_coupling",
+                    "error_category": "reasoning",
+                    "feedback": "Capturar el error oculta el problema: el test seguiría intentando llamar a Stripe y la clase seguiría atada a ese proveedor."
+                },
+                {
+                    "key": "D",
+                    "label": "Crear el StripeClient en un método privado crearCliente() del mismo controlador",
+                    "correct": false,
+                    "mistake_tag": "arch_move_new_same_class",
+                    "error_category": "procedural",
+                    "feedback": "El «new» sigue dentro de la clase: para cambiar de proveedor o usar un falso habría que modificarla igualmente."
+                }
+            ],
+            "hints": [
+                "Busca dónde se crea el objeto externo.",
+                "¿Cómo podrías pasarle al controlador «algo que cobra» sin que sepa cuál es?"
+            ],
+            "explanation": "Método: 1) señala cada «new» o llamada estática a algo externo: es una dependencia fija. 2) pregúntate si podrías sustituirla sin tocar la clase. Aquí el controlador crea StripeClient él mismo: está acoplado a Stripe. Solución: definir una interfaz (p. ej. PasarelaPago con cobrar()), una implementación StripePasarela, e inyectar la interfaz (por constructor o por el contenedor de Laravel). Para otro proveedor se añade otra implementación; en los tests se inyecta un doble falso.",
+            "solution_steps": [
+                "Paso 1: dependencia fija → new StripeClient dentro del método.",
+                "Paso 2: crear la interfaz PasarelaPago con cobrar(importe).",
+                "Paso 3: StripePasarela la implementa; se registra en el contenedor.",
+                "Paso 4: el código recibe PasarelaPago inyectada; en tests se usa un falso."
+            ],
+            "common_mistakes": [
+                "Pensar que basta con mover el «new» a otro método de la misma clase.",
+                "Confundir configuración (la clave en config) con desacoplamiento."
+            ],
+            "tags": [
+                "acoplamiento",
+                "inyección de dependencias",
+                "interfaces",
+                "laravel"
+            ]
+        },
+        {
+            "code": "design-arch-05",
+            "family": "design.architecture-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Detectar acoplamiento a una implementación concreta de repositorio y proponer inyección por constructor.",
+            "instructions": "Identifica de qué depende directamente la clase y qué cambio la haría más fácil de sustituir y de probar.",
+            "prompt": "public class FacturaService {\n    private final MySqlFacturaRepository repo = new MySqlFacturaRepository();\n\n    public BigDecimal totalCliente(long clienteId) {\n        return repo.buscarPorCliente(clienteId).stream()\n            .map(Factura::getTotal)\n            .reduce(BigDecimal.ZERO, BigDecimal::add);\n    }\n}\n\nEl test unitario de totalCliente necesita una base de datos MySQL levantada. ¿Qué cambio lo evita mejor?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Hacer público el campo repo para poder reemplazarlo desde el test",
+                    "correct": false,
+                    "mistake_tag": "arch_public_field_hack",
+                    "error_category": "strategy",
+                    "feedback": "Funciona como parche, pero rompe la encapsulación y la clase sigue creando MySQL por defecto. El problema de diseño sigue ahí."
+                },
+                {
+                    "key": "B",
+                    "label": "Usar siempre una base de datos MySQL de pruebas en los tests unitarios",
+                    "correct": false,
+                    "mistake_tag": "arch_accept_coupling",
+                    "error_category": "strategy",
+                    "feedback": "Acepta el acoplamiento en lugar de quitarlo: los tests serán lentos y frágiles, y la clase sigue atada a MySQL."
+                },
+                {
+                    "key": "C",
+                    "label": "Convertir totalCliente en un método static",
+                    "correct": false,
+                    "mistake_tag": "arch_static_worse",
+                    "error_category": "conceptual",
+                    "feedback": "Un método estático no cambia de dónde sale el repositorio; de hecho hace más difícil sustituir dependencias."
+                },
+                {
+                    "key": "D",
+                    "label": "Hacer que FacturaService reciba una interfaz FacturaRepository por el constructor",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "¿Quién decide qué repositorio se usa: la clase o quien la crea?",
+                "Piensa en el constructor como la puerta para pasar dependencias."
+            ],
+            "explanation": "Método: 1) señala cada «new» de algo externo; 2) pregúntate si podrías sustituirlo sin tocar la clase. FacturaService crea MySqlFacturaRepository: depende de una implementación concreta. Solución: que dependa de una interfaz FacturaRepository recibida por el constructor. En producción Spring inyecta la implementación MySQL; en el test se pasa una implementación en memoria o un mock.",
+            "solution_steps": [
+                "Paso 1: dependencia fija → new MySqlFacturaRepository().",
+                "Paso 2: introducir la interfaz FacturaRepository.",
+                "Paso 3: recibirla por constructor.",
+                "Paso 4: en el test pasar un repositorio falso con facturas preparadas."
+            ],
+            "common_mistakes": [
+                "Hacer el campo estático o público para cambiarlo desde el test.",
+                "Usar una base de datos en memoria sin cambiar el diseño."
+            ],
+            "tags": [
+                "acoplamiento",
+                "inyección de dependencias",
+                "tests",
+                "java"
+            ]
+        },
+        {
+            "code": "design-arch-06",
+            "family": "design.architecture-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Reconocer el acoplamiento a varias implementaciones concretas y aplicar una interfaz común.",
+            "instructions": "Identifica de qué depende directamente la clase y qué cambio la haría más fácil de sustituir y de probar.",
+            "prompt": "class Notificador\n{\n    public function enviar(string $canal, Usuario $u, string $msg): void\n    {\n        if ($canal === 'email') { Mail::to($u->email)->send(new Aviso($msg)); }\n        elseif ($canal === 'sms') { (new SmsApi())->send($u->telefono, $msg); }\n        elseif ($canal === 'slack') { (new SlackApi())->post($u->slack_id, $msg); }\n    }\n}\n\nCada canal nuevo obliga a modificar esta clase y sus tests. ¿Qué cambio resuelve mejor el problema?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Sustituir el if/elseif por un switch, que es más legible",
+                    "correct": false,
+                    "mistake_tag": "arch_switch_same_coupling",
+                    "error_category": "conceptual",
+                    "feedback": "Un switch es la misma estructura con otra sintaxis: cada canal nuevo sigue obligando a editar la clase."
+                },
+                {
+                    "key": "B",
+                    "label": "Separar cada canal en un método privado dentro de Notificador",
+                    "correct": false,
+                    "mistake_tag": "arch_private_methods_same_class",
+                    "error_category": "procedural",
+                    "feedback": "Ordena el código, pero Notificador sigue conociendo y creando todas las implementaciones."
+                },
+                {
+                    "key": "C",
+                    "label": "Crear una interfaz CanalNotificacion con una clase por canal e inyectar los canales en Notificador",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Guardar el nombre del canal en una constante para evitar errores de escritura",
+                    "correct": false,
+                    "mistake_tag": "arch_constant_not_decoupling",
+                    "error_category": "interpretation",
+                    "feedback": "Evita errores tipográficos, pero no cambia la dependencia de la clase respecto a cada canal concreto."
+                }
+            ],
+            "hints": [
+                "¿Qué tienen en común los tres canales?",
+                "Busca la opción en la que añadir un canal no obliga a editar Notificador."
+            ],
+            "explanation": "Método: 1) señala las dependencias concretas (Mail, SmsApi, SlackApi); 2) pregúntate qué hay que tocar al añadir un caso. La clase conoce todas las implementaciones. Solución: una interfaz CanalNotificacion con enviar(Usuario, msg), una clase por canal (EmailCanal, SmsCanal, SlackCanal) y que Notificador reciba el canal (o un mapa nombre → canal) inyectado. Añadir WhatsApp será crear una clase nueva sin tocar las existentes.",
+            "solution_steps": [
+                "Paso 1: dependencias concretas → Mail, SmsApi, SlackApi dentro del if.",
+                "Paso 2: interfaz CanalNotificacion.",
+                "Paso 3: una implementación por canal.",
+                "Paso 4: Notificador recibe los canales inyectados; añadir uno no modifica las clases existentes."
+            ],
+            "common_mistakes": [
+                "Cambiar if/elseif por switch y creer que eso desacopla.",
+                "Separar en métodos privados dentro de la misma clase."
+            ],
+            "tags": ["acoplamiento", "interfaces", "abierto-cerrado", "php"]
+        },
+        {
+            "code": "design-arch-07",
+            "family": "design.architecture-f03",
+            "context": "programming",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Seleccionar medidas que hacen idempotente el procesamiento de un webhook con reintentos.",
+            "instructions": "Marca TODAS las opciones correctas. Imagina que el mismo mensaje llega dos veces y comprueba qué pasa con cada medida.",
+            "prompt": "El proveedor de pagos envía un webhook «pago.completado» con un campo event_id único. Si no recibe respuesta a tiempo, lo reenvía, así que el mismo evento puede llegar 2 o 3 veces. Tu endpoint Laravel marca el pedido como pagado y suma puntos de fidelidad al cliente. ¿Qué medidas hacen que procesar el evento varias veces tenga el mismo efecto que procesarlo una vez?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Guardar event_id en una tabla con índice único y, si ya existe, no repetir el procesamiento",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Dentro de una transacción, comprobar si el pedido ya está pagado y, si lo está, responder 200 sin sumar puntos otra vez",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Responder 500 a los eventos repetidos para que el proveedor deje de enviarlos",
+                    "correct": false,
+                    "mistake_tag": "idempotency_error_stops_retries",
+                    "error_category": "conceptual",
+                    "feedback": "Un 500 indica fallo y el proveedor volverá a reintentar. Hay que responder éxito sin repetir los efectos."
+                },
+                {
+                    "key": "D",
+                    "label": "Añadir sleep(2) al principio del endpoint",
+                    "correct": false,
+                    "mistake_tag": "idempotency_sleep",
+                    "error_category": "reasoning",
+                    "feedback": "Esperar no impide que el segundo envío vuelva a procesarse; solo hace el endpoint más lento."
+                },
+                {
+                    "key": "E",
+                    "label": "Sumar los puntos cada vez que llega el evento, porque el pago es el mismo",
+                    "correct": false,
+                    "mistake_tag": "idempotency_non_idempotent_increment",
+                    "error_category": "reasoning",
+                    "feedback": "Un incremento repetido no es idempotente: dos llegadas suman el doble de puntos."
+                }
+            ],
+            "hints": [
+                "Prueba cada medida con la misma petición dos veces seguidas.",
+                "¿Qué dato del evento permite reconocer que ya lo procesaste?"
+            ],
+            "explanation": "Método: simula «el mismo evento llega dos veces» con cada medida. Guardar event_id con índice único y saltar si ya existe: la segunda vez no hace nada → idempotente. Comprobar si el pedido ya está pagado y, en ese caso, responder 200 sin repetir acciones (dentro de una transacción): también. Responder 500 provoca más reintentos. sleep no evita la repetición. Sumar puntos en cada llegada duplica los puntos.",
+            "solution_steps": [
+                "Paso 1: escenario de prueba → el mismo event_id llega dos veces.",
+                "Paso 2: índice único sobre event_id → la segunda vez se detecta y se ignora.",
+                "Paso 3: comprobar estado previo + transacción → no se repiten efectos.",
+                "Paso 4: descartar 500 (más reintentos), sleep (no cambia nada) y sumar en cada llegada (duplica)."
+            ],
+            "common_mistakes": [
+                "Pensar que responder con error detiene los reintentos.",
+                "Confiar en esperas (sleep) para evitar duplicados."
+            ],
+            "tags": ["idempotencia", "webhooks", "reintentos", "laravel"]
+        },
+        {
+            "code": "design-arch-08",
+            "family": "design.architecture-f03",
+            "context": "programming",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Seleccionar medidas que hacen idempotente un job de cola que puede ejecutarse dos veces.",
+            "instructions": "Marca TODAS las opciones correctas. Imagina que el mismo mensaje llega dos veces y comprueba qué pasa con cada medida.",
+            "prompt": "Un job en cola, BienvenidaJob, hace dos cosas tras el registro: envía un email de bienvenida y crea el registro de facturación del usuario. Si el worker se cae justo después de terminar, el job se reintenta y se ejecuta otra vez completo. ¿Qué medidas evitan efectos duplicados?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Aumentar el número de reintentos del job",
+                    "correct": false,
+                    "mistake_tag": "idempotency_more_retries",
+                    "error_category": "reasoning",
+                    "feedback": "Más reintentos significan más ejecuciones posibles; no evitan que cada una repita los efectos."
+                },
+                {
+                    "key": "B",
+                    "label": "Guardar bienvenida_enviada_at en el usuario y no enviar el email si ya tiene valor",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Crear el registro de facturación con firstOrCreate por user_id, respaldado por un índice único",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Generar un UUID nuevo al empezar cada ejecución y usarlo como clave de idempotencia",
+                    "correct": false,
+                    "mistake_tag": "idempotency_key_regenerated",
+                    "error_category": "conceptual",
+                    "feedback": "Si la clave cambia en cada ejecución, la repetición nunca se reconoce. La clave debe derivarse de algo estable (p. ej. user_id)."
+                },
+                {
+                    "key": "E",
+                    "label": "Quitar la cola y hacerlo todo de forma síncrona en la petición de registro",
+                    "correct": false,
+                    "mistake_tag": "idempotency_sync_not_fix",
+                    "error_category": "strategy",
+                    "feedback": "La ejecución síncrona también puede fallar a mitad o repetirse si el usuario reenvía el formulario; solo traslada el problema y hace la petición más lenta."
+                }
+            ],
+            "hints": [
+                "Para cada efecto (email, fila), ¿cómo sabría el job que ya lo hizo?",
+                "Una clave de idempotencia debe ser la MISMA en cada repetición."
+            ],
+            "explanation": "Método: simula «el job se ejecuta dos veces» con cada medida. Guardar bienvenida_enviada_at y comprobarlo antes de enviar: la segunda vez no reenvía. Crear la facturación con firstOrCreate/upsert por user_id (con índice único): la segunda vez no crea otra fila. Más reintentos aumentan las ejecuciones repetidas. Hacerlo síncrono no elimina la posibilidad de repetir (el usuario puede reintentar y el proceso puede fallar a mitad). Un UUID nuevo en cada ejecución no permite reconocer la repetición.",
+            "solution_steps": [
+                "Paso 1: escenario → el mismo job corre dos veces.",
+                "Paso 2: marca bienvenida_enviada_at → no se reenvía.",
+                "Paso 3: firstOrCreate por user_id + índice único → no se duplica la facturación.",
+                "Paso 4: descartar más reintentos, ejecución síncrona y UUID nuevo por ejecución."
+            ],
+            "common_mistakes": [
+                "Generar una clave de idempotencia nueva en cada ejecución.",
+                "Creer que quitar la cola elimina el problema de las repeticiones."
+            ],
+            "tags": ["idempotencia", "colas", "jobs", "laravel"]
+        },
+        {
+            "code": "design-arch-09",
+            "family": "design.architecture-f04",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Elegir una estrategia de invalidación de caché que mantenga la consistencia donde importa.",
+            "instructions": "Identifica qué dato puede quedar desactualizado, dónde hace daño y elige la solución que lo corrige sin perder la ventaja de la caché.",
+            "prompt": "Una tienda Laravel cachea el precio de cada producto con Cache::remember durante 1 hora porque la página de producto recibe mucho tráfico. Un administrador baja un precio de 50 € a 40 €. Durante casi una hora algunos clientes ven 50 € y, peor, el checkout también lee el precio de la caché y les cobra 50 €. ¿Qué solución es la mejor?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Bajar el TTL de la caché a 1 segundo",
+                    "correct": false,
+                    "mistake_tag": "cache_ttl_too_low",
+                    "error_category": "strategy",
+                    "feedback": "Casi anula la caché (más carga en la BD) y aun así deja una ventana en la que se cobra el precio antiguo."
+                },
+                {
+                    "key": "B",
+                    "label": "Eliminar la caché de precios por completo",
+                    "correct": false,
+                    "mistake_tag": "cache_remove_all",
+                    "error_category": "strategy",
+                    "feedback": "Corrige la consistencia pero pierde el rendimiento que motivó la caché; hay una opción que conserva ambas cosas."
+                },
+                {
+                    "key": "C",
+                    "label": "Borrar la clave de caché del producto al guardar el nuevo precio y calcular el cobro con el precio leído de la base de datos",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Añadir también caché en el navegador del cliente durante 1 hora",
+                    "correct": false,
+                    "mistake_tag": "cache_more_layers",
+                    "error_category": "reasoning",
+                    "feedback": "Otra capa de caché sin invalidación empeora el problema: hay más sitios con el precio antiguo."
+                }
+            ],
+            "hints": [
+                "¿En qué momento exacto se sabe que el precio cambió?",
+                "¿Deberían usar la misma fuente el escaparate y el cobro?"
+            ],
+            "explanation": "Método: 1) localiza el dato obsoleto (precio en caché); 2) separa dónde una pequeña demora es tolerable (mostrar) y dónde no (cobrar); 3) busca la solución que corrige ambos sin quitar la caché. Borrar la clave al actualizar el precio (Cache::forget en el mismo punto donde se guarda) hace que la siguiente lectura traiga el valor nuevo. Además, el cobro debe calcularse con el precio leído de la base de datos, la fuente de verdad. Bajar el TTL a 1 s casi anula la caché y aun así deja una ventana; quitar la caché pierde su beneficio.",
+            "solution_steps": [
+                "Paso 1: dato obsoleto → precio cacheado tras una actualización.",
+                "Paso 2: daño grave → el cobro usa un valor obsoleto.",
+                "Paso 3: invalidar la clave al actualizar + cobrar con el valor de la BD.",
+                "Paso 4: comparar con TTL mínimo (pierde la caché) o sin caché (pierde rendimiento)."
+            ],
+            "common_mistakes": [
+                "Reducir el TTL hasta casi cero, perdiendo el beneficio de la caché.",
+                "Dejar que el cobro use datos cacheados."
+            ],
+            "tags": ["caché", "invalidación", "consistencia", "laravel"]
+        },
+        {
+            "code": "design-arch-10",
+            "family": "design.architecture-f04",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Elegir una estrategia de invalidación de caché para permisos, donde un dato obsoleto es un riesgo de seguridad.",
+            "instructions": "Identifica qué dato puede quedar desactualizado, dónde hace daño y elige la solución que lo corrige sin perder la ventaja de la caché.",
+            "prompt": "Un servicio Java cachea en Redis los permisos de cada usuario durante 24 horas para no consultar la base de datos en cada petición. Un administrador revoca a un empleado el permiso de exportar datos, pero el empleado sigue pudiendo exportar hasta que caduca la entrada. ¿Qué solución es la mejor?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Al revocar o cambiar un permiso, borrar o actualizar en Redis la entrada de ese usuario, y dejar un TTL más corto como red de seguridad",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Alargar el TTL a 7 días para reducir aún más la carga de la base de datos",
+                    "correct": false,
+                    "mistake_tag": "cache_longer_ttl",
+                    "error_category": "reasoning",
+                    "feedback": "Más duración significa más tiempo con permisos revocados todavía activos: agrava el riesgo."
+                },
+                {
+                    "key": "C",
+                    "label": "Comprobar los permisos solo al iniciar sesión y guardarlos en la sesión",
+                    "correct": false,
+                    "mistake_tag": "cache_check_only_login",
+                    "error_category": "conceptual",
+                    "feedback": "Es otra caché sin invalidar: un permiso revocado seguiría activo hasta que el empleado cierre sesión."
+                },
+                {
+                    "key": "D",
+                    "label": "Eliminar Redis y consultar siempre la base de datos",
+                    "correct": false,
+                    "mistake_tag": "cache_remove_all",
+                    "error_category": "strategy",
+                    "feedback": "Corrige el problema pero renuncia al rendimiento; la invalidación en el momento del cambio logra ambas cosas."
+                }
+            ],
+            "hints": [
+                "¿Qué evento indica que la caché ya no es válida?",
+                "Busca la opción que actúa justo cuando cambia el permiso."
+            ],
+            "explanation": "Método: 1) localiza el dato obsoleto (permisos en caché); 2) mide el daño (seguridad: acceso indebido durante horas); 3) busca la solución que lo corrige conservando la caché. Al revocar o cambiar permisos, el mismo código que escribe en la BD debe borrar o actualizar la entrada de Redis de ese usuario; un TTL más corto puede quedar como red de seguridad. Comprobar permisos solo en el login no detecta revocaciones; alargar el TTL lo empeora; quitar Redis pierde el beneficio.",
+            "solution_steps": [
+                "Paso 1: dato obsoleto → permisos cacheados.",
+                "Paso 2: daño → acceso no autorizado hasta 24 h.",
+                "Paso 3: invalidar o actualizar la entrada al revocar, con TTL más corto como respaldo.",
+                "Paso 4: descartar alargar el TTL, comprobar solo en login o quitar la caché."
+            ],
+            "common_mistakes": [
+                "Confiar solo en la caducidad (TTL) para datos sensibles.",
+                "Comprobar permisos únicamente al iniciar sesión."
+            ],
+            "tags": ["caché", "invalidación", "seguridad", "java"]
+        }
+    ]
+}

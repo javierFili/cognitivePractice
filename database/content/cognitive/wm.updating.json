@@ -1,0 +1,168 @@
+{
+    "topic": "wm.updating",
+    "exercises": [
+        {
+            "code": "wm-upd-001",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Actualizar un total acumulado paso a paso sin apoyo escrito.",
+            "instructions": "Hazlo de cabeza, manteniendo solo el saldo actual. Escribe el resultado final.",
+            "prompt": "El presupuesto de un sprint empieza en 100 horas. Ocurre lo siguiente, en este orden:\n1) Se añaden 25 h.\n2) Se consumen 40 h.\n3) Se añaden 15 h.\n4) Se consumen 30 h.\n\n¿Cuántas horas quedan?",
+            "payload": {},
+            "answer_key": {
+                "value": 70,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Después de cada paso, olvida el número anterior y quédate solo con el nuevo saldo.",
+                "Comprueba tu resultado sumando por separado lo añadido y lo consumido."
+            ],
+            "explanation": "100 + 25 = 125; 125 − 40 = 85; 85 + 15 = 100; 100 − 30 = 70. Comprobación: se añaden 40 y se consumen 70, así que 100 + 40 − 70 = 70.",
+            "solution_steps": [
+                "Actualiza el saldo tras cada evento: 125, 85, 100, 70.",
+                "Verifica: entradas 40, salidas 70, neto −30 sobre 100."
+            ],
+            "common_mistakes": [
+                "Confundir un consumo con una adición.",
+                "Perder el saldo intermedio y empezar desde 100 otra vez."
+            ],
+            "tags": ["memoria de trabajo", "actualización", "cálculo mental"]
+        },
+        {
+            "code": "wm-upd-002",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Encadenar operaciones mentales manteniendo solo el resultado intermedio.",
+            "instructions": "Calcula de cabeza y escribe el resultado final.",
+            "prompt": "Empieza con 7.\n→ Multiplica por 3.\n→ Resta 5.\n→ Divide entre 2.\n→ Suma 9.\n\n¿Qué número obtienes?",
+            "payload": {},
+            "answer_key": {
+                "value": 17.0,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Escribe mentalmente solo el número actual después de cada flecha.",
+                "El resultado intermedio antes de dividir es par."
+            ],
+            "explanation": "7 × 3 = 21; 21 − 5 = 16; 16 ÷ 2 = 8; 8 + 9 = 17.",
+            "solution_steps": [
+                "Aplica cada operación al resultado anterior, en orden.",
+                "Resultados intermedios: 21, 16, 8, 17."
+            ],
+            "common_mistakes": [
+                "Aplicar las operaciones al número inicial en lugar de al resultado acumulado.",
+                "Saltarse un paso de la cadena."
+            ],
+            "tags": [
+                "memoria de trabajo",
+                "actualización",
+                "cadena de operaciones"
+            ]
+        },
+        {
+            "code": "wm-upd-003",
+            "type": "text_answer",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Mantener una ventana de los últimos 3 elementos que se actualiza con cada llegada.",
+            "instructions": "Escribe las 3 letras en orden de llegada, separadas por comas (por ejemplo: X, Y, Z).",
+            "prompt": "Una caché solo guarda las 3 últimas peticiones. Llegan, una a una, estas peticiones:\n\nA → F → K → B → R → T → M\n\nTras la última llegada, ¿qué 3 peticiones quedan en la caché (de la más antigua a la más reciente)?",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": [
+                    "R, T, M",
+                    "R,T,M",
+                    "RTM",
+                    "R T M",
+                    "r, t, m",
+                    "r,t,m",
+                    "rtm"
+                ]
+            },
+            "options": [],
+            "hints": [
+                "Cada vez que llega una nueva, sale la más antigua de las tres.",
+                "Ve actualizando la ventana: [A], [A,F], [A,F,K], [F,K,B]…"
+            ],
+            "explanation": "La ventana evoluciona así: [A,F,K] → [F,K,B] → [K,B,R] → [B,R,T] → [R,T,M]. Quedan R, T, M.",
+            "solution_steps": [
+                "Llena la ventana con las 3 primeras: A, F, K.",
+                "Con cada nueva petición, elimina la más antigua y añade la nueva al final.",
+                "Tras M, la ventana es R, T, M."
+            ],
+            "common_mistakes": [
+                "Escribir las 3 primeras en lugar de las 3 últimas.",
+                "Invertir el orden (M, T, R)."
+            ],
+            "tags": [
+                "memoria de trabajo",
+                "actualización",
+                "ventana deslizante"
+            ]
+        },
+        {
+            "code": "wm-upd-004",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Actualizar el valor de dos variables tras asignaciones sucesivas.",
+            "instructions": "Sigue las asignaciones en orden y escribe el valor final de x + y.",
+            "prompt": "Valores iniciales: x = 2, y = 5.\n1) x = x + y\n2) y = x - 1\n3) x = x * 2\n\n¿Cuánto vale x + y al final?",
+            "payload": {},
+            "answer_key": {
+                "value": 20,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Después de cada línea, actualiza solo la variable que está a la izquierda del igual.",
+                "En la línea 2, x ya no vale 2."
+            ],
+            "explanation": "1) x = 2 + 5 = 7 (y sigue en 5). 2) y = 7 − 1 = 6. 3) x = 7 × 2 = 14. Final: x = 14, y = 6, x + y = 20.",
+            "solution_steps": [
+                "Mantén una tabla mental (x, y): (2,5) → (7,5) → (7,6) → (14,6).",
+                "Suma los valores finales: 14 + 6 = 20."
+            ],
+            "common_mistakes": [
+                "Usar el valor inicial de x (2) en la línea 2.",
+                "Actualizar las dos variables a la vez en cada paso."
+            ],
+            "tags": ["memoria de trabajo", "actualización", "variables"]
+        },
+        {
+            "code": "wm-upd-005",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Seguir el tamaño de una cola que cambia con entradas y salidas.",
+            "instructions": "Escribe cuántos mensajes quedan en la cola al final.",
+            "prompt": "Una cola de mensajes empieza vacía. Eventos en orden:\n• llegan 3 mensajes\n• se procesa 1\n• llegan 4\n• se procesan 2\n• se procesa 1\n• llegan 2\n\n¿Cuántos mensajes hay en la cola al terminar?",
+            "payload": {},
+            "answer_key": {
+                "value": 5,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Actualiza el tamaño de la cola tras cada evento.",
+                "«Se procesa» significa que el mensaje sale de la cola."
+            ],
+            "explanation": "0 → 3 → 2 → 6 → 4 → 3 → 5. También: entran 9 y salen 4, quedan 5.",
+            "solution_steps": [
+                "Recorre los eventos manteniendo el tamaño: 3, 2, 6, 4, 3, 5.",
+                "Comprueba: total de llegadas (9) − total procesado (4) = 5."
+            ],
+            "common_mistakes": [
+                "Sumar todas las cantidades sin distinguir llegadas de salidas.",
+                "Olvidar un evento intermedio."
+            ],
+            "tags": ["memoria de trabajo", "actualización", "colas"]
+        }
+    ]
+}

@@ -1,0 +1,1027 @@
+{
+    "topic": "l4.interdisciplinary",
+    "exercises": [
+        {
+            "code": "l4-inter-01",
+            "family": "l4.interdisciplinary-f01",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 3,
+            "estimated_seconds": 300,
+            "learning_objective": "Encontrar la extracción máxima sostenible de un recurso renovable con crecimiento logístico.",
+            "instructions": "Ajusta la extracción y usa las pruebas para ver la evolución. El crecimiento natural es mayor cuando la población está a media capacidad y se frena cerca del máximo.",
+            "prompt": "Un lago tiene 500 toneladas de peces y admite como máximo 1000. Sin pesca, la población crece cada año un 40 % multiplicado por la fracción de capacidad que queda libre. Elige la pesca anual (en toneladas) más alta que mantenga la población en 400 t o más durante 30 años.",
+            "payload": {
+                "model": "population",
+                "params": {
+                    "initial": 500,
+                    "growth_pct": 40,
+                    "capacity": 1000
+                },
+                "steps": 30,
+                "max_runs": 4,
+                "controls": [
+                    {
+                        "id": "harvest",
+                        "label": "Pesca anual",
+                        "min": 0,
+                        "max": 150,
+                        "step": 10,
+                        "initial": 150,
+                        "unit": "t/año"
+                    }
+                ],
+                "goal": {
+                    "metric": "min_population",
+                    "op": ">=",
+                    "value": 400,
+                    "description": "Población mínima de 400 t o más, con la pesca anual más alta posible.",
+                    "optimize": {
+                        "control": "harvest",
+                        "direction": "max"
+                    }
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": ["Calcula cuánto crece la población con 500 t."],
+            "explanation": "Con 500 t (la mitad de la capacidad), el crecimiento natural es 500 × 0,40 × (1000 − 500) / 1000 = 100 t al año. Si se pescan exactamente 100 t, la población se mantiene estable en 500. Con 110 t se pesca más de lo que crece: la población baja, el crecimiento se reduce aún más y acaba colapsando. Pesca máxima sostenible: 100 t.",
+            "solution_steps": [
+                "Crecimiento a 500 t: 500 × 0,40 × 0,5 = 100 t/año.",
+                "Pescar 100 t mantiene la población estable.",
+                "Pescar más inicia un declive que se acelera."
+            ],
+            "common_mistakes": [
+                "Elegir la extracción más alta que parece funcionar al principio, sin mirar el horizonte completo.",
+                "Pensar que la población crece igual de rápido a cualquier tamaño."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algebra",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Integra conocimientos de ecología (crecimiento logístico y capacidad del medio), economía (rendimiento sostenible) y álgebra (crecimiento natural para una población dada), con una decisión optimizada mediante simulación.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-02",
+            "family": "l4.interdisciplinary-f01",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 4,
+            "estimated_seconds": 360,
+            "learning_objective": "Comparar la extracción con el crecimiento natural en el punto de partida para decidir si un recurso se mantiene.",
+            "instructions": "Ajusta la extracción y usa las pruebas para ver la evolución. El crecimiento natural es mayor cuando la población está a media capacidad y se frena cerca del máximo.",
+            "prompt": "Un bosque tiene 300 hectáreas de árboles maduros y una capacidad de 2000. Sin tala, crece cada año un 30 % multiplicado por la fracción de capacidad libre. Elige la tala anual (en hectáreas) más alta que deje al menos 300 hectáreas al cabo de 40 años.",
+            "payload": {
+                "model": "population",
+                "params": {
+                    "initial": 300,
+                    "growth_pct": 30,
+                    "capacity": 2000
+                },
+                "steps": 40,
+                "max_runs": 4,
+                "controls": [
+                    {
+                        "id": "harvest",
+                        "label": "Tala anual",
+                        "min": 0,
+                        "max": 200,
+                        "step": 10,
+                        "initial": 200,
+                        "unit": "ha/año"
+                    }
+                ],
+                "goal": {
+                    "metric": "final_population",
+                    "op": ">=",
+                    "value": 300,
+                    "description": "Al menos 300 ha al final, con la tala anual más alta posible.",
+                    "optimize": {
+                        "control": "harvest",
+                        "direction": "max"
+                    }
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Compara la tala con el crecimiento del primer año.",
+                "Si al principio se quita más de lo que crece, ¿qué pasa después?"
+            ],
+            "explanation": "Con 300 ha el crecimiento natural es 300 × 0,30 × (2000 − 300) / 2000 ≈ 76 ha al año. Si se talan 70, crece un poco cada año, el crecimiento aumenta y el bosque se recupera. Si se talan 80, se quita más de lo que crece: la superficie baja, crece menos y el bosque desaparece. Tala máxima: 70 ha.",
+            "solution_steps": [
+                "Crecimiento con 300 ha: 300 × 0,30 × 0,85 ≈ 76 ha.",
+                "Tala 70 < 76 → el bosque crece.",
+                "Tala 80 > 76 → declive hasta desaparecer."
+            ],
+            "common_mistakes": [
+                "Elegir la extracción más alta que parece funcionar al principio, sin mirar el horizonte completo.",
+                "Pensar que la población crece igual de rápido a cualquier tamaño."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algebra",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Integra conocimientos de ecología (crecimiento logístico y capacidad del medio), economía (rendimiento sostenible) y álgebra (crecimiento natural para una población dada), con una decisión optimizada mediante simulación.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-03",
+            "family": "l4.interdisciplinary-f01",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 5,
+            "estimated_seconds": 420,
+            "learning_objective": "Identificar el rendimiento máximo sostenible y su relación con la mitad de la capacidad del medio.",
+            "instructions": "Ajusta la extracción y usa las pruebas para ver la evolución. El crecimiento natural es mayor cuando la población está a media capacidad y se frena cerca del máximo.",
+            "prompt": "Una reserva tiene 800 ciervos y una capacidad de 1200. Sin caza, la población crece cada temporada un 50 % multiplicado por la fracción de capacidad libre. Elige el cupo de caza por temporada más alto que no deje caer la población por debajo de 600 ciervos en 24 temporadas.",
+            "payload": {
+                "model": "population",
+                "params": {
+                    "initial": 800,
+                    "growth_pct": 50,
+                    "capacity": 1200
+                },
+                "steps": 24,
+                "max_runs": 4,
+                "controls": [
+                    {
+                        "id": "harvest",
+                        "label": "Cupo por temporada",
+                        "min": 0,
+                        "max": 200,
+                        "step": 10,
+                        "initial": 200,
+                        "unit": "ciervos"
+                    }
+                ],
+                "goal": {
+                    "metric": "min_population",
+                    "op": ">=",
+                    "value": 600,
+                    "description": "Población mínima de 600 o más, con el cupo más alto posible.",
+                    "optimize": {
+                        "control": "harvest",
+                        "direction": "max"
+                    }
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "¿Con qué población es mayor el crecimiento natural?",
+                "Calcula el crecimiento con 800 y con 600 ciervos."
+            ],
+            "explanation": "El crecimiento natural es máximo a media capacidad: con 600 ciervos, 600 × 0,50 × 600 / 1200 = 150 por temporada. Con un cupo de 150, la población baja desde 800 (donde solo crece 133) y se acerca a 600 sin pasar por debajo. Con 160 se caza más de lo que la población puede reponer incluso en su mejor punto, y cae por debajo de 600. Cupo máximo: 150.",
+            "solution_steps": [
+                "Crecimiento máximo a media capacidad (600): 150.",
+                "Cupo 150: desciende hacia 600 sin cruzarlo.",
+                "Cupo 160 > 150: cae por debajo de 600."
+            ],
+            "common_mistakes": [
+                "Elegir la extracción más alta que parece funcionar al principio, sin mirar el horizonte completo.",
+                "Pensar que la población crece igual de rápido a cualquier tamaño."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algebra",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Integra conocimientos de ecología (crecimiento logístico y capacidad del medio), economía (rendimiento sostenible) y álgebra (crecimiento natural para una población dada), con una decisión optimizada mediante simulación.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-04",
+            "family": "l4.interdisciplinary-f02",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 3,
+            "estimated_seconds": 300,
+            "learning_objective": "Combinar física básica (potencia y energía) con economía (ahorro y recuperación de la inversión).",
+            "instructions": "Responde en orden. Recuerda: 1 kWh = 1000 Wh. Un paso cambia el precio de la energía.",
+            "prompt": "Evalúa el cambio a iluminación LED en una oficina.",
+            "payload": {
+                "context": "Una oficina cambia 40 tubos fluorescentes de 36 W por tubos LED de 18 W. Las luces están encendidas 10 horas al día, 250 días al año. La electricidad cuesta 0,20 € por kWh y cada tubo LED cuesta 9 €.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántos kWh se ahorran al año?",
+                        "unit": "kWh"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántos euros se ahorran al año?",
+                        "unit": "€"
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "¿En cuántos años se recupera el coste de los tubos LED?",
+                        "unit": "años"
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "numeric",
+                        "prompt": "¿En cuántos meses se recupera ahora la inversión?",
+                        "unit": "meses",
+                        "constraint_change": "El precio de la electricidad sube a 0,30 € por kWh."
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 1800,
+                        "tolerance": 0.5
+                    },
+                    "s2": {
+                        "value": 360,
+                        "tolerance": 0.5
+                    },
+                    "s3": {
+                        "value": 1,
+                        "tolerance": 0.01
+                    },
+                    "s4": {
+                        "value": 8,
+                        "tolerance": 0.1
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "El ahorro por tubo es la diferencia de potencias.",
+                "Pasa de Wh a kWh dividiendo entre 1000."
+            ],
+            "explanation": "Cada tubo ahorra 36 − 18 = 18 W. Al año: 40 × 18 W × 10 h × 250 días = 1 800 000 Wh = 1800 kWh. A 0,20 €/kWh, 360 € al año. La inversión (40 × 9 = 360 €) se recupera en 1 año. A 0,30 €/kWh el ahorro es 540 € al año: 360 / 540 = 2/3 de año = 8 meses.",
+            "solution_steps": [
+                "Ahorro de potencia: 40 × 18 W = 720 W.",
+                "Energía: 720 W × 2500 h = 1800 kWh.",
+                "1800 × 0,20 = 360 € → recuperación en 1 año.",
+                "A 0,30: 540 €/año → 8 meses."
+            ],
+            "common_mistakes": [
+                "Usar 18 W como ahorro total en lugar de multiplicar por 40 tubos.",
+                "Olvidar convertir Wh a kWh."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algebra",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra física (potencia, tiempo y energía), economía (ahorro y periodo de recuperación) y álgebra con unidades.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-05",
+            "family": "l4.interdisciplinary-f02",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 4,
+            "estimated_seconds": 360,
+            "learning_objective": "Unir geometría, agronomía y razonamiento sobre recursos para comparar medidas de ahorro de agua.",
+            "instructions": "Responde en orden. Cuenta solo semanas completas cuando se pidan. Un paso cambia las condiciones y otro revela un dato.",
+            "prompt": "Planifica el riego de un huerto con un depósito de lluvia.",
+            "payload": {
+                "context": "Un huerto rectangular mide 12 m por 8 m y necesita 5 litros de agua por m² cada semana. Se riega con un depósito de lluvia de 2000 litros que está lleno; no se espera lluvia.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántos litros necesita el huerto cada semana?",
+                        "unit": "L"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Para cuántas semanas completas alcanza el depósito?",
+                        "unit": "semanas"
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "¿Para cuántas semanas completas alcanza ahora?",
+                        "unit": "semanas",
+                        "constraint_change": "Se instala riego por goteo, que reduce un 25 % el agua necesaria.",
+                        "reveal": "Se descubre que el depósito, al estar destapado, pierde además 40 litros por semana por evaporación."
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "choice",
+                        "prompt": "Teniendo en cuenta la evaporación y partiendo de la situación sin goteo, ¿qué medida alarga más la duración del depósito?",
+                        "weight": 2,
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Instalar el riego por goteo"
+                            },
+                            {
+                                "key": "b",
+                                "label": "Tapar el depósito"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Las dos por igual"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 480
+                    },
+                    "s2": {
+                        "value": 4
+                    },
+                    "s3": {
+                        "value": 5
+                    },
+                    "s4": {
+                        "choice": "a"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Calcula el consumo semanal total en cada opción, incluida la evaporación."
+            ],
+            "explanation": "El huerto mide 12 × 8 = 96 m² y necesita 96 × 5 = 480 L por semana. Con 2000 L: 2000 / 480 ≈ 4,17 → 4 semanas completas. Con goteo (−25 %): 360 L por semana → 2000 / 360 ≈ 5,6 → 5 semanas. Si además el depósito destapado pierde 40 L por semana: sin goteo, tapar el depósito deja el consumo en 480 L (≈ 4,2 semanas); instalar el goteo con el depósito destapado lo deja en 360 + 40 = 400 L (5 semanas). Alarga más la duración el goteo.",
+            "solution_steps": [
+                "Área 96 m² → 480 L/semana → 4 semanas.",
+                "Goteo: 360 L/semana → 5 semanas.",
+                "Comparación con evaporación: goteo 400 L/semana frente a tapar 480 L/semana → el goteo gana."
+            ],
+            "common_mistakes": [
+                "Redondear 4,17 semanas a 5.",
+                "Comparar las medidas sin incluir la evaporación en ambas."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algebra",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra geometría (área), agronomía (necesidad de riego), aritmética con porcentajes y razonamiento comparativo para tomar una decisión.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-06",
+            "family": "l4.interdisciplinary-f02",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 5,
+            "estimated_seconds": 420,
+            "learning_objective": "Combinar estadística, diseño de datos y criterios de privacidad para publicar datos abiertos.",
+            "instructions": "Responde en orden. Un paso revela datos reales y otro plantea una alternativa de diseño.",
+            "prompt": "Prepara la publicación de datos de viajes en bicicleta compartida.",
+            "payload": {
+                "context": "Una ciudad quiere publicar 1200 viajes en bicicleta compartida con el barrio de origen, la franja de edad del usuario y la hora. Norma de privacidad: cada combinación de barrio y franja de edad debe aparecer al menos 5 veces; si no, se podría identificar a alguien. Hay 12 barrios y 6 franjas de edad.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántas combinaciones de barrio y franja de edad hay?",
+                        "unit": "combinaciones"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "Si los viajes se repartieran por igual, ¿cuántos habría por combinación? (un decimal)",
+                        "unit": "viajes",
+                        "reveal": "En los datos reales, 18 combinaciones tienen menos de 5 viajes y entre todas suman 40 viajes."
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "Si se eliminan esos viajes, ¿qué porcentaje del total se pierde? (un decimal)",
+                        "unit": "%"
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "choice",
+                        "prompt": "¿Qué efecto tiene esta alternativa?",
+                        "constraint_change": "Alternativa: en lugar de eliminar viajes, agrupar las 6 franjas de edad en 3.",
+                        "weight": 2,
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Reduce las combinaciones a 36 y aumenta los viajes en cada una, a costa de perder detalle sobre la edad"
+                            },
+                            {
+                                "key": "b",
+                                "label": "No cambia el número de viajes por combinación"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Aumenta el riesgo de identificar a alguien"
+                            },
+                            {
+                                "key": "d",
+                                "label": "Hace innecesaria la norma de privacidad"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 72
+                    },
+                    "s2": {
+                        "value": 16.7,
+                        "tolerance": 0.05
+                    },
+                    "s3": {
+                        "value": 3.3,
+                        "tolerance": 0.05
+                    },
+                    "s4": {
+                        "choice": "a"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Las combinaciones se obtienen multiplicando.",
+                "Agrupar categorías crea grupos más grandes."
+            ],
+            "explanation": "Hay 12 × 6 = 72 combinaciones de barrio y franja de edad. Con 1200 viajes repartidos por igual habría 1200 / 72 ≈ 16,7 por combinación. Pero en la realidad 18 combinaciones tienen menos de 5 viajes y suman 40: eliminarlos supone perder 40 / 1200 ≈ 3,3 % de los datos. Agrupar las franjas en 3 reduce las combinaciones a 36 y aumenta los viajes por combinación, a cambio de perder detalle sobre la edad.",
+            "solution_steps": [
+                "12 × 6 = 72 combinaciones.",
+                "1200 / 72 ≈ 16,7 viajes por combinación de media.",
+                "40 / 1200 ≈ 3,3 % se perdería.",
+                "Agrupar edades: menos combinaciones y más viajes en cada una, con menos detalle."
+            ],
+            "common_mistakes": [
+                "Sumar barrios y franjas (18) en lugar de multiplicarlos.",
+                "Pensar que agrupar no tiene coste en utilidad."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "critical_thinking",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra estadística descriptiva, diseño de conjuntos de datos y un criterio de privacidad (tamaño mínimo de grupo), con juicio crítico sobre el equilibrio entre utilidad y protección.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-07",
+            "family": "l4.interdisciplinary-f03",
+            "context": "everyday",
+            "type": "schedule_plan",
+            "format": "plan",
+            "difficulty": 2,
+            "estimated_seconds": 180,
+            "learning_objective": "Planificar un estudio de campo con dependencias entre tareas de laboratorio y documentación.",
+            "instructions": "Ordena las tareas. Cada tarea, en el orden que elijas, empieza en la primera persona libre en cuanto terminan sus dependencias. Busca un orden que termine dentro del plazo.",
+            "prompt": "Dos técnicas preparan un informe sobre la calidad del agua de un río. Plazo: 7 horas.",
+            "payload": {
+                "workers": 2,
+                "target": 7,
+                "tasks": [
+                    {
+                        "id": "a",
+                        "label": "Recoger muestras de agua",
+                        "duration": 2
+                    },
+                    {
+                        "id": "d",
+                        "label": "Revisar normativa",
+                        "duration": 2
+                    },
+                    {
+                        "id": "b",
+                        "label": "Calibrar el sensor",
+                        "duration": 1
+                    },
+                    {
+                        "id": "c",
+                        "label": "Analizar muestras",
+                        "duration": 3,
+                        "deps": ["a", "b"]
+                    },
+                    {
+                        "id": "e",
+                        "label": "Redactar informe",
+                        "duration": 2,
+                        "deps": ["c", "d"]
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": ["¿Qué necesita el análisis para empezar?"],
+            "explanation": "Ruta crítica: Recoger muestras (2) → Analizar muestras (3) → Redactar informe (2) = 7 horas. El análisis también necesita el sensor calibrado, así que la calibración (1) debe hacerse al principio, en paralelo con la recogida; la normativa (2) cabe en el hueco siguiente. Orden válido: Calibrar, Recoger, Revisar normativa, Analizar, Redactar → 7 horas.",
+            "solution_steps": [
+                "Ruta crítica: recoger → analizar → redactar = 7.",
+                "Calibrar en paralelo con la recogida.",
+                "La normativa, en el hueco libre."
+            ],
+            "common_mistakes": [
+                "Empezar por las tareas cortas y retrasar la cadena crítica.",
+                "Ignorar que una tarea necesita dos dependencias terminadas."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra conocimientos de varios ámbitos (qué tarea depende de cuál en un proyecto real) con planificación de recursos, ruta crítica y razonamiento lógico sobre dependencias.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-08",
+            "family": "l4.interdisciplinary-f03",
+            "context": "everyday",
+            "type": "schedule_plan",
+            "format": "plan",
+            "difficulty": 3,
+            "estimated_seconds": 240,
+            "learning_objective": "Planificar el diseño de un producto digital combinando investigación de usuarios, estudio legal y prototipado.",
+            "instructions": "Ordena las tareas. Cada tarea, en el orden que elijas, empieza en la primera persona libre en cuanto terminan sus dependencias. Busca un orden que termine dentro del plazo.",
+            "prompt": "Dos personas diseñan una aplicación. Plazo: 10 semanas.",
+            "payload": {
+                "workers": 2,
+                "target": 10,
+                "tasks": [
+                    {
+                        "id": "a",
+                        "label": "Entrevistar usuarios",
+                        "duration": 3
+                    },
+                    {
+                        "id": "b",
+                        "label": "Analizar datos de uso",
+                        "duration": 2
+                    },
+                    {
+                        "id": "c",
+                        "label": "Definir requisitos",
+                        "duration": 2,
+                        "deps": ["a", "b"]
+                    },
+                    {
+                        "id": "e",
+                        "label": "Prototipo",
+                        "duration": 3,
+                        "deps": ["c"]
+                    },
+                    {
+                        "id": "g",
+                        "label": "Presupuesto",
+                        "duration": 1,
+                        "deps": ["c"]
+                    },
+                    {
+                        "id": "d",
+                        "label": "Estudio legal de privacidad",
+                        "duration": 4
+                    },
+                    {
+                        "id": "f",
+                        "label": "Prueba con usuarios",
+                        "duration": 2,
+                        "deps": ["e", "d"]
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "El estudio legal es largo y bloquea la prueba con usuarios."
+            ],
+            "explanation": "Ruta crítica: Entrevistar usuarios (3) → Definir requisitos (2) → Prototipo (3) → Prueba con usuarios (2) = 10 semanas. El estudio legal (4) debe estar listo antes de la prueba y es largo: hay que empezarlo en cuanto quede una persona libre (en la semana 3), no al final. Orden válido: Entrevistar, Analizar datos, Requisitos, Estudio legal, Prototipo, Presupuesto, Prueba → 10 semanas.",
+            "solution_steps": [
+                "Ruta crítica: entrevistas → requisitos → prototipo → prueba = 10.",
+                "El estudio legal (4 semanas) no puede quedar para el final.",
+                "El presupuesto, en un hueco."
+            ],
+            "common_mistakes": [
+                "Empezar por las tareas cortas y retrasar la cadena crítica.",
+                "Ignorar que una tarea necesita dos dependencias terminadas."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "software_design",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra conocimientos de varios ámbitos (qué tarea depende de cuál en un proyecto real) con planificación de recursos, ruta crítica y razonamiento lógico sobre dependencias.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-09",
+            "family": "l4.interdisciplinary-f03",
+            "context": "everyday",
+            "type": "schedule_plan",
+            "format": "plan",
+            "difficulty": 4,
+            "estimated_seconds": 300,
+            "learning_objective": "Planificar un proyecto de construcción con trámites administrativos largos y tres equipos.",
+            "instructions": "Ordena las tareas. Cada tarea, en el orden que elijas, empieza en la primera persona libre en cuanto terminan sus dependencias. Busca un orden que termine dentro del plazo.",
+            "prompt": "Tres equipos preparan una obra pequeña. Plazo: 13 semanas.",
+            "payload": {
+                "workers": 3,
+                "target": 13,
+                "tasks": [
+                    {
+                        "id": "a",
+                        "label": "Medir el terreno",
+                        "duration": 2
+                    },
+                    {
+                        "id": "b",
+                        "label": "Estudio del suelo",
+                        "duration": 4,
+                        "deps": ["a"]
+                    },
+                    {
+                        "id": "c",
+                        "label": "Diseño estructural",
+                        "duration": 3,
+                        "deps": ["b"]
+                    },
+                    {
+                        "id": "e",
+                        "label": "Estimar costes",
+                        "duration": 2,
+                        "deps": ["c"]
+                    },
+                    {
+                        "id": "d",
+                        "label": "Permiso municipal",
+                        "duration": 5,
+                        "deps": ["a"]
+                    },
+                    {
+                        "id": "f",
+                        "label": "Plan de obra",
+                        "duration": 2,
+                        "deps": ["c", "d"]
+                    },
+                    {
+                        "id": "g",
+                        "label": "Encargar materiales",
+                        "duration": 1,
+                        "deps": ["e"]
+                    },
+                    {
+                        "id": "h",
+                        "label": "Plan de seguridad",
+                        "duration": 2,
+                        "deps": ["f"]
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": ["El permiso es largo: ¿cuándo puede empezar?"],
+            "explanation": "Ruta crítica: Medir el terreno (2) → Estudio del suelo (4) → Diseño estructural (3) → Plan de obra (2) → Plan de seguridad (2) = 13 semanas. El permiso municipal (5) también es necesario para el plan de obra y debe empezar justo después de medir, en paralelo con el estudio del suelo. Costes y materiales ocupan los huecos. Orden válido: Medir, Estudio del suelo, Permiso, Diseño, Costes, Materiales, Plan de obra, Seguridad → 13 semanas.",
+            "solution_steps": [
+                "Ruta crítica: medir → suelo → diseño → plan de obra → seguridad = 13.",
+                "El permiso (5) en paralelo con el estudio del suelo.",
+                "Costes y materiales en los huecos."
+            ],
+            "common_mistakes": [
+                "Empezar por las tareas cortas y retrasar la cadena crítica.",
+                "Ignorar que una tarea necesita dos dependencias terminadas."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "logical_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra conocimientos de varios ámbitos (qué tarea depende de cuál en un proyecto real) con planificación de recursos, ruta crítica y razonamiento lógico sobre dependencias.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-10",
+            "family": "l4.interdisciplinary-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "text",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Aplicar una norma técnica escrita en inglés a una situación con fechas.",
+            "instructions": "Lee la nota técnica (en inglés) y aplica sus condiciones al caso. Elige una opción.",
+            "prompt": "Nota técnica de un sensor: «The sensor must be recalibrated every 30 days or after any drop, whichever comes first. Readings taken with an expired calibration must be discarded.» El sensor se calibró el 2 de marzo. Se cayó al suelo el 20 de marzo y se siguió usando sin recalibrar hasta el 25 de marzo, cuando se recalibró. ¿Qué lecturas deben descartarse?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Las tomadas desde la caída del 20 de marzo hasta la recalibración del 25.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Las tomadas después del 1 de abril.",
+                    "correct": false,
+                    "feedback": "La caída hizo caducar la calibración antes de los 30 días.",
+                    "mistake_tag": "whichever_first_missed",
+                    "error_category": "interpretation"
+                },
+                {
+                    "key": "C",
+                    "label": "Ninguna, porque no pasaron 30 días.",
+                    "correct": false,
+                    "feedback": "La caída también obliga a recalibrar.",
+                    "mistake_tag": "condition_missed",
+                    "error_category": "interpretation"
+                },
+                {
+                    "key": "D",
+                    "label": "Todas las de marzo.",
+                    "correct": false,
+                    "feedback": "Antes de la caída la calibración era válida.",
+                    "mistake_tag": "overgeneralization",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "«Whichever comes first» significa «lo que ocurra antes»."
+            ],
+            "explanation": "La nota dice que hay que recalibrar cada 30 días o tras cualquier caída, lo que ocurra primero («whichever comes first»). La caída del 20 de marzo llega antes que los 30 días (1 de abril), así que desde la caída la calibración está caducada. Las lecturas desde la caída hasta la recalibración del 25 de marzo deben descartarse.",
+            "solution_steps": [
+                "«Whichever comes first»: manda la caída del 20 de marzo.",
+                "Desde el 20 de marzo la calibración está caducada.",
+                "Se descartan las lecturas del 20 al 25 de marzo."
+            ],
+            "common_mistakes": ["Tener en cuenta solo el plazo de 30 días."],
+            "secondary_skills": [
+                {
+                    "skill": "reading",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "critical_thinking",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra comprensión lectora en inglés técnico, razonamiento con fechas y pensamiento crítico al aplicar la condición que se cumple primero.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-11",
+            "family": "l4.interdisciplinary-f04",
+            "context": "programming",
+            "type": "multiple_choice",
+            "format": "text",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Combinar la lectura de una documentación técnica en inglés con el cálculo de límites por minuto y por día.",
+            "instructions": "Lee el extracto (en inglés) y marca todas las afirmaciones correctas.",
+            "prompt": "Extracto de la documentación de una API: «Free tier: 60 requests per minute and 1,000 requests per day. Requests above either limit receive an HTTP 429 response and do not count toward the daily quota.» Un programa envía 2 peticiones por segundo durante 10 minutos. ¿Qué afirmaciones son correctas?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Recibirá respuestas 429 durante cada uno de los 10 minutos.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Se aceptarán 600 peticiones en esos 10 minutos.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Agotará la cuota diaria.",
+                    "correct": false,
+                    "feedback": "Solo cuentan las aceptadas: 600 de 1000.",
+                    "mistake_tag": "quota_miscounted",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "D",
+                    "label": "Si después envía 450 peticiones más ese día, a un ritmo permitido, algunas serán rechazadas.",
+                    "correct": true
+                },
+                {
+                    "key": "E",
+                    "label": "Las peticiones rechazadas cuentan para la cuota diaria.",
+                    "correct": false,
+                    "feedback": "El texto dice «do not count toward the daily quota».",
+                    "mistake_tag": "misread_text",
+                    "error_category": "interpretation"
+                }
+            ],
+            "hints": [
+                "Convierte 2 por segundo a peticiones por minuto.",
+                "¿Qué peticiones cuentan para el límite diario?"
+            ],
+            "explanation": "2 peticiones por segundo son 120 por minuto: se aceptan 60 y se rechazan 60 con 429 cada minuto (A). En 10 minutos se aceptan 600 (B), por debajo de las 1000 diarias (C es falsa). Las rechazadas no cuentan para la cuota (E es falsa). Si luego se envían otras 450 a ritmo permitido, el total aceptado llegaría a 1050: las últimas 50 superan el límite diario (D).",
+            "solution_steps": [
+                "120 por minuto → 60 aceptadas y 60 rechazadas cada minuto.",
+                "10 minutos → 600 aceptadas < 1000.",
+                "600 + 450 = 1050 > 1000 → 50 rechazadas."
+            ],
+            "common_mistakes": [
+                "Contar las 1200 peticiones enviadas como consumidas."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "reading",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra lectura técnica en inglés, aritmética de ritmos y límites, y conocimientos básicos de diseño de servicios web (cuotas y códigos de respuesta).",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-inter-12",
+            "family": "l4.interdisciplinary-f04",
+            "context": "everyday",
+            "type": "open_response",
+            "format": "explanation",
+            "difficulty": 4,
+            "estimated_seconds": 480,
+            "learning_objective": "Argumentar una decisión que combina un cálculo económico con una condición contractual.",
+            "instructions": "Escribe entre 4 y 6 frases dirigidas a la dirección. Después marca qué criterios crees que cumple tu respuesta; algunos se comprueban automáticamente.",
+            "prompt": "Una empresa estudia instalar paneles solares en la nave que usa como almacén. Datos: inversión de 24 000 €, ahorro de 3000 € al año, vida útil de 25 años. La nave es alquilada, con un contrato de 5 años sin garantía de renovación, y los paneles no se pueden trasladar. ¿Recomendarías la inversión? Justifica tu respuesta.",
+            "payload": {
+                "criteria": [
+                    {
+                        "id": "c1",
+                        "description": "Calcula el periodo de recuperación de la inversión."
+                    },
+                    {
+                        "id": "c2",
+                        "description": "Relaciona ese periodo con la duración del contrato de alquiler."
+                    },
+                    {
+                        "id": "c3",
+                        "description": "Propone una condición o alternativa (negociar, compartir costes…)."
+                    },
+                    {
+                        "id": "c4",
+                        "description": "Da una recomendación clara y coherente con lo anterior."
+                    }
+                ]
+            },
+            "answer_key": {
+                "rubric": [
+                    {
+                        "id": "c1",
+                        "points": 2,
+                        "check": {
+                            "any_of": ["8 anos", "ocho anos"]
+                        }
+                    },
+                    {
+                        "id": "c2",
+                        "points": 2,
+                        "check": {
+                            "any_of": ["contrato", "alquiler"]
+                        }
+                    },
+                    {
+                        "id": "c3",
+                        "points": 2,
+                        "check": {
+                            "any_of": [
+                                "negociar",
+                                "renovacion",
+                                "propietario",
+                                "compartir",
+                                "condicion"
+                            ]
+                        }
+                    },
+                    {
+                        "id": "c4",
+                        "points": 1
+                    }
+                ],
+                "exemplars": {
+                    "good": "La inversión se recupera en 8 años (24 000 / 3000), pero el contrato de alquiler solo garantiza 5 años. Si no se renueva, la empresa habría ahorrado 15 000 € y perdería unos 9000 €. Recomiendo no invertir en estas condiciones, salvo que se consiga negociar una renovación de al menos 10 años o que el propietario comparta el coste de los paneles."
+                }
+            },
+            "options": [],
+            "hints": [
+                "Divide la inversión entre el ahorro anual.",
+                "¿Qué pasa con los paneles si el contrato no se renueva?"
+            ],
+            "explanation": "Una buena respuesta calcula que la inversión se recupera en 24 000 / 3000 = 8 años, y lo compara con el contrato de alquiler de 5 años: si no se renueva, la empresa pierde la instalación antes de recuperarla (habría ahorrado solo 15 000 €). Recomienda no invertir en esas condiciones o hacerlo solo si se cumple alguna condición: negociar una renovación larga, que el propietario comparta el coste o compense la instalación al terminar el contrato.",
+            "solution_steps": [
+                "Recuperación: 24 000 / 3000 = 8 años.",
+                "Contrato de 5 años sin renovación → riesgo de perder 9000 € (24 000 − 15 000).",
+                "Recomendación condicionada: negociar renovación o reparto de costes."
+            ],
+            "common_mistakes": [
+                "Recomendar la inversión mirando solo la vida útil de 25 años.",
+                "Ignorar que los paneles no se pueden trasladar."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "critical_thinking",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "algebra",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra economía (periodo de recuperación), derecho contractual básico (duración del alquiler y propiedad de las mejoras) y pensamiento crítico para formular una recomendación condicionada.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        }
+    ]
+}

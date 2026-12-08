@@ -1,0 +1,196 @@
+{
+    "topic": "math.sequences",
+    "exercises": [
+        {
+            "code": "math-seq-001",
+            "type": "sequence_completion",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Completar una progresión aritmética.",
+            "instructions": "Completa los huecos de la secuencia.",
+            "prompt": "Completa la secuencia: 7, 11, 15, __, 23, __",
+            "payload": {
+                "sequence": ["7", "11", "15", null, "23", null]
+            },
+            "answer_key": {
+                "values": ["19", "27"]
+            },
+            "options": [],
+            "hints": [
+                "Calcula la diferencia entre términos consecutivos.",
+                "Se suma siempre la misma cantidad."
+            ],
+            "explanation": "Diferencia constante d = 4: 15 + 4 = 19 y 23 + 4 = 27.",
+            "solution_steps": ["d = 11 − 7 = 4.", "Huecos: 19 y 27."],
+            "common_mistakes": [
+                "Calcular la diferencia solo con dos términos y no comprobarla."
+            ],
+            "tags": ["progresión aritmética"]
+        },
+        {
+            "code": "math-seq-002",
+            "type": "sequence_completion",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Completar una progresión geométrica.",
+            "instructions": "Completa los huecos de la secuencia.",
+            "prompt": "Completa la secuencia: 3, 6, 12, __, 48, __",
+            "payload": {
+                "sequence": ["3", "6", "12", null, "48", null]
+            },
+            "answer_key": {
+                "values": ["24", "96"]
+            },
+            "options": [],
+            "hints": [
+                "Comprueba si se suma o se multiplica siempre lo mismo.",
+                "Divide cada término entre el anterior."
+            ],
+            "explanation": "Razón r = 2: 12 × 2 = 24 y 48 × 2 = 96.",
+            "solution_steps": ["r = 6 ÷ 3 = 2.", "Huecos: 24 y 96."],
+            "common_mistakes": ["Tratarla como aritmética (sumar 3 o 6)."],
+            "tags": ["progresión geométrica"]
+        },
+        {
+            "code": "math-seq-003",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Calcular el término n-ésimo de una progresión aritmética evitando el error de uno.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "En la secuencia 5, 9, 13, 17, … el término número 20 es 85.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "La fórmula es aₙ = a₁ + (n − 1) · d.",
+                "Del término 1 al 20 hay 19 saltos, no 20."
+            ],
+            "explanation": "Falso. a₂₀ = 5 + (20 − 1) · 4 = 5 + 76 = 81. El 85 sale de usar 20 saltos en lugar de 19.",
+            "solution_steps": ["a₁ = 5, d = 4.", "a₂₀ = 5 + 19 · 4 = 81."],
+            "common_mistakes": ["Error de uno: usar n en lugar de n − 1."],
+            "tags": ["progresión aritmética", "término general"]
+        },
+        {
+            "code": "math-seq-004",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Obtener el término general de una progresión aritmética.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Qué fórmula da el término n-ésimo de 2, 5, 8, 11, … (con n = 1 para el primer término)?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "3n + 2",
+                    "correct": false,
+                    "mistake_tag": "index_off_by_one",
+                    "feedback": "Con n = 1 da 5, que es el segundo término."
+                },
+                {
+                    "key": "B",
+                    "label": "3n − 1",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "2n + 3",
+                    "correct": false,
+                    "mistake_tag": "swapped_difference_and_first_term",
+                    "feedback": "Has usado el primer término como diferencia; con n = 1 da 5."
+                },
+                {
+                    "key": "D",
+                    "label": "n + 3",
+                    "correct": false,
+                    "mistake_tag": "difference_as_constant_term",
+                    "feedback": "La diferencia 3 multiplica a n; con esta fórmula la secuencia crece de 1 en 1."
+                }
+            ],
+            "hints": [
+                "La diferencia es el coeficiente de n.",
+                "Comprueba la fórmula con n = 1 y n = 2."
+            ],
+            "explanation": "d = 3, así que aₙ = 3n + c. Con n = 1: 3 + c = 2 → c = −1. aₙ = 3n − 1. Comprobación: n = 4 → 11.",
+            "solution_steps": [
+                "d = 3 → aₙ = 3n + c.",
+                "n = 1: 3 + c = 2 → c = −1.",
+                "aₙ = 3n − 1."
+            ],
+            "common_mistakes": [
+                "Usar el primer término como constante: 3n + 2 (da 5 para n = 1).",
+                "Intercambiar diferencia y primer término."
+            ],
+            "tags": ["término general", "progresión aritmética"]
+        },
+        {
+            "code": "math-seq-005",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Sumar términos de una progresión geométrica en un contexto de reintentos.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un cliente HTTP usa «exponential backoff»: antes del 1.er reintento espera 1 s, antes del 2.º espera 2 s, antes del 3.º 4 s, y así sucesivamente, duplicando. ¿Cuántos segundos de espera acumula en total si hace 6 reintentos?",
+            "payload": {
+                "unit": "s"
+            },
+            "answer_key": {
+                "value": 63,
+                "tolerance": 0.001,
+                "expression": "2**6-1"
+            },
+            "options": [],
+            "hints": [
+                "Escribe las esperas de cada reintento.",
+                "Suma los 6 términos de la progresión 1, 2, 4, …"
+            ],
+            "explanation": "Esperas: 1 + 2 + 4 + 8 + 16 + 32 = 63 s. Con la fórmula: (2⁶ − 1)/(2 − 1) = 63.",
+            "solution_steps": [
+                "Términos: 1, 2, 4, 8, 16, 32.",
+                "Suma: 63 s (= 2⁶ − 1)."
+            ],
+            "common_mistakes": [
+                "Dar solo la última espera (32 s).",
+                "Sumar 7 términos (127 s)."
+            ],
+            "tags": ["progresión geométrica", "suma", "backoff"]
+        },
+        {
+            "code": "math-seq-006",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular la suma de una progresión aritmética en un contexto de crecimiento de tráfico.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un servicio nuevo recibe 100 peticiones el día 1 y cada día recibe 15 peticiones más que el día anterior. ¿Cuántas peticiones recibe en total durante los primeros 30 días?",
+            "payload": {
+                "unit": "peticiones"
+            },
+            "answer_key": {
+                "value": 9525,
+                "tolerance": 0.001,
+                "expression": "30*(100+535)/2"
+            },
+            "options": [],
+            "hints": [
+                "Primero calcula las peticiones del día 30.",
+                "Suma = número de términos × (primero + último) ÷ 2."
+            ],
+            "explanation": "Día 30: 100 + 29 · 15 = 535. Suma: 30 · (100 + 535) ÷ 2 = 15 · 635 = 9.525 peticiones.",
+            "solution_steps": [
+                "a₃₀ = 100 + 29 · 15 = 535.",
+                "S₃₀ = 30 · (100 + 535) / 2.",
+                "S₃₀ = 9.525."
+            ],
+            "common_mistakes": [
+                "Usar 30 · 15 para el último término (error de uno).",
+                "Dar solo el valor del día 30."
+            ],
+            "tags": ["progresión aritmética", "suma", "tráfico"]
+        }
+    ]
+}

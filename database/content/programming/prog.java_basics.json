@@ -1,0 +1,318 @@
+{
+    "topic": "prog.java_basics",
+    "exercises": [
+        {
+            "code": "prog-java-001",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Comprender el tipado estático de Java frente al tipado dinámico de PHP.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "En PHP puedes hacer $edad = 30; $edad = \"treinta\";. En Java:\n\nint edad = 30;\nedad = \"treinta\";\n\n¿Qué ocurre?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Error de compilación: no se puede asignar un String a un int",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Funciona y edad pasa a valer \"treinta\"",
+                    "correct": false,
+                    "mistake_tag": "php_dynamic_typing_habit",
+                    "feedback": "En Java el tipo de una variable se fija al declararla y no cambia."
+                },
+                {
+                    "key": "C",
+                    "label": "Compila, pero lanza una excepción al ejecutar",
+                    "correct": false,
+                    "mistake_tag": "compile_vs_runtime",
+                    "feedback": "El compilador detecta el error de tipos antes de ejecutar."
+                },
+                {
+                    "key": "D",
+                    "label": "edad pasa a valer 0",
+                    "correct": false,
+                    "mistake_tag": "silent_conversion_assumption",
+                    "feedback": "Java no convierte texto a número de forma implícita."
+                }
+            ],
+            "hints": [
+                "En Java cada variable tiene un tipo fijo.",
+                "¿Cuándo se comprueban los tipos: al compilar o al ejecutar?"
+            ],
+            "explanation": "Java es de tipado estático: int edad solo puede guardar enteros y el compilador rechaza el programa antes de ejecutarlo. Esto detecta muchos errores pronto.",
+            "solution_steps": [
+                "edad se declaró como int.",
+                "\"treinta\" es un String.",
+                "El compilador marca el error (incompatible types)."
+            ],
+            "common_mistakes": ["Asumir que Java convierte tipos como PHP."],
+            "tags": ["java", "tipado estático", "php vs java"]
+        },
+        {
+            "code": "prog-java-002",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Prever el resultado de la división entera y del cast a double en Java.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este programa Java?",
+            "payload": {
+                "language": "java",
+                "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 7, b = 2;\n        double r1 = a / b;\n        double r2 = (double) a / b;\n        System.out.println(r1 + \" \" + r2);\n    }\n}"
+            },
+            "answer_key": {
+                "output": "3.0 3.5",
+                "accepted": ["3.0 3.5"]
+            },
+            "options": [],
+            "hints": [
+                "a / b con dos int da un int.",
+                "Un double siempre se imprime con decimal (por ejemplo 3.0)."
+            ],
+            "explanation": "r1: 7 / 2 = 3 (división entera) y luego se guarda como 3.0. r2: (double) 7 = 7.0; 7.0 / 2 = 3.5.",
+            "solution_steps": [
+                "a / b = 3 → r1 = 3.0.",
+                "(double) a / b = 3.5 → r2 = 3.5.",
+                "Imprime 3.0 3.5."
+            ],
+            "common_mistakes": [
+                "Pensar que guardar en un double rescata los decimales (3.5 3.5).",
+                "Escribir 3 en vez de 3.0."
+            ],
+            "tags": ["java", "división entera", "cast"]
+        },
+        {
+            "code": "prog-java-003",
+            "type": "code_tracing",
+            "difficulty": 4,
+            "estimated_seconds": 75,
+            "learning_objective": "Distinguir la comparación de referencias (==) de la de contenido (equals) en Java.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este programa Java?",
+            "payload": {
+                "language": "java",
+                "code": "public class Main {\n    public static void main(String[] args) {\n        String a = \"api\";\n        String b = new String(\"api\");\n        System.out.println((a == b) + \" \" + a.equals(b));\n    }\n}"
+            },
+            "answer_key": {
+                "output": "false true",
+                "accepted": ["false true"]
+            },
+            "options": [],
+            "hints": [
+                "new String crea siempre un objeto nuevo.",
+                "== pregunta «¿es el mismo objeto?»; equals, «¿tienen el mismo texto?»."
+            ],
+            "explanation": "a y b contienen el mismo texto, pero son objetos distintos (new crea otro). == compara referencias → false; equals compara contenido → true.",
+            "solution_steps": [
+                "a apunta al literal \"api\".",
+                "b apunta a un objeto nuevo con el mismo texto.",
+                "a == b → false; a.equals(b) → true."
+            ],
+            "common_mistakes": [
+                "Responder true true por la costumbre de PHP/JS."
+            ],
+            "tags": ["java", "equals", "referencias"]
+        },
+        {
+            "code": "prog-java-004",
+            "type": "code_tracing",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Usar los métodos básicos de ArrayList (add, remove, add en posición, get, size).",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "Una cola de tareas de CI. ¿Qué imprime? (Un ArrayList se imprime como [a, b, c].)",
+            "payload": {
+                "language": "java",
+                "code": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> cola = new ArrayList<>();\n        cola.add(\"build\");\n        cola.add(\"test\");\n        cola.add(\"deploy\");\n        cola.remove(0);\n        cola.add(1, \"lint\");\n        System.out.println(cola.size() + \" \" + cola.get(1) + \" \" + cola);\n    }\n}"
+            },
+            "answer_key": {
+                "output": "3 lint [test, lint, deploy]",
+                "accepted": ["3 lint [test, lint, deploy]"]
+            },
+            "options": [],
+            "hints": [
+                "remove(0) quita el elemento de la posición 0 y desplaza el resto.",
+                "add(1, x) inserta en la posición 1 desplazando a la derecha."
+            ],
+            "explanation": "[build, test, deploy] → remove(0) → [test, deploy] → add(1, \"lint\") → [test, lint, deploy]. size = 3, get(1) = lint.",
+            "solution_steps": [
+                "Tras los add: [build, test, deploy].",
+                "remove(0): [test, deploy].",
+                "add(1, \"lint\"): [test, lint, deploy].",
+                "Imprime 3 lint [test, lint, deploy]."
+            ],
+            "common_mistakes": [
+                "Pensar que add(1, x) sustituye el elemento en lugar de insertarlo.",
+                "Olvidar que los elementos se desplazan tras remove."
+            ],
+            "tags": ["java", "arraylist", "colecciones"]
+        },
+        {
+            "code": "prog-java-005",
+            "type": "matching",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Relacionar conceptos de PHP/Laravel con sus equivalentes en Java.",
+            "instructions": "Relaciona cada elemento de PHP con su equivalente más cercano en Java. Sobra una opción.",
+            "prompt": "Relaciona PHP (izquierda) con Java (derecha).",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "$lista = []; $lista[] = 5; (array que crece)"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "['email' => 'a@b.com'] (array asociativo)"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "Composer (gestor de dependencias)"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "public function total(): float (en una clase)"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "ArrayList<Integer>"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "HashMap<String, String>"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "Maven / Gradle"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "public double total() { ... }"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "Thread"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4"
+                }
+            },
+            "options": [],
+            "hints": [
+                "En Java los arrays tienen tamaño fijo: ¿qué clase crece?",
+                "Un array asociativo guarda pares clave → valor."
+            ],
+            "explanation": "ArrayList es la lista dinámica; HashMap guarda pares clave-valor; Maven y Gradle gestionan dependencias como Composer; un método de instancia declara su tipo de retorno delante. Thread no corresponde a ninguno.",
+            "solution_steps": [
+                "Lista dinámica → ArrayList.",
+                "Clave-valor → HashMap.",
+                "Dependencias → Maven/Gradle.",
+                "Método con tipo de retorno → public double total()."
+            ],
+            "common_mistakes": [
+                "Usar un array de Java (int[]) como si fuera un array de PHP."
+            ],
+            "tags": ["java", "php vs java", "equivalencias"]
+        },
+        {
+            "code": "prog-java-006",
+            "type": "code_tracing",
+            "difficulty": 5,
+            "estimated_seconds": 150,
+            "learning_objective": "Razonar sobre objetos, referencias compartidas y encapsulación en Java.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este programa Java?",
+            "payload": {
+                "language": "java",
+                "code": "public class Main {\n    static class Cuenta {\n        private double saldo;\n        Cuenta(double inicial) { saldo = inicial; }\n        void retirar(double x) { if (x <= saldo) saldo -= x; }\n        double getSaldo() { return saldo; }\n    }\n\n    public static void main(String[] args) {\n        Cuenta c1 = new Cuenta(100);\n        Cuenta c2 = c1;\n        c2.retirar(30);\n        c1.retirar(80);\n        System.out.println(c1.getSaldo() + \" \" + c2.getSaldo());\n    }\n}"
+            },
+            "answer_key": {
+                "output": "70.0 70.0",
+                "accepted": ["70.0 70.0"]
+            },
+            "options": [],
+            "hints": [
+                "¿Cuántos objetos Cuenta se crean con new?",
+                "retirar solo resta si hay saldo suficiente."
+            ],
+            "explanation": "Solo hay un objeto: c1 y c2 son dos referencias a él. retirar(30) deja 70. retirar(80) no se aplica porque 80 > 70. Ambas variables muestran 70.0.",
+            "solution_steps": [
+                "new se usa una vez → un solo objeto.",
+                "c2.retirar(30) → saldo 70.",
+                "c1.retirar(80) → 80 > 70, no hace nada.",
+                "Imprime 70.0 70.0."
+            ],
+            "common_mistakes": [
+                "Pensar que c2 = c1 copia el objeto (70.0 / 20.0 por separado).",
+                "Restar 80 sin mirar la condición."
+            ],
+            "tags": ["java", "objetos", "referencias", "clases"]
+        },
+        {
+            "code": "prog-java-007",
+            "type": "multiple_choice",
+            "difficulty": 4,
+            "estimated_seconds": 75,
+            "learning_objective": "Distinguir tipos primitivos de tipos referencia y su relación con null.",
+            "instructions": "Marca todas las opciones correctas.",
+            "prompt": "En Java, ¿a qué variables se les puede asignar null?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Integer cantidad",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "String nombre",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "ArrayList<String> tags",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "int cantidad",
+                    "correct": false,
+                    "mistake_tag": "primitive_null",
+                    "feedback": "int es primitivo: siempre tiene un valor (por defecto 0 en campos) y no admite null."
+                },
+                {
+                    "key": "E",
+                    "label": "double precio",
+                    "correct": false,
+                    "mistake_tag": "primitive_null",
+                    "feedback": "double es primitivo y no admite null."
+                }
+            ],
+            "hints": [
+                "Los tipos que empiezan por minúscula (int, double, boolean) son primitivos.",
+                "null significa «esta referencia no apunta a ningún objeto»."
+            ],
+            "explanation": "Solo los tipos referencia (objetos: Integer, String, ArrayList…) pueden ser null. Los primitivos (int, double…) guardan el valor directamente. Ojo: hacer int x = cantidad con cantidad == null lanza NullPointerException al desempaquetar.",
+            "solution_steps": [
+                "Clasifica: Integer, String, ArrayList → referencias.",
+                "int, double → primitivos.",
+                "Solo las referencias admiten null."
+            ],
+            "common_mistakes": ["Confundir int con Integer."],
+            "tags": ["java", "null", "primitivos"]
+        }
+    ]
+}

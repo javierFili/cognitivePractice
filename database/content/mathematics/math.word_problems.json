@@ -1,0 +1,444 @@
+{
+    "topic": "math.word_problems",
+    "exercises": [
+        {
+            "code": "math-word-problems-01",
+            "family": "math-word-problems-f01",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 90,
+            "learning_objective": "Plantear y resolver un reparto en el que una parte es k veces la otra, con el método datos → incógnita → ecuación → comprobar.",
+            "prompt": "Marta y Pablo se reparten 45 € de forma que Marta recibe el doble que Pablo. ¿Cuántos euros recibe Pablo?",
+            "hints": [
+                "Paso 1: anota los datos y elige como incógnita x la parte más pequeña.",
+                "Paso 2: la otra parte es 2x; escribe una ecuación con el total."
+            ],
+            "explanation": "Método: datos → incógnita → ecuación → resolver → comprobar. Datos: total 45; una parte es 2 veces la otra. Incógnita: x = Pablo, así Marta = 2x. Ecuación: x + 2x = 45 → 3x = 45 → x = 15. Marta = 30. Comprobación: 15 + 30 = 45. Se pregunta por Pablo: 15.",
+            "solution_steps": [
+                "Datos: total = 45; Marta = 2 × Pablo.",
+                "Incógnita: x = Pablo; Marta = 2x.",
+                "Ecuación: x + 2x = 45 → 3x = 45 → x = 15.",
+                "Comprobar: 15 + 30 = 45 ✓. Respuesta: 15."
+            ],
+            "common_mistakes": [
+                "Dividir el total entre 2 en vez de entre 3 (olvidar que la parte pequeña también cuenta).",
+                "Responder con la otra parte en lugar de la que se pregunta."
+            ],
+            "tags": ["problemas verbales", "repartos", "plantear ecuaciones"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 15,
+                "tolerance": 0.001,
+                "expression": "45/3"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-02",
+            "family": "math-word-problems-f01",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 90,
+            "learning_objective": "Plantear y resolver un reparto en el que una parte es k veces la otra, con el método datos → incógnita → ecuación → comprobar.",
+            "prompt": "Una cuerda de 84 cm se corta en dos trozos. Uno de los trozos mide el triple que el otro. ¿Cuántos centímetros mide el trozo largo?",
+            "hints": [
+                "Paso 1: anota los datos y elige como incógnita x la parte más pequeña.",
+                "Paso 2: la otra parte es 3x; escribe una ecuación con el total."
+            ],
+            "explanation": "Método: datos → incógnita → ecuación → resolver → comprobar. Datos: total 84; una parte es 3 veces la otra. Incógnita: x = trozo corto, así trozo largo = 3x. Ecuación: x + 3x = 84 → 4x = 84 → x = 21. Trozo largo = 63. Comprobación: 21 + 63 = 84. Se pregunta por trozo largo: 63.",
+            "solution_steps": [
+                "Datos: total = 84; trozo largo = 3 × trozo corto.",
+                "Incógnita: x = trozo corto; trozo largo = 3x.",
+                "Ecuación: x + 3x = 84 → 4x = 84 → x = 21.",
+                "Comprobar: 21 + 63 = 84 ✓. Respuesta: 63."
+            ],
+            "common_mistakes": [
+                "Dividir el total entre 3 en vez de entre 4 (olvidar que la parte pequeña también cuenta).",
+                "Responder con la otra parte en lugar de la que se pregunta."
+            ],
+            "tags": ["problemas verbales", "repartos", "plantear ecuaciones"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "cm"
+            },
+            "answer_key": {
+                "value": 63,
+                "tolerance": 0.001,
+                "expression": "84/4*3"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-03",
+            "family": "math-word-problems-f01",
+            "context": "everyday",
+            "difficulty": 1,
+            "estimated_seconds": 90,
+            "learning_objective": "Plantear y resolver un reparto en el que una parte es k veces la otra, con el método datos → incógnita → ecuación → comprobar.",
+            "prompt": "Una caja contiene 60 tornillos de dos tipos. Hay cuatro veces más tornillos del tipo A que del tipo B. ¿Cuántos tornillos del tipo B hay?",
+            "hints": [
+                "Paso 1: anota los datos y elige como incógnita x la parte más pequeña.",
+                "Paso 2: la otra parte es 4x; escribe una ecuación con el total."
+            ],
+            "explanation": "Método: datos → incógnita → ecuación → resolver → comprobar. Datos: total 60; una parte es 4 veces la otra. Incógnita: x = tipo B, así tipo A = 4x. Ecuación: x + 4x = 60 → 5x = 60 → x = 12. Tipo A = 48. Comprobación: 12 + 48 = 60. Se pregunta por tipo B: 12.",
+            "solution_steps": [
+                "Datos: total = 60; tipo A = 4 × tipo B.",
+                "Incógnita: x = tipo B; tipo A = 4x.",
+                "Ecuación: x + 4x = 60 → 5x = 60 → x = 12.",
+                "Comprobar: 12 + 48 = 60 ✓. Respuesta: 12."
+            ],
+            "common_mistakes": [
+                "Dividir el total entre 4 en vez de entre 5 (olvidar que la parte pequeña también cuenta).",
+                "Responder con la otra parte en lugar de la que se pregunta."
+            ],
+            "tags": ["problemas verbales", "repartos", "plantear ecuaciones"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "tornillos"
+            },
+            "answer_key": {
+                "value": 12,
+                "tolerance": 0.001,
+                "expression": "60/5"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-04",
+            "family": "math-word-problems-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "learning_objective": "Plantear una ecuación de edades sumando los mismos años a ambas personas y comprobar la solución.",
+            "prompt": "Una madre tiene 36 años y su hija tiene 6. ¿Dentro de cuántos años la edad de la madre será el triple que la de su hija?",
+            "hints": [
+                "Paso 1: haz una tabla con dos filas (cada persona) y dos columnas (hoy, dentro de x años).",
+                "Paso 2: dentro de x años AMBOS han sumado x años. Escribe la relación «el doble/triple» con las edades futuras."
+            ],
+            "explanation": "Método: tabla de edades. Hoy: la madre 36, la hija 6. Dentro de x años: 36 + x y 6 + x. Ecuación: 36 + x = 3(6 + x) → 36 + x = 18 + 3x → 18 = 2x → x = 9. Comprobación: 45 = 3 × 15 ✓.",
+            "solution_steps": [
+                "Tabla: hoy 36 y 6; dentro de x años 36 + x y 6 + x.",
+                "Ecuación: 36 + x = 3(6 + x).",
+                "Resolver: 36 + x = 18 + 3x → 18 = 2x → x = 9.",
+                "Comprobar: 45 = 3 × 15 ✓."
+            ],
+            "common_mistakes": [
+                "Sumar los años solo a una de las dos personas.",
+                "Olvidar multiplicar también la x por 3 al quitar el paréntesis.",
+                "Comparar con las edades actuales en lugar de las futuras."
+            ],
+            "tags": ["problemas verbales", "edades", "tabla de datos"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "años"
+            },
+            "answer_key": {
+                "value": 9,
+                "tolerance": 0.001,
+                "expression": "(36-3*6)/(3-1)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-05",
+            "family": "math-word-problems-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "learning_objective": "Plantear una ecuación de edades sumando los mismos años a ambas personas y comprobar la solución.",
+            "prompt": "Un padre tiene 40 años y su hijo tiene 10. ¿Dentro de cuántos años la edad del padre será el doble que la de su hijo?",
+            "hints": [
+                "Paso 1: haz una tabla con dos filas (cada persona) y dos columnas (hoy, dentro de x años).",
+                "Paso 2: dentro de x años AMBOS han sumado x años. Escribe la relación «el doble/triple» con las edades futuras."
+            ],
+            "explanation": "Método: tabla de edades. Hoy: el padre 40, el hijo 10. Dentro de x años: 40 + x y 10 + x. Ecuación: 40 + x = 2(10 + x) → 40 + x = 20 + 2x → 20 = x → x = 20. Comprobación: 60 = 2 × 30 ✓.",
+            "solution_steps": [
+                "Tabla: hoy 40 y 10; dentro de x años 40 + x y 10 + x.",
+                "Ecuación: 40 + x = 2(10 + x).",
+                "Resolver: 40 + x = 20 + 2x → 20 = x → x = 20.",
+                "Comprobar: 60 = 2 × 30 ✓."
+            ],
+            "common_mistakes": [
+                "Sumar los años solo a una de las dos personas.",
+                "Olvidar multiplicar también la x por 2 al quitar el paréntesis.",
+                "Comparar con las edades actuales en lugar de las futuras."
+            ],
+            "tags": ["problemas verbales", "edades", "tabla de datos"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "años"
+            },
+            "answer_key": {
+                "value": 20,
+                "tolerance": 0.001,
+                "expression": "(40-2*10)/(2-1)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-06",
+            "family": "math-word-problems-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "learning_objective": "Plantear una ecuación de edades sumando los mismos años a ambas personas y comprobar la solución.",
+            "prompt": "Laura tiene 35 años y su sobrino tiene 5. ¿Dentro de cuántos años la edad de Laura será el triple que la de su sobrino?",
+            "hints": [
+                "Paso 1: haz una tabla con dos filas (cada persona) y dos columnas (hoy, dentro de x años).",
+                "Paso 2: dentro de x años AMBOS han sumado x años. Escribe la relación «el doble/triple» con las edades futuras."
+            ],
+            "explanation": "Método: tabla de edades. Hoy: Laura 35, el sobrino 5. Dentro de x años: 35 + x y 5 + x. Ecuación: 35 + x = 3(5 + x) → 35 + x = 15 + 3x → 20 = 2x → x = 10. Comprobación: 45 = 3 × 15 ✓.",
+            "solution_steps": [
+                "Tabla: hoy 35 y 5; dentro de x años 35 + x y 5 + x.",
+                "Ecuación: 35 + x = 3(5 + x).",
+                "Resolver: 35 + x = 15 + 3x → 20 = 2x → x = 10.",
+                "Comprobar: 45 = 3 × 15 ✓."
+            ],
+            "common_mistakes": [
+                "Sumar los años solo a una de las dos personas.",
+                "Olvidar multiplicar también la x por 3 al quitar el paréntesis.",
+                "Comparar con las edades actuales en lugar de las futuras."
+            ],
+            "tags": ["problemas verbales", "edades", "tabla de datos"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "años"
+            },
+            "answer_key": {
+                "value": 10,
+                "tolerance": 0.001,
+                "expression": "(35-3*5)/(3-1)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-07",
+            "family": "math-word-problems-f03",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Resolver un problema de encuentro sumando velocidades cuando dos móviles van uno hacia el otro.",
+            "prompt": "Dos ciudades están a 300 km. A la misma hora, un coche sale de la ciudad A hacia B a 70 km/h y otro sale de B hacia A a 80 km/h. ¿Cuántas horas tardan en cruzarse?",
+            "hints": [
+                "Paso 1: anota distancia y velocidades; la incógnita es el tiempo t (igual para los dos).",
+                "Paso 2: en t horas, entre los dos recorren toda la distancia. Escribe lo que recorre cada uno en función de t."
+            ],
+            "explanation": "Método: datos → incógnita → ecuación. Incógnita: t horas (salen a la vez, así que el tiempo es el mismo). En t horas uno recorre 70t km y el otro 80t km; entre los dos cubren los 300 km: 70t + 80t = 300 → 150t = 300 → t = 2 h. Comprobación: 70 × 2 + 80 × 2 = 140 + 160 = 300 ✓.",
+            "solution_steps": [
+                "Incógnita: t = horas hasta el encuentro (igual para ambos).",
+                "Ecuación: 70t + 80t = 300.",
+                "Resolver: 150t = 300 → t = 300/150 = 2 h.",
+                "Comprobar: 140 km + 160 km = 300 km ✓."
+            ],
+            "common_mistakes": [
+                "Restar las velocidades (eso es para móviles que van en el mismo sentido).",
+                "Usar solo la velocidad de uno de los móviles.",
+                "Promediar las velocidades."
+            ],
+            "tags": ["problemas verbales", "velocidad", "encuentro"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "h"
+            },
+            "answer_key": {
+                "value": 2.0,
+                "tolerance": 0.001,
+                "expression": "300/(70+80)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-08",
+            "family": "math-word-problems-f03",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Resolver un problema de encuentro sumando velocidades cuando dos móviles van uno hacia el otro.",
+            "prompt": "Dos ciclistas están separados por 54 km y salen a la vez, uno hacia el otro. Uno pedalea a 20 km/h y el otro a 16 km/h. ¿Cuántas horas tardan en encontrarse?",
+            "hints": [
+                "Paso 1: anota distancia y velocidades; la incógnita es el tiempo t (igual para los dos).",
+                "Paso 2: en t horas, entre los dos recorren toda la distancia. Escribe lo que recorre cada uno en función de t."
+            ],
+            "explanation": "Método: datos → incógnita → ecuación. Incógnita: t horas (salen a la vez, así que el tiempo es el mismo). En t horas uno recorre 20t km y el otro 16t km; entre los dos cubren los 54 km: 20t + 16t = 54 → 36t = 54 → t = 1,5 h. Comprobación: 20 × 1,5 + 16 × 1,5 = 30 + 24 = 54 ✓.",
+            "solution_steps": [
+                "Incógnita: t = horas hasta el encuentro (igual para ambos).",
+                "Ecuación: 20t + 16t = 54.",
+                "Resolver: 36t = 54 → t = 54/36 = 1,5 h.",
+                "Comprobar: 30 km + 24 km = 54 km ✓."
+            ],
+            "common_mistakes": [
+                "Restar las velocidades (eso es para móviles que van en el mismo sentido).",
+                "Usar solo la velocidad de uno de los móviles.",
+                "Promediar las velocidades."
+            ],
+            "tags": ["problemas verbales", "velocidad", "encuentro"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "h"
+            },
+            "answer_key": {
+                "value": 1.5,
+                "tolerance": 0.001,
+                "expression": "54/(20+16)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-09",
+            "family": "math-word-problems-f04",
+            "context": "everyday",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Expresar dos precios con una sola incógnita a partir de la diferencia entre ellos y plantear la ecuación del total.",
+            "prompt": "Compras 3 cuadernos y 2 bolígrafos y pagas 13 €. Cada cuaderno cuesta 1,50 € más que cada bolígrafo. ¿Cuánto cuesta un bolígrafo?",
+            "hints": [
+                "Paso 1: llama x al precio de un bolígrafo. ¿Cómo escribes el precio de un cuaderno usando x?",
+                "Paso 2: total = 3 × (precio cuaderno) + 2 × (precio bolígrafo). Quita el paréntesis con cuidado.",
+                "Paso 3: al terminar, comprueba sustituyendo en el enunciado."
+            ],
+            "explanation": "Método: datos → incógnita → ecuación → comprobar. Incógnita: x = precio de un bolígrafo; un cuaderno cuesta x + 1,5. Ecuación: 3(x + 1,5) + 2x = 13 → 3x + 4,5 + 2x = 13 → 5x = 8,5 → x = 1,7 €. Un cuaderno cuesta 3,2 €. Comprobación: 3 × 3,2 + 2 × 1,7 = 9,6 + 3,4 = 13 ✓.",
+            "solution_steps": [
+                "Incógnita: x = precio de un bolígrafo; cuaderno = x + 1,5.",
+                "Ecuación: 3(x + 1,5) + 2x = 13.",
+                "Resolver: 5x + 4,5 = 13 → x = 1,7.",
+                "Comprobar: 9,6 + 3,4 = 13 ✓."
+            ],
+            "common_mistakes": [
+                "Multiplicar solo la x por 3 y no el 1,5 (paréntesis mal desarrollado).",
+                "Responder con el precio de un cuaderno en lugar de un bolígrafo.",
+                "Repartir el total entre todos los artículos como si costaran lo mismo."
+            ],
+            "tags": ["problemas verbales", "compras", "plantear ecuaciones"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 1.7,
+                "tolerance": 0.001,
+                "expression": "(13-3*1.5)/5"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-10",
+            "family": "math-word-problems-f04",
+            "context": "everyday",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Expresar dos precios con una sola incógnita a partir de la diferencia entre ellos y plantear la ecuación del total.",
+            "prompt": "Una familia compra 4 entradas de adulto y 3 de niño para el cine y paga 58 €. Cada entrada de adulto cuesta 4 € más que una de niño. ¿Cuánto cuesta una entrada de niño?",
+            "hints": [
+                "Paso 1: llama x al precio de una entrada de niño. ¿Cómo escribes el precio de una entrada de adulto usando x?",
+                "Paso 2: total = 4 × (precio entrada de adulto) + 3 × (precio entrada de niño). Quita el paréntesis con cuidado.",
+                "Paso 3: al terminar, comprueba sustituyendo en el enunciado."
+            ],
+            "explanation": "Método: datos → incógnita → ecuación → comprobar. Incógnita: x = precio de una entrada de niño; una entrada de adulto cuesta x + 4. Ecuación: 4(x + 4) + 3x = 58 → 4x + 16 + 3x = 58 → 7x = 42 → x = 6 €. Una entrada de adulto cuesta 10 €. Comprobación: 4 × 10 + 3 × 6 = 40 + 18 = 58 ✓.",
+            "solution_steps": [
+                "Incógnita: x = precio de una entrada de niño; entrada de adulto = x + 4.",
+                "Ecuación: 4(x + 4) + 3x = 58.",
+                "Resolver: 7x + 16 = 58 → x = 6.",
+                "Comprobar: 40 + 18 = 58 ✓."
+            ],
+            "common_mistakes": [
+                "Multiplicar solo la x por 4 y no el 4 (paréntesis mal desarrollado).",
+                "Responder con el precio de una entrada de adulto en lugar de una entrada de niño.",
+                "Repartir el total entre todos los artículos como si costaran lo mismo."
+            ],
+            "tags": ["problemas verbales", "compras", "plantear ecuaciones"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 6.0,
+                "tolerance": 0.001,
+                "expression": "(58-4*4)/7"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-11",
+            "family": "math-word-problems-f05",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular la característica de una mezcla como media ponderada por las cantidades, no como media simple.",
+            "prompt": "Un tostador mezcla 6 kg de café de 10 €/kg con 4 kg de café de 15 €/kg. ¿A qué precio por kilo le sale la mezcla?",
+            "hints": [
+                "Paso 1: haz una tabla con columnas cantidad, precio por kg y coste total de cada café.",
+                "Paso 2: precio de la mezcla = coste total ÷ kilos totales."
+            ],
+            "explanation": "Método: tabla de mezcla (cantidad × valor = total). Café 1: 6 kg × 10 €/kg = 60 €. Café 2: 4 kg × 15 €/kg = 60 €. Mezcla: 10 kg y 120 €. Precio = 120 ÷ 10 = 12 €/kg. Comprobación: está entre 10 y 15 y más cerca de 10, porque hay más café barato.",
+            "solution_steps": [
+                "Tabla: 6 kg × 10 = 60 €; 4 kg × 15 = 60 €.",
+                "Totales: 10 kg y 120 €.",
+                "Precio = 120 ÷ 10 = 12 €/kg (más cerca de 10 porque hay más kilos de ese café)."
+            ],
+            "common_mistakes": [
+                "Hacer la media simple (10 + 15) ÷ 2 = 12,5 sin tener en cuenta las cantidades.",
+                "Dividir el coste total entre 2 en lugar de entre los kilos totales."
+            ],
+            "tags": ["problemas verbales", "mezclas", "media ponderada"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€/kg"
+            },
+            "answer_key": {
+                "value": 12,
+                "tolerance": 0.001,
+                "expression": "(6*10+4*15)/(6+4)"
+            },
+            "options": []
+        },
+        {
+            "code": "math-word-problems-12",
+            "family": "math-word-problems-f05",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular la característica de una mezcla como media ponderada por las cantidades, no como media simple.",
+            "prompt": "Se mezclan 2 litros de un zumo que tiene un 30 % de fruta con 3 litros de otro zumo que tiene un 80 % de fruta. ¿Qué porcentaje de fruta tiene la mezcla?",
+            "hints": [
+                "Paso 1: haz una tabla con litros, porcentaje y litros de fruta de cada zumo.",
+                "Paso 2: porcentaje de la mezcla = litros de fruta totales ÷ litros totales × 100."
+            ],
+            "explanation": "Método: tabla de mezcla. Zumo 1: 2 L × 0,30 = 0,6 L de fruta. Zumo 2: 3 L × 0,80 = 2,4 L de fruta. Mezcla: 5 L con 3 L de fruta. Porcentaje = 3 ÷ 5 = 0,60 → 60 %. Comprobación: está entre 30 % y 80 % y más cerca de 80 %, porque hay más litros de ese zumo.",
+            "solution_steps": [
+                "Tabla: 2 × 0,30 = 0,6 L; 3 × 0,80 = 2,4 L de fruta.",
+                "Totales: 5 L de mezcla y 3 L de fruta.",
+                "3 ÷ 5 = 0,6 → 60 %."
+            ],
+            "common_mistakes": [
+                "Hacer la media simple (30 + 80) ÷ 2 = 55 %.",
+                "Sumar los porcentajes (110 %)."
+            ],
+            "tags": ["problemas verbales", "mezclas", "media ponderada"],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "%"
+            },
+            "answer_key": {
+                "value": 60,
+                "tolerance": 0.001,
+                "expression": "(2*0.30+3*0.80)/(2+3)*100"
+            },
+            "options": []
+        }
+    ]
+}

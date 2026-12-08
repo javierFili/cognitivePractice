@@ -1,0 +1,60 @@
+/*
+ * Cognitive Evaluation: the original test stylesheet, scoped under .cx-stage (generated file), plus the platform
+ * adjustments for its dark panel inside the app layout. The stimuli (SVG) are drawn for a dark background.
+ */
+@import './cognitive-test.engine.css';
+
+.cx-stage {
+    min-height: 0;
+    background-attachment: scroll;
+    border-radius: 1rem;
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+    max-width: 100%;
+    overflow-x: hidden;
+}
+.cx-stage .card,
+.cx-stage .item-card {
+    margin-bottom: 0;
+}
+.cx-stage .opt,
+.cx-stage .rcell,
+.cx-stage .btn {
+    touch-action: manipulation;
+}
+.cx-stage .btn {
+    min-height: 44px;
+}
+.cx-stage .btn.small {
+    min-height: 36px;
+}
+.cx-stage :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+.cx-stage .opts.grid8 .opt,
+.cx-stage .opts.gridv .opt {
+    min-width: 0;
+}
+@media (max-width: 400px) {
+    .cx-stage {
+        border-radius: 0.75rem;
+        padding: 0.6rem;
+    }
+    .cx-stage .matrix3 {
+        grid-template-columns: repeat(3, 64px);
+    }
+    .cx-stage .mcell {
+        min-width: 60px;
+        min-height: 60px;
+    }
+    .cx-stage .mcell svg {
+        width: 60px;
+        height: 60px;
+    }
+    .cx-stage .trial-buttons {
+        gap: 0.5rem;
+    }
+    .cx-stage .keys {
+        gap: 1rem;
+    }
+}

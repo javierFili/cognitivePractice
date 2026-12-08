@@ -1,0 +1,442 @@
+{
+    "topic": "comp.pseudocode",
+    "exercises": [
+        {
+            "code": "comp-pseudo-001",
+            "type": "ordering",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Ordenar las instrucciones de un pseudocódigo según sus dependencias de datos.",
+            "instructions": "Ordena las instrucciones para calcular la media de una lista de importes (lista con al menos un elemento).",
+            "prompt": "Ordena estas líneas de pseudocódigo de la primera a la última.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "ESCRIBIR media"
+                    },
+                    {
+                        "id": "b",
+                        "label": "PARA cada importe EN lista HACER total ← total + importe"
+                    },
+                    {
+                        "id": "c",
+                        "label": "total ← 0"
+                    },
+                    {
+                        "id": "d",
+                        "label": "media ← total / longitud(lista)"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["c", "b", "d", "a"]
+            },
+            "options": [],
+            "hints": [
+                "Una variable debe tener valor antes de usarse.",
+                "La media necesita el total completo."
+            ],
+            "explanation": "Primero se inicializa el acumulador, luego el bucle suma todos los importes, después se divide entre la cantidad y por último se muestra.",
+            "solution_steps": [
+                "Inicializar total.",
+                "Acumular en el bucle.",
+                "Calcular la media.",
+                "Escribir el resultado."
+            ],
+            "common_mistakes": [
+                "Calcular la media dentro o antes del bucle.",
+                "Inicializar total después del bucle."
+            ],
+            "tags": ["pseudocódigo", "orden", "acumulador"]
+        },
+        {
+            "code": "comp-pseudo-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Reconocer qué calcula un pseudocódigo leyendo su lógica.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Qué escribe este algoritmo?\n\nresultado ← lista[0]\nPARA i DESDE 1 HASTA longitud(lista) - 1 HACER\n    SI lista[i] < resultado ENTONCES\n        resultado ← lista[i]\n    FIN SI\nFIN PARA\nESCRIBIR resultado",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El valor más pequeño de la lista",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El valor más grande de la lista",
+                    "correct": false,
+                    "mistake_tag": "max_min_confusion",
+                    "feedback": "Se actualiza cuando lista[i] es MENOR: se queda con el mínimo."
+                },
+                {
+                    "key": "C",
+                    "label": "El último elemento de la lista",
+                    "correct": false,
+                    "mistake_tag": "ignores_condition",
+                    "feedback": "resultado solo cambia si se cumple la condición."
+                },
+                {
+                    "key": "D",
+                    "label": "La posición del menor elemento",
+                    "correct": false,
+                    "mistake_tag": "value_vs_index",
+                    "feedback": "Se guarda lista[i] (el valor), no i (la posición)."
+                }
+            ],
+            "hints": [
+                "¿Cuándo cambia resultado?",
+                "Imagina la lista [5, 2, 8]."
+            ],
+            "explanation": "resultado empieza con el primer elemento y se sustituye cada vez que aparece uno menor: al final contiene el mínimo. Con [5, 2, 8] escribe 2.",
+            "solution_steps": [
+                "resultado = primer elemento.",
+                "Se reemplaza solo por valores menores.",
+                "Al final guarda el mínimo."
+            ],
+            "common_mistakes": ["Confundir < con > y pensar que es el máximo."],
+            "tags": ["pseudocódigo", "mínimo", "lectura de algoritmos"]
+        },
+        {
+            "code": "comp-pseudo-003",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Trazar un bucle MIENTRAS en pseudocódigo.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué escribe este pseudocódigo?",
+            "payload": {
+                "language": "pseudocode",
+                "code": "x ← 3\ny ← 0\nMIENTRAS x > 0 HACER\n    y ← y + x\n    x ← x - 1\nFIN MIENTRAS\nESCRIBIR y"
+            },
+            "answer_key": {
+                "output": "6",
+                "accepted": ["6"]
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con x e y en cada vuelta.",
+                "El bucle se repite mientras x sea mayor que 0."
+            ],
+            "explanation": "y acumula 3 + 2 + 1 = 6; cuando x llega a 0 la condición falla y se escribe y.",
+            "solution_steps": [
+                "x=3 → y=3, x=2.",
+                "x=2 → y=5, x=1.",
+                "x=1 → y=6, x=0.",
+                "0 > 0 es falso → ESCRIBIR 6."
+            ],
+            "common_mistakes": [
+                "Hacer una vuelta extra con x = 0 (no cambia el resultado aquí, pero sí el número de vueltas).",
+                "Restar antes de sumar y obtener 3 (2 + 1 + 0)."
+            ],
+            "tags": ["pseudocódigo", "mientras", "traza"]
+        },
+        {
+            "code": "comp-pseudo-004",
+            "type": "pseudocode",
+            "difficulty": 2,
+            "estimated_seconds": 180,
+            "learning_objective": "Escribir pseudocódigo con contador, bucle y condición.",
+            "instructions": "Escribe pseudocódigo (en español o inglés). Se valora que aparezcan los elementos clave: inicializar, recorrer, comprobar, contar y mostrar.",
+            "prompt": "Recibes una lista con los tiempos de respuesta de un servidor en milisegundos. Escribe pseudocódigo que cuente cuántas peticiones tardaron más de 500 ms y escriba ese número.",
+            "payload": {
+                "task": "Contar cuántos tiempos de respuesta superan 500 ms y escribir el resultado."
+            },
+            "answer_key": {
+                "rubric": [
+                    {
+                        "criterion": "Inicializa un contador a 0 antes del bucle",
+                        "any_of": [
+                            "= 0",
+                            "=0",
+                            "<- 0",
+                            "<-0",
+                            ":= 0",
+                            ":=0",
+                            "a 0",
+                            "en 0",
+                            "a cero",
+                            "en cero"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Recorre la lista con un bucle",
+                        "any_of": [
+                            "para cada",
+                            "para ",
+                            "mientras",
+                            "for ",
+                            "for each",
+                            "foreach",
+                            "while",
+                            "recorrer",
+                            "repetir"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Comprueba si el tiempo supera 500",
+                        "any_of": [
+                            "> 500",
+                            ">500",
+                            "mayor que 500",
+                            "mayor de 500",
+                            "supera 500",
+                            "supera los 500",
+                            "greater than 500",
+                            "more than 500"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Incrementa el contador",
+                        "any_of": [
+                            "+ 1",
+                            "+1",
+                            "++",
+                            "+= 1",
+                            "+=1",
+                            "incrementa",
+                            "incrementar",
+                            "sumar 1",
+                            "suma 1",
+                            "increment"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Escribe o devuelve el resultado",
+                        "any_of": [
+                            "escribir",
+                            "devolver",
+                            "mostrar",
+                            "imprimir",
+                            "retornar",
+                            "return",
+                            "print",
+                            "output"
+                        ],
+                        "weight": 1
+                    }
+                ],
+                "reference": "contador <- 0\nPARA cada t EN tiempos HACER\n    SI t > 500 ENTONCES\n        contador <- contador + 1\n    FIN SI\nFIN PARA\nESCRIBIR contador"
+            },
+            "options": [],
+            "hints": [
+                "Necesitas una variable que empiece en 0 y crezca.",
+                "Dentro del bucle, solo cuentas si se cumple una condición.",
+                "Al terminar el bucle, muestra el contador."
+            ],
+            "explanation": "Es el patrón «contar con condición»: contador a 0, recorrer, si se cumple la condición sumar 1 y al final mostrar el contador.",
+            "solution_steps": [
+                "contador <- 0.",
+                "PARA cada t EN tiempos.",
+                "SI t > 500 ENTONCES contador <- contador + 1.",
+                "Tras el bucle, ESCRIBIR contador."
+            ],
+            "common_mistakes": [
+                "Escribir el resultado dentro del bucle.",
+                "Sumar el tiempo en lugar de 1.",
+                "Inicializar el contador dentro del bucle."
+            ],
+            "tags": ["pseudocódigo", "contador", "rúbrica"]
+        },
+        {
+            "code": "comp-pseudo-005",
+            "type": "pseudocode",
+            "difficulty": 3,
+            "estimated_seconds": 240,
+            "learning_objective": "Escribir pseudocódigo que combine acumulador y decisión posterior al bucle.",
+            "instructions": "Escribe pseudocódigo (en español o inglés) con los pasos clave.",
+            "prompt": "Un carrito de la compra tiene una lista de precios. Escribe pseudocódigo que calcule el total y, si el total supera 200 €, aplique un 10 % de descuento. Al final debe escribir el total a pagar.",
+            "payload": {
+                "task": "Calcular el total del carrito y aplicar un 10 % de descuento si supera 200 €."
+            },
+            "answer_key": {
+                "rubric": [
+                    {
+                        "criterion": "Inicializa el total a 0",
+                        "any_of": [
+                            "= 0",
+                            "=0",
+                            "<- 0",
+                            "<-0",
+                            ":= 0",
+                            ":=0",
+                            "a 0",
+                            "en 0",
+                            "a cero"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Recorre los precios acumulando",
+                        "any_of": [
+                            "total + ",
+                            "total+",
+                            "+= ",
+                            "+=",
+                            "sumar",
+                            "suma",
+                            "acumula",
+                            "add"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Usa un bucle",
+                        "any_of": [
+                            "para cada",
+                            "para ",
+                            "mientras",
+                            "for ",
+                            "for each",
+                            "foreach",
+                            "while",
+                            "recorrer",
+                            "repetir"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Comprueba si el total supera 200",
+                        "any_of": [
+                            "> 200",
+                            ">200",
+                            "mayor que 200",
+                            "mayor de 200",
+                            "supera 200",
+                            "supera los 200",
+                            "greater than 200",
+                            "more than 200"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Aplica el 10 % de descuento",
+                        "any_of": [
+                            "0.9",
+                            "0,9",
+                            "0.1",
+                            "0,1",
+                            "10 %",
+                            "10%",
+                            "/ 10",
+                            "/10"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Escribe el resultado",
+                        "any_of": [
+                            "escribir",
+                            "devolver",
+                            "mostrar",
+                            "imprimir",
+                            "retornar",
+                            "return",
+                            "print",
+                            "output"
+                        ],
+                        "weight": 1
+                    }
+                ],
+                "reference": "total <- 0\nPARA cada precio EN carrito HACER\n    total <- total + precio\nFIN PARA\nSI total > 200 ENTONCES\n    total <- total * 0.9\nFIN SI\nESCRIBIR total"
+            },
+            "options": [],
+            "hints": [
+                "Primero calcula el total completo con un bucle.",
+                "La decisión del descuento va después del bucle, no dentro.",
+                "Un 10 % de descuento equivale a multiplicar por 0.9."
+            ],
+            "explanation": "La condición depende del total completo, así que se evalúa después del bucle. Dentro del bucle solo se acumula. Restar el 10 % equivale a multiplicar por 0.9.",
+            "solution_steps": [
+                "total <- 0.",
+                "Bucle: total <- total + precio.",
+                "Tras el bucle: SI total > 200 ENTONCES total <- total * 0.9.",
+                "ESCRIBIR total."
+            ],
+            "common_mistakes": [
+                "Comprobar el descuento dentro del bucle (se aplicaría varias veces).",
+                "Multiplicar por 0.1 y quedarse solo con el descuento."
+            ],
+            "tags": ["pseudocódigo", "acumulador", "condición", "rúbrica"]
+        },
+        {
+            "code": "comp-pseudo-006",
+            "type": "pseudocode",
+            "difficulty": 3,
+            "estimated_seconds": 240,
+            "learning_objective": "Escribir pseudocódigo de búsqueda lineal con salida anticipada y valor centinela.",
+            "instructions": "Escribe pseudocódigo (en español o inglés) con los pasos clave.",
+            "prompt": "Tienes una lista de usuarios y cada uno tiene un email. Escribe pseudocódigo que busque un email dado y devuelva la posición del usuario en la lista, o -1 si no existe.",
+            "payload": {
+                "task": "Buscar un email en una lista de usuarios y devolver su posición o -1."
+            },
+            "answer_key": {
+                "rubric": [
+                    {
+                        "criterion": "Recorre la lista por posiciones",
+                        "any_of": [
+                            "para i",
+                            "para cada",
+                            "desde 0",
+                            "mientras",
+                            "for ",
+                            "while",
+                            "recorrer"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Compara el email de cada usuario con el buscado",
+                        "any_of": ["==", " = ", "igual", "equals", "coincide"],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Devuelve la posición al encontrarlo",
+                        "any_of": [
+                            "devolver i",
+                            "devolver posicion",
+                            "retornar i",
+                            "return i",
+                            "devolver indice",
+                            "return pos",
+                            "devolver pos",
+                            "retornar pos"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Devuelve -1 si no lo encuentra",
+                        "any_of": ["-1"],
+                        "weight": 1
+                    }
+                ],
+                "reference": "PARA i DESDE 0 HASTA longitud(usuarios) - 1 HACER\n    SI usuarios[i].email = buscado ENTONCES\n        DEVOLVER i\n    FIN SI\nFIN PARA\nDEVOLVER -1"
+            },
+            "options": [],
+            "hints": [
+                "Necesitas saber la posición en cada vuelta, no solo el usuario.",
+                "En cuanto lo encuentres puedes devolver el resultado.",
+                "¿Dónde va el -1: dentro o después del bucle?"
+            ],
+            "explanation": "Se recorren las posiciones; si el email coincide se devuelve la posición y la función termina. Solo si el bucle acaba sin encontrarlo se llega al DEVOLVER -1, que va después del bucle.",
+            "solution_steps": [
+                "PARA i desde 0 hasta longitud - 1.",
+                "SI usuarios[i].email = buscado → DEVOLVER i.",
+                "Tras el bucle → DEVOLVER -1."
+            ],
+            "common_mistakes": [
+                "Poner DEVOLVER -1 en un SINO dentro del bucle: solo se revisaría el primer usuario.",
+                "Devolver el usuario en vez de la posición."
+            ],
+            "tags": ["pseudocódigo", "búsqueda lineal", "rúbrica"]
+        }
+    ]
+}

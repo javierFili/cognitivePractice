@@ -1,0 +1,270 @@
+{
+    "topic": "logic.combined",
+    "exercises": [
+        {
+            "code": "logic-combined-v2-01",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "family": "logic.combined-f01",
+            "context": "everyday",
+            "learning_objective": "Aplicar una regla con conjunción y negación a varios casos usando una tabla.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "Regla del gimnasio: entra gratis quien es socio y no tiene cuotas pendientes.\n• Ana: socia, sin cuotas pendientes.\n• Beto: socio, con cuotas pendientes.\n• Carmen: no socia, sin cuotas pendientes.\n• Dani: socio, sin cuotas pendientes.\n¿Cuántas personas entran gratis?",
+            "payload": {},
+            "answer_key": {
+                "value": 2,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla: una fila por caso y una columna por condición; marca V o F.",
+                "Añade una columna final con el resultado de la regla y cuenta las V."
+            ],
+            "explanation": "Paso 1: tabla con columnas S = «socio», P = «cuotas pendientes» y regla S ∧ ¬P. Ana: S = V, P = F → V. Beto: S = V, P = V → F. Carmen: S = F → F. Dani: S = V, P = F → V. Paso 2: cuenta las V: Ana y Dani, 2 personas.",
+            "solution_steps": [
+                "Regla: S ∧ ¬P.",
+                "Ana V, Beto F (tiene cuotas), Carmen F (no es socia), Dani V.",
+                "Total: 2."
+            ],
+            "common_mistakes": [
+                "Contar a Carmen por no tener cuotas, olvidando que debe ser socia."
+            ],
+            "tags": ["combinada", "conectores", "tabla"]
+        },
+        {
+            "code": "logic-combined-v2-02",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "family": "logic.combined-f01",
+            "context": "everyday",
+            "learning_objective": "Aplicar una regla con disyunción a varios casos usando una tabla.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "Un cine hace descuento a quien es estudiante o tiene carné joven.\n• Eva: estudiante, sin carné joven.\n• Fede: no estudiante, con carné joven.\n• Gloria: estudiante y con carné joven.\n• Hugo: ni estudiante ni carné joven.\n• Inés: no estudiante, sin carné joven.\n¿Cuántas personas tienen descuento?",
+            "payload": {},
+            "answer_key": {
+                "value": 3,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla: una fila por caso y una columna por condición; marca V o F.",
+                "Añade una columna final con el resultado de la regla y cuenta las V."
+            ],
+            "explanation": "Paso 1: tabla con columnas E = «estudiante», J = «carné joven» y regla E ∨ J. Eva (V, F) → V. Fede (F, V) → V. Gloria (V, V) → V. Hugo (F, F) → F. Inés (F, F) → F. Paso 2: cuenta las V: 3.",
+            "solution_steps": [
+                "Regla: E ∨ J (basta una).",
+                "Eva V, Fede V, Gloria V, Hugo F, Inés F.",
+                "Total: 3."
+            ],
+            "common_mistakes": [
+                "Excluir a Gloria por cumplir las dos (el «o» es inclusivo)."
+            ],
+            "tags": ["combinada", "conectores", "tabla"]
+        },
+        {
+            "code": "logic-combined-v2-03",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 70,
+            "family": "logic.combined-f01",
+            "context": "programming",
+            "learning_objective": "Aplicar una regla con comparación y negación a varios casos, incluido un caso límite.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "Una alerta salta si el uso de CPU es mayor que 90 % y el servidor no está en mantenimiento.\n• A: CPU 95 %, no en mantenimiento.\n• B: CPU 80 %, no en mantenimiento.\n• C: CPU 97 %, en mantenimiento.\n• D: CPU 91 %, no en mantenimiento.\n• E: CPU 90 %, no en mantenimiento.\n¿En cuántos servidores salta la alerta?",
+            "payload": {},
+            "answer_key": {
+                "value": 2,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla: una fila por caso y una columna por condición; marca V o F.",
+                "Añade una columna final con el resultado de la regla y cuenta las V."
+            ],
+            "explanation": "Paso 1: tabla con columnas H = «CPU > 90», M = «mantenimiento» y regla H ∧ ¬M. A: H = V, M = F → V. B: H = F → F. C: M = V → F. D: H = V (91 > 90), M = F → V. E: H = F (90 no es mayor que 90) → F. Paso 2: cuenta: A y D, 2 servidores.",
+            "solution_steps": [
+                "Regla: H ∧ ¬M.",
+                "A V, B F, C F (mantenimiento), D V, E F (90 no es > 90).",
+                "Total: 2."
+            ],
+            "common_mistakes": ["Contar E: «mayor que 90» no incluye el 90."],
+            "tags": ["combinada", "conectores", "casos_límite"]
+        },
+        {
+            "code": "logic-combined-v2-04",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "family": "logic.combined-f02",
+            "context": "everyday",
+            "learning_objective": "Combinar silogismo disyuntivo y modus ponens para llegar a la conclusión final.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Esta noche vamos al cine o vamos al teatro.\n2. Si vamos al teatro, cenaremos tarde.\n3. No vamos al cine.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Cenaremos tarde.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "No se puede concluir nada.",
+                    "correct": false,
+                    "mistake_tag": "misses_valid_inference",
+                    "error_category": "reasoning",
+                    "feedback": "Sí hay conclusión: descarta una opción de la disyunción y aplica el condicional."
+                },
+                {
+                    "key": "C",
+                    "label": "Vamos al teatro, pero no se sabe si cenaremos tarde.",
+                    "correct": false,
+                    "mistake_tag": "incomplete_chain",
+                    "error_category": "reasoning",
+                    "feedback": "Te quedas a mitad: lo que acabas de deducir activa el condicional, y su consecuente también se concluye."
+                },
+                {
+                    "key": "D",
+                    "label": "No cenaremos tarde.",
+                    "correct": false,
+                    "mistake_tag": "contradicts_conclusion",
+                    "error_category": "reasoning",
+                    "feedback": "Contradice lo que se obtiene al aplicar la disyunción y después el condicional."
+                }
+            ],
+            "hints": [
+                "Usa primero la disyunción: si una de las dos opciones es falsa, la otra debe ser verdadera.",
+                "Con lo que acabas de obtener, mira si activa algún condicional."
+            ],
+            "explanation": "Paso 1: formaliza: C ∨ T, T → L, ¬C. Paso 2: silogismo disyuntivo: como C es F y C ∨ T es V, T es V. Paso 3: modus ponens con T → L: L es V. Cenaremos tarde.",
+            "solution_steps": [
+                "De C ∨ T y ¬C se obtiene T (silogismo disyuntivo).",
+                "De T → L y T se obtiene L (modus ponens).",
+                "Conclusión final: cenaremos tarde."
+            ],
+            "common_mistakes": [
+                "Detenerse tras el primer paso (la disyunción) sin aplicar el condicional."
+            ],
+            "tags": ["combinada", "silogismo_disyuntivo", "modus_ponens"]
+        },
+        {
+            "code": "logic-combined-v2-05",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "family": "logic.combined-f02",
+            "context": "everyday",
+            "learning_objective": "Combinar silogismo disyuntivo y modus ponens para llegar a la conclusión final.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. La llave está en el abrigo o en el cajón.\n2. Si la llave está en el cajón, Pedro la ha encontrado.\n3. La llave no está en el abrigo.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Pedro no ha encontrado la llave.",
+                    "correct": false,
+                    "mistake_tag": "contradicts_conclusion",
+                    "error_category": "reasoning",
+                    "feedback": "Contradice lo que se obtiene al aplicar la disyunción y después el condicional."
+                },
+                {
+                    "key": "B",
+                    "label": "Pedro ha encontrado la llave.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "No se puede concluir nada.",
+                    "correct": false,
+                    "mistake_tag": "misses_valid_inference",
+                    "error_category": "reasoning",
+                    "feedback": "Sí hay conclusión: descarta una opción de la disyunción y aplica el condicional."
+                },
+                {
+                    "key": "D",
+                    "label": "La llave está en el cajón, pero no se sabe si Pedro la encontró.",
+                    "correct": false,
+                    "mistake_tag": "incomplete_chain",
+                    "error_category": "reasoning",
+                    "feedback": "Te quedas a mitad: lo que acabas de deducir activa el condicional, y su consecuente también se concluye."
+                }
+            ],
+            "hints": [
+                "Usa primero la disyunción: si una de las dos opciones es falsa, la otra debe ser verdadera.",
+                "Con lo que acabas de obtener, mira si activa algún condicional."
+            ],
+            "explanation": "Paso 1: formaliza: A ∨ K, K → P, ¬A. Paso 2: silogismo disyuntivo: A es F, así que K es V. Paso 3: modus ponens con K → P: P es V. Pedro ha encontrado la llave.",
+            "solution_steps": [
+                "De A ∨ K y ¬A se obtiene K.",
+                "De K → P y K se obtiene P.",
+                "Conclusión final: Pedro la ha encontrado."
+            ],
+            "common_mistakes": [
+                "Detenerse tras el primer paso (la disyunción) sin aplicar el condicional."
+            ],
+            "tags": ["combinada", "silogismo_disyuntivo", "modus_ponens"]
+        },
+        {
+            "code": "logic-combined-v2-06",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "family": "logic.combined-f02",
+            "context": "abstract",
+            "learning_objective": "Combinar silogismo disyuntivo y modus ponens para llegar a la conclusión final.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. P o Q.\n2. Si Q, entonces R.\n3. No P.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Q es verdadera, pero no se sabe nada de R.",
+                    "correct": false,
+                    "mistake_tag": "incomplete_chain",
+                    "error_category": "reasoning",
+                    "feedback": "Te quedas a mitad: lo que acabas de deducir activa el condicional, y su consecuente también se concluye."
+                },
+                {
+                    "key": "B",
+                    "label": "R es falsa.",
+                    "correct": false,
+                    "mistake_tag": "contradicts_conclusion",
+                    "error_category": "reasoning",
+                    "feedback": "Contradice lo que se obtiene al aplicar la disyunción y después el condicional."
+                },
+                {
+                    "key": "C",
+                    "label": "R es verdadera.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "No se puede concluir nada.",
+                    "correct": false,
+                    "mistake_tag": "misses_valid_inference",
+                    "error_category": "reasoning",
+                    "feedback": "Sí hay conclusión: descarta una opción de la disyunción y aplica el condicional."
+                }
+            ],
+            "hints": [
+                "Usa primero la disyunción: si una de las dos opciones es falsa, la otra debe ser verdadera.",
+                "Con lo que acabas de obtener, mira si activa algún condicional."
+            ],
+            "explanation": "Paso 1: formaliza: P ∨ Q, Q → R, ¬P. Paso 2: silogismo disyuntivo: P es F, así que Q es V. Paso 3: modus ponens: R es V.",
+            "solution_steps": [
+                "De P ∨ Q y ¬P se obtiene Q.",
+                "De Q → R y Q se obtiene R.",
+                "Conclusión final: R."
+            ],
+            "common_mistakes": [
+                "Detenerse tras el primer paso (la disyunción) sin aplicar el condicional."
+            ],
+            "tags": ["combinada", "silogismo_disyuntivo", "modus_ponens"]
+        }
+    ]
+}

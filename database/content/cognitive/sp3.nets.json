@@ -1,0 +1,232 @@
+{
+    "topic": "sp3.nets",
+    "exercises": [
+        {
+            "code": "sp3-net-001",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Identificar caras opuestas en el desarrollo en cruz de un cubo.",
+            "instructions": "Elige la cara opuesta.",
+            "prompt": "Este desarrollo plano se pliega para formar un cubo:\n\n   [1]\n[2][3][4]\n   [5]\n   [6]\n\n¿Qué cara queda opuesta a la cara 3?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "1",
+                    "correct": false,
+                    "mistake_tag": "adjacent_as_opposite",
+                    "feedback": "1 comparte una arista con 3: es adyacente."
+                },
+                {
+                    "key": "B",
+                    "label": "5",
+                    "correct": false,
+                    "mistake_tag": "adjacent_as_opposite",
+                    "feedback": "5 comparte una arista con 3: es adyacente."
+                },
+                {
+                    "key": "C",
+                    "label": "6",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "4",
+                    "correct": false,
+                    "mistake_tag": "adjacent_as_opposite",
+                    "feedback": "4 comparte una arista con 3: es adyacente."
+                }
+            ],
+            "hints": [
+                "Imagina la cara 3 como la base: ¿qué caras se levantan alrededor y cuál queda arriba?",
+                "En una columna recta de caras, dos caras separadas por exactamente una cara quedan opuestas."
+            ],
+            "explanation": "Si 3 es la base, 1, 2, 4 y 5 se levantan como paredes, y 6 (que cuelga de 5) se pliega por encima y cierra el cubo como tapa. Por eso 6 es opuesta a 3. Los otros pares opuestos son 1-5 y 2-4.",
+            "solution_steps": [
+                "Toma 3 como base.",
+                "2, 4, 1 y 5 son adyacentes a 3 (comparten arista).",
+                "6 se pliega sobre 5 y queda arriba, frente a 3."
+            ],
+            "common_mistakes": [
+                "Elegir una cara que comparte arista con 3 en el desarrollo (esas son adyacentes, no opuestas)."
+            ],
+            "tags": ["desarrollos", "cubo", "caras opuestas"]
+        },
+        {
+            "code": "sp3-net-002",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "learning_objective": "Usar la regla de las caras opuestas de un dado estándar.",
+            "instructions": "Elige el número correcto.",
+            "prompt": "En un dado estándar, las caras opuestas suman 7. Un dado está sobre la mesa con el 3 arriba y el 5 mirando hacia ti. ¿Qué número toca la mesa?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "2",
+                    "correct": false,
+                    "mistake_tag": "used_front_face",
+                    "feedback": "2 es la cara opuesta a la frontal (5), es decir, la trasera."
+                },
+                {
+                    "key": "B",
+                    "label": "4",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "6",
+                    "correct": false,
+                    "mistake_tag": "assumed_six_on_bottom",
+                    "feedback": "No hay ninguna regla que ponga el 6 abajo."
+                },
+                {
+                    "key": "D",
+                    "label": "1",
+                    "correct": false,
+                    "mistake_tag": "adjacent_as_opposite",
+                    "feedback": "El 1 es opuesto al 6, no al 3."
+                }
+            ],
+            "hints": [
+                "La cara que toca la mesa es la opuesta a la de arriba.",
+                "El número que mira hacia ti no influye en esta pregunta."
+            ],
+            "explanation": "La cara de abajo es opuesta a la de arriba (3). Como las opuestas suman 7, la de abajo es 7 − 3 = 4.",
+            "solution_steps": [
+                "Identifica la cara opuesta a la que está arriba.",
+                "Calcula 7 − 3 = 4."
+            ],
+            "common_mistakes": [
+                "Usar la cara frontal (7 − 5 = 2) en lugar de la superior."
+            ],
+            "tags": ["dado", "caras opuestas"]
+        },
+        {
+            "code": "sp3-net-003",
+            "type": "text_answer",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Determinar caras opuestas en un desarrollo con una tira de cuatro caras.",
+            "instructions": "Escribe una sola letra.",
+            "prompt": "Este desarrollo se pliega para formar un cubo:\n\n   [E]\n[A][B][C][D]\n      [F]\n\n¿Qué cara queda opuesta a la cara E?",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": ["F", "f"]
+            },
+            "options": [],
+            "hints": [
+                "La tira A-B-C-D forma las cuatro paredes alrededor del cubo.",
+                "Las dos caras que sobresalen de la tira cierran el cubo por arriba y por abajo."
+            ],
+            "explanation": "La tira de cuatro caras (A, B, C, D) se enrolla y forma las paredes laterales; en ella, A es opuesta a C y B a D. Las caras que sobresalen (E por arriba y F por abajo) se convierten en la tapa y la base, así que E y F son opuestas, aunque estén en columnas distintas.",
+            "solution_steps": [
+                "Enrolla la tira A-B-C-D: forma un anillo de 4 paredes.",
+                "E y F cierran los dos extremos abiertos del anillo: son tapa y base.",
+                "Por tanto, la opuesta a E es F."
+            ],
+            "common_mistakes": [
+                "Pensar que E y F no pueden ser opuestas porque no están en la misma columna.",
+                "Elegir B por estar directamente debajo de E."
+            ],
+            "tags": ["desarrollos", "cubo", "caras opuestas"]
+        },
+        {
+            "code": "sp3-net-004",
+            "type": "matching",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Determinar todos los pares de caras opuestas en un desarrollo en escalera.",
+            "instructions": "Empareja cada cara con la cara que le queda opuesta en el cubo.",
+            "prompt": "Este desarrollo en escalera se pliega para formar un cubo:\n\n[A][B]\n   [C][D]\n      [E][F]\n\nEmpareja cada cara de la izquierda con su cara opuesta.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "A"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "B"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "C"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "D"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "E"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "F"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Dos caras que comparten arista en el desarrollo nunca son opuestas.",
+                "Pliega el desarrollo tomando C como base y sigue dónde acaba cada cara."
+            ],
+            "explanation": "Con C como base: B se levanta como pared trasera y A, unida al lado izquierdo de B, se dobla como pared izquierda. D se levanta como pared derecha; E, unida a D, se dobla como pared delantera; y F, unida a E, se dobla por encima como tapa. Pares opuestos: A (izquierda) y D (derecha), B (trasera) y E (delantera), C (base) y F (tapa).",
+            "solution_steps": [
+                "Las caras vecinas en el desarrollo son adyacentes, así que descártalas como opuestas.",
+                "Pliega con C como base y localiza dónde termina cada cara.",
+                "Resultado: A-D, B-E y C-F."
+            ],
+            "common_mistakes": [
+                "Emparejar caras que comparten arista en el desarrollo.",
+                "Suponer que, como en la cruz, las caras alineadas en una misma fila son opuestas."
+            ],
+            "tags": ["desarrollos", "cubo", "caras opuestas"]
+        },
+        {
+            "code": "sp3-net-005",
+            "type": "true_false",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Distinguir caras adyacentes y opuestas en un desarrollo en T.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Este desarrollo se pliega para formar un cubo:\n\n[A][B][C]\n   [D]\n   [E]\n   [F]\n\nAfirmación: en el cubo, las caras A y C quedan opuestas.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "La columna B-D-E-F es una tira de cuatro caras que forma un anillo.",
+                "A y C sobresalen a ambos lados de B: piensa qué extremos del anillo cierran."
+            ],
+            "explanation": "La tira vertical B, D, E, F se enrolla formando las cuatro paredes de un anillo (B opuesta a E, D opuesta a F). A y C sobresalen a izquierda y derecha y cierran los dos extremos abiertos de ese anillo, así que son opuestas. La afirmación es verdadera.",
+            "solution_steps": [
+                "Identifica la tira de 4 caras: B, D, E, F.",
+                "A y C son las dos caras que cierran el anillo por sus extremos.",
+                "Por tanto, A y C son opuestas."
+            ],
+            "common_mistakes": [
+                "Pensar que A y C son adyacentes porque ambas tocan a B.",
+                "Pensar que A y C no pueden ser opuestas porque están en la misma fila."
+            ],
+            "tags": ["desarrollos", "cubo", "adyacencia"]
+        }
+    ]
+}

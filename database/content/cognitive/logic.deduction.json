@@ -1,0 +1,359 @@
+{
+    "topic": "logic.deduction",
+    "exercises": [
+        {
+            "code": "logic-ded-001",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "learning_objective": "Aplicar modus ponens.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Si el certificado SSL de la web ha expirado, el navegador muestra un aviso de seguridad.\n2. El certificado SSL de la web ha expirado.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El navegador muestra un aviso de seguridad.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El navegador no muestra ningún aviso.",
+                    "correct": false,
+                    "mistake_tag": "contradicts_modus_ponens",
+                    "feedback": "Contradice lo que se deduce de las dos premisas."
+                },
+                {
+                    "key": "C",
+                    "label": "Hay que renovar el certificado hoy.",
+                    "correct": false,
+                    "mistake_tag": "extra_information",
+                    "feedback": "Puede ser razonable, pero no se deduce de las premisas."
+                },
+                {
+                    "key": "D",
+                    "label": "No se puede concluir nada.",
+                    "correct": false,
+                    "mistake_tag": "misses_valid_inference",
+                    "feedback": "Las premisas tienen la forma de modus ponens: sí hay conclusión."
+                }
+            ],
+            "hints": [
+                "Fíjate en la forma: «si p, entonces q» y «p».",
+                "¿Qué parte del condicional queda garantizada?"
+            ],
+            "explanation": "Forma: p → q; p; por tanto q (modus ponens). La condición se cumple, así que el resultado también: el navegador muestra el aviso.",
+            "solution_steps": [
+                "p = «el certificado ha expirado», q = «se muestra un aviso».",
+                "Premisas: p → q y p.",
+                "Por modus ponens: q."
+            ],
+            "common_mistakes": [
+                "Añadir conclusiones razonables que no están en las premisas."
+            ],
+            "tags": ["deducción", "modus_ponens"]
+        },
+        {
+            "code": "logic-ded-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Aplicar modus tollens.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Si el job nocturno se ejecutó, existe el archivo backup_2026-12-03.tar.\n2. El archivo backup_2026-12-03.tar no existe.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El job nocturno se ejecutó, pero falló al guardar.",
+                    "correct": false,
+                    "mistake_tag": "extra_information",
+                    "feedback": "Las premisas no hablan de fallos al guardar."
+                },
+                {
+                    "key": "B",
+                    "label": "El job nocturno no se ejecutó.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "No se puede concluir nada sobre el job.",
+                    "correct": false,
+                    "mistake_tag": "misses_modus_tollens",
+                    "feedback": "Negar el consecuente permite negar el antecedente."
+                },
+                {
+                    "key": "D",
+                    "label": "Alguien borró el archivo.",
+                    "correct": false,
+                    "mistake_tag": "extra_information",
+                    "feedback": "Es una hipótesis posible, pero no se deduce."
+                }
+            ],
+            "hints": [
+                "La forma es «si p, entonces q» y «no q».",
+                "Si p fuera verdadera, ¿qué pasaría con q?"
+            ],
+            "explanation": "Forma: p → q; ¬q; por tanto ¬p (modus tollens). Si el job se hubiera ejecutado, el archivo existiría. Como no existe, el job no se ejecutó (según la premisa 1).",
+            "solution_steps": [
+                "p = «el job se ejecutó», q = «existe el archivo».",
+                "Premisas: p → q y ¬q.",
+                "Si p fuera V, q sería V, contradicción. Luego ¬p."
+            ],
+            "common_mistakes": [
+                "Pensar que negar el consecuente no permite concluir nada."
+            ],
+            "tags": ["deducción", "modus_tollens"]
+        },
+        {
+            "code": "logic-ded-003",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Detectar la falacia de afirmar el consecuente.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Argumento: «Si hay una fuga de memoria, el uso de RAM crece sin parar. El uso de RAM crece sin parar. Por tanto, hay una fuga de memoria.»\nEste argumento es lógicamente válido (la conclusión se sigue necesariamente de las premisas).",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "Identifica qué parte del condicional se afirma en la segunda premisa.",
+                "¿Podría crecer la RAM por otra causa?"
+            ],
+            "explanation": "Falso. Es la falacia de afirmar el consecuente: p → q; q; por tanto p. La RAM podría crecer por otras causas (una caché sin límite, más tráfico...). Las premisas pueden ser verdaderas y la conclusión falsa.",
+            "solution_steps": [
+                "Formaliza: p → q, q ⊢ p.",
+                "Busca un contraejemplo: q verdadera por otra causa y p falsa.",
+                "Como existe contraejemplo, el argumento no es válido."
+            ],
+            "common_mistakes": [
+                "Confundir «si p entonces q» con «si q entonces p»."
+            ],
+            "tags": [
+                "deducción",
+                "afirmación_del_consecuente",
+                "falacias_formales"
+            ]
+        },
+        {
+            "code": "logic-ded-004",
+            "type": "true_false",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Detectar la falacia de negar el antecedente.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Argumento: «Si un cliente tiene plan Enterprise, recibe soporte 24/7. Marta no tiene plan Enterprise. Por tanto, Marta no recibe soporte 24/7.»\nEste argumento es lógicamente válido.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "La regla dice qué pasa con los clientes Enterprise. ¿Dice algo de los demás?",
+                "Piensa en otra forma de conseguir soporte 24/7."
+            ],
+            "explanation": "Falso. Es la falacia de negar el antecedente: p → q; ¬p; por tanto ¬q. La regla no impide que otros clientes (por ejemplo, con un contrato especial) también tengan soporte 24/7.",
+            "solution_steps": [
+                "Formaliza: p → q, ¬p ⊢ ¬q.",
+                "Contraejemplo: Marta no es Enterprise pero tiene soporte 24/7 por otro contrato. Las premisas son V y la conclusión F.",
+                "El argumento no es válido."
+            ],
+            "common_mistakes": [
+                "Leer el condicional como bicondicional («solo los Enterprise tienen soporte 24/7»)."
+            ],
+            "tags": [
+                "deducción",
+                "negación_del_antecedente",
+                "falacias_formales"
+            ]
+        },
+        {
+            "code": "logic-ded-005",
+            "type": "matching",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Reconocer las formas de argumento condicional válidas e inválidas.",
+            "instructions": "Relaciona cada argumento con su forma.",
+            "prompt": "Relaciona cada argumento con el nombre de su forma lógica.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "Si la cola supera 1000 mensajes, se escala el worker. La cola supera 1000 mensajes. Luego se escala el worker."
+                    },
+                    {
+                        "id": "l2",
+                        "label": "Si la cola supera 1000 mensajes, se escala el worker. No se escaló el worker. Luego la cola no superó 1000 mensajes."
+                    },
+                    {
+                        "id": "l3",
+                        "label": "Si la cola supera 1000 mensajes, se escala el worker. Se escaló el worker. Luego la cola superó 1000 mensajes."
+                    },
+                    {
+                        "id": "l4",
+                        "label": "Si la cola supera 1000 mensajes, se escala el worker. La cola no supera 1000 mensajes. Luego no se escala el worker."
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "Modus ponens (válido)"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "Modus tollens (válido)"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "Afirmación del consecuente (inválido)"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "Negación del antecedente (inválido)"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "Silogismo hipotético (válido)"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Todas comparten la premisa p → q. Mira qué dice la segunda premisa: ¿p, ¬p, q o ¬q?",
+                "Afirmar p o negar q es válido; afirmar q o negar p no lo es."
+            ],
+            "explanation": "Con p = «la cola supera 1000» y q = «se escala el worker»: l1 afirma p y concluye q (modus ponens). l2 niega q y concluye ¬p (modus tollens). l3 afirma q y concluye p (afirmación del consecuente, inválido). l4 niega p y concluye ¬q (negación del antecedente, inválido). El silogismo hipotético (p → q, q → r ⊢ p → r) sobra.",
+            "solution_steps": [
+                "Identifica la segunda premisa de cada argumento: p, ¬q, q, ¬p.",
+                "Asocia: p → MP; ¬q → MT; q → afirmación del consecuente; ¬p → negación del antecedente."
+            ],
+            "common_mistakes": [
+                "Confundir modus tollens con negación del antecedente."
+            ],
+            "tags": ["deducción", "formas_de_argumento"]
+        },
+        {
+            "code": "logic-ded-006",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Encadenar condicionales y aplicar modus tollens.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Si migramos el servicio a Java 21, hay que actualizar Spring Boot.\n2. Si hay que actualizar Spring Boot, hay que revisar todas las dependencias.\n3. Este trimestre no se van a revisar las dependencias.\n¿Qué se concluye necesariamente para este trimestre?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "No migramos el servicio a Java 21.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Migramos a Java 21, pero sin actualizar Spring Boot.",
+                    "correct": false,
+                    "mistake_tag": "contradicts_premise",
+                    "feedback": "Contradice la premisa 1."
+                },
+                {
+                    "key": "C",
+                    "label": "No se puede concluir nada.",
+                    "correct": false,
+                    "mistake_tag": "misses_chain_inference",
+                    "feedback": "Encadenando 1 y 2 y usando 3 sí se concluye algo."
+                },
+                {
+                    "key": "D",
+                    "label": "Actualizamos Spring Boot, pero no migramos.",
+                    "correct": false,
+                    "mistake_tag": "contradicts_premise",
+                    "feedback": "Si actualizáramos Spring Boot habría que revisar las dependencias (premisa 2)."
+                }
+            ],
+            "hints": [
+                "Encadena 1 y 2 en un solo condicional.",
+                "Después aplica modus tollens con la premisa 3."
+            ],
+            "explanation": "De 1 y 2: migrar → revisar dependencias (silogismo hipotético). Como no se revisan (premisa 3), por modus tollens no se migra a Java 21. De paso, por 2 y 3 tampoco se actualiza Spring Boot.",
+            "solution_steps": [
+                "p → q y q → r dan p → r.",
+                "¬r con p → r da ¬p (modus tollens).",
+                "Conclusión: no se migra a Java 21."
+            ],
+            "common_mistakes": [
+                "Quedarse en la premisa 2 y no volver hasta la 1."
+            ],
+            "tags": ["deducción", "silogismo_hipotético", "modus_tollens"]
+        },
+        {
+            "code": "logic-ded-007",
+            "type": "multiple_choice",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Combinar silogismo disyuntivo y modus tollens para sacar todas las conclusiones válidas.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "Premisas:\n1. El fallo está en el frontend o en el backend.\n2. Si el fallo está en el backend, los logs del servidor muestran un error.\n3. Los logs del servidor no muestran ningún error.\n¿Qué conclusiones se siguen necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El fallo no está en el backend.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El fallo está en el frontend.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "El fallo no está en el frontend.",
+                    "correct": false,
+                    "mistake_tag": "inverts_disjunctive_syllogism",
+                    "feedback": "Si no está en el backend, por la premisa 1 debe estar en el frontend."
+                },
+                {
+                    "key": "D",
+                    "label": "Los logs del servidor están mal configurados.",
+                    "correct": false,
+                    "mistake_tag": "extra_information",
+                    "feedback": "Nada en las premisas dice eso."
+                },
+                {
+                    "key": "E",
+                    "label": "El fallo está en ambos sitios.",
+                    "correct": false,
+                    "mistake_tag": "contradicts_derived_conclusion",
+                    "feedback": "Ya sabemos que no está en el backend."
+                }
+            ],
+            "hints": [
+                "Empieza por las premisas 2 y 3.",
+                "Con lo que obtengas, vuelve a la premisa 1."
+            ],
+            "explanation": "Por modus tollens (2 y 3): el fallo no está en el backend. Por silogismo disyuntivo (1 y lo anterior): el fallo está en el frontend. Las otras opciones contradicen esto o añaden información.",
+            "solution_steps": [
+                "2 + 3 → ¬backend (modus tollens).",
+                "1 + ¬backend → frontend (silogismo disyuntivo)."
+            ],
+            "common_mistakes": [
+                "Elegir solo una de las dos conclusiones válidas.",
+                "Añadir explicaciones que no se deducen."
+            ],
+            "tags": ["deducción", "silogismo_disyuntivo", "modus_tollens"]
+        }
+    ]
+}

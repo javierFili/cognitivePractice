@@ -1,0 +1,224 @@
+{
+    "topic": "sp2.reflection",
+    "exercises": [
+        {
+            "code": "sp2-ref-001",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Obtener la imagen especular (espejo vertical) de una figura.",
+            "instructions": "Elige la imagen correcta. Las opciones muestran la cuadrícula fila a fila, separadas por « / » (fila superior primero).",
+            "prompt": "Colocas un espejo vertical a la derecha de esta figura. ¿Qué se ve en el espejo?\n\n■ □ □\n■ ■ □\n□ ■ □",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "□■□ / ■■□ / ■□□",
+                    "correct": false,
+                    "mistake_tag": "wrong_mirror_axis",
+                    "feedback": "Eso es el reflejo en un espejo horizontal (arriba-abajo)."
+                },
+                {
+                    "key": "B",
+                    "label": "□□■ / □■■ / □■□",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "□■■ / ■■□ / □□□",
+                    "correct": false,
+                    "mistake_tag": "rotation_instead_of_reflection",
+                    "feedback": "Eso es una rotación de 90°, no un reflejo."
+                },
+                {
+                    "key": "D",
+                    "label": "■□□ / ■■□ / □■□",
+                    "correct": false,
+                    "mistake_tag": "no_transformation",
+                    "feedback": "Esta es la figura original; el espejo invierte izquierda y derecha."
+                }
+            ],
+            "hints": [
+                "Con un espejo vertical, lo izquierdo pasa a la derecha y viceversa; arriba y abajo no cambian.",
+                "Invierte cada fila por separado."
+            ],
+            "explanation": "Cada fila se lee al revés y el orden de las filas se mantiene: «■□□» → «□□■», «■■□» → «□■■», «□■□» → «□■□». Resultado: □□■ / □■■ / □■□.",
+            "solution_steps": [
+                "Mantén el orden de las filas.",
+                "Invierte el contenido de cada fila."
+            ],
+            "common_mistakes": [
+                "Invertir el orden de las filas (eso sería un espejo horizontal).",
+                "Rotar la figura en lugar de reflejarla."
+            ],
+            "tags": ["reflexión", "espejo vertical"]
+        },
+        {
+            "code": "sp2-ref-002",
+            "type": "multiple_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Reconocer qué letras son simétricas respecto a un eje vertical.",
+            "instructions": "Selecciona todas las letras mayúsculas que se ven exactamente igual en un espejo vertical.",
+            "prompt": "Diseñas un logotipo que debe verse igual en un escaparate desde dentro y desde fuera (espejo vertical). ¿Qué letras mayúsculas (tipografía de palo, sin adornos) cumplen esa condición?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "A",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "H",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "B",
+                    "correct": false,
+                    "mistake_tag": "horizontal_symmetry_confused",
+                    "feedback": "B es simétrica respecto a un eje horizontal, no vertical."
+                },
+                {
+                    "key": "D",
+                    "label": "T",
+                    "correct": true
+                },
+                {
+                    "key": "E",
+                    "label": "R",
+                    "correct": false,
+                    "mistake_tag": "no_symmetry_checked",
+                    "feedback": "R no tiene eje de simetría: su reflejo se ve como una R invertida."
+                }
+            ],
+            "hints": [
+                "Imagina una línea vertical que divide la letra en dos mitades: ¿son iguales las dos mitades?",
+                "Cuidado: algunas letras son simétricas respecto a un eje horizontal, no vertical."
+            ],
+            "explanation": "A, H y T tienen un eje de simetría vertical, así que su reflejo es idéntico. B tiene simetría horizontal (mitad superior e inferior), pero en un espejo vertical se vería invertida. R no tiene ningún eje de simetría.",
+            "solution_steps": [
+                "Traza mentalmente un eje vertical por el centro de cada letra.",
+                "Comprueba si la mitad izquierda es imagen de la derecha."
+            ],
+            "common_mistakes": [
+                "Confundir la simetría horizontal (B, C, E) con la vertical."
+            ],
+            "tags": ["reflexión", "simetría", "letras"]
+        },
+        {
+            "code": "sp2-ref-003",
+            "type": "text_answer",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Aplicar dos reflexiones sucesivas a una coordenada de cuadrícula.",
+            "instructions": "Escribe la coordenada final (por ejemplo, C3).",
+            "prompt": "Cuadrícula 5×5: columnas A-E (izquierda a derecha), filas 1-5 (arriba abajo).\n\nUn punto está en B4. Primero se refleja respecto al eje vertical que pasa por la columna C. Después, el resultado se refleja respecto al eje horizontal que pasa por la fila 3. ¿Dónde queda el punto?",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": ["D2", "d2"]
+            },
+            "options": [],
+            "hints": [
+                "En la reflexión vertical solo cambia la columna; la distancia al eje se conserva.",
+                "En la reflexión horizontal solo cambia la fila."
+            ],
+            "explanation": "B está a 1 columna a la izquierda de C, así que su reflejo está a 1 columna a la derecha: D4. La fila 4 está 1 fila por debajo de la 3, su reflejo está 1 por encima: fila 2. Resultado: D2.",
+            "solution_steps": [
+                "Primera reflexión (eje en C): B4 → D4.",
+                "Segunda reflexión (eje en fila 3): D4 → D2."
+            ],
+            "common_mistakes": [
+                "Cambiar la fila en la reflexión vertical.",
+                "Reflejar respecto al borde de la cuadrícula en lugar del eje central."
+            ],
+            "tags": ["reflexión", "coordenadas", "ejes de simetría"]
+        },
+        {
+            "code": "sp2-ref-004",
+            "type": "true_false",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Relacionar la composición de dos reflexiones con una rotación.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Ejemplo de figura:\n■ □ □\n■ ■ □\n□ □ □\n\nAfirmación: reflejar cualquier figura en un espejo vertical y, después, en un espejo horizontal da el mismo resultado que rotarla 180°.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "Prueba con la figura de ejemplo: aplica los dos reflejos y compáralo con una rotación de 180°.",
+                "Piensa qué le pasa a la esquina superior izquierda en cada caso."
+            ],
+            "explanation": "El reflejo vertical lleva la esquina superior izquierda a la superior derecha, y el horizontal la lleva a la inferior derecha: exactamente donde la deja una rotación de 180°. Ocurre con todas las casillas, así que la afirmación es verdadera. Con el ejemplo: □□□ / □■■ / □□■ en ambos casos.",
+            "solution_steps": [
+                "Reflejo vertical: (fila, col) → (fila, última − col).",
+                "Reflejo horizontal: (fila, col) → (última − fila, col).",
+                "Ambos juntos: (última − fila, última − col), que es la rotación de 180°."
+            ],
+            "common_mistakes": [
+                "Pensar que dos reflejos equivalen siempre a no hacer nada."
+            ],
+            "tags": ["reflexión", "rotación", "composición"]
+        },
+        {
+            "code": "sp2-ref-005",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 75,
+            "learning_objective": "Obtener el reflejo en un eje horizontal (reflejo en el agua) de una figura no cuadrada.",
+            "instructions": "Elige el reflejo correcto. Las opciones muestran la cuadrícula fila a fila, separadas por « / » (fila superior primero).",
+            "prompt": "Esta figura está sobre la superficie de un lago. ¿Cómo se ve su reflejo en el agua (eje horizontal debajo de la figura)?\n\n■ ■ ■ □\n□ ■ □ □\n□ ■ ■ ■",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "□■■■ / □□■□ / ■■■□",
+                    "correct": false,
+                    "mistake_tag": "wrong_mirror_axis",
+                    "feedback": "Eso es un reflejo en un espejo vertical."
+                },
+                {
+                    "key": "B",
+                    "label": "■■■□ / □□■□ / □■■■",
+                    "correct": false,
+                    "mistake_tag": "rotation_instead_of_reflection",
+                    "feedback": "Eso es una rotación de 180°: también invierte izquierda y derecha."
+                },
+                {
+                    "key": "C",
+                    "label": "□■■■ / □■□□ / ■■■□",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "■■■□ / □■□□ / □■■■",
+                    "correct": false,
+                    "mistake_tag": "no_transformation",
+                    "feedback": "Esta es la figura original."
+                }
+            ],
+            "hints": [
+                "En el reflejo en el agua, lo que está arriba aparece abajo; izquierda y derecha no cambian.",
+                "Invierte el orden de las filas, pero no el contenido de cada fila."
+            ],
+            "explanation": "El reflejo en un eje horizontal invierte el orden de las filas y deja intacta cada fila: la fila inferior «□■■■» pasa a ser la superior. Resultado: □■■■ / □■□□ / ■■■□.",
+            "solution_steps": [
+                "Escribe las filas de abajo arriba.",
+                "No cambies el orden de las casillas dentro de cada fila."
+            ],
+            "common_mistakes": [
+                "Usar un espejo vertical (invertir cada fila).",
+                "Rotar 180° (invierte filas y columnas)."
+            ],
+            "tags": ["reflexión", "eje horizontal"]
+        }
+    ]
+}

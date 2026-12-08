@@ -1,0 +1,311 @@
+{
+    "topic": "math.percentages",
+    "exercises": [
+        {
+            "code": "math-pct-001",
+            "type": "true_false",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "learning_objective": "Comprender que a% de b es igual a b% de a.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "El 15 % de 240 es igual que el 240 % de 15.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "Escribe ambos como multiplicaciones con /100.",
+                "15/100 × 240 y 240/100 × 15: ¿qué tienen en común?"
+            ],
+            "explanation": "Verdadero. 15 % de 240 = 0,15 × 240 = 36, y 240 % de 15 = 2,4 × 15 = 36. La multiplicación es conmutativa: 15 × 240 / 100 en ambos casos.",
+            "solution_steps": [
+                "0,15 × 240 = 36.",
+                "2,4 × 15 = 36.",
+                "Ambos son 15 × 240 ÷ 100."
+            ],
+            "common_mistakes": [
+                "Creer que un porcentaje mayor que 100 % no tiene sentido."
+            ],
+            "tags": ["porcentaje de una cantidad"]
+        },
+        {
+            "code": "math-pct-002",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Aplicar un descuento porcentual a un precio.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un portátil cuesta 1.200 € y tiene un descuento del 25 %. ¿Cuál es el precio final?",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 900,
+                "tolerance": 0.01,
+                "expression": "1200*0.75"
+            },
+            "options": [],
+            "hints": [
+                "Calcula cuánto dinero es el 25 % de 1.200 €.",
+                "Resta ese descuento al precio, o multiplica directamente por 0,75."
+            ],
+            "explanation": "Descuento: 0,25 × 1.200 = 300 €. Precio final: 1.200 − 300 = 900 € (equivale a 1.200 × 0,75).",
+            "solution_steps": [
+                "25 % de 1.200 = 300 €.",
+                "1.200 − 300 = 900 €."
+            ],
+            "common_mistakes": [
+                "Dar el descuento (300 €) como precio final.",
+                "Restar 25 € en lugar del 25 %."
+            ],
+            "tags": ["descuentos"]
+        },
+        {
+            "code": "math-pct-003",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Comprobar que una subida y una bajada del mismo porcentaje no se anulan.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "El precio de una licencia sube un 20 % y, un mes después, baja un 20 %. Comparado con el precio original, el precio final es…",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "igual que al principio",
+                    "correct": false,
+                    "mistake_tag": "successive_percentages_cancel",
+                    "feedback": "El 20 % de bajada se calcula sobre un precio mayor, así que se resta más de lo que se sumó."
+                },
+                {
+                    "key": "B",
+                    "label": "un 4 % más bajo",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "un 4 % más alto",
+                    "correct": false,
+                    "mistake_tag": "sign_error",
+                    "feedback": "Revisa: 1,2 × 0,8 = 0,96, que es menor que 1."
+                }
+            ],
+            "hints": [
+                "Prueba con un precio inicial de 100 €.",
+                "La bajada del 20 % se aplica sobre el precio ya subido, no sobre el original."
+            ],
+            "explanation": "Con 100 €: tras subir 20 % → 120 €. Bajar 20 % de 120 € = 24 € → 96 €. Es un 4 % más bajo. En factores: 1,2 × 0,8 = 0,96.",
+            "solution_steps": [
+                "100 × 1,2 = 120.",
+                "120 × 0,8 = 96.",
+                "96 frente a 100: 4 % menos."
+            ],
+            "common_mistakes": [
+                "Pensar que +20 % y −20 % se anulan.",
+                "Aplicar ambos porcentajes sobre el precio original."
+            ],
+            "tags": ["porcentajes sucesivos"]
+        },
+        {
+            "code": "math-pct-004",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Expresar una parte como porcentaje del total.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "De 2.500 peticiones, 175 fallaron. ¿Qué porcentaje de peticiones fallaron?",
+            "payload": {
+                "unit": "%"
+            },
+            "answer_key": {
+                "value": 7,
+                "tolerance": 0.001,
+                "expression": "175/2500*100"
+            },
+            "options": [],
+            "hints": [
+                "Divide la parte entre el total.",
+                "Multiplica el resultado por 100."
+            ],
+            "explanation": "175 ÷ 2.500 = 0,07 → 7 %.",
+            "solution_steps": ["175 ÷ 2.500 = 0,07.", "0,07 × 100 = 7 %."],
+            "common_mistakes": [
+                "Dividir el total entre la parte (2.500 ÷ 175).",
+                "Olvidar multiplicar por 100 y responder 0,07."
+            ],
+            "tags": ["porcentaje", "tasa de error"]
+        },
+        {
+            "code": "math-pct-005",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Calcular el descuento total equivalente de dos descuentos sucesivos.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Una tienda aplica un 30 % de descuento y, sobre el precio ya rebajado, un 10 % adicional. ¿Qué descuento total equivale a aplicar ambos? (en %)",
+            "payload": {
+                "unit": "%"
+            },
+            "answer_key": {
+                "value": 37,
+                "tolerance": 0.001,
+                "expression": "(1-0.7*0.9)*100"
+            },
+            "options": [],
+            "hints": [
+                "Los descuentos sucesivos no se suman: se multiplican los factores.",
+                "Pagar con un 30 % de descuento es pagar el 70 %; con el 10 % adicional pagas el 90 % de eso."
+            ],
+            "explanation": "Se paga 0,70 × 0,90 = 0,63 del precio, es decir, el 63 %. El descuento total es 100 % − 63 % = 37 %, no 40 %.",
+            "solution_steps": [
+                "Factor tras el primer descuento: 0,70.",
+                "Factor tras el segundo: 0,70 × 0,90 = 0,63.",
+                "Descuento total: 1 − 0,63 = 0,37 → 37 %."
+            ],
+            "common_mistakes": [
+                "Sumar los descuentos: 30 % + 10 % = 40 %.",
+                "Responder 63 % (lo que se paga, no el descuento)."
+            ],
+            "tags": ["porcentajes sucesivos", "descuentos"]
+        },
+        {
+            "code": "math-pct-006",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Calcular el valor original a partir de un valor con porcentaje añadido (porcentaje inverso).",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Una factura de 363 € ya incluye el 21 % de IVA. ¿Cuál es el importe sin IVA?",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 300,
+                "tolerance": 0.01,
+                "expression": "363/1.21"
+            },
+            "options": [],
+            "hints": [
+                "El importe con IVA es el 121 % del importe sin IVA.",
+                "Divide entre 1,21 (no restes el 21 % de 363)."
+            ],
+            "explanation": "Importe con IVA = base × 1,21. Base = 363 ÷ 1,21 = 300 €. Comprobación: 300 × 1,21 = 363.",
+            "solution_steps": [
+                "363 = base × 1,21.",
+                "base = 363 ÷ 1,21 = 300 €.",
+                "Comprueba: 300 + 63 = 363."
+            ],
+            "common_mistakes": [
+                "Restar el 21 % de 363 (363 × 0,79 = 286,77 €), que usa la base equivocada."
+            ],
+            "tags": ["porcentaje inverso", "IVA"]
+        },
+        {
+            "code": "math-pct-007",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Calcular un aumento porcentual sobre el valor inicial.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Las visitas de una web pasaron de 80.000 a 92.000 al mes. ¿Cuál fue el aumento porcentual?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "13,04 %",
+                    "correct": false,
+                    "mistake_tag": "divide_by_final_value",
+                    "feedback": "Has dividido entre 92.000; la referencia es el valor inicial."
+                },
+                {
+                    "key": "B",
+                    "label": "15 %",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "12 %",
+                    "correct": false,
+                    "mistake_tag": "difference_as_percentage",
+                    "feedback": "12.000 es la diferencia absoluta, no un porcentaje."
+                },
+                {
+                    "key": "D",
+                    "label": "115 %",
+                    "correct": false,
+                    "mistake_tag": "ratio_instead_of_change",
+                    "feedback": "1,15 es la razón nuevo/anterior; el aumento es 1,15 − 1 = 15 %."
+                }
+            ],
+            "hints": [
+                "Calcula la diferencia entre ambos valores.",
+                "Divide la diferencia entre el valor inicial, no el final."
+            ],
+            "explanation": "Aumento: 92.000 − 80.000 = 12.000. Porcentaje: 12.000 ÷ 80.000 = 0,15 → 15 %.",
+            "solution_steps": [
+                "Diferencia: 12.000.",
+                "12.000 ÷ 80.000 = 0,15.",
+                "Aumento del 15 %."
+            ],
+            "common_mistakes": [
+                "Dividir entre el valor final (≈ 13,04 %).",
+                "Expresar el cociente 92.000/80.000 = 1,15 como 115 %."
+            ],
+            "tags": ["variación porcentual"]
+        },
+        {
+            "code": "math-pct-008",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Distinguir puntos porcentuales de variación porcentual.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "La tasa de conversión de una tienda online pasó del 5 % al 6 %. ¿Qué afirmaciones son correctas?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Aumentó 1 punto porcentual.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Aumentó un 20 %.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Aumentó un 1 %.",
+                    "correct": false,
+                    "mistake_tag": "points_vs_percent_confusion",
+                    "feedback": "1 es la diferencia en puntos porcentuales, no la variación en %."
+                },
+                {
+                    "key": "D",
+                    "label": "Aumentó un 16,7 %.",
+                    "correct": false,
+                    "mistake_tag": "divide_by_final_value",
+                    "feedback": "Has dividido 1 entre 6; la referencia es el valor inicial (5)."
+                }
+            ],
+            "hints": [
+                "Diferencia entre las dos tasas: ¿son «puntos» o «por ciento»?",
+                "La variación relativa se calcula como diferencia ÷ valor inicial."
+            ],
+            "explanation": "La diferencia absoluta es 6 − 5 = 1 punto porcentual. La variación relativa es 1 ÷ 5 = 0,20 → un 20 % de aumento. Decir «aumentó un 1 %» es incorrecto; 16,7 % sale de dividir entre el valor final.",
+            "solution_steps": [
+                "Diferencia: 1 punto porcentual.",
+                "Variación relativa: 1/5 = 20 %."
+            ],
+            "common_mistakes": [
+                "Llamar «1 %» a una diferencia de 1 punto porcentual.",
+                "Dividir entre el valor final."
+            ],
+            "tags": ["puntos porcentuales", "variación porcentual"]
+        }
+    ]
+}

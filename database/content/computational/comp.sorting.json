@@ -1,0 +1,256 @@
+{
+    "topic": "comp.sorting",
+    "exercises": [
+        {
+            "code": "comp-sort-001",
+            "type": "sequence_completion",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Trazar las pasadas del ordenamiento burbuja.",
+            "instructions": "Escribe el array tras cada pasada, con los números separados por un espacio (por ejemplo: 1 2 3 4).",
+            "prompt": "Ordenamiento burbuja ascendente sobre [5, 1, 4, 2]. En cada pasada se recorre el array de izquierda a derecha comparando parejas vecinas e intercambiándolas si la de la izquierda es mayor.\n\nLa secuencia muestra el array inicial, después de la pasada 1 y después de la pasada 2.",
+            "payload": {
+                "sequence": ["5 1 4 2", null, null]
+            },
+            "answer_key": {
+                "values": ["1 4 2 5", "1 2 4 5"]
+            },
+            "options": [],
+            "hints": [
+                "En la pasada 1, el 5 se va desplazando hasta el final.",
+                "Compara (1,4), luego (4,2), luego (2,5) en la pasada 2."
+            ],
+            "explanation": "Pasada 1: (5,1) swap → 1 5 4 2; (5,4) swap → 1 4 5 2; (5,2) swap → 1 4 2 5. Pasada 2: (1,4) no; (4,2) swap → 1 2 4 5; (4,5) no.",
+            "solution_steps": [
+                "Pasada 1: 5 1 4 2 → 1 4 2 5 (el mayor llega al final).",
+                "Pasada 2: 1 4 2 5 → 1 2 4 5."
+            ],
+            "common_mistakes": [
+                "Hacer un solo intercambio por pasada.",
+                "Ordenar el array completo en la pasada 1."
+            ],
+            "tags": ["ordenación", "burbuja", "traza"]
+        },
+        {
+            "code": "comp-sort-002",
+            "type": "code_tracing",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Trazar el ordenamiento por selección y contar los intercambios reales.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "Ordenamiento por selección. ¿Qué imprime?",
+            "payload": {
+                "language": "javascript",
+                "code": "const a = [4, 2, 5, 1, 3];\nlet swaps = 0;\nfor (let i = 0; i < a.length - 1; i++) {\n  let m = i;\n  for (let j = i + 1; j < a.length; j++) {\n    if (a[j] < a[m]) m = j;\n  }\n  if (m !== i) {\n    [a[i], a[m]] = [a[m], a[i]];\n    swaps++;\n  }\n}\nconsole.log(a.join(\"\") + \" \" + swaps);"
+            },
+            "answer_key": {
+                "output": "12345 2",
+                "accepted": ["12345 2"]
+            },
+            "options": [],
+            "hints": [
+                "En cada vuelta de i se busca el mínimo de la parte no ordenada.",
+                "Solo se intercambia (y se cuenta) si el mínimo no está ya en su sitio."
+            ],
+            "explanation": "i=0: mínimo 1 en posición 3 → swap → [1,2,5,4,3]. i=1: mínimo 2 ya en su sitio. i=2: mínimo 3 en posición 4 → swap → [1,2,3,4,5]. i=3: 4 ya en su sitio. Total: 2 intercambios.",
+            "solution_steps": [
+                "i=0 → swap (1).",
+                "i=1 → sin swap.",
+                "i=2 → swap (2).",
+                "i=3 → sin swap.",
+                "join(\"\") → \"12345\"; imprime 12345 2."
+            ],
+            "common_mistakes": [
+                "Contar un intercambio en cada vuelta (4).",
+                "Escribir el array con comas: join(\"\") no usa separador."
+            ],
+            "tags": ["ordenación", "selección", "javascript"]
+        },
+        {
+            "code": "comp-sort-003",
+            "type": "ordering",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Reconocer los estados intermedios del ordenamiento por inserción.",
+            "instructions": "Ordena los estados del array tal como aparecen durante el algoritmo.",
+            "prompt": "Ordenamiento por inserción de [4, 3, 1, 2]: en cada paso se toma el siguiente elemento y se inserta en su lugar dentro de la parte izquierda ya ordenada. Ordena los estados.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "[4, 3, 1, 2] (inicial)"
+                    },
+                    {
+                        "id": "b",
+                        "label": "[1, 2, 3, 4]"
+                    },
+                    {
+                        "id": "c",
+                        "label": "[1, 3, 4, 2]"
+                    },
+                    {
+                        "id": "d",
+                        "label": "[3, 4, 1, 2]"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["a", "d", "c", "b"]
+            },
+            "options": [],
+            "hints": [
+                "En el primer paso se inserta el 3 respecto al 4.",
+                "La parte izquierda ordenada crece un elemento en cada paso."
+            ],
+            "explanation": "Paso 1: el 3 se inserta antes del 4 → [3,4,1,2]. Paso 2: el 1 va al principio → [1,3,4,2]. Paso 3: el 2 se coloca entre 1 y 3 → [1,2,3,4].",
+            "solution_steps": [
+                "Inicial: [4,3,1,2].",
+                "Insertar 3 → [3,4,1,2].",
+                "Insertar 1 → [1,3,4,2].",
+                "Insertar 2 → [1,2,3,4]."
+            ],
+            "common_mistakes": [
+                "Confundir inserción con selección (que primero llevaría el 1 al principio)."
+            ],
+            "tags": ["ordenación", "inserción", "estados"]
+        },
+        {
+            "code": "comp-sort-004",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Comprender la estabilidad de un algoritmo de ordenación.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una lista de empleados ya está ordenada alfabéticamente por nombre:\nAna (Backend), Bruno (Frontend), Carla (Backend), Diego (Frontend)\n\nLa ordenas por departamento (Backend antes que Frontend) con un algoritmo ESTABLE. ¿Cuál es el resultado?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Ana, Carla, Bruno, Diego",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Carla, Ana, Bruno, Diego",
+                    "correct": false,
+                    "mistake_tag": "ignores_stability",
+                    "feedback": "Un algoritmo estable mantiene el orden relativo de los empates: Ana iba antes que Carla."
+                },
+                {
+                    "key": "C",
+                    "label": "Ana, Bruno, Carla, Diego",
+                    "correct": false,
+                    "mistake_tag": "no_sort_applied",
+                    "feedback": "Eso es la lista sin reordenar por departamento."
+                },
+                {
+                    "key": "D",
+                    "label": "Bruno, Diego, Ana, Carla",
+                    "correct": false,
+                    "mistake_tag": "wrong_sort_direction",
+                    "feedback": "Backend debe ir antes que Frontend."
+                }
+            ],
+            "hints": [
+                "Dentro del mismo departamento hay empates.",
+                "Estable = los elementos empatados conservan su orden original."
+            ],
+            "explanation": "Backend: Ana y Carla; Frontend: Bruno y Diego. Al ser estable, dentro de cada grupo se mantiene el orden previo (alfabético). Así se consigue ordenar por departamento y luego por nombre.",
+            "solution_steps": [
+                "Agrupar por departamento: Backend {Ana, Carla}, Frontend {Bruno, Diego}.",
+                "Mantener dentro de cada grupo el orden original.",
+                "Resultado: Ana, Carla, Bruno, Diego."
+            ],
+            "common_mistakes": [
+                "Pensar que estable significa «rápido» o «sin errores»."
+            ],
+            "tags": ["ordenación", "estabilidad"]
+        },
+        {
+            "code": "comp-sort-005",
+            "type": "multiple_choice",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Conocer propiedades básicas de burbuja, inserción y selección.",
+            "instructions": "Marca todas las opciones correctas.",
+            "prompt": "¿Qué afirmaciones son correctas?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En el peor caso, el ordenamiento burbuja hace del orden de n² comparaciones",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El ordenamiento por inserción es muy rápido si el array ya está casi ordenado",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "El ordenamiento por selección hace como máximo n − 1 intercambios",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "El ordenamiento por selección aprovecha que el array esté casi ordenado y termina antes",
+                    "correct": false,
+                    "mistake_tag": "selection_adaptive_myth",
+                    "feedback": "Selección siempre recorre toda la parte no ordenada para buscar el mínimo."
+                },
+                {
+                    "key": "E",
+                    "label": "Los tres algoritmos necesitan un array auxiliar del mismo tamaño",
+                    "correct": false,
+                    "mistake_tag": "extra_memory_myth",
+                    "feedback": "Los tres ordenan en el mismo array (in-place)."
+                }
+            ],
+            "hints": [
+                "Piensa en qué hace cada algoritmo en cada vuelta.",
+                "Selección busca el mínimo siempre, esté como esté el array."
+            ],
+            "explanation": "Burbuja compara parejas en pasadas repetidas (≈ n²). Inserción solo desplaza lo necesario, así que con datos casi ordenados es casi lineal. Selección hace un intercambio como máximo por vuelta (n − 1 vueltas) pero siempre compara todo. Los tres son in-place.",
+            "solution_steps": [
+                "Analiza cada afirmación con el funcionamiento del algoritmo.",
+                "Descarta las que contradicen cómo trabaja selección o la memoria usada."
+            ],
+            "common_mistakes": [
+                "Creer que todos los algoritmos cuadráticos se comportan igual con datos casi ordenados."
+            ],
+            "tags": ["ordenación", "complejidad", "propiedades"]
+        },
+        {
+            "code": "comp-sort-006",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Relacionar los intercambios del ordenamiento burbuja con el número de inversiones.",
+            "instructions": "Escribe el número de intercambios.",
+            "prompt": "¿Cuántos intercambios en total hace el ordenamiento burbuja (ascendente) para ordenar [5, 1, 4, 2, 8]?\n\nPista conceptual: una inversión es una pareja (i < j) con arr[i] > arr[j]; cada intercambio de vecinos corrige exactamente una.",
+            "payload": {},
+            "answer_key": {
+                "value": 4,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Cuenta las parejas desordenadas: para cada número, ¿cuántos menores tiene a su derecha?",
+                "El 5 tiene a su derecha 1, 4 y 2."
+            ],
+            "explanation": "Inversiones: (5,1), (5,4), (5,2) y (4,2) = 4. Burbuja solo intercambia vecinos desordenados y cada intercambio elimina una inversión, así que hace 4 intercambios.",
+            "solution_steps": [
+                "5 → mayor que 1, 4, 2: 3 inversiones.",
+                "1 → 0. 4 → mayor que 2: 1. 2 → 0. 8 → 0.",
+                "Total: 4 intercambios."
+            ],
+            "common_mistakes": [
+                "Contar comparaciones en lugar de intercambios.",
+                "Contar (4,2) dos veces."
+            ],
+            "tags": ["ordenación", "burbuja", "inversiones"]
+        }
+    ]
+}

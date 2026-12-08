@@ -1,0 +1,362 @@
+{
+    "topic": "logic.connectives",
+    "exercises": [
+        {
+            "code": "logic-conn-001",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Formalizar una frase con conjunción y negación.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Sea p = «el build pasa» y q = «los tests de integración pasan».\n¿Cómo se formaliza «El build pasa, pero los tests de integración no pasan»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "p ∧ ¬q",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "p ∨ ¬q",
+                    "correct": false,
+                    "mistake_tag": "but_as_or",
+                    "feedback": "«Pero» afirma las dos cosas a la vez: es una conjunción, no una disyunción."
+                },
+                {
+                    "key": "C",
+                    "label": "¬(p ∧ q)",
+                    "correct": false,
+                    "mistake_tag": "negation_scope_error",
+                    "feedback": "¬(p ∧ q) solo dice que no ocurren ambas; no afirma que el build pase."
+                },
+                {
+                    "key": "D",
+                    "label": "p → ¬q",
+                    "correct": false,
+                    "mistake_tag": "but_as_conditional",
+                    "feedback": "La frase no dice «si... entonces»; afirma dos hechos."
+                }
+            ],
+            "hints": [
+                "En lógica, «pero» funciona igual que «y».",
+                "La negación afecta solo a la segunda parte."
+            ],
+            "explanation": "«Pero» expresa contraste, aunque lógicamente afirma ambas partes: el build pasa (p) y los tests no pasan (¬q). Por eso es p ∧ ¬q.",
+            "solution_steps": [
+                "Traduce «pero» como ∧.",
+                "Aplica la negación solo a q: p ∧ ¬q."
+            ],
+            "common_mistakes": [
+                "Traducir «pero» como «o».",
+                "Negar toda la conjunción en lugar de solo q."
+            ],
+            "tags": ["conectores", "conjunción", "formalización"]
+        },
+        {
+            "code": "logic-conn-002",
+            "type": "true_false",
+            "difficulty": 1,
+            "estimated_seconds": 30,
+            "learning_objective": "Evaluar una disyunción inclusiva.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Si p es verdadera y q es falsa, entonces p ∨ q es verdadera.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": ["¿Qué necesita una disyunción para ser verdadera?"],
+            "explanation": "Verdadero. La disyunción p ∨ q es verdadera cuando al menos una de las dos es verdadera. Aquí p es verdadera, así que basta.",
+            "solution_steps": [
+                "Recuerda: p ∨ q solo es falsa si p y q son falsas.",
+                "Como p es verdadera, p ∨ q es verdadera."
+            ],
+            "common_mistakes": [
+                "Exigir que las dos partes sean verdaderas, como en la conjunción."
+            ],
+            "tags": ["conectores", "disyunción"]
+        },
+        {
+            "code": "logic-conn-003",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "learning_objective": "Identificar cuándo se incumple una regla condicional en un contexto de trabajo.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Política del repositorio: «Si un pull request modifica la carpeta /billing, entonces necesita dos aprobaciones».\n¿Qué situación incumple la política?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Un PR modifica /billing y tiene una aprobación.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Un PR no modifica /billing y tiene una aprobación.",
+                    "correct": false,
+                    "mistake_tag": "false_antecedent_as_violation",
+                    "feedback": "Si el PR no toca /billing, la regla no exige nada."
+                },
+                {
+                    "key": "C",
+                    "label": "Un PR no modifica /billing y tiene dos aprobaciones.",
+                    "correct": false,
+                    "mistake_tag": "false_antecedent_as_violation",
+                    "feedback": "Tener más aprobaciones de las necesarias no incumple nada."
+                },
+                {
+                    "key": "D",
+                    "label": "Un PR modifica /billing y tiene dos aprobaciones.",
+                    "correct": false,
+                    "mistake_tag": "compliance_as_violation",
+                    "feedback": "Esto es exactamente lo que pide la regla."
+                }
+            ],
+            "hints": [
+                "Un condicional solo se incumple en un caso.",
+                "Busca el caso en que la condición se cumple pero el resultado no."
+            ],
+            "explanation": "Un condicional «si p, entonces q» solo es falso cuando p es verdadera y q es falsa. Aquí: el PR toca /billing (p) y no tiene dos aprobaciones (¬q). Si el PR no toca /billing, la política no dice nada.",
+            "solution_steps": [
+                "Identifica p = «modifica /billing» y q = «tiene dos aprobaciones».",
+                "p → q solo falla si p es V y q es F.",
+                "Ese caso es la opción A."
+            ],
+            "common_mistakes": [
+                "Pensar que la regla también obliga a algo cuando la condición no se cumple."
+            ],
+            "tags": ["conectores", "condicional", "reglas"]
+        },
+        {
+            "code": "logic-conn-004",
+            "type": "matching",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Traducir «si», «solo si» y «si y solo si» a la forma lógica correcta.",
+            "instructions": "Relaciona cada frase con su forma lógica.",
+            "prompt": "Sea p = «se despliega» y q = «los tests pasan». Relaciona cada frase con su formalización.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "Se despliega solo si los tests pasan."
+                    },
+                    {
+                        "id": "l2",
+                        "label": "Se despliega si los tests pasan."
+                    },
+                    {
+                        "id": "l3",
+                        "label": "Se despliega si y solo si los tests pasan."
+                    },
+                    {
+                        "id": "l4",
+                        "label": "Los tests pasan, pero no se despliega."
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "p → q"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "q → p"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "p ↔ q"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "q ∧ ¬p"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "p ∨ q"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4"
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Si X» introduce la condición suficiente (va a la izquierda de la flecha).",
+                "«Solo si X» introduce la condición necesaria (va a la derecha de la flecha)."
+            ],
+            "explanation": "«p solo si q» significa que q es necesaria para p: p → q. «p si q» significa que q es suficiente para p: q → p. «Si y solo si» combina ambas: p ↔ q. «Pero no» es una conjunción con negación: q ∧ ¬p.",
+            "solution_steps": [
+                "«Solo si» → lo que sigue es el consecuente: p → q.",
+                "«Si» → lo que sigue es el antecedente: q → p.",
+                "«Si y solo si» → bicondicional p ↔ q; «pero no» → q ∧ ¬p."
+            ],
+            "common_mistakes": [
+                "Traducir «p solo si q» como q → p.",
+                "Confundir «si» con «si y solo si»."
+            ],
+            "tags": ["conectores", "condicional", "bicondicional"]
+        },
+        {
+            "code": "logic-conn-005",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Recordar la tabla del condicional.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "Para dos proposiciones p y q hay 4 combinaciones posibles de valores de verdad. ¿En cuántas de ellas es verdadera p → q?",
+            "payload": {},
+            "answer_key": {
+                "value": 3,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Un condicional solo es falso en un caso concreto.",
+                "Ese caso es cuando la condición se cumple y el resultado no."
+            ],
+            "explanation": "p → q es falso solo cuando p = V y q = F. En las otras tres combinaciones (V,V), (F,V) y (F,F) es verdadero.",
+            "solution_steps": [
+                "Lista las combinaciones: VV, VF, FV, FF.",
+                "Solo VF hace falso el condicional: quedan 3 verdaderas."
+            ],
+            "common_mistakes": ["Pensar que p → q es falso cuando p es falsa."],
+            "tags": ["conectores", "condicional", "tablas_de_verdad"]
+        },
+        {
+            "code": "logic-conn-006",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Entender que un condicional con antecedente falso es verdadero.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "La regla «Si el servidor está caído, entonces se envía una alerta» se considera verdadera (no se incumple) en un momento en que el servidor no está caído y no se envía ninguna alerta.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "¿La regla dice algo sobre qué pasa cuando el servidor funciona?"
+            ],
+            "explanation": "Verdadero. Con el antecedente falso (el servidor no está caído), el condicional no se incumple, pase lo que pase con la alerta. Se dice que es «verdadero por vacuidad».",
+            "solution_steps": [
+                "Antecedente: «el servidor está caído» → F.",
+                "Un condicional con antecedente falso es verdadero."
+            ],
+            "common_mistakes": [
+                "Creer que la regla obliga a no enviar alertas cuando el servidor funciona."
+            ],
+            "tags": ["conectores", "condicional"]
+        },
+        {
+            "code": "logic-conn-007",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Aplicar un bicondicional con conjunción a casos concretos.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "Regla de acceso: «Un empleado puede entrar en la sala de servidores si y solo si tiene tarjeta y ha hecho la formación de seguridad».\n¿Qué situaciones son coherentes con la regla?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Tiene tarjeta, tiene la formación y puede entrar.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Tiene tarjeta, no tiene la formación y puede entrar.",
+                    "correct": false,
+                    "mistake_tag": "conjunction_partial",
+                    "feedback": "Para entrar hacen falta las dos condiciones."
+                },
+                {
+                    "key": "C",
+                    "label": "No tiene tarjeta, tiene la formación y no puede entrar.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Tiene tarjeta, tiene la formación y no puede entrar.",
+                    "correct": false,
+                    "mistake_tag": "biconditional_as_conditional",
+                    "feedback": "«Si y solo si» también obliga: si cumple las dos condiciones, puede entrar."
+                },
+                {
+                    "key": "E",
+                    "label": "No tiene tarjeta, no tiene la formación y no puede entrar.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Escribe la regla como: entrar ↔ (tarjeta ∧ formación).",
+                "Un bicondicional es verdadero cuando los dos lados tienen el mismo valor."
+            ],
+            "explanation": "Con E = «puede entrar», T = «tiene tarjeta» y S = «tiene la formación», la regla es E ↔ (T ∧ S). Es coherente cuando «puede entrar» tiene el mismo valor que «tiene tarjeta y formación». A: V↔V. C: F↔F. E: F↔F. B: V↔F (incumple). D: F↔V (incumple, porque el bicondicional también garantiza el acceso).",
+            "solution_steps": [
+                "Calcula T ∧ S (tarjeta y formación) en cada caso.",
+                "Compara con el valor de «puede entrar»: deben coincidir.",
+                "Coinciden en A, C y E."
+            ],
+            "common_mistakes": [
+                "Tratar el bicondicional como un condicional simple y aceptar D.",
+                "Aceptar B porque cumple una de las dos condiciones."
+            ],
+            "tags": ["conectores", "bicondicional", "reglas"]
+        },
+        {
+            "code": "logic-conn-008",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 80,
+            "learning_objective": "Evaluar una fórmula compuesta con varios conectores.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Sea p = V, q = F y r = V. ¿Cuál es el valor de verdad de (p ∨ q) → ¬r?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Verdadero",
+                    "correct": false,
+                    "mistake_tag": "conditional_eval_error",
+                    "feedback": "El antecedente es V y el consecuente ¬r es F: el condicional es falso."
+                },
+                {
+                    "key": "B",
+                    "label": "Falso",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "No se puede determinar",
+                    "correct": false,
+                    "mistake_tag": "thinks_underdetermined",
+                    "feedback": "Todas las variables tienen valor, así que el resultado está determinado."
+                }
+            ],
+            "hints": [
+                "Calcula primero el paréntesis y la negación.",
+                "Después aplica la regla del condicional."
+            ],
+            "explanation": "p ∨ q = V ∨ F = V. ¬r = ¬V = F. Entonces V → F = F.",
+            "solution_steps": ["p ∨ q = V.", "¬r = F.", "V → F = F."],
+            "common_mistakes": [
+                "Olvidar aplicar la negación a r.",
+                "Evaluar el condicional como verdadero porque una parte es verdadera."
+            ],
+            "tags": ["conectores", "evaluación"]
+        }
+    ]
+}

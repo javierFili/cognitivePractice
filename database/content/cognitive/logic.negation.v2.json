@@ -1,0 +1,345 @@
+{
+    "topic": "logic.negation",
+    "exercises": [
+        {
+            "code": "logic-negation-v2-01",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "logic.negation-f01",
+            "context": "everyday",
+            "learning_objective": "Negar una comparación numérica sin olvidar el caso límite.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «La sala tiene más de 20 sillas»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La sala tiene menos de 20 sillas.",
+                    "correct": false,
+                    "mistake_tag": "forgets_boundary_case",
+                    "error_category": "reasoning",
+                    "feedback": "Te olvidas del caso de exactamente 20 sillas: ahí la frase original es falsa y tu negación también."
+                },
+                {
+                    "key": "B",
+                    "label": "La sala tiene 20 sillas o menos.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "La sala no tiene sillas.",
+                    "correct": false,
+                    "mistake_tag": "negation_as_extreme",
+                    "error_category": "conceptual",
+                    "feedback": "Eso es solo un caso extremo; la negación debe cubrir todos los valores que no son «más de 20»."
+                },
+                {
+                    "key": "D",
+                    "label": "La sala tiene exactamente 20 sillas.",
+                    "correct": false,
+                    "mistake_tag": "single_case_negation",
+                    "error_category": "reasoning",
+                    "feedback": "Es solo uno de los casos posibles; faltan 0, 1, …, 19."
+                }
+            ],
+            "hints": [
+                "Dibuja una recta numérica y marca qué valores hacen verdadera la frase original.",
+                "La negación debe cubrir exactamente todos los demás valores, incluido el del borde."
+            ],
+            "explanation": "Paso 1: en la recta numérica, «más de 20» son los valores 21, 22, 23… Paso 2: la negación son todos los demás: 0, 1, …, 20, es decir, «20 o menos». El 20 entra en la negación porque con 20 sillas la frase original es falsa.",
+            "solution_steps": [
+                "Original: n > 20 → valores 21, 22, …",
+                "Negación: n ≤ 20 → valores 0 … 20.",
+                "Comprueba el borde: con 20, la original es F y la negación es V."
+            ],
+            "common_mistakes": [
+                "Negar «más de» con «menos de» y olvidar el valor del borde."
+            ],
+            "tags": ["negación", "comparaciones", "casos_límite"]
+        },
+        {
+            "code": "logic-negation-v2-02",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "logic.negation-f01",
+            "context": "everyday",
+            "learning_objective": "Negar una comparación numérica sin olvidar el caso límite.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «Juan tiene al menos 18 años»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Juan tiene 17 años.",
+                    "correct": false,
+                    "mistake_tag": "single_case_negation",
+                    "error_category": "reasoning",
+                    "feedback": "Es solo un caso; también podría tener 10 o 16."
+                },
+                {
+                    "key": "B",
+                    "label": "Juan tiene como mucho 18 años.",
+                    "correct": false,
+                    "mistake_tag": "boundary_in_both",
+                    "error_category": "reasoning",
+                    "feedback": "Con 18 años serían verdaderas a la vez la frase y su supuesta negación; el 18 no puede estar en las dos."
+                },
+                {
+                    "key": "C",
+                    "label": "Juan tiene más de 18 años.",
+                    "correct": false,
+                    "mistake_tag": "negation_same_direction",
+                    "error_category": "conceptual",
+                    "feedback": "Esto no niega la frase: si tiene más de 18, también tiene al menos 18."
+                },
+                {
+                    "key": "D",
+                    "label": "Juan tiene menos de 18 años.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Dibuja una recta numérica y marca qué valores hacen verdadera la frase original.",
+                "La negación debe cubrir exactamente todos los demás valores, incluido el del borde."
+            ],
+            "explanation": "Paso 1: en la recta numérica, «al menos 18» son 18, 19, 20… Paso 2: la negación son todos los demás valores: 0 … 17, es decir, «menos de 18». El 18 pertenece a la frase original, no a la negación.",
+            "solution_steps": [
+                "Original: edad ≥ 18.",
+                "Negación: edad < 18.",
+                "Comprueba el borde: con 18, la original es V y la negación es F."
+            ],
+            "common_mistakes": [
+                "Incluir el valor del borde en la frase y en su negación."
+            ],
+            "tags": ["negación", "comparaciones", "casos_límite"]
+        },
+        {
+            "code": "logic-negation-v2-03",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "logic.negation-f01",
+            "context": "programming",
+            "learning_objective": "Negar una comparación numérica sin olvidar el caso límite.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «La respuesta de la API tardó como máximo 200 ms»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La respuesta de la API tardó menos de 200 ms.",
+                    "correct": false,
+                    "mistake_tag": "negation_same_direction",
+                    "error_category": "conceptual",
+                    "feedback": "Eso no niega nada: tardar menos de 200 ms también es «como máximo 200 ms»."
+                },
+                {
+                    "key": "B",
+                    "label": "La respuesta de la API tardó exactamente 200 ms.",
+                    "correct": false,
+                    "mistake_tag": "single_case_negation",
+                    "error_category": "interpretation",
+                    "feedback": "Con 200 ms la frase original es verdadera; no es su negación."
+                },
+                {
+                    "key": "C",
+                    "label": "La respuesta de la API tardó más de 200 ms.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "La respuesta de la API tardó al menos 200 ms.",
+                    "correct": false,
+                    "mistake_tag": "boundary_in_both",
+                    "error_category": "reasoning",
+                    "feedback": "Con 200 ms exactos serían verdaderas las dos frases; la negación no puede incluir el 200."
+                }
+            ],
+            "hints": [
+                "Dibuja una recta numérica y marca qué valores hacen verdadera la frase original.",
+                "La negación debe cubrir exactamente todos los demás valores, incluido el del borde."
+            ],
+            "explanation": "Paso 1: en la recta numérica, «como máximo 200» son los tiempos ≤ 200 ms. Paso 2: la negación son los tiempos que quedan fuera: > 200 ms. En código: la negación de t <= 200 es t > 200.",
+            "solution_steps": [
+                "Original: t ≤ 200.",
+                "Negación: t > 200.",
+                "Borde: con 200, la original es V y la negación es F."
+            ],
+            "common_mistakes": ["Negar ≤ con ≥ (el borde queda en las dos)."],
+            "tags": ["negación", "comparaciones", "casos_límite"]
+        },
+        {
+            "code": "logic-negation-v2-04",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "family": "logic.negation-f02",
+            "context": "everyday",
+            "learning_objective": "Negar una proposición con «ninguno» sin confundirla con su contraria.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «Ningún alumno suspendió el examen»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Algún alumno no suspendió el examen.",
+                    "correct": false,
+                    "mistake_tag": "wrong_negation_position",
+                    "error_category": "conceptual",
+                    "feedback": "Esto puede ser verdad a la vez que la frase original (si todos aprobaron); no la niega."
+                },
+                {
+                    "key": "B",
+                    "label": "Ningún alumno aprobó el examen.",
+                    "correct": false,
+                    "mistake_tag": "swaps_predicate",
+                    "error_category": "conceptual",
+                    "feedback": "Cambia «suspender» por «aprobar» pero mantiene «ninguno»; no es la negación."
+                },
+                {
+                    "key": "C",
+                    "label": "Todos los alumnos suspendieron el examen.",
+                    "correct": false,
+                    "mistake_tag": "contrary_as_negation",
+                    "error_category": "reasoning",
+                    "feedback": "Esa es la frase contraria, no la negación: basta con que suspenda uno para que la original sea falsa."
+                },
+                {
+                    "key": "D",
+                    "label": "Al menos un alumno suspendió el examen.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Piensa qué basta para que la frase original sea falsa.",
+                "Para que «ninguno» sea falso basta con encontrar uno solo que sí."
+            ],
+            "explanation": "Paso 1: dibuja el conjunto de alumnos y la zona «suspendió». La frase original dice que esa zona está vacía. Paso 2: la negación dice que no está vacía: hay al menos un alumno en ella. «Todos suspendieron» es un caso extremo (contraria), no la negación.",
+            "solution_steps": [
+                "Original: la zona «suspendió» está vacía.",
+                "Negación: la zona tiene al menos un alumno.",
+                "Resultado: «Al menos un alumno suspendió»."
+            ],
+            "common_mistakes": ["Negar «ninguno» con «todos»."],
+            "tags": ["negación", "cuantificadores"]
+        },
+        {
+            "code": "logic-negation-v2-05",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "family": "logic.negation-f02",
+            "context": "everyday",
+            "learning_objective": "Negar una proposición con «ninguno» sin confundirla con su contraria.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «Ninguna tienda del barrio abre el domingo»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Alguna tienda del barrio no abre el domingo.",
+                    "correct": false,
+                    "mistake_tag": "wrong_negation_position",
+                    "error_category": "conceptual",
+                    "feedback": "Puede ser verdad a la vez que la original (si todas cierran); no la niega."
+                },
+                {
+                    "key": "B",
+                    "label": "Ninguna tienda del barrio cierra el domingo.",
+                    "correct": false,
+                    "mistake_tag": "swaps_predicate",
+                    "error_category": "conceptual",
+                    "feedback": "Mantiene «ninguna» y cambia el verbo; eso equivale a decir que todas abren."
+                },
+                {
+                    "key": "C",
+                    "label": "Al menos una tienda del barrio abre el domingo.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Todas las tiendas del barrio abren el domingo.",
+                    "correct": false,
+                    "mistake_tag": "contrary_as_negation",
+                    "error_category": "reasoning",
+                    "feedback": "Es la contraria, no la negación: basta con una tienda abierta el domingo para que la original sea falsa."
+                }
+            ],
+            "hints": [
+                "Piensa qué basta para que la frase original sea falsa.",
+                "Para que «ninguno» sea falso basta con encontrar uno solo que sí."
+            ],
+            "explanation": "Paso 1: dibuja el conjunto de tiendas y la zona «abre el domingo». La original dice que esa zona está vacía. Paso 2: la negación dice que hay al menos una tienda en ella.",
+            "solution_steps": [
+                "Original: la zona «abre el domingo» está vacía.",
+                "Negación: la zona tiene al menos una tienda.",
+                "Resultado: «Al menos una tienda abre el domingo»."
+            ],
+            "common_mistakes": ["Negar «ninguna» con «todas»."],
+            "tags": ["negación", "cuantificadores"]
+        },
+        {
+            "code": "logic-negation-v2-06",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "family": "logic.negation-f02",
+            "context": "everyday",
+            "learning_objective": "Negar una proposición con «ninguno» sin confundirla con su contraria.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «Nadie de la familia ha visto la película»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Alguien de la familia ha visto la película.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Toda la familia ha visto la película.",
+                    "correct": false,
+                    "mistake_tag": "contrary_as_negation",
+                    "error_category": "reasoning",
+                    "feedback": "Es la contraria: para que la original sea falsa basta con que la haya visto una persona."
+                },
+                {
+                    "key": "C",
+                    "label": "Alguien de la familia no ha visto la película.",
+                    "correct": false,
+                    "mistake_tag": "wrong_negation_position",
+                    "error_category": "conceptual",
+                    "feedback": "Es compatible con la original (si nadie la vio); no la niega."
+                },
+                {
+                    "key": "D",
+                    "label": "Nadie de la familia ha visto ninguna película.",
+                    "correct": false,
+                    "mistake_tag": "strengthens_instead",
+                    "error_category": "interpretation",
+                    "feedback": "Esto cambia el tema (cualquier película) y además va en la misma dirección que la original."
+                }
+            ],
+            "hints": [
+                "Piensa qué basta para que la frase original sea falsa.",
+                "Para que «ninguno» sea falso basta con encontrar uno solo que sí."
+            ],
+            "explanation": "Paso 1: dibuja el conjunto «familia» y la zona «ha visto la película». La original dice que la zona está vacía. Paso 2: la negación dice que hay al menos una persona en ella: «Alguien ha visto la película».",
+            "solution_steps": [
+                "Original: la zona «la ha visto» está vacía.",
+                "Negación: hay al menos una persona en esa zona.",
+                "Resultado: «Alguien de la familia la ha visto»."
+            ],
+            "common_mistakes": ["Negar «nadie» con «todos»."],
+            "tags": ["negación", "cuantificadores"]
+        }
+    ]
+}

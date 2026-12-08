@@ -1,0 +1,413 @@
+{
+    "topic": "ct.argumentation",
+    "exercises": [
+        {
+            "code": "ct-arg-001",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Identificar la conclusión de un argumento aunque no esté al final ni tenga indicador.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«Deberíamos paralelizar la suite de tests. Ahora tarda 40 minutos y bloquea cada merge. Además, en otro proyecto de la empresa la paralelización redujo el tiempo a una cuarta parte.»\n¿Cuál es la conclusión del argumento?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La suite de tests tarda 40 minutos.",
+                    "correct": false,
+                    "mistake_tag": "premise_as_conclusion",
+                    "feedback": "Es una razón que apoya la propuesta."
+                },
+                {
+                    "key": "B",
+                    "label": "Deberíamos paralelizar la suite de tests.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "En otro proyecto la paralelización redujo el tiempo a una cuarta parte.",
+                    "correct": false,
+                    "mistake_tag": "premise_as_conclusion",
+                    "feedback": "Es una evidencia de apoyo, no lo que se quiere demostrar."
+                },
+                {
+                    "key": "D",
+                    "label": "Los tests bloquean cada merge.",
+                    "correct": false,
+                    "mistake_tag": "premise_as_conclusion",
+                    "feedback": "Es parte de la primera razón."
+                }
+            ],
+            "hints": [
+                "La conclusión no siempre va al final.",
+                "Pregúntate: ¿qué frase está justificada por las demás?"
+            ],
+            "explanation": "Las frases 2 y 3 dan razones (tiempo actual, experiencia previa) para la frase 1, que es la propuesta. La conclusión es «deberíamos paralelizar la suite de tests», aunque aparezca al principio.",
+            "solution_steps": [
+                "Para cada frase, pregunta «¿por qué?» y mira si otra frase responde.",
+                "La frase que recibe apoyo de las demás es la conclusión: la primera."
+            ],
+            "common_mistakes": [
+                "Suponer que la conclusión siempre es la última frase."
+            ],
+            "tags": ["argumentación", "premisas_conclusión"]
+        },
+        {
+            "code": "ct-arg-002",
+            "type": "matching",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Reconocer los componentes de un argumento, incluido un supuesto implícito.",
+            "instructions": "Relaciona cada elemento con su papel en el argumento.",
+            "prompt": "Argumento: «El servicio de informes en PHP genera muchas incidencias cada mes y el equipo nuevo domina Java. Por tanto, hay que migrar el servicio de informes a Java.»\nRelaciona cada elemento con su papel.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "Hay que migrar el servicio de informes a Java."
+                    },
+                    {
+                        "id": "l2",
+                        "label": "El equipo nuevo domina Java."
+                    },
+                    {
+                        "id": "l3",
+                        "label": "Migrar a Java reducirá las incidencias. (No se dice, pero el argumento lo necesita.)"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "«Por tanto»"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "Conclusión"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "Premisa explícita"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "Supuesto implícito"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "Indicador de conclusión"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "Contraejemplo"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Busca qué está dicho en el texto y qué no.",
+                "«Por tanto» no es una idea: es una palabra que señala algo."
+            ],
+            "explanation": "La conclusión es la propuesta de migrar. «El equipo domina Java» es una premisa explícita. Para que las incidencias justifiquen la migración, hay que suponer que en Java habrá menos: es un supuesto implícito. «Por tanto» indica que a continuación viene la conclusión. No hay ningún contraejemplo.",
+            "solution_steps": [
+                "Localiza el indicador «por tanto» y la conclusión que introduce.",
+                "Separa lo dicho (premisas) de lo necesario pero no dicho (supuesto)."
+            ],
+            "common_mistakes": [
+                "No ver que el argumento depende de un supuesto no demostrado."
+            ],
+            "tags": ["argumentación", "supuestos_implícitos"]
+        },
+        {
+            "code": "ct-arg-003",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Elegir la objeción más fuerte a un argumento.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Argumento: «Deberíamos eliminar las code reviews, porque ralentizan las entregas: el tiempo medio desde que se abre un PR hasta el merge es de 2 días.»\n¿Cuál es la objeción más fuerte?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Las reviews detectan defectos cuyo coste en producción puede ser mayor que el retraso; habría que comparar ambos costes antes de decidir.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Al director no le va a gustar la idea.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_objection",
+                    "feedback": "No dice nada sobre si el argumento es correcto."
+                },
+                {
+                    "key": "C",
+                    "label": "Las code reviews se han hecho siempre.",
+                    "correct": false,
+                    "mistake_tag": "appeal_to_tradition",
+                    "feedback": "Es una apelación a la tradición, no una razón."
+                },
+                {
+                    "key": "D",
+                    "label": "Quien lo propone solo quiere trabajar menos.",
+                    "correct": false,
+                    "mistake_tag": "ad_hominem_objection",
+                    "feedback": "Ataca a la persona, no al argumento."
+                }
+            ],
+            "hints": [
+                "Una buena objeción ataca una premisa o un supuesto del argumento.",
+                "¿Qué no tiene en cuenta el argumento además de la velocidad?"
+            ],
+            "explanation": "El argumento supone que la velocidad es lo único que importa. A señala lo que falta: el beneficio de las reviews (defectos evitados) y pide comparar costes. B, C y D no atacan el razonamiento: son irrelevantes, tradición o ad hominem.",
+            "solution_steps": [
+                "Identifica el supuesto oculto: «solo importa la velocidad».",
+                "Elige la objeción que ataca ese supuesto con una razón relevante."
+            ],
+            "common_mistakes": [
+                "Elegir objeciones que suenan firmes pero no tratan el contenido del argumento."
+            ],
+            "tags": ["argumentación", "objeciones"]
+        },
+        {
+            "code": "ct-arg-004",
+            "type": "text_answer",
+            "difficulty": 3,
+            "estimated_seconds": 240,
+            "learning_objective": "Formular una objeción fuerte señalando un supuesto causal no demostrado.",
+            "instructions": "Escribe tu respuesta en 2–4 frases.",
+            "prompt": "Argumento: «Nuestra web es lenta. El servidor solo tiene 4 GB de RAM. Por tanto, si pasamos a 16 GB, la web será rápida.»\nEscribe la objeción más fuerte a este argumento y explica qué harías para comprobarlo.",
+            "payload": {
+                "open": true
+            },
+            "answer_key": {
+                "accepted": [],
+                "rubric": [
+                    {
+                        "criterion": "Señala que se supone, sin pruebas, que la RAM es la causa (cuello de botella) de la lentitud.",
+                        "any_of": [
+                            "supone",
+                            "asume",
+                            "da por hecho",
+                            "cuello de botella",
+                            "causa",
+                            "no demuestra",
+                            "no sabemos",
+                            "sin pruebas",
+                            "bottleneck"
+                        ],
+                        "weight": 2
+                    },
+                    {
+                        "criterion": "Menciona otras causas posibles de la lentitud.",
+                        "any_of": [
+                            "base de datos",
+                            "consultas",
+                            "consulta",
+                            "red",
+                            "cpu",
+                            "disco",
+                            "frontend",
+                            "imágenes",
+                            "imagenes",
+                            "código",
+                            "codigo",
+                            "índices",
+                            "indices",
+                            "javascript",
+                            "caché",
+                            "cache",
+                            "otras causas",
+                            "otra causa"
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Propone medir antes de decidir (métricas, profiling, monitorización).",
+                        "any_of": [
+                            "medir",
+                            "medición",
+                            "medicion",
+                            "métricas",
+                            "metricas",
+                            "monitorizar",
+                            "monitorización",
+                            "profiling",
+                            "perfil",
+                            "profiler",
+                            "comprobar el uso",
+                            "uso de memoria",
+                            "logs",
+                            "apm",
+                            "prueba de carga"
+                        ],
+                        "weight": 2
+                    }
+                ]
+            },
+            "options": [],
+            "hints": [
+                "¿Qué relación entre RAM y velocidad da por hecho el argumento?",
+                "Piensa en qué datos necesitarías antes de comprar más memoria."
+            ],
+            "explanation": "El argumento supone que la falta de RAM es la causa de la lentitud, pero no lo demuestra. La lentitud podría venir de consultas lentas a la base de datos, de la red, de la CPU o de un frontend pesado. Antes de ampliar la memoria habría que medir: uso real de RAM, tiempos por petición, profiling y monitorización. Ejemplo de respuesta: «El argumento asume que la RAM es el cuello de botella, pero no lo prueba; la lentitud podría deberse a consultas sin índice o a la red. Mediría el uso de memoria y haría profiling de las peticiones lentas antes de decidir.»",
+            "solution_steps": [
+                "Identifica el supuesto causal: poca RAM → web lenta.",
+                "Propón causas alternativas.",
+                "Indica cómo comprobarlo con mediciones antes de actuar."
+            ],
+            "common_mistakes": [
+                "Discutir el precio de la RAM en lugar del razonamiento.",
+                "Aceptar la causa sin pedir datos."
+            ],
+            "tags": ["argumentación", "objeciones", "respuesta_abierta"]
+        },
+        {
+            "code": "ct-arg-005",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 100,
+            "learning_objective": "Encontrar la premisa que falta para que un argumento sea válido.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Argumento: «Todos los servicios que procesan pagos deben cumplir la norma PCI DSS. Por tanto, el servicio de suscripciones debe cumplir PCI DSS.»\n¿Qué premisa, añadida, hace que el argumento sea válido?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Todos los servicios que cumplen PCI DSS procesan pagos.",
+                    "correct": false,
+                    "mistake_tag": "converse_premise",
+                    "feedback": "Es el recíproco de la primera premisa y no conecta las suscripciones con los pagos."
+                },
+                {
+                    "key": "B",
+                    "label": "El servicio de suscripciones procesa pagos.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Algunos servicios de suscripción procesan pagos.",
+                    "correct": false,
+                    "mistake_tag": "weak_particular_premise",
+                    "feedback": "Saber que algunos lo hacen no garantiza que este en concreto lo haga."
+                },
+                {
+                    "key": "D",
+                    "label": "El servicio de suscripciones es muy importante para la empresa.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_premise",
+                    "feedback": "La importancia no está relacionada con la norma."
+                }
+            ],
+            "hints": [
+                "La premisa habla de «servicios que procesan pagos» y la conclusión de «el servicio de suscripciones».",
+                "Falta un puente entre esas dos ideas."
+            ],
+            "explanation": "Para aplicar la regla general al caso concreto hace falta saber que el caso pertenece al grupo: «El servicio de suscripciones procesa pagos». Con eso, el argumento es un silogismo válido.",
+            "solution_steps": [
+                "Identifica la regla general: procesa pagos → debe cumplir PCI.",
+                "Busca qué conecta el caso con la regla: que el servicio procese pagos."
+            ],
+            "common_mistakes": [
+                "Añadir el recíproco de la regla en lugar del dato del caso."
+            ],
+            "tags": ["argumentación", "premisas_implícitas", "validez"]
+        },
+        {
+            "code": "ct-arg-006",
+            "type": "text_answer",
+            "difficulty": 4,
+            "estimated_seconds": 300,
+            "learning_objective": "Reconstruir un argumento en premisas y conclusión e identificar su supuesto oculto.",
+            "instructions": "Escribe tu respuesta en 3–5 frases.",
+            "prompt": "Argumento: «El equipo no llega a los plazos de entrega. Hay que contratar a dos desarrolladores más.»\nReconstruye el argumento: indica cuál es la premisa, cuál es la conclusión y qué supuesto oculto necesita para funcionar. Añade por qué ese supuesto podría ser falso.",
+            "payload": {
+                "open": true
+            },
+            "answer_key": {
+                "accepted": [],
+                "rubric": [
+                    {
+                        "criterion": "Identifica la conclusión (contratar a dos desarrolladores más) y la premisa (no se llega a los plazos).",
+                        "any_of": ["conclusión", "conclusion", "premisa"],
+                        "weight": 1
+                    },
+                    {
+                        "criterion": "Identifica el supuesto oculto: más personas harán que el equipo vaya más rápido / la causa es la falta de personas.",
+                        "any_of": [
+                            "supuesto",
+                            "supone",
+                            "asume",
+                            "da por hecho",
+                            "falta de personas",
+                            "falta de gente",
+                            "más personas",
+                            "mas personas",
+                            "más gente",
+                            "mas gente",
+                            "capacidad"
+                        ],
+                        "weight": 2
+                    },
+                    {
+                        "criterion": "Explica por qué el supuesto podría ser falso: formación/incorporación, coordinación, otras causas (plazos irreales, requisitos cambiantes, deuda técnica, procesos).",
+                        "any_of": [
+                            "incorporación",
+                            "incorporacion",
+                            "onboarding",
+                            "formación",
+                            "formacion",
+                            "coordinación",
+                            "coordinacion",
+                            "comunicación",
+                            "comunicacion",
+                            "brooks",
+                            "plazos irreales",
+                            "estimaciones",
+                            "estimación",
+                            "requisitos",
+                            "deuda técnica",
+                            "deuda tecnica",
+                            "proceso",
+                            "procesos",
+                            "otras causas",
+                            "otra causa",
+                            "prioridades"
+                        ],
+                        "weight": 2
+                    }
+                ]
+            },
+            "options": [],
+            "hints": [
+                "La conclusión es lo que se propone hacer.",
+                "Pregúntate: ¿por qué contratar resolvería el problema? Esa idea no está escrita."
+            ],
+            "explanation": "Premisa: el equipo no llega a los plazos. Conclusión: hay que contratar a dos desarrolladores. Supuesto oculto: la causa del retraso es la falta de personas y añadir personas aumentará la velocidad. Puede ser falso: los nuevos necesitan tiempo de incorporación y formación, aumentan la coordinación (ley de Brooks), y el retraso podría deberse a estimaciones irreales, requisitos cambiantes o deuda técnica.",
+            "solution_steps": [
+                "Separa la premisa (situación) de la conclusión (propuesta).",
+                "Pregunta qué tiene que ser cierto para que la propuesta resuelva la situación: ese es el supuesto.",
+                "Busca razones por las que el supuesto podría no cumplirse."
+            ],
+            "common_mistakes": [
+                "Confundir premisa y conclusión.",
+                "No ver que hay un supuesto causal sin justificar."
+            ],
+            "tags": [
+                "argumentación",
+                "supuestos_implícitos",
+                "respuesta_abierta"
+            ]
+        }
+    ]
+}

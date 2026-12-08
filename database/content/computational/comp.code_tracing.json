@@ -1,0 +1,229 @@
+{
+    "topic": "comp.code_tracing",
+    "exercises": [
+        {
+            "code": "comp-trace-001",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Seguir la construcción de una cadena dentro de un bucle, prestando atención al orden de concatenación.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código?",
+            "payload": {
+                "language": "javascript",
+                "code": "let msg = \"\";\nfor (const c of [\"a\", \"b\", \"c\"]) {\n  msg = c + msg;\n}\nconsole.log(msg);"
+            },
+            "answer_key": {
+                "output": "cba",
+                "accepted": ["cba"]
+            },
+            "options": [],
+            "hints": [
+                "Fíjate en si la letra nueva se pone delante o detrás de msg.",
+                "Escribe msg tras cada vuelta."
+            ],
+            "explanation": "Cada letra se coloca delante de lo que ya había: \"a\" → \"ba\" → \"cba\".",
+            "solution_steps": [
+                "c=\"a\": msg = \"a\".",
+                "c=\"b\": msg = \"b\" + \"a\" = \"ba\".",
+                "c=\"c\": msg = \"cba\"."
+            ],
+            "common_mistakes": [
+                "Responder abc sin fijarse en que se concatena por delante."
+            ],
+            "tags": ["traza", "cadenas", "javascript"]
+        },
+        {
+            "code": "comp-trace-002",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Evaluar operadores aritméticos (módulo, división) y su precedencia.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP?",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$x = 10;\n$y = $x % 3;\necho $x / 2 + $y;"
+            },
+            "answer_key": {
+                "output": "6",
+                "accepted": ["6"]
+            },
+            "options": [],
+            "hints": [
+                "% devuelve el resto de la división entera.",
+                "La división se hace antes que la suma."
+            ],
+            "explanation": "10 % 3 es 1 (10 = 3·3 + 1). Después, 10 / 2 = 5 y 5 + 1 = 6.",
+            "solution_steps": ["$y = 10 % 3 = 1.", "$x / 2 = 5.", "5 + 1 = 6."],
+            "common_mistakes": [
+                "Interpretar % como porcentaje.",
+                "Sumar antes de dividir: 10 / (2 + 1)."
+            ],
+            "tags": ["traza", "operadores", "php"]
+        },
+        {
+            "code": "comp-trace-003",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Seguir un contador con condición dentro de un bucle for sobre una lista.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código Python?",
+            "payload": {
+                "language": "python",
+                "code": "precios = [12, 5, 8, 20]\ncaros = 0\nfor p in precios:\n    if p >= 10:\n        caros += 1\nprint(caros)"
+            },
+            "answer_key": {
+                "output": "2",
+                "accepted": ["2"]
+            },
+            "options": [],
+            "hints": [
+                "Revisa cada precio y decide si cumple la condición.",
+                "El contador suma 1, no el precio."
+            ],
+            "explanation": "Cumplen p >= 10 los precios 12 y 20: el contador llega a 2.",
+            "solution_steps": [
+                "12 → sí (1).",
+                "5 → no.",
+                "8 → no.",
+                "20 → sí (2)."
+            ],
+            "common_mistakes": ["Sumar los precios (32) en lugar de contar."],
+            "tags": ["traza", "contador", "python"]
+        },
+        {
+            "code": "comp-trace-004",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Seguir llamadas a funciones anidadas evaluando primero la interior.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código?",
+            "payload": {
+                "language": "javascript",
+                "code": "function f(n) {\n  if (n > 3) return n - 3;\n  return n * 2;\n}\nconsole.log(f(f(5)));"
+            },
+            "answer_key": {
+                "output": "4",
+                "accepted": ["4"]
+            },
+            "options": [],
+            "hints": [
+                "Calcula primero f(5).",
+                "Usa ese resultado como argumento de la segunda llamada."
+            ],
+            "explanation": "f(5): 5 > 3 → devuelve 2. Después f(2): 2 > 3 es falso → devuelve 2 · 2 = 4.",
+            "solution_steps": ["f(5) = 5 - 3 = 2.", "f(2) = 2 * 2 = 4."],
+            "common_mistakes": [
+                "Ejecutar las dos líneas de la función (return detiene la función)."
+            ],
+            "tags": ["traza", "funciones", "javascript"]
+        },
+        {
+            "code": "comp-trace-005",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Seguir un while con decremento de 2 y concatenación de cadenas.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP?",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$s = \"\";\n$i = 5;\nwhile ($i > 0) {\n    $s .= $i;\n    $i -= 2;\n}\necho $s;"
+            },
+            "answer_key": {
+                "output": "531",
+                "accepted": ["531"]
+            },
+            "options": [],
+            "hints": [
+                ".= añade al final de la cadena.",
+                "¿Qué valor tiene $i cuando el bucle se detiene?"
+            ],
+            "explanation": "$i pasa por 5, 3 y 1; cada valor se añade a $s. Luego $i = -1 y el bucle termina. $s = \"531\".",
+            "solution_steps": [
+                "$i=5 → $s=\"5\".",
+                "$i=3 → $s=\"53\".",
+                "$i=1 → $s=\"531\".",
+                "$i=-1 → fin."
+            ],
+            "common_mistakes": [
+                "Sumar los números (9) en lugar de concatenarlos.",
+                "Incluir el 0 o el -1."
+            ],
+            "tags": ["traza", "while", "php"]
+        },
+        {
+            "code": "comp-trace-006",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Seguir un bucle con continue y prints dentro del bucle (varias líneas de salida).",
+            "instructions": "Escribe cada valor impreso en una línea distinta, en orden.",
+            "prompt": "¿Qué imprime este código Python? (range(1, 6) genera 1, 2, 3, 4, 5.)",
+            "payload": {
+                "language": "python",
+                "code": "total = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        continue\n    total += i\n    print(total)"
+            },
+            "answer_key": {
+                "output": "1\n4\n9",
+                "accepted": ["1\n4\n9"]
+            },
+            "options": [],
+            "hints": [
+                "continue salta el resto del cuerpo e inicia la siguiente vuelta.",
+                "El print está dentro del bucle: puede haber varias líneas."
+            ],
+            "explanation": "Los pares (2 y 4) se saltan con continue. Para 1, 3 y 5 se acumula y se imprime: 1, 4, 9.",
+            "solution_steps": [
+                "i=1 → total=1, imprime 1.",
+                "i=2 → continue.",
+                "i=3 → total=4, imprime 4.",
+                "i=4 → continue.",
+                "i=5 → total=9, imprime 9."
+            ],
+            "common_mistakes": [
+                "Imprimir solo el valor final (9).",
+                "Confundir continue con break y parar en i = 2."
+            ],
+            "tags": ["traza", "continue", "python"]
+        },
+        {
+            "code": "comp-trace-007",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Combinar objetos, bucles, break y condiciones al trazar un programa.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "Un script revisa el inventario de componentes. ¿Qué imprime?",
+            "payload": {
+                "language": "javascript",
+                "code": "const stock = { cpu: 4, ram: 0, ssd: 7 };\nlet faltan = [];\nfor (const k of [\"cpu\", \"ram\", \"ssd\", \"gpu\"]) {\n  if (stock[k] === undefined) break;\n  if (stock[k] === 0) faltan.push(k);\n}\nconsole.log(faltan.join(\",\") + \"|\" + faltan.length);"
+            },
+            "answer_key": {
+                "output": "ram|1",
+                "accepted": ["ram|1"]
+            },
+            "options": [],
+            "hints": [
+                "Recorre las claves una a una y anota qué vale stock[k].",
+                "Una clave que no existe en el objeto da undefined."
+            ],
+            "explanation": "cpu = 4 (nada), ram = 0 (se añade), ssd = 7 (nada), gpu no existe → undefined → break. faltan = [\"ram\"]: join da \"ram\" y length 1.",
+            "solution_steps": [
+                "cpu → 4.",
+                "ram → 0 → faltan = [\"ram\"].",
+                "ssd → 7.",
+                "gpu → undefined → break.",
+                "Imprime ram|1."
+            ],
+            "common_mistakes": [
+                "Añadir gpu a faltan por confundir undefined con 0.",
+                "Pensar que break solo salta esa vuelta."
+            ],
+            "tags": ["traza", "objetos", "break", "javascript"]
+        }
+    ]
+}

@@ -1,0 +1,344 @@
+{
+    "topic": "comp.decomposition",
+    "exercises": [
+        {
+            "code": "comp-decomp-v2-01",
+            "family": "comp.decomposition-v2-f01",
+            "context": "everyday",
+            "type": "algorithm_design",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Ordenar los subpasos de un cálculo sencillo siguiendo las dependencias de datos.",
+            "instructions": "Ordena los pasos. Para cada paso pregúntate qué dato necesita y qué paso anterior lo produce.",
+            "prompt": "Tarea: «Calcular la nota media de un alumno y decir si aprueba (media de 5 o más)». Ordena los pasos.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Comparar la media con 5"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Recibir la lista de notas del alumno"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Dividir la suma entre el número de notas"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Mostrar «aprobado» o «suspenso»"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Sumar todas las notas"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "e", "c", "a", "d"]
+            },
+            "options": [],
+            "hints": [
+                "Busca el paso que no depende de ningún otro.",
+                "La media se obtiene a partir de la suma."
+            ],
+            "explanation": "Método: tabla de dependencias (paso → dato que necesita). Mostrar el resultado necesita la comparación; comparar necesita la media; la media necesita la suma; la suma necesita las notas. Leyendo la cadena al revés: recibir notas → sumar → dividir → comparar con 5 → mostrar.",
+            "solution_steps": [
+                "Paso 1: el primer paso es el que no necesita nada: recibir las notas.",
+                "Paso 2: sumar necesita las notas; dividir necesita la suma.",
+                "Paso 3: comparar necesita la media; mostrar necesita la comparación."
+            ],
+            "common_mistakes": [
+                "Comparar con 5 antes de tener la media.",
+                "Dividir antes de sumar."
+            ],
+            "tags": ["descomposición", "dependencias", "algoritmo"]
+        },
+        {
+            "code": "comp-decomp-v2-02",
+            "family": "comp.decomposition-v2-f01",
+            "context": "programming",
+            "type": "algorithm_design",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Ordenar los subpasos de un informe sencillo siguiendo las dependencias de datos.",
+            "instructions": "Ordena los pasos. Para cada paso pregúntate qué dato necesita y qué paso anterior lo produce.",
+            "prompt": "Tarea: «Enviar cada noche un email con el total de ventas PAGADAS del día». Ordena los pasos.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Sumar los importes de las ventas pagadas"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Enviar el email con el resumen"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Obtener de la base de datos las ventas de hoy"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Formatear el total con dos decimales y el símbolo €"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Quedarse solo con las ventas cuyo estado es «pagada»"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["c", "e", "a", "d", "b"]
+            },
+            "options": [],
+            "hints": [
+                "¿Qué necesitas tener antes de poder filtrar?",
+                "Sumar antes de filtrar incluiría ventas no pagadas."
+            ],
+            "explanation": "Método: tabla de dependencias. Enviar necesita el texto con el total; el texto necesita el total; el total necesita las ventas pagadas; filtrar necesita las ventas del día. Orden: obtener ventas del día → filtrar pagadas → sumar → formatear → enviar.",
+            "solution_steps": [
+                "Paso 1: obtener las ventas del día (no depende de nada).",
+                "Paso 2: filtrar las pagadas y sumar sus importes.",
+                "Paso 3: formatear el total y enviar el email."
+            ],
+            "common_mistakes": [
+                "Sumar todas las ventas y filtrar después.",
+                "Formatear antes de tener el total."
+            ],
+            "tags": ["descomposición", "dependencias", "backend"]
+        },
+        {
+            "code": "comp-decomp-v2-03",
+            "family": "comp.decomposition-v2-f01",
+            "context": "everyday",
+            "type": "algorithm_design",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Ordenar los subpasos de una tarea cotidiana siguiendo sus dependencias.",
+            "instructions": "Ordena los pasos. Para cada paso pregúntate qué dato necesita y qué paso anterior lo produce.",
+            "prompt": "Tarea: «Enviar un paquete desde una oficina de mensajería». Ordena los pasos.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Imprimir la etiqueta que se genera tras el pago"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Calcular el precio según el peso y las medidas"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Pegar la etiqueta y entregar el paquete"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Pesar y medir el paquete"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Pagar el envío"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["d", "b", "e", "a", "c"]
+            },
+            "options": [],
+            "hints": [
+                "¿Qué dato hace falta para saber cuánto cuesta el envío?",
+                "La etiqueta solo existe después de pagar."
+            ],
+            "explanation": "Método: tabla de dependencias. Entregar el paquete necesita la etiqueta pegada; la etiqueta se genera tras el pago; el pago necesita el precio; el precio depende del peso y las medidas. Orden: pesar y medir → calcular precio → pagar → imprimir etiqueta → pegar y entregar.",
+            "solution_steps": [
+                "Paso 1: pesar y medir (no depende de nada).",
+                "Paso 2: el precio depende del peso; el pago, del precio.",
+                "Paso 3: la etiqueta sale tras el pago; después se pega y se entrega."
+            ],
+            "common_mistakes": [
+                "Pagar antes de conocer el precio.",
+                "Entregar el paquete sin etiqueta."
+            ],
+            "tags": ["descomposición", "dependencias", "cotidiano"]
+        },
+        {
+            "code": "comp-decomp-v2-04",
+            "family": "comp.decomposition-v2-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Detectar el subproblema que falta en una descomposición comprobando entradas y salidas de cada paso.",
+            "instructions": "Lee la descomposición y elige el subproblema que falta en el hueco.",
+            "prompt": "Funcionalidad: registro de usuarios en una web.\n1. Recibir nombre, email y contraseña del formulario.\n2. ???\n3. Guardar el usuario con la contraseña cifrada.\n4. Enviar el email de bienvenida.\n\n¿Qué subproblema falta en el paso 2?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Enviar el email de bienvenida",
+                    "correct": false,
+                    "mistake_tag": "decomp_duplicate_step",
+                    "error_category": "attention",
+                    "feedback": "Ese paso ya aparece como paso 4. Busca lo que debe ocurrir antes de guardar."
+                },
+                {
+                    "key": "B",
+                    "label": "Validar los datos: formato del email, que no esté registrado ya y longitud mínima de la contraseña",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Mostrar el listado de todos los usuarios",
+                    "correct": false,
+                    "mistake_tag": "decomp_unrelated_step",
+                    "error_category": "interpretation",
+                    "feedback": "Es otra funcionalidad; no es necesario para registrar a un usuario."
+                },
+                {
+                    "key": "D",
+                    "label": "Borrar los usuarios antiguos",
+                    "correct": false,
+                    "mistake_tag": "decomp_unrelated_step",
+                    "error_category": "interpretation",
+                    "feedback": "No tiene relación con el registro y sería peligroso hacerlo aquí."
+                }
+            ],
+            "hints": [
+                "¿Qué tiene que comprobarse antes de guardar algo en la base de datos?",
+                "Descarta las opciones que repiten un paso existente."
+            ],
+            "explanation": "Método: recorre los pasos y pregúntate qué debe ser cierto antes de cada uno. Antes de guardar (paso 3) los datos tienen que ser válidos: email con formato correcto y no registrado ya, contraseña con la longitud mínima. Sin ese paso se guardarían usuarios duplicados o con datos rotos.",
+            "solution_steps": [
+                "Paso 1: entrada del paso 3 → datos que se puedan guardar sin problemas.",
+                "Paso 2: ¿qué garantiza eso? → validar los datos.",
+                "Paso 3: las demás opciones repiten un paso o pertenecen a otra funcionalidad."
+            ],
+            "common_mistakes": [
+                "Saltar la validación y confiar en el formulario.",
+                "Repetir un paso que ya está en la lista."
+            ],
+            "tags": ["descomposición", "validación", "backend"]
+        },
+        {
+            "code": "comp-decomp-v2-05",
+            "family": "comp.decomposition-v2-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Detectar el subproblema que falta en una descomposición contrastándola con la especificación.",
+            "instructions": "Lee la descomposición y elige el subproblema que falta en el hueco.",
+            "prompt": "Especificación: «El precio final del carrito es el subtotal, menos el cupón de descuento si lo hay, más los gastos de envío».\n1. Obtener los productos y sus cantidades.\n2. Calcular el subtotal (precio × cantidad, sumado).\n3. ???\n4. Sumar los gastos de envío.\n5. Mostrar el precio final.\n\n¿Qué subproblema falta en el paso 3?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Calcular de nuevo el subtotal",
+                    "correct": false,
+                    "mistake_tag": "decomp_duplicate_step",
+                    "error_category": "attention",
+                    "feedback": "El subtotal ya se calcula en el paso 2."
+                },
+                {
+                    "key": "B",
+                    "label": "Enviar la factura por email",
+                    "correct": false,
+                    "mistake_tag": "decomp_unrelated_step",
+                    "error_category": "interpretation",
+                    "feedback": "La especificación habla del precio final; enviar la factura no forma parte de ella."
+                },
+                {
+                    "key": "C",
+                    "label": "Cobrar al cliente con tarjeta",
+                    "correct": false,
+                    "mistake_tag": "decomp_wrong_scope",
+                    "error_category": "interpretation",
+                    "feedback": "Cobrar es posterior y no está en esta especificación; además no puede hacerse antes de conocer el precio final."
+                },
+                {
+                    "key": "D",
+                    "label": "Restar el cupón de descuento del subtotal, si el cliente tiene uno",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Marca cada parte de la especificación con su paso.",
+                "¿Qué parte de la especificación no tiene paso?"
+            ],
+            "explanation": "Método: compara cada elemento de la especificación con un paso de la lista. Subtotal → paso 2; envío → paso 4; mostrar → paso 5. El cupón de descuento no tiene paso: falta «aplicar el cupón al subtotal, si existe». Va antes del envío porque la especificación lo resta del subtotal.",
+            "solution_steps": [
+                "Paso 1: lista los elementos de la especificación: subtotal, cupón, envío.",
+                "Paso 2: márcalos en la descomposición: falta el cupón.",
+                "Paso 3: el cupón se aplica al subtotal, antes de sumar el envío."
+            ],
+            "common_mistakes": [
+                "No contrastar la descomposición con la especificación.",
+                "Elegir un paso que ya existe con otras palabras."
+            ],
+            "tags": ["descomposición", "especificación", "carrito"]
+        },
+        {
+            "code": "comp-decomp-v2-06",
+            "family": "comp.decomposition-v2-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Detectar el subproblema que falta en una descomposición comprobando entradas y salidas de cada paso.",
+            "instructions": "Lee la descomposición y elige el subproblema que falta en el hueco.",
+            "prompt": "Tarea: «Preparar una cena para 8 personas» (ya has invitado a todos).\n1. Decidir el menú.\n2. ???\n3. Comprar lo que falta.\n4. Cocinar.\n\n¿Qué subproblema falta en el paso 2?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Hacer la lista de ingredientes y cantidades para 8 personas y comprobar lo que ya hay en casa",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Invitar a los comensales",
+                    "correct": false,
+                    "mistake_tag": "decomp_ignores_given",
+                    "error_category": "attention",
+                    "feedback": "El enunciado dice que ya están invitados."
+                },
+                {
+                    "key": "C",
+                    "label": "Fregar los platos",
+                    "correct": false,
+                    "mistake_tag": "decomp_wrong_position",
+                    "error_category": "procedural",
+                    "feedback": "Es un paso posterior a la cena, no lo que necesitas para poder comprar."
+                },
+                {
+                    "key": "D",
+                    "label": "Servir los platos en la mesa",
+                    "correct": false,
+                    "mistake_tag": "decomp_wrong_position",
+                    "error_category": "procedural",
+                    "feedback": "Servir va después de cocinar; no es lo que falta entre decidir el menú y comprar."
+                }
+            ],
+            "hints": [
+                "¿Qué necesitas saber para ir a comprar?",
+                "Fíjate en lo que dice el enunciado entre paréntesis."
+            ],
+            "explanation": "Método: recorre los pasos y pregúntate qué necesita cada uno. Para «comprar lo que falta» (paso 3) necesitas saber qué falta: hay que convertir el menú en una lista de ingredientes y cantidades para 8 personas y compararla con lo que ya tienes en casa.",
+            "solution_steps": [
+                "Paso 1: entrada del paso 3 → la lista de lo que falta.",
+                "Paso 2: ¿de dónde sale? → ingredientes del menú para 8 menos lo que hay en casa.",
+                "Paso 3: las demás opciones son posteriores o ya están hechas."
+            ],
+            "common_mistakes": [
+                "Ir a comprar sin lista y olvidar cosas.",
+                "Elegir un paso posterior a cocinar."
+            ],
+            "tags": ["descomposición", "planificación", "cotidiano"]
+        }
+    ]
+}

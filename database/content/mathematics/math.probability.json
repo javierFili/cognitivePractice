@@ -1,0 +1,254 @@
+{
+    "topic": "math.probability",
+    "exercises": [
+        {
+            "code": "math-prob-001",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Calcular una probabilidad simple como casos favorables entre posibles.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "En una suite de 40 tests, 6 son inestables («flaky»). Si eliges un test al azar, ¿cuál es la probabilidad de que sea inestable? (Decimal o fracción.)",
+            "payload": {},
+            "answer_key": {
+                "value": 0.15,
+                "tolerance": 0.001,
+                "expression": "6/40"
+            },
+            "options": [],
+            "hints": [
+                "Probabilidad = casos favorables ÷ casos posibles.",
+                "Favorables: 6; posibles: 40."
+            ],
+            "explanation": "P = 6/40 = 3/20 = 0,15.",
+            "solution_steps": ["Favorables 6, posibles 40.", "6 ÷ 40 = 0,15."],
+            "common_mistakes": ["Dividir entre los tests estables (6/34)."],
+            "tags": ["probabilidad básica"]
+        },
+        {
+            "code": "math-prob-002",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Multiplicar probabilidades de sucesos independientes.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Una petición necesita dos servicios independientes: el servicio A está disponible el 99 % del tiempo y el B el 95 %. ¿Probabilidad de que ambos estén disponibles a la vez? (Decimal.)",
+            "payload": {},
+            "answer_key": {
+                "value": 0.9405,
+                "tolerance": 0.001,
+                "expression": "0.99*0.95"
+            },
+            "options": [],
+            "hints": [
+                "Si los sucesos son independientes, P(A y B) = P(A) · P(B).",
+                "Pasa los porcentajes a decimal antes de multiplicar."
+            ],
+            "explanation": "P = 0,99 × 0,95 = 0,9405 (un 94,05 %). La disponibilidad conjunta es menor que la de cada servicio.",
+            "solution_steps": ["0,99 y 0,95.", "0,99 × 0,95 = 0,9405."],
+            "common_mistakes": [
+                "Sumar o promediar las disponibilidades.",
+                "Quedarse con la menor (0,95)."
+            ],
+            "tags": ["sucesos independientes", "disponibilidad"]
+        },
+        {
+            "code": "math-prob-003",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Usar el complemento para calcular «al menos uno».",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Hay 3 copias de seguridad independientes y cada una falla con probabilidad 0,1 al restaurar. ¿Probabilidad de que al menos una funcione?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "0,729",
+                    "correct": false,
+                    "mistake_tag": "all_instead_of_at_least_one",
+                    "feedback": "0,9³ es la probabilidad de que funcionen las tres, no de que funcione al menos una."
+                },
+                {
+                    "key": "B",
+                    "label": "0,9",
+                    "correct": false,
+                    "mistake_tag": "ignored_redundancy",
+                    "feedback": "Es la probabilidad de una sola copia; tener tres aumenta la fiabilidad."
+                },
+                {
+                    "key": "C",
+                    "label": "0,999",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "0,7",
+                    "correct": false,
+                    "mistake_tag": "added_failure_probabilities",
+                    "feedback": "Has restado 3 × 0,1 de 1; las probabilidades de fallo no se suman así."
+                }
+            ],
+            "hints": [
+                "«Al menos una funciona» es lo contrario de «todas fallan».",
+                "Calcula P(todas fallan) y réstala de 1."
+            ],
+            "explanation": "P(todas fallan) = 0,1³ = 0,001. P(al menos una funciona) = 1 − 0,001 = 0,999.",
+            "solution_steps": [
+                "P(fallan las 3) = 0,1 · 0,1 · 0,1 = 0,001.",
+                "Complemento: 1 − 0,001 = 0,999."
+            ],
+            "common_mistakes": [
+                "Calcular P(todas funcionan) = 0,9³ = 0,729.",
+                "Sumar probabilidades de sucesos que no son excluyentes."
+            ],
+            "tags": ["complemento", "sucesos independientes"]
+        },
+        {
+            "code": "math-prob-004",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 40,
+            "learning_objective": "Reconocer la falacia del jugador en sucesos independientes.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Una moneda justa ha salido cara 5 veces seguidas. En el siguiente lanzamiento, la probabilidad de cruz es mayor que el 50 %.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "¿La moneda «recuerda» los lanzamientos anteriores?",
+                "Cada lanzamiento es independiente."
+            ],
+            "explanation": "Falso. Los lanzamientos son independientes: la probabilidad de cruz sigue siendo 1/2. Pensar que «toca» cruz es la falacia del jugador.",
+            "solution_steps": [
+                "Cada lanzamiento es independiente.",
+                "P(cruz) = 0,5 siempre."
+            ],
+            "common_mistakes": [
+                "Creer que los resultados pasados compensan los futuros (falacia del jugador)."
+            ],
+            "tags": ["independencia", "falacias"]
+        },
+        {
+            "code": "math-prob-005",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Contar ordenaciones sin repetición (variaciones).",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Hay que asignar una persona de guardia para lunes, martes y miércoles. Hay 5 personas disponibles y nadie puede hacer más de una guardia. ¿De cuántas formas distintas se puede asignar?",
+            "payload": {
+                "unit": "formas"
+            },
+            "answer_key": {
+                "value": 60,
+                "tolerance": 0.001,
+                "expression": "5*4*3"
+            },
+            "options": [],
+            "hints": [
+                "Importa el día: no es lo mismo Ana el lunes que Ana el martes.",
+                "Para el lunes hay 5 opciones; ¿cuántas quedan para el martes?"
+            ],
+            "explanation": "Lunes: 5 opciones; martes: 4; miércoles: 3. Total: 5 · 4 · 3 = 60.",
+            "solution_steps": [
+                "5 opciones para el lunes.",
+                "4 para el martes, 3 para el miércoles.",
+                "5 · 4 · 3 = 60."
+            ],
+            "common_mistakes": [
+                "Permitir repetición: 5³ = 125.",
+                "Ignorar el orden: C(5,3) = 10."
+            ],
+            "tags": ["combinatoria", "principio multiplicativo"]
+        },
+        {
+            "code": "math-prob-006",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Contar combinaciones cuando el orden no importa.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "De un equipo de 6 personas hay que elegir 2 revisoras para un pull request (las dos tienen el mismo papel). ¿Cuántas parejas distintas se pueden formar?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "30",
+                    "correct": false,
+                    "mistake_tag": "order_counted",
+                    "feedback": "Has contado AB y BA como parejas distintas."
+                },
+                {
+                    "key": "B",
+                    "label": "15",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "36",
+                    "correct": false,
+                    "mistake_tag": "repetition_allowed",
+                    "feedback": "6 · 6 permite elegir a la misma persona dos veces."
+                },
+                {
+                    "key": "D",
+                    "label": "12",
+                    "correct": false,
+                    "mistake_tag": "multiplied_n_by_k",
+                    "feedback": "6 · 2 no cuenta las parejas posibles."
+                }
+            ],
+            "hints": [
+                "¿Importa el orden? Elegir a Ana y Luis es lo mismo que Luis y Ana.",
+                "Cuenta las ordenaciones y divide entre las veces que se repite cada pareja."
+            ],
+            "explanation": "Con orden: 6 · 5 = 30. Cada pareja aparece 2 veces (AB y BA), así que 30 ÷ 2 = 15. Es C(6, 2) = 15.",
+            "solution_steps": [
+                "Ordenaciones: 6 · 5 = 30.",
+                "Cada pareja contada 2 veces.",
+                "30 ÷ 2 = 15."
+            ],
+            "common_mistakes": [
+                "Contar el orden (30).",
+                "Permitir que la misma persona aparezca dos veces (36)."
+            ],
+            "tags": ["combinatoria", "combinaciones"]
+        },
+        {
+            "code": "math-prob-007",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular probabilidades sin reemplazo multiplicando probabilidades condicionadas.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "En un rack hay 10 servidores, de los cuales 3 tienen un disco defectuoso. Se eligen 2 servidores al azar, sin repetir. ¿Cuál es la probabilidad de que los dos tengan el disco defectuoso? (Fracción o decimal con 3 cifras.)",
+            "payload": {},
+            "answer_key": {
+                "value": 0.06666666666666667,
+                "tolerance": 0.001,
+                "expression": "1/15"
+            },
+            "options": [],
+            "hints": [
+                "La primera elección cambia lo que queda para la segunda.",
+                "P = P(1.º defectuoso) · P(2.º defectuoso | 1.º defectuoso)."
+            ],
+            "explanation": "P(1.º defectuoso) = 3/10. Quedan 9 servidores con 2 defectuosos: 2/9. P = 3/10 · 2/9 = 6/90 = 1/15 ≈ 0,067.",
+            "solution_steps": [
+                "3/10 para el primero.",
+                "2/9 para el segundo.",
+                "3/10 · 2/9 = 1/15 ≈ 0,067."
+            ],
+            "common_mistakes": [
+                "Usar reemplazo: (3/10)² = 0,09.",
+                "Sumar las probabilidades."
+            ],
+            "tags": ["probabilidad condicionada", "sin reemplazo"]
+        }
+    ]
+}

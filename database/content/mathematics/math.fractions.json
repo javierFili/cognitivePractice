@@ -1,0 +1,363 @@
+{
+    "topic": "math.fractions",
+    "exercises": [
+        {
+            "code": "math-frac-001",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Calcular una fracción de una cantidad y su complemento.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un equipo ha completado 3/5 de los 40 tickets del sprint. ¿Cuántos tickets quedan por completar?",
+            "payload": {
+                "unit": "tickets"
+            },
+            "answer_key": {
+                "value": 16,
+                "tolerance": 0.001,
+                "expression": "40-40*3/5"
+            },
+            "options": [],
+            "hints": [
+                "Calcula primero cuántos tickets son 3/5 de 40.",
+                "Lo que queda es el total menos lo completado (o 2/5 de 40)."
+            ],
+            "explanation": "3/5 de 40 = 40 ÷ 5 × 3 = 24 completados. Quedan 40 − 24 = 16 (equivale a 2/5 de 40).",
+            "solution_steps": [
+                "1/5 de 40 = 8.",
+                "3/5 = 24 completados.",
+                "Quedan 40 − 24 = 16."
+            ],
+            "common_mistakes": [
+                "Responder 24 (lo completado, no lo que queda)."
+            ],
+            "tags": ["fracción de una cantidad"]
+        },
+        {
+            "code": "math-frac-002",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Sumar fracciones con distinto denominador.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuánto es 1/3 + 1/4?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "2/7",
+                    "correct": false,
+                    "mistake_tag": "added_numerators_and_denominators",
+                    "feedback": "No se suman los denominadores; hay que buscar un denominador común."
+                },
+                {
+                    "key": "B",
+                    "label": "7/12",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "1/12",
+                    "correct": false,
+                    "mistake_tag": "multiplied_instead_of_added",
+                    "feedback": "Has multiplicado (1/3 × 1/4)."
+                },
+                {
+                    "key": "D",
+                    "label": "2/12",
+                    "correct": false,
+                    "mistake_tag": "common_denominator_without_scaling",
+                    "feedback": "Has puesto denominador 12 pero no has ajustado los numeradores."
+                }
+            ],
+            "hints": [
+                "No se suman numeradores y denominadores por separado.",
+                "Busca un denominador común: el mínimo común múltiplo de 3 y 4."
+            ],
+            "explanation": "Denominador común 12: 1/3 = 4/12 y 1/4 = 3/12. Suma: 7/12.",
+            "solution_steps": [
+                "m.c.m.(3, 4) = 12.",
+                "1/3 = 4/12; 1/4 = 3/12.",
+                "4/12 + 3/12 = 7/12."
+            ],
+            "common_mistakes": [
+                "Sumar numeradores y denominadores: 2/7.",
+                "Multiplicar las fracciones en lugar de sumarlas."
+            ],
+            "tags": ["suma de fracciones", "denominador común"]
+        },
+        {
+            "code": "math-frac-003",
+            "type": "true_false",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "learning_objective": "Comparar fracciones con denominador común.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "2/3 es mayor que 3/5.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "Pasa ambas fracciones al mismo denominador.",
+                "Prueba con denominador 15."
+            ],
+            "explanation": "Verdadero. 2/3 = 10/15 y 3/5 = 9/15; 10/15 > 9/15. En decimal: 0,667 > 0,6.",
+            "solution_steps": [
+                "2/3 = 10/15; 3/5 = 9/15.",
+                "10 > 9, por tanto 2/3 > 3/5."
+            ],
+            "common_mistakes": [
+                "Pensar que una fracción con números más grandes es siempre mayor."
+            ],
+            "tags": ["comparar fracciones"]
+        },
+        {
+            "code": "math-frac-004",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Multiplicar fracciones y simplificar.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuánto es 2/3 × 9/4? (Elige la forma simplificada.)",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "3/2",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "11/7",
+                    "correct": false,
+                    "mistake_tag": "added_numerators_and_denominators",
+                    "feedback": "Has sumado numeradores y denominadores; hay que multiplicarlos."
+                },
+                {
+                    "key": "C",
+                    "label": "8/27",
+                    "correct": false,
+                    "mistake_tag": "divided_instead_of_multiplied",
+                    "feedback": "Has invertido la segunda fracción: eso es dividir, no multiplicar."
+                },
+                {
+                    "key": "D",
+                    "label": "18/7",
+                    "correct": false,
+                    "mistake_tag": "mixed_operations",
+                    "feedback": "Has multiplicado numeradores pero sumado denominadores."
+                }
+            ],
+            "hints": [
+                "Para multiplicar fracciones: numerador por numerador y denominador por denominador.",
+                "Simplifica el resultado dividiendo entre el máximo común divisor."
+            ],
+            "explanation": "2 × 9 = 18 y 3 × 4 = 12: 18/12 = 3/2 (dividiendo entre 6).",
+            "solution_steps": [
+                "Multiplica: (2 × 9)/(3 × 4) = 18/12.",
+                "Simplifica: 18/12 = 3/2."
+            ],
+            "common_mistakes": [
+                "Sumar en lugar de multiplicar.",
+                "Invertir la segunda fracción (eso es dividir)."
+            ],
+            "tags": ["multiplicación de fracciones", "simplificar"]
+        },
+        {
+            "code": "math-frac-005",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "learning_objective": "Dividir fracciones multiplicando por la inversa.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Calcula 5/6 ÷ 2/3.",
+            "payload": {},
+            "answer_key": {
+                "value": 1.25,
+                "tolerance": 0.001,
+                "expression": "5/4"
+            },
+            "options": [],
+            "hints": [
+                "Dividir entre una fracción es multiplicar por su inversa.",
+                "La inversa de 2/3 es 3/2."
+            ],
+            "explanation": "5/6 ÷ 2/3 = 5/6 × 3/2 = 15/12 = 5/4 = 1,25.",
+            "solution_steps": [
+                "Inversa del divisor: 3/2.",
+                "5/6 × 3/2 = 15/12.",
+                "Simplifica: 5/4 = 1,25."
+            ],
+            "common_mistakes": [
+                "Invertir la primera fracción en lugar de la segunda (da 4/5).",
+                "Dividir numeradores y denominadores directamente sin cuidado."
+            ],
+            "tags": ["división de fracciones"]
+        },
+        {
+            "code": "math-frac-006",
+            "type": "ordering",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Ordenar fracciones convirtiéndolas a una forma comparable.",
+            "instructions": "Ordena de menor a mayor.",
+            "prompt": "Ordena estas fracciones de menor a mayor.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "1/2"
+                    },
+                    {
+                        "id": "b",
+                        "label": "3/8"
+                    },
+                    {
+                        "id": "c",
+                        "label": "4/7"
+                    },
+                    {
+                        "id": "d",
+                        "label": "2/5"
+                    },
+                    {
+                        "id": "e",
+                        "label": "5/12"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "d", "e", "a", "c"]
+            },
+            "options": [],
+            "hints": [
+                "Convierte cada fracción a decimal (divide numerador entre denominador).",
+                "Ojo con 2/5 y 5/12: están muy cerca."
+            ],
+            "explanation": "En decimal: 3/8 = 0,375; 2/5 = 0,4; 5/12 ≈ 0,417; 1/2 = 0,5; 4/7 ≈ 0,571.",
+            "solution_steps": [
+                "Convierte a decimal cada fracción.",
+                "Ordena: 0,375 < 0,4 < 0,417 < 0,5 < 0,571."
+            ],
+            "common_mistakes": [
+                "Ordenar por el denominador o el numerador en lugar del valor."
+            ],
+            "tags": ["comparar fracciones", "decimales"]
+        },
+        {
+            "code": "math-frac-007",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Combinar fracciones de un mismo total para hallar la parte restante.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Un disco de 800 GB está ocupado en 3/8 por logs y en 1/4 por la base de datos. El resto está libre. ¿Cuántos GB libres hay?",
+            "payload": {
+                "unit": "GB"
+            },
+            "answer_key": {
+                "value": 300,
+                "tolerance": 0.001,
+                "expression": "800*(1-3/8-1/4)"
+            },
+            "options": [],
+            "hints": [
+                "Suma las fracciones ocupadas usando un denominador común.",
+                "La fracción libre es 1 menos la fracción ocupada; aplícala a 800 GB."
+            ],
+            "explanation": "Ocupado: 3/8 + 1/4 = 3/8 + 2/8 = 5/8. Libre: 1 − 5/8 = 3/8. 3/8 de 800 = 300 GB.",
+            "solution_steps": [
+                "1/4 = 2/8; ocupado = 5/8.",
+                "Libre = 3/8.",
+                "800 ÷ 8 × 3 = 300 GB."
+            ],
+            "common_mistakes": [
+                "Sumar 3/8 + 1/4 como 4/12.",
+                "Calcular solo una de las partes ocupadas."
+            ],
+            "tags": [
+                "fracción de una cantidad",
+                "suma de fracciones",
+                "almacenamiento"
+            ]
+        },
+        {
+            "code": "math-frac-008",
+            "type": "matching",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Relacionar fracciones con su expresión decimal.",
+            "instructions": "Empareja cada elemento de la izquierda con su equivalente de la derecha.",
+            "prompt": "Empareja cada fracción con su valor decimal. Sobra un valor.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "1/8"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "3/4"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "2/5"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "5/4"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "0,4"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "1,25"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "0,125"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "0,8"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "0,75"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r3",
+                    "l2": "r5",
+                    "l3": "r1",
+                    "l4": "r2"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Divide el numerador entre el denominador.",
+                "Una de las fracciones es mayor que 1."
+            ],
+            "explanation": "1/8 = 0,125; 3/4 = 0,75; 2/5 = 0,4; 5/4 = 1,25. El 0,8 sobra (sería 4/5).",
+            "solution_steps": [
+                "Calcula cada división.",
+                "Empareja y descarta el valor que no corresponde."
+            ],
+            "common_mistakes": [
+                "Confundir 2/5 (0,4) con 4/5 (0,8).",
+                "Pensar que una fracción no puede ser mayor que 1."
+            ],
+            "tags": ["fracciones", "decimales"]
+        }
+    ]
+}

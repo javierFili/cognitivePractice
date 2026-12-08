@@ -1,0 +1,451 @@
+{
+    "topic": "prog.backend",
+    "exercises": [
+        {
+            "code": "prog-be-001",
+            "type": "matching",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Relacionar códigos de estado HTTP con su significado.",
+            "instructions": "Relaciona cada código con la situación en que se usa. Sobra una opción.",
+            "prompt": "Una API REST de pedidos. Relaciona cada código de estado con su situación.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "201"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "400"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "401"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "404"
+                    },
+                    {
+                        "id": "l5",
+                        "label": "500"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "Se ha creado un pedido nuevo con POST"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "El JSON enviado no es válido (falta un campo obligatorio)"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "No se ha enviado un token de autenticación válido"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "El pedido /pedidos/999 no existe"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "Excepción no controlada en el servidor"
+                    },
+                    {
+                        "id": "r6",
+                        "label": "Redirección permanente a otra URL"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4",
+                    "l5": "r5"
+                }
+            },
+            "options": [],
+            "hints": [
+                "2xx = éxito, 4xx = error del cliente, 5xx = error del servidor.",
+                "401 trata de identidad (autenticación)."
+            ],
+            "explanation": "201 Created tras crear un recurso; 400 Bad Request por datos inválidos; 401 Unauthorized cuando falta autenticación; 404 Not Found si el recurso no existe; 500 Internal Server Error por un fallo del servidor. La redirección permanente sería 301.",
+            "solution_steps": [
+                "Clasifica por familia (2xx, 4xx, 5xx).",
+                "Dentro de 4xx: datos inválidos (400), sin autenticación (401), no existe (404)."
+            ],
+            "common_mistakes": [
+                "Devolver 200 al crear (lo correcto es 201).",
+                "Confundir 401 (no autenticado) con 403 (autenticado pero sin permiso)."
+            ],
+            "tags": ["backend", "http", "códigos de estado"]
+        },
+        {
+            "code": "prog-be-002",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Diseñar endpoints REST usando recursos (sustantivos) y métodos HTTP.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Quieres cambiar solo el estado del pedido 42 a \"enviado\". ¿Qué petición sigue mejor el estilo REST?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "PATCH /pedidos/42 con {\"estado\": \"enviado\"}",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "GET /actualizarPedido?id=42&estado=enviado",
+                    "correct": false,
+                    "mistake_tag": "get_with_side_effects",
+                    "feedback": "GET no debe modificar datos y la URL usa un verbo en vez de un recurso."
+                },
+                {
+                    "key": "C",
+                    "label": "POST /pedidos/42/delete",
+                    "correct": false,
+                    "mistake_tag": "verb_in_url",
+                    "feedback": "La acción va en el método HTTP, no en la URL; y además no se quiere borrar."
+                },
+                {
+                    "key": "D",
+                    "label": "PUT /pedidos con {\"estado\": \"enviado\"}",
+                    "correct": false,
+                    "mistake_tag": "missing_resource_id",
+                    "feedback": "Falta identificar el pedido; y PUT sustituye el recurso completo."
+                }
+            ],
+            "hints": [
+                "En REST, la URL identifica el recurso y el método indica la acción.",
+                "¿Qué método sirve para una modificación parcial?"
+            ],
+            "explanation": "La URL /pedidos/42 identifica el recurso y PATCH indica una modificación parcial. GET nunca debe cambiar datos y las URLs no deberían contener verbos.",
+            "solution_steps": [
+                "Recurso: /pedidos/42.",
+                "Acción: modificar parcialmente → PATCH.",
+                "Cuerpo: solo el campo que cambia."
+            ],
+            "common_mistakes": ["Poner verbos en la URL (estilo RPC)."],
+            "tags": ["backend", "rest", "http"]
+        },
+        {
+            "code": "prog-be-003",
+            "type": "multiple_choice",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Identificar qué métodos HTTP son idempotentes.",
+            "instructions": "Marca todas las opciones correctas.",
+            "prompt": "Un método es idempotente si repetir la misma petición varias veces deja el servidor en el mismo estado que hacerla una vez. Según la especificación HTTP, ¿cuáles lo son?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "GET",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "PUT",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "DELETE",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "POST",
+                    "correct": false,
+                    "mistake_tag": "post_idempotent_myth",
+                    "feedback": "Repetir un POST /pedidos crearía varios pedidos."
+                },
+                {
+                    "key": "E",
+                    "label": "PATCH",
+                    "correct": false,
+                    "mistake_tag": "patch_idempotent_myth",
+                    "feedback": "PATCH no está garantizado como idempotente (por ejemplo {\"stock\": \"+1\"} suma cada vez)."
+                }
+            ],
+            "hints": [
+                "Imagina que el cliente reenvía la petición por un fallo de red.",
+                "PUT sustituye el recurso por el valor enviado: hacerlo dos veces da el mismo resultado."
+            ],
+            "explanation": "GET no cambia nada; PUT deja el recurso con el mismo valor; DELETE deja el recurso borrado (aunque la segunda vez responda 404, el estado es el mismo). POST crea un recurso nuevo cada vez y PATCH depende de la operación.",
+            "solution_steps": [
+                "Para cada método, piensa en repetirlo dos veces.",
+                "¿El estado final cambia con la segunda petición? Si no, es idempotente."
+            ],
+            "common_mistakes": [
+                "Pensar que DELETE no es idempotente porque la segunda respuesta es 404 (idempotencia se refiere al estado, no a la respuesta)."
+            ],
+            "tags": ["backend", "http", "idempotencia"]
+        },
+        {
+            "code": "prog-be-004",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Comprender el resultado de un LEFT JOIN con GROUP BY y COUNT.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Tablas:\nusuarios(id, nombre): (1, Ana), (2, Luis), (3, Marta)\npedidos(id, usuario_id, total): (10, 1, 50), (11, 1, 20), (12, 3, 70)\n\nSELECT u.nombre, COUNT(p.id) AS num\nFROM usuarios u\nLEFT JOIN pedidos p ON p.usuario_id = u.id\nGROUP BY u.nombre;\n\n¿Qué valor de num aparece para Luis?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "0",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Luis no aparece en el resultado",
+                    "correct": false,
+                    "mistake_tag": "left_join_as_inner",
+                    "feedback": "Eso pasaría con INNER JOIN; LEFT JOIN conserva todos los usuarios."
+                },
+                {
+                    "key": "C",
+                    "label": "1",
+                    "correct": false,
+                    "mistake_tag": "count_star_confusion",
+                    "feedback": "COUNT(*) daría 1 (cuenta la fila con NULL), pero COUNT(p.id) no cuenta valores NULL."
+                },
+                {
+                    "key": "D",
+                    "label": "NULL",
+                    "correct": false,
+                    "mistake_tag": "count_returns_null_myth",
+                    "feedback": "COUNT nunca devuelve NULL; como mínimo devuelve 0."
+                }
+            ],
+            "hints": [
+                "LEFT JOIN mantiene todas las filas de la tabla de la izquierda.",
+                "Si Luis no tiene pedidos, las columnas de p son NULL. ¿Qué hace COUNT(columna) con NULL?"
+            ],
+            "explanation": "LEFT JOIN conserva a Luis con p.id = NULL. COUNT(p.id) solo cuenta valores no nulos → 0. Resultado: Ana 2, Luis 0, Marta 1.",
+            "solution_steps": [
+                "LEFT JOIN: Ana×2, Luis con NULL, Marta×1.",
+                "GROUP BY nombre.",
+                "COUNT(p.id) ignora NULL → Luis = 0."
+            ],
+            "common_mistakes": [
+                "Confundir LEFT JOIN con INNER JOIN.",
+                "Confundir COUNT(*) con COUNT(columna)."
+            ],
+            "tags": ["backend", "sql", "join"]
+        },
+        {
+            "code": "prog-be-005",
+            "type": "ordering",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Conocer el orden de escritura de las cláusulas de una consulta SQL.",
+            "instructions": "Ordena las cláusulas tal como se escriben en una consulta SELECT.",
+            "prompt": "Ordena las cláusulas de una consulta SQL según el orden en que deben escribirse.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "WHERE"
+                    },
+                    {
+                        "id": "b",
+                        "label": "SELECT"
+                    },
+                    {
+                        "id": "c",
+                        "label": "LIMIT"
+                    },
+                    {
+                        "id": "d",
+                        "label": "HAVING"
+                    },
+                    {
+                        "id": "e",
+                        "label": "FROM"
+                    },
+                    {
+                        "id": "f",
+                        "label": "GROUP BY"
+                    },
+                    {
+                        "id": "g",
+                        "label": "JOIN … ON …"
+                    },
+                    {
+                        "id": "h",
+                        "label": "ORDER BY"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "e", "g", "a", "f", "d", "h", "c"]
+            },
+            "options": [],
+            "hints": [
+                "WHERE filtra filas antes de agrupar; HAVING filtra grupos.",
+                "LIMIT va al final."
+            ],
+            "explanation": "Orden de escritura: SELECT … FROM … JOIN … ON … WHERE … GROUP BY … HAVING … ORDER BY … LIMIT. (El orden lógico de ejecución es distinto: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.)",
+            "solution_steps": [
+                "SELECT, FROM, JOIN.",
+                "WHERE (filtra filas).",
+                "GROUP BY, HAVING (filtra grupos).",
+                "ORDER BY, LIMIT."
+            ],
+            "common_mistakes": [
+                "Poner HAVING antes de GROUP BY.",
+                "Poner WHERE después de GROUP BY."
+            ],
+            "tags": ["backend", "sql", "sintaxis"]
+        },
+        {
+            "code": "prog-be-006",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Comprender la atomicidad de una transacción de base de datos.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una transferencia hace dos UPDATE dentro de una transacción:\n\nBEGIN;\nUPDATE cuentas SET saldo = saldo - 100 WHERE id = 1;\nUPDATE cuentas SET saldo = saldo + 100 WHERE id = 2;\nCOMMIT;\n\nEl servidor se cae justo después del primer UPDATE, antes del COMMIT. ¿Qué estado queda en la base de datos?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Ninguna cuenta cambia: la transacción se deshace (rollback)",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "La cuenta 1 queda con 100 menos y la 2 sin cambios",
+                    "correct": false,
+                    "mistake_tag": "no_atomicity",
+                    "feedback": "Eso pasaría sin transacción. Con ella, los cambios sin COMMIT no se confirman."
+                },
+                {
+                    "key": "C",
+                    "label": "Las dos cuentas quedan actualizadas",
+                    "correct": false,
+                    "mistake_tag": "assumes_auto_completion",
+                    "feedback": "El segundo UPDATE nunca se ejecutó y no hubo COMMIT."
+                },
+                {
+                    "key": "D",
+                    "label": "La base de datos queda corrupta y hay que restaurar una copia",
+                    "correct": false,
+                    "mistake_tag": "durability_confusion",
+                    "feedback": "Las bases de datos transaccionales están diseñadas para recuperarse de esto sin corrupción."
+                }
+            ],
+            "hints": [
+                "La A de ACID es atomicidad: todo o nada.",
+                "¿Se llegó a ejecutar COMMIT?"
+            ],
+            "explanation": "Una transacción es atómica: o se aplican todos sus cambios (COMMIT) o ninguno. Sin COMMIT, al recuperarse la base de datos descarta el primer UPDATE.",
+            "solution_steps": [
+                "La transacción empezó con BEGIN.",
+                "No llegó al COMMIT.",
+                "Al recuperarse se hace rollback → ningún cambio."
+            ],
+            "common_mistakes": [
+                "Pensar que cada UPDATE se guarda en cuanto se ejecuta aunque esté dentro de una transacción."
+            ],
+            "tags": ["backend", "sql", "transacciones", "acid"]
+        },
+        {
+            "code": "prog-be-007",
+            "type": "matching",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Relacionar las capas de Spring Boot con sus equivalentes en Laravel.",
+            "instructions": "Relaciona cada elemento de Spring Boot con su equivalente más cercano en Laravel. Sobra una opción.",
+            "prompt": "Vienes de Laravel y empiezas con Spring Boot. Relaciona cada pieza de Spring (izquierda) con la de Laravel (derecha).",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "Clase con @RestController y @GetMapping(\"/pedidos\")"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "Clase con @Service que contiene la lógica de negocio"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "Interfaz que extiende JpaRepository<Pedido, Long>"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "Clase con @Entity que representa la tabla pedidos"
+                    },
+                    {
+                        "id": "l5",
+                        "label": "application.properties"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "Controlador en app/Http/Controllers + ruta en routes/api.php"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "Clase de servicio propia (p. ej. app/Services/PedidoService.php)"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "Consultas con Eloquent: Pedido::find($id), Pedido::where(...)->get()"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "Modelo Eloquent Pedido (definición de la tabla y sus atributos)"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "Archivo .env y config/*.php"
+                    },
+                    {
+                        "id": "r6",
+                        "label": "Plantillas Blade"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4",
+                    "l5": "r5"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Spring separa en piezas distintas lo que en Eloquent está junto (la entidad y el acceso a datos).",
+                "@RestController devuelve JSON: no es una vista."
+            ],
+            "explanation": "@RestController + @GetMapping = controlador + ruta. @Service = capa de servicios. JpaRepository = métodos de acceso a datos (find, save…), que en Laravel ofrece Eloquent. @Entity = la clase que mapea la tabla (el modelo). application.properties = configuración (.env/config). Blade son vistas, que una API REST no usa.",
+            "solution_steps": [
+                "Capa web: controlador y rutas.",
+                "Capa de negocio: servicio.",
+                "Capa de datos: repositorio (consultas) y entidad (tabla).",
+                "Configuración: properties ↔ .env/config."
+            ],
+            "common_mistakes": [
+                "Poner la lógica de negocio en el controlador en vez de en el servicio.",
+                "Pensar que el repositorio es la tabla en sí."
+            ],
+            "tags": ["backend", "spring boot", "laravel", "arquitectura"]
+        }
+    ]
+}

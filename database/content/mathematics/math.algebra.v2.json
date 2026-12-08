@@ -1,0 +1,300 @@
+{
+    "topic": "math.algebra",
+    "exercises": [
+        {
+            "code": "math-alg-v2-01",
+            "family": "math.algebra-v2-f01",
+            "context": "abstract",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Traducir una instrucción verbal a una expresión algebraica respetando el orden de las operaciones con paréntesis.",
+            "prompt": "Llamamos n a un número. ¿Qué expresión corresponde a «suma 5 al número y después multiplica el resultado por 2»?",
+            "hints": [
+                "Escribe la primera operación y luego aplica la segunda a TODO el resultado.",
+                "Cuando la multiplicación afecta a una suma hecha antes, hace falta un paréntesis."
+            ],
+            "explanation": "Método: traducir paso a paso. Primero «suma 5 al número»: n + 5. Después «multiplica el resultado por 2»: el resultado entero va entre paréntesis → 2(n + 5). Comprobación con n = 1: (1 + 5) × 2 = 12 y 2(1 + 5) = 12, mientras que 2·1 + 5 = 7.",
+            "solution_steps": [
+                "Primera operación: n + 5.",
+                "Segunda, aplicada a todo: 2(n + 5).",
+                "Comprobar con un número concreto."
+            ],
+            "common_mistakes": [
+                "Olvidar el paréntesis y cambiar así el orden de las operaciones."
+            ],
+            "tags": ["álgebra", "traducir enunciados", "expresiones"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "2(n + 5)",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "2n + 5",
+                    "correct": false,
+                    "mistake_tag": "missing_parentheses_order",
+                    "error_category": "procedural",
+                    "feedback": "Sin paréntesis primero se multiplica n por 2 y luego se suma 5: el orden queda invertido."
+                },
+                {
+                    "key": "C",
+                    "label": "5(n + 2)",
+                    "correct": false,
+                    "mistake_tag": "swapped_numbers",
+                    "error_category": "attention",
+                    "feedback": "Intercambiaste los números: se suma 5 y se multiplica por 2."
+                },
+                {
+                    "key": "D",
+                    "label": "n + 5 + 2",
+                    "correct": false,
+                    "mistake_tag": "multiply_read_as_add",
+                    "error_category": "interpretation",
+                    "feedback": "«Multiplicar por 2» no es sumar 2."
+                }
+            ]
+        },
+        {
+            "code": "math-alg-v2-02",
+            "family": "math.algebra-v2-f01",
+            "context": "abstract",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Traducir una instrucción verbal a una expresión algebraica respetando el orden de las operaciones con paréntesis.",
+            "prompt": "Llamamos n a un número. ¿Qué expresión corresponde a «resta 3 al número y después multiplica el resultado por 4»?",
+            "hints": [
+                "Escribe la primera operación y luego aplica la segunda a TODO el resultado.",
+                "Cuidado con el orden de la resta: «restar 3 al número» empieza por el número."
+            ],
+            "explanation": "Método: traducir paso a paso. Primero «resta 3 al número»: n − 3. Después «multiplica el resultado por 4»: 4(n − 3). Comprobación con n = 10: (10 − 3) × 4 = 28 y 4(10 − 3) = 28, mientras que 4·10 − 3 = 37.",
+            "solution_steps": [
+                "Primera operación: n − 3.",
+                "Segunda, aplicada a todo: 4(n − 3).",
+                "Comprobar con un número concreto."
+            ],
+            "common_mistakes": [
+                "Olvidar el paréntesis.",
+                "Invertir el orden de la resta."
+            ],
+            "tags": ["álgebra", "traducir enunciados", "expresiones"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "4(n − 3)",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "4n − 3",
+                    "correct": false,
+                    "mistake_tag": "missing_parentheses_order",
+                    "error_category": "procedural",
+                    "feedback": "Sin paréntesis primero se multiplica n por 4 y luego se resta 3: el orden queda invertido."
+                },
+                {
+                    "key": "C",
+                    "label": "4(3 − n)",
+                    "correct": false,
+                    "mistake_tag": "subtraction_order_reversed",
+                    "error_category": "interpretation",
+                    "feedback": "«Resta 3 al número» es n − 3, no 3 − n."
+                },
+                {
+                    "key": "D",
+                    "label": "n − 3 + 4",
+                    "correct": false,
+                    "mistake_tag": "multiply_read_as_add",
+                    "error_category": "interpretation",
+                    "feedback": "«Multiplicar por 4» no es sumar 4."
+                }
+            ]
+        },
+        {
+            "code": "math-alg-v2-03",
+            "family": "math.algebra-v2-f01",
+            "context": "abstract",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Traducir una instrucción verbal a una expresión algebraica respetando el orden de las operaciones con paréntesis.",
+            "prompt": "Llamamos n a un número. ¿Qué expresión corresponde a «suma 7 al número y después divide el resultado entre 2»?",
+            "hints": [
+                "Escribe la primera operación y luego aplica la segunda a TODO el resultado.",
+                "Si se divide una suma entera, la suma va entre paréntesis (o toda encima de la raya)."
+            ],
+            "explanation": "Método: traducir paso a paso. Primero «suma 7 al número»: n + 7. Después «divide el resultado entre 2»: (n + 7)/2. Comprobación con n = 3: (3 + 7) ÷ 2 = 5, mientras que 3 + 7/2 = 6,5.",
+            "solution_steps": [
+                "Primera operación: n + 7.",
+                "Segunda, aplicada a todo: (n + 7)/2.",
+                "Comprobar con un número concreto."
+            ],
+            "common_mistakes": [
+                "Olvidar el paréntesis y dividir solo el último término."
+            ],
+            "tags": ["álgebra", "traducir enunciados", "expresiones"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "(n + 7)/2",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "n + 7/2",
+                    "correct": false,
+                    "mistake_tag": "missing_parentheses_order",
+                    "error_category": "procedural",
+                    "feedback": "Sin paréntesis solo se divide el 7 entre 2; hay que dividir todo el resultado n + 7."
+                },
+                {
+                    "key": "C",
+                    "label": "2(n + 7)",
+                    "correct": false,
+                    "mistake_tag": "divide_read_as_multiply",
+                    "error_category": "interpretation",
+                    "feedback": "Eso multiplica por 2; el enunciado pide dividir entre 2."
+                },
+                {
+                    "key": "D",
+                    "label": "2/(n + 7)",
+                    "correct": false,
+                    "mistake_tag": "division_order_reversed",
+                    "error_category": "conceptual",
+                    "feedback": "«Dividir el resultado entre 2» pone el resultado arriba y el 2 abajo, no al revés."
+                }
+            ]
+        },
+        {
+            "code": "math-alg-v2-04",
+            "family": "math.algebra-v2-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 100,
+            "learning_objective": "Construir una expresión de coste «fijo + variable × cantidad» y evaluarla para un valor dado.",
+            "prompt": "Un taxi cobra 3 € al subir más 1,20 € por cada kilómetro. Escribe el coste C en función de los kilómetros k y calcula cuánto cuesta un trayecto de 15 km.",
+            "hints": [
+                "Separa lo que se paga una sola vez (fijo) de lo que se paga por cada unidad (variable).",
+                "La expresión tiene la forma C = fijo + precio por unidad × k. Sustituye k por el valor dado."
+            ],
+            "explanation": "Método: identificar parte fija y parte variable. Fijo: 3 €. Variable: 1,2 € por unidad. Expresión: C = 3 + 1,2k. Para k = 15: C = 3 + 1,2 × 15 = 3 + 18 = 21 €.",
+            "solution_steps": [
+                "Expresión: C = 3 + 1,2k.",
+                "Sustituir: 1,2 × 15 = 18.",
+                "Sumar el fijo: 21 €."
+            ],
+            "common_mistakes": [
+                "Multiplicar también la parte fija por la cantidad.",
+                "Olvidar sumar la parte fija."
+            ],
+            "tags": [
+                "álgebra",
+                "expresiones",
+                "valor numérico",
+                "modelo lineal"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 21.0,
+                "tolerance": 0.001,
+                "expression": "3+1.2*15"
+            },
+            "options": []
+        },
+        {
+            "code": "math-alg-v2-05",
+            "family": "math.algebra-v2-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 100,
+            "learning_objective": "Construir una expresión de coste «fijo + variable × cantidad» y evaluarla para un valor dado.",
+            "prompt": "Un gimnasio cobra 25 € de matrícula (una sola vez) y 30 € cada mes. Escribe el coste total C en función de los meses m y calcula cuánto se paga en total por 8 meses.",
+            "hints": [
+                "Separa lo que se paga una sola vez (fijo) de lo que se paga por cada unidad (variable).",
+                "La expresión tiene la forma C = fijo + precio por unidad × m. Sustituye m por el valor dado."
+            ],
+            "explanation": "Método: identificar parte fija y parte variable. Fijo: 25 €. Variable: 30 € por unidad. Expresión: C = 25 + 30m. Para m = 8: C = 25 + 30 × 8 = 25 + 240 = 265 €.",
+            "solution_steps": [
+                "Expresión: C = 25 + 30m.",
+                "Sustituir: 30 × 8 = 240.",
+                "Sumar el fijo: 265 €."
+            ],
+            "common_mistakes": [
+                "Multiplicar también la parte fija por la cantidad.",
+                "Olvidar sumar la parte fija."
+            ],
+            "tags": [
+                "álgebra",
+                "expresiones",
+                "valor numérico",
+                "modelo lineal"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 265.0,
+                "tolerance": 0.001,
+                "expression": "25+30*8"
+            },
+            "options": []
+        },
+        {
+            "code": "math-alg-v2-06",
+            "family": "math.algebra-v2-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 100,
+            "learning_objective": "Construir una expresión de coste «fijo + variable × cantidad» y evaluarla para un valor dado.",
+            "prompt": "Un fontanero cobra 40 € por el desplazamiento más 35 € por cada hora de trabajo. Escribe el coste C en función de las horas h y calcula cuánto cobra por un trabajo de 3,5 horas.",
+            "hints": [
+                "Separa lo que se paga una sola vez (fijo) de lo que se paga por cada unidad (variable).",
+                "La expresión tiene la forma C = fijo + precio por unidad × h. Sustituye h por el valor dado."
+            ],
+            "explanation": "Método: identificar parte fija y parte variable. Fijo: 40 €. Variable: 35 € por unidad. Expresión: C = 40 + 35h. Para h = 3,5: C = 40 + 35 × 3,5 = 40 + 122,5 = 162,5 €.",
+            "solution_steps": [
+                "Expresión: C = 40 + 35h.",
+                "Sustituir: 35 × 3,5 = 122,5.",
+                "Sumar el fijo: 162,5 €."
+            ],
+            "common_mistakes": [
+                "Multiplicar también la parte fija por la cantidad.",
+                "Olvidar sumar la parte fija."
+            ],
+            "tags": [
+                "álgebra",
+                "expresiones",
+                "valor numérico",
+                "modelo lineal"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 162.5,
+                "tolerance": 0.001,
+                "expression": "40+35*3.5"
+            },
+            "options": []
+        }
+    ]
+}

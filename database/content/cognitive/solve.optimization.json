@@ -1,0 +1,383 @@
+{
+    "topic": "solve.optimization",
+    "exercises": [
+        {
+            "code": "solve-optimization-01",
+            "family": "solve-optimization-f01",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Encontrar un máximo por enumeración acotada de casos enteros.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Tienes 20 m de valla para hacer un corral rectangular. Los lados deben medir un número entero de metros. ¿Cuál es el área máxima que puedes encerrar (en m²)?",
+            "payload": {
+                "unit": "m²"
+            },
+            "answer_key": {
+                "value": 25,
+                "tolerance": 0.001,
+                "expression": "5*5"
+            },
+            "options": [],
+            "hints": [
+                "Si el perímetro es 20, largo + ancho = 10. Haz una tabla con todas las parejas posibles.",
+                "Calcula el área de cada pareja: 1×9, 2×8, 3×7…"
+            ],
+            "explanation": "Método: tabla de casos acotada. Largo + ancho = 10. Parejas (sin repetir el orden): 1×9 = 9, 2×8 = 16, 3×7 = 21, 4×6 = 24, 5×5 = 25. El máximo es 25 m², con un cuadrado de 5 × 5.",
+            "solution_steps": [
+                "Paso 1: 2 × (l + a) = 20 → l + a = 10.",
+                "Paso 2: tabla: 9, 16, 21, 24, 25.",
+                "Paso 3: máximo 25 m² (5 × 5); la tabla está completa, así que no hay otro mejor."
+            ],
+            "common_mistakes": [
+                "Usar 20 como largo + ancho en lugar del perímetro."
+            ],
+            "tags": ["optimización", "enumeración"]
+        },
+        {
+            "code": "solve-optimization-02",
+            "family": "solve-optimization-f01",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Encontrar un máximo por enumeración acotada de casos enteros.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Dos números enteros positivos suman 12. ¿Cuál es el mayor producto posible?",
+            "payload": {},
+            "answer_key": {
+                "value": 36,
+                "tolerance": 0.001,
+                "expression": "6*6"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla: 1 y 11, 2 y 10, 3 y 9…",
+                "Calcula el producto de cada pareja y observa cuándo deja de crecer."
+            ],
+            "explanation": "Método: tabla de casos. Parejas y productos: 1·11 = 11, 2·10 = 20, 3·9 = 27, 4·8 = 32, 5·7 = 35, 6·6 = 36. A partir de ahí se repiten en orden inverso. Máximo: 36.",
+            "solution_steps": [
+                "Paso 1: enumera las parejas que suman 12.",
+                "Paso 2: productos: 11, 20, 27, 32, 35, 36.",
+                "Paso 3: máximo 36, cuando los dos números son iguales."
+            ],
+            "common_mistakes": ["Parar la tabla antes de llegar al centro."],
+            "tags": ["optimización", "enumeración"]
+        },
+        {
+            "code": "solve-optimization-03",
+            "family": "solve-optimization-f01",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Encontrar un mínimo por enumeración acotada de casos enteros.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Un rectángulo tiene lados de longitud entera (en cm) y un área de 36 cm². ¿Cuál es el perímetro mínimo posible (en cm)?",
+            "payload": {
+                "unit": "cm"
+            },
+            "answer_key": {
+                "value": 24,
+                "tolerance": 0.001,
+                "expression": "2*(6+6)"
+            },
+            "options": [],
+            "hints": [
+                "Enumera las parejas de enteros cuyo producto es 36.",
+                "Calcula 2 × (l + a) para cada una."
+            ],
+            "explanation": "Método: tabla de divisores. Parejas con producto 36: 1×36 (perímetro 74), 2×18 (40), 3×12 (30), 4×9 (26), 6×6 (24). Mínimo: 24 cm.",
+            "solution_steps": [
+                "Paso 1: divisores de 36 en parejas: 1·36, 2·18, 3·12, 4·9, 6·6.",
+                "Paso 2: perímetros: 74, 40, 30, 26, 24.",
+                "Paso 3: mínimo 24 cm."
+            ],
+            "common_mistakes": [
+                "Olvidar multiplicar por 2 al calcular el perímetro."
+            ],
+            "tags": ["optimización", "enumeración"]
+        },
+        {
+            "code": "solve-optimization-04",
+            "family": "solve-optimization-f02",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Resolver una mochila pequeña enumerando todas las combinaciones válidas en lugar de usar una regla rápida.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Tu mochila admite como máximo 10 kg. Objetos disponibles (peso; puntos de utilidad):\n- A: 6 kg; 30 puntos\n- B: 5 kg; 20 puntos\n- C: 4 kg; 18 puntos\n- D: 3 kg; 14 puntos\nCada objeto se puede llevar una vez como mucho. ¿Cuál es la máxima utilidad total que puedes llevar?",
+            "payload": {},
+            "answer_key": {
+                "value": 48,
+                "tolerance": 0.001,
+                "expression": "30+18"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con las combinaciones de dos objetos que no superan 10 kg; comprueba también si cabe alguna de tres.",
+                "Cuidado con elegir siempre el objeto con mejor relación puntos/kg: no garantiza el máximo."
+            ],
+            "explanation": "Método: enumerar todas las combinaciones que caben. Con tres objetos, la más ligera (B + C + D) pesa 12 kg: no cabe ninguna. Parejas: A+B 11 kg (no), A+C 10 kg → 48, A+D 9 kg → 44, B+C 9 kg → 38, B+D 8 kg → 34, C+D 7 kg → 32. Máximo: 48 (A + C). La regla «mejor puntos/kg primero» (A, luego D) solo da 44.",
+            "solution_steps": [
+                "Paso 1: descarta tríos: el más ligero pesa 3 + 4 + 5 = 12 kg.",
+                "Paso 2: tabla de parejas válidas: 48, 44, 38, 34, 32.",
+                "Paso 3: máximo 48 con A + C (10 kg)."
+            ],
+            "common_mistakes": [
+                "Usar la regla voraz (mejor relación puntos/kg) sin comprobar todas las combinaciones."
+            ],
+            "tags": ["optimización", "mochila"]
+        },
+        {
+            "code": "solve-optimization-05",
+            "family": "solve-optimization-f02",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Resolver una mochila pequeña enumerando todas las combinaciones válidas en lugar de usar una regla rápida.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Tienes 100 € para actividades de fin de semana. Cada actividad se puede hacer una vez (precio; puntos de diversión):\n- X: 60 €; 9 puntos\n- Y: 50 €; 8 puntos\n- Z: 40 €; 6 puntos\n- W: 30 €; 4 puntos\n¿Cuál es el máximo de puntos de diversión que puedes conseguir sin pasarte del presupuesto?",
+            "payload": {},
+            "answer_key": {
+                "value": 15,
+                "tolerance": 0.001,
+                "expression": "9+6"
+            },
+            "options": [],
+            "hints": [
+                "Comprueba primero si cabe alguna combinación de tres actividades.",
+                "Después haz la tabla de todas las parejas que cuestan 100 € o menos."
+            ],
+            "explanation": "Método: enumeración completa. Tres actividades: la más barata (W + Z + Y) cuesta 120 €: no cabe. Parejas: X+Y 110 € (no), X+Z 100 € → 15, X+W 90 € → 13, Y+Z 90 € → 14, Y+W 80 € → 12, Z+W 70 € → 10. Máximo: 15 (X + Z). Empezar por la mejor relación puntos/euro (Y) lleva a Y + Z = 14.",
+            "solution_steps": [
+                "Paso 1: descarta tríos: mínimo 30 + 40 + 50 = 120 €.",
+                "Paso 2: parejas válidas: 15, 13, 14, 12, 10.",
+                "Paso 3: máximo 15 con X + Z."
+            ],
+            "common_mistakes": [
+                "Elegir primero la opción con mejor relación puntos/euro y no revisar las demás."
+            ],
+            "tags": ["optimización", "mochila"]
+        },
+        {
+            "code": "solve-optimization-06",
+            "family": "solve-optimization-f02",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Resolver una mochila pequeña enumerando todas las combinaciones válidas en lugar de usar una regla rápida.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Un servidor tiene 8 GB de RAM libres. Puedes lanzar estas tareas, cada una como mucho una vez (RAM; beneficio):\n- T1: 5 GB; 9\n- T2: 4 GB; 7\n- T3: 3 GB; 5\n- T4: 2 GB; 3\n¿Cuál es el beneficio máximo sin superar los 8 GB?",
+            "payload": {},
+            "answer_key": {
+                "value": 14,
+                "tolerance": 0.001,
+                "expression": "9+5"
+            },
+            "options": [],
+            "hints": [
+                "¿Cabe algún trío? Suma las tres tareas más ligeras.",
+                "Haz la tabla de parejas que caben en 8 GB."
+            ],
+            "explanation": "Método: enumeración completa. Trío más ligero: T2 + T3 + T4 = 9 GB: no cabe. Parejas: T1+T2 9 GB (no), T1+T3 8 GB → 14, T1+T4 7 GB → 12, T2+T3 7 GB → 12, T2+T4 6 GB → 10, T3+T4 5 GB → 8. Máximo: 14 (T1 + T3).",
+            "solution_steps": [
+                "Paso 1: ningún trío cabe (mínimo 9 GB).",
+                "Paso 2: parejas válidas: 14, 12, 12, 10, 8.",
+                "Paso 3: máximo 14 con T1 + T3."
+            ],
+            "common_mistakes": [
+                "Dejar RAM sin usar por no probar todas las parejas."
+            ],
+            "tags": ["optimización", "mochila"]
+        },
+        {
+            "code": "solve-optimization-07",
+            "family": "solve-optimization-f03",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Elegir la combinación de turnos más barata que cumple una restricción de cobertura completa.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una tienda abre de 9 a 21 h y siempre debe haber al menos una persona. Turnos disponibles (horario; coste):\n- T1: 9–15; 60 €\n- T2: 15–21; 60 €\n- T3: 9–13; 35 €\n- T4: 13–17; 35 €\n- T5: 17–21; 35 €\n- T6: 12–21; 85 €\n¿Qué combinación cubre todo el horario con el menor coste?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "T1 + T5 (95 €).",
+                    "correct": false,
+                    "mistake_tag": "constraint_ignored",
+                    "error_category": "incomplete",
+                    "feedback": "Es más barata, pero de 15 a 17 h no hay nadie. Una solución que incumple la restricción no vale."
+                },
+                {
+                    "key": "B",
+                    "label": "T1 + T2 (120 €).",
+                    "correct": false,
+                    "mistake_tag": "not_minimal",
+                    "error_category": "strategy",
+                    "feedback": "Cubre el horario, pero hay otra combinación válida más barata. Enumera todas las que empiezan a las 9."
+                },
+                {
+                    "key": "C",
+                    "label": "T3 + T4 + T5 (105 €).",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "T3 + T6 (120 €).",
+                    "correct": false,
+                    "mistake_tag": "not_minimal",
+                    "error_category": "strategy",
+                    "feedback": "Cubre el horario, pero no es la más barata. Compara con las demás combinaciones válidas."
+                }
+            ],
+            "hints": [
+                "Las 9 h solo las cubren T1 y T3: organiza los casos según cuál de los dos eliges.",
+                "Para cada caso, mira qué turnos pueden empezar justo cuando termina el anterior."
+            ],
+            "explanation": "Método: árbol de casos desde la apertura. Con T3 (hasta 13): T3+T6 = 120; T3+T4 (hasta 17) + T5 = 105; T3+T4+T2 = 130. Con T1 (hasta 15): T1+T2 = 120; T1+T4+T5 = 130; T1+T6 = 145; T1+T5 deja un hueco de 15 a 17. El mínimo válido es T3 + T4 + T5 = 105 €.",
+            "solution_steps": [
+                "Paso 1: a las 9 empiezan T1 o T3: dos ramas.",
+                "Paso 2: en cada rama, encadena turnos sin huecos hasta las 21 y suma el coste.",
+                "Paso 3: compara las combinaciones válidas: el mínimo es 105 €."
+            ],
+            "common_mistakes": [
+                "Elegir la opción más barata sin comprobar que cumple la restricción."
+            ],
+            "tags": ["optimización", "horarios"]
+        },
+        {
+            "code": "solve-optimization-08",
+            "family": "solve-optimization-f03",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Elegir la combinación de turnos más barata que cumple una restricción de cobertura completa.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un servicio de guardia debe estar cubierto de 8 a 20 h sin huecos. Guardias disponibles (horario; coste):\n- G1: 8–14; 50 €\n- G2: 14–20; 50 €\n- G3: 8–11; 25 €\n- G4: 11–16; 40 €\n- G5: 16–20; 30 €\n- G6: 10–20; 75 €\n¿Qué combinación cubre todo el horario con el menor coste?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "G3 + G4 + G5 (95 €).",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "G1 + G5 (80 €).",
+                    "correct": false,
+                    "mistake_tag": "constraint_ignored",
+                    "error_category": "incomplete",
+                    "feedback": "De 14 a 16 h nadie está de guardia: incumple la restricción."
+                },
+                {
+                    "key": "C",
+                    "label": "G1 + G2 (100 €).",
+                    "correct": false,
+                    "mistake_tag": "not_minimal",
+                    "error_category": "strategy",
+                    "feedback": "Es válida, pero existe otra combinación válida más barata."
+                },
+                {
+                    "key": "D",
+                    "label": "G3 + G6 (100 €).",
+                    "correct": false,
+                    "mistake_tag": "not_minimal",
+                    "error_category": "strategy",
+                    "feedback": "Es válida, pero no es la más barata. Revisa la rama que empieza con G3."
+                }
+            ],
+            "hints": [
+                "A las 8 h solo empiezan G1 y G3: separa los casos.",
+                "En cada rama, encadena guardias sin dejar huecos y suma."
+            ],
+            "explanation": "Método: árbol de casos. Rama G3 (hasta 11): G3+G6 = 100; G3+G4 (hasta 16) + G5 = 95; G3+G4+G2 = 115. Rama G1 (hasta 14): G1+G2 = 100; G1+G4+G5 = 120; G1+G6 = 125; G1+G5 deja hueco de 14 a 16. Mínimo válido: G3 + G4 + G5 = 95 €.",
+            "solution_steps": [
+                "Paso 1: dos ramas según quién cubre las 8 h: G1 o G3.",
+                "Paso 2: completa cada rama sin huecos y calcula el coste.",
+                "Paso 3: el mínimo válido es 95 €."
+            ],
+            "common_mistakes": [
+                "Aceptar una combinación con huecos por ser más barata."
+            ],
+            "tags": ["optimización", "horarios"]
+        },
+        {
+            "code": "solve-optimization-09",
+            "family": "solve-optimization-f04",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 240,
+            "learning_objective": "Maximizar un beneficio con dos restricciones enumerando sistemáticamente una variable y ajustando la otra.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Un taller fabrica sillas y mesas.\n- Silla: 2 h de trabajo; beneficio 30 €.\n- Mesa: 4 h de trabajo; beneficio 50 €.\nEsta semana hay 20 h de trabajo y madera para 6 piezas en total como mucho (cada silla o mesa cuenta como una pieza). ¿Cuál es el beneficio máximo (en €)?",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 260,
+                "tolerance": 0.001,
+                "expression": "2*30+4*50"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla por número de mesas (0, 1, 2…). Para cada fila, calcula cuántas sillas permiten las horas y cuántas la madera.",
+                "En cada fila, el número de sillas es el menor de los dos límites."
+            ],
+            "explanation": "Método: tabla con una fila por número de mesas m. Sillas máximas = mín((20 − 4m) ÷ 2; 6 − m). m=0: 6 sillas → 180. m=1: mín(8; 5) = 5 → 200. m=2: mín(6; 4) = 4 → 220. m=3: mín(4; 3) = 3 → 240. m=4: mín(2; 2) = 2 → 260. m=5: 0 sillas → 250. Máximo: 260 € con 4 mesas y 2 sillas (20 h y 6 piezas).",
+            "solution_steps": [
+                "Paso 1: variables: m mesas y s sillas; restricciones: 2s + 4m ≤ 20 y s + m ≤ 6.",
+                "Paso 2: tabla por m de 0 a 5 con s = mín de los dos límites: 180, 200, 220, 240, 260, 250.",
+                "Paso 3: máximo 260 €; comprobación: 2·2 + 4·4 = 20 h y 6 piezas ✓."
+            ],
+            "common_mistakes": [
+                "Mirar solo una restricción (las horas o la madera) e ignorar la otra."
+            ],
+            "tags": ["optimización", "restricciones"]
+        },
+        {
+            "code": "solve-optimization-10",
+            "family": "solve-optimization-f04",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 240,
+            "learning_objective": "Maximizar un beneficio con dos restricciones enumerando sistemáticamente una variable y ajustando la otra.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Una panadería prepara cajas de galletas.\n- Caja A: 1 kg de harina y 1 h de horno; beneficio 4 €.\n- Caja B: 2 kg de harina y 3 h de horno; beneficio 9 €.\nHoy tiene 12 kg de harina y 15 h de horno. ¿Cuál es el beneficio máximo (en €)?",
+            "payload": {
+                "unit": "€"
+            },
+            "answer_key": {
+                "value": 51,
+                "tolerance": 0.001,
+                "expression": "6*4+3*9"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla por número de cajas B (0, 1, 2…). Para cada fila, calcula cuántas A permite la harina y cuántas el horno.",
+                "Las cajas A posibles son el menor de los dos límites."
+            ],
+            "explanation": "Método: tabla con una fila por número de cajas B (b). A máximas = mín(12 − 2b; 15 − 3b). b=0: 12 → 48. b=1: mín(10; 12) = 10 → 49. b=2: mín(8; 9) = 8 → 50. b=3: mín(6; 6) = 6 → 51. b=4: mín(4; 3) = 3 → 48. b=5: mín(2; 0) = 0 → 45. Máximo: 51 € con 6 A y 3 B.",
+            "solution_steps": [
+                "Paso 1: restricciones: a + 2b ≤ 12 (harina) y a + 3b ≤ 15 (horno).",
+                "Paso 2: tabla por b de 0 a 5: 48, 49, 50, 51, 48, 45.",
+                "Paso 3: máximo 51 €; comprobación: harina 6 + 6 = 12 kg, horno 6 + 9 = 15 h ✓."
+            ],
+            "common_mistakes": [
+                "Llenar todo con el producto de mayor beneficio unitario sin revisar las combinaciones."
+            ],
+            "tags": ["optimización", "restricciones"]
+        }
+    ]
+}

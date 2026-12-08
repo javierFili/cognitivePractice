@@ -1,0 +1,458 @@
+{
+    "topic": "prog.data_structures",
+    "exercises": [
+        {
+            "code": "prog-ds-01",
+            "family": "prog.data-structures-f01",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Trazar una pila (LIFO) en PHP anotando su contenido tras cada push y pop.",
+            "instructions": "Haz una tabla con el contenido de la estructura después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP? (array_push añade al final y array_pop quita y devuelve el último elemento.)",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$pila = [];\narray_push($pila, \"A\");\narray_push($pila, \"B\");\necho array_pop($pila);\narray_push($pila, \"C\");\narray_push($pila, \"D\");\necho array_pop($pila);\necho array_pop($pila);"
+            },
+            "answer_key": {
+                "output": "BDC",
+                "accepted": ["BDC"]
+            },
+            "options": [],
+            "hints": [
+                "Una pila es LIFO: el último en entrar es el primero en salir.",
+                "Anota la pila completa después de cada línea, no solo lo que se imprime."
+            ],
+            "explanation": "Método: dibuja la pila como una lista cuyo extremo derecho es la cima y actualízala línea a línea. Una pila es LIFO: sale primero el último que entró. Tras push A y push B, pop devuelve B. Luego entran C y D; los dos pop devuelven D y después C. Se imprime BDC y en la pila queda [A].",
+            "solution_steps": [
+                "Paso 1: escribe la pila vacía [] y ve línea a línea.",
+                "push A → [A]; push B → [A, B]; pop → imprime B, queda [A].",
+                "push C → [A, C]; push D → [A, C, D].",
+                "pop → imprime D, queda [A, C]; pop → imprime C, queda [A].",
+                "Salida: BDC."
+            ],
+            "common_mistakes": [
+                "Tratar la pila como una cola y sacar primero A (orden de llegada).",
+                "Olvidar que el primer pop ya imprime algo antes de añadir C y D."
+            ],
+            "tags": ["pila", "lifo", "php", "traza"]
+        },
+        {
+            "code": "prog-ds-02",
+            "family": "prog.data-structures-f01",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Trazar una pila (LIFO) en Java con ArrayDeque, push y pop.",
+            "instructions": "Haz una tabla con el contenido de la estructura después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código Java? (En un ArrayDeque usado como pila, push pone el elemento en la cima y pop quita y devuelve la cima.)",
+            "payload": {
+                "language": "java",
+                "code": "Deque<String> pila = new ArrayDeque<>();\npila.push(\"x\");\npila.push(\"y\");\npila.push(\"z\");\nString s = pila.pop();\npila.push(\"w\");\ns = s + pila.pop() + pila.pop();\nSystem.out.println(s);"
+            },
+            "answer_key": {
+                "output": "zwy",
+                "accepted": ["zwy"]
+            },
+            "options": [],
+            "hints": [
+                "push y pop actúan siempre sobre el mismo extremo: la cima.",
+                "Después de push(\"w\"), ¿qué elemento está en la cima?"
+            ],
+            "explanation": "Método: escribe la pila con la cima a la izquierda y actualízala tras cada operación. Tras push x, y, z la cima es z; pop devuelve z. Luego push w deja la cima en w; los dos pop siguientes devuelven w y después y. Java evalúa s + pila.pop() + pila.pop() de izquierda a derecha, así que s = \"z\" + \"w\" + \"y\" = \"zwy\".",
+            "solution_steps": [
+                "Paso 1: tabla con la pila (cima a la izquierda).",
+                "push x, y, z → [z, y, x].",
+                "pop → s = \"z\", pila [y, x].",
+                "push w → [w, y, x].",
+                "pop → \"w\", luego pop → \"y\": s = \"zwy\"."
+            ],
+            "common_mistakes": [
+                "Pensar que pop saca el primero que entró (x).",
+                "Olvidar que w entra en la cima y sale antes que y."
+            ],
+            "tags": ["pila", "lifo", "java", "traza"]
+        },
+        {
+            "code": "prog-ds-03",
+            "family": "prog.data-structures-f01",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Trazar un historial de deshacer implementado como pila en PHP.",
+            "instructions": "Haz una tabla con el contenido de la estructura después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "Un editor guarda las acciones en un historial y «deshacer» quita la última. ¿Qué imprime este código PHP? ($a[] = x añade al final; end($a) devuelve el último elemento sin quitarlo.)",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$historial = [];\n$historial[] = \"escribir hola\";\n$historial[] = \"negrita\";\n$historial[] = \"borrar palabra\";\narray_pop($historial);\n$historial[] = \"cursiva\";\narray_pop($historial);\necho end($historial);"
+            },
+            "answer_key": {
+                "output": "negrita",
+                "accepted": ["negrita"]
+            },
+            "options": [],
+            "hints": [
+                "Deshacer siempre afecta a la acción más reciente.",
+                "end() solo mira el último elemento; no lo quita."
+            ],
+            "explanation": "Método: el historial es una pila; anota su contenido tras cada línea. Tras las tres acciones: [escribir hola, negrita, borrar palabra]. Deshacer quita «borrar palabra». Se añade «cursiva» y el siguiente deshacer la quita. Queda [escribir hola, negrita] y end() devuelve el último: negrita.",
+            "solution_steps": [
+                "Paso 1: escribe el historial tras las tres primeras líneas: [escribir hola, negrita, borrar palabra].",
+                "array_pop → [escribir hola, negrita].",
+                "Añadir cursiva → [escribir hola, negrita, cursiva]; array_pop → [escribir hola, negrita].",
+                "end → negrita."
+            ],
+            "common_mistakes": [
+                "Creer que el segundo deshacer quita «negrita» en lugar de «cursiva».",
+                "Confundir end() con el primer elemento del array."
+            ],
+            "tags": ["pila", "deshacer", "php", "traza"]
+        },
+        {
+            "code": "prog-ds-04",
+            "family": "prog.data-structures-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Elegir la estructura de datos según la operación dominante (comprobar pertenencia).",
+            "instructions": "Identifica la operación que más se repite y elige la estructura que la hace directa y rápida.",
+            "prompt": "Un servicio de registro recibe muchas altas por segundo. Para cada alta debe comprobar si el email ya existe entre 1 000 000 de emails registrados. No importa el orden ni hay nada más que guardar por email. ¿Qué estructura conviene en memoria?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una lista/array recorrida de principio a fin",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_list_linear_search",
+                    "error_category": "strategy",
+                    "feedback": "Una lista sirve, pero buscar en ella obliga a recorrerla: con muchos datos y muchas consultas es lenta. Revisa qué operación se repite más."
+                },
+                {
+                    "key": "B",
+                    "label": "Una pila (LIFO)",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_stack_wrong",
+                    "error_category": "conceptual",
+                    "feedback": "Una pila solo da acceso al último elemento que entró. Pregúntate si el problema necesita «lo más reciente primero»."
+                },
+                {
+                    "key": "C",
+                    "label": "Una cola (FIFO)",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_queue_wrong",
+                    "error_category": "conceptual",
+                    "feedback": "Una cola da acceso al elemento más antiguo (orden de llegada). Pregúntate si el problema necesita realmente ese orden."
+                },
+                {
+                    "key": "D",
+                    "label": "Un conjunto (Set)",
+                    "correct": true
+                },
+                {
+                    "key": "E",
+                    "label": "Un mapa/diccionario (clave → valor)",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_map_wrong",
+                    "error_category": "conceptual",
+                    "feedback": "Un mapa asocia cada clave a un valor. Si no hay ningún valor que asociar, es más de lo que necesitas o no encaja con el orden pedido."
+                }
+            ],
+            "hints": [
+                "¿Qué pregunta se hace millones de veces?",
+                "¿Necesitas guardar algo junto a cada email, o solo saber si está?"
+            ],
+            "explanation": "Método: 1) escribe la operación dominante; 2) mira qué estructura la resuelve directamente. Aquí la operación es «¿está este email?», sin orden ni valor asociado. Un conjunto (HashSet en Java, claves de un array asociativo en PHP) responde en tiempo aproximadamente constante. Una lista obligaría a recorrer hasta 1 000 000 elementos por alta.",
+            "solution_steps": [
+                "Paso 1: operación dominante → comprobar pertenencia (¿existe?).",
+                "Paso 2: no hace falta orden ni valor asociado → conjunto.",
+                "Paso 3: compara costes: lista ≈ n comparaciones por consulta; conjunto ≈ 1."
+            ],
+            "common_mistakes": [
+                "Usar una lista y buscar con contains/in_array en cada alta.",
+                "Elegir un mapa sin tener ningún valor que asociar."
+            ],
+            "tags": ["estructuras", "conjunto", "elección"]
+        },
+        {
+            "code": "prog-ds-05",
+            "family": "prog.data-structures-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Elegir la estructura de datos según la operación dominante (volver a lo más reciente).",
+            "instructions": "Identifica la operación que más se repite y elige la estructura que la hace directa y rápida.",
+            "prompt": "Implementas el botón «Atrás» de una aplicación: cada vez que el usuario abre una pantalla se guarda, y al pulsar «Atrás» debe volver a la pantalla visitada justo antes, y luego a la anterior, etc. ¿Qué estructura conviene?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una lista/array recorrida de principio a fin",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_list_linear_search",
+                    "error_category": "strategy",
+                    "feedback": "Una lista sirve, pero buscar en ella obliga a recorrerla: con muchos datos y muchas consultas es lenta. Revisa qué operación se repite más."
+                },
+                {
+                    "key": "B",
+                    "label": "Una pila (LIFO)",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Una cola (FIFO)",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_queue_wrong",
+                    "error_category": "conceptual",
+                    "feedback": "Una cola da acceso al elemento más antiguo (orden de llegada). Pregúntate si el problema necesita realmente ese orden."
+                },
+                {
+                    "key": "D",
+                    "label": "Un conjunto (Set)",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_set_wrong",
+                    "error_category": "conceptual",
+                    "feedback": "Un conjunto solo responde «¿está o no está?». Fíjate si además necesitas guardar un valor asociado o un orden."
+                },
+                {
+                    "key": "E",
+                    "label": "Un mapa/diccionario (clave → valor)",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_map_wrong",
+                    "error_category": "conceptual",
+                    "feedback": "Un mapa asocia cada clave a un valor. Si no hay ningún valor que asociar, es más de lo que necesitas o no encaja con el orden pedido."
+                }
+            ],
+            "hints": [
+                "¿La pantalla que necesitas es la más antigua o la más reciente?",
+                "Piensa en una pila de platos: ¿cuál coges primero?"
+            ],
+            "explanation": "Método: 1) escribe la operación dominante; 2) mira qué estructura la resuelve directamente. Aquí siempre se necesita la pantalla más reciente que aún no se ha deshecho: último en entrar, primero en salir. Eso es exactamente una pila: abrir pantalla = push, Atrás = pop.",
+            "solution_steps": [
+                "Paso 1: operación dominante → recuperar la última pantalla guardada.",
+                "Paso 2: «último en entrar, primero en salir» → pila.",
+                "Paso 3: abrir pantalla = push; Atrás = pop."
+            ],
+            "common_mistakes": [
+                "Elegir una cola, que devolvería la primera pantalla visitada.",
+                "Usar un conjunto, que pierde el orden y las visitas repetidas."
+            ],
+            "tags": ["estructuras", "pila", "elección"]
+        },
+        {
+            "code": "prog-ds-06",
+            "family": "prog.data-structures-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Elegir la estructura de datos según la operación dominante (consultar un valor por clave).",
+            "instructions": "Identifica la operación que más se repite y elige la estructura que la hace directa y rápida.",
+            "prompt": "Una tienda tiene 50 000 productos. En cada petición llega un código SKU y hay que obtener su precio lo más rápido posible. ¿Qué estructura conviene en memoria?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una lista/array recorrida de principio a fin",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_list_linear_search",
+                    "error_category": "strategy",
+                    "feedback": "Una lista sirve, pero buscar en ella obliga a recorrerla: con muchos datos y muchas consultas es lenta. Revisa qué operación se repite más."
+                },
+                {
+                    "key": "B",
+                    "label": "Una pila (LIFO)",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_stack_wrong",
+                    "error_category": "conceptual",
+                    "feedback": "Una pila solo da acceso al último elemento que entró. Pregúntate si el problema necesita «lo más reciente primero»."
+                },
+                {
+                    "key": "C",
+                    "label": "Una cola (FIFO)",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_queue_wrong",
+                    "error_category": "conceptual",
+                    "feedback": "Una cola da acceso al elemento más antiguo (orden de llegada). Pregúntate si el problema necesita realmente ese orden."
+                },
+                {
+                    "key": "D",
+                    "label": "Un conjunto (Set)",
+                    "correct": false,
+                    "mistake_tag": "ds_choose_set_wrong",
+                    "error_category": "conceptual",
+                    "feedback": "Un conjunto solo responde «¿está o no está?». Fíjate si además necesitas guardar un valor asociado o un orden."
+                },
+                {
+                    "key": "E",
+                    "label": "Un mapa/diccionario (clave → valor)",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "¿Cuál es el dato que llega y cuál el que quieres obtener?",
+                "¿Qué estructura guarda pares clave → valor?"
+            ],
+            "explanation": "Método: 1) escribe la operación dominante; 2) mira qué estructura la resuelve directamente. Aquí la operación es «dado un SKU, dame su precio»: hay una clave (SKU) y un valor asociado (precio). Un mapa (HashMap en Java, array asociativo en PHP) lo devuelve en tiempo aproximadamente constante. Un conjunto diría si el SKU existe, pero no guarda el precio.",
+            "solution_steps": [
+                "Paso 1: operación dominante → buscar el precio a partir del SKU.",
+                "Paso 2: hay clave y valor → mapa.",
+                "Paso 3: la lista obligaría a recorrer hasta 50 000 productos por petición."
+            ],
+            "common_mistakes": [
+                "Elegir un conjunto: sabe si existe el SKU pero no guarda el precio.",
+                "Recorrer una lista de productos en cada petición."
+            ],
+            "tags": ["estructuras", "mapa", "elección"]
+        },
+        {
+            "code": "prog-ds-07",
+            "family": "prog.data-structures-f03",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Trazar una cola (FIFO) en Java con offer, poll y peek.",
+            "instructions": "Haz una tabla con el contenido de la estructura después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código Java? (offer añade al final de la cola, poll quita y devuelve el primero, peek devuelve el primero sin quitarlo.)",
+            "payload": {
+                "language": "java",
+                "code": "Queue<Integer> cola = new LinkedList<>();\ncola.offer(10);\ncola.offer(20);\ncola.offer(30);\nint a = cola.poll();\ncola.offer(a + 5);\nint b = cola.poll();\nSystem.out.println(b + \" \" + cola.peek());"
+            },
+            "answer_key": {
+                "output": "20 30",
+                "accepted": ["20 30"]
+            },
+            "options": [],
+            "hints": [
+                "Una cola funciona como la fila del supermercado.",
+                "El 15 entra por el final, no por el principio."
+            ],
+            "explanation": "Método: escribe la cola con el frente a la izquierda y actualízala tras cada línea. Cola FIFO: sale primero el que llegó primero. [10, 20, 30] → poll devuelve 10 → [20, 30] → offer 15 → [20, 30, 15] → poll devuelve 20 → [30, 15]. peek devuelve 30. Se imprime «20 30».",
+            "solution_steps": [
+                "Paso 1: offer 10, 20, 30 → [10, 20, 30].",
+                "a = poll → 10; cola [20, 30].",
+                "offer(a + 5) → [20, 30, 15].",
+                "b = poll → 20; cola [30, 15].",
+                "peek → 30. Salida: 20 30."
+            ],
+            "common_mistakes": [
+                "Poner el 15 al principio de la cola.",
+                "Confundir peek con poll y quitar también el 30."
+            ],
+            "tags": ["cola", "fifo", "java", "traza"]
+        },
+        {
+            "code": "prog-ds-08",
+            "family": "prog.data-structures-f03",
+            "context": "programming",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Trazar una cola (FIFO) en PHP con array_shift y añadidos al final.",
+            "instructions": "Haz una tabla con el contenido de la estructura después de cada línea y escribe exactamente lo que imprime.",
+            "prompt": "Una cola de atención al cliente. ¿Qué imprime este código PHP? (array_shift quita y devuelve el primer elemento y reindexa desde 0; $a[] = x añade al final.)",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$cola = [\"Ana\", \"Luis\", \"Marta\"];\n$atendido = array_shift($cola);\n$cola[] = \"Pedro\";\n$cola[] = $atendido;\narray_shift($cola);\necho $cola[0] . \" \" . count($cola);"
+            },
+            "answer_key": {
+                "output": "Marta 3",
+                "accepted": ["Marta 3"]
+            },
+            "options": [],
+            "hints": [
+                "Lo que vuelve a la cola entra por el final.",
+                "El segundo array_shift también quita a alguien; ¿a quién?"
+            ],
+            "explanation": "Método: escribe la cola con el frente a la izquierda y actualízala tras cada línea. [Ana, Luis, Marta] → array_shift devuelve Ana → [Luis, Marta] → se añaden Pedro y Ana al final → [Luis, Marta, Pedro, Ana] → array_shift quita a Luis → [Marta, Pedro, Ana]. $cola[0] es Marta y hay 3 elementos: «Marta 3».",
+            "solution_steps": [
+                "Paso 1: cola inicial [Ana, Luis, Marta].",
+                "array_shift → $atendido = Ana; [Luis, Marta].",
+                "Añadir Pedro y Ana → [Luis, Marta, Pedro, Ana].",
+                "array_shift → quita Luis; [Marta, Pedro, Ana].",
+                "Salida: Marta 3."
+            ],
+            "common_mistakes": [
+                "Olvidar el segundo array_shift (respuesta «Luis 4»).",
+                "Pensar que Ana vuelve al principio de la cola."
+            ],
+            "tags": ["cola", "fifo", "php", "traza"]
+        },
+        {
+            "code": "prog-ds-09",
+            "family": "prog.data-structures-f04",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Comparar el coste total de búsquedas en una lista y en un conjunto con datos-incógnita-cálculo.",
+            "instructions": "Escribe solo el número, sin puntos ni espacios.",
+            "prompt": "Una API guarda 2 000 IDs de usuarios bloqueados en un ArrayList y llegan 300 peticiones; en cada una se llama a lista.contains(id). Supón el peor caso: ningún ID está bloqueado, así que cada contains compara con los 2 000 elementos. Si cambias a un HashSet, supón que cada consulta cuesta 1 operación. ¿Cuántas operaciones en total te ahorras?",
+            "payload": {},
+            "answer_key": {
+                "value": 599700,
+                "tolerance": 0.0001,
+                "expression": "300*2000 - 300"
+            },
+            "options": [],
+            "hints": [
+                "Calcula primero el coste de una consulta en cada estructura y luego multiplica por el número de consultas.",
+                "El ahorro es la diferencia entre los dos totales."
+            ],
+            "explanation": "Método datos-incógnita-cálculo. Datos: n = 2 000 elementos, q = 300 consultas. Lista: cada consulta en el peor caso recorre n → total q·n = 300 · 2 000 = 600 000. Conjunto: q · 1 = 300. Ahorro = 600 000 − 300 = 599 700.",
+            "solution_steps": [
+                "Paso 1: datos → n = 2 000, q = 300; incógnita → operaciones(lista) − operaciones(set).",
+                "Paso 2: lista = 300 · 2 000 = 600 000.",
+                "Paso 3: set = 300 · 1 = 300.",
+                "Paso 4: ahorro = 600 000 − 300 = 599 700."
+            ],
+            "common_mistakes": [
+                "Dar el total de la lista (600 000) sin restar el coste del set.",
+                "Sumar 2 000 + 300 en lugar de multiplicar."
+            ],
+            "tags": ["coste", "conjunto", "lista", "búsqueda"]
+        },
+        {
+            "code": "prog-ds-10",
+            "family": "prog.data-structures-f04",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Comparar el coste total de búsquedas en un array y en un mapa con datos-incógnita-cálculo.",
+            "instructions": "Escribe solo el número, sin puntos ni espacios.",
+            "prompt": "Un script PHP valida 250 líneas de pedido. Para cada línea comprueba con in_array($sku, $catalogo) si el SKU está en un array de 4 000 SKU. Supón el peor caso: in_array compara con los 4 000 elementos en cada llamada. Si conviertes el catálogo en un array asociativo y usas isset($catalogo[$sku]), supón que cada consulta cuesta 1 operación. ¿Cuántas operaciones en total te ahorras?",
+            "payload": {},
+            "answer_key": {
+                "value": 999750,
+                "tolerance": 0.0001,
+                "expression": "250*4000 - 250"
+            },
+            "options": [],
+            "hints": [
+                "Calcula el coste de una consulta con cada método y multiplícalo por las consultas.",
+                "El ahorro es la resta de los dos totales."
+            ],
+            "explanation": "Método datos-incógnita-cálculo. Datos: n = 4 000 SKU, q = 250 consultas. Array con in_array: q·n = 250 · 4 000 = 1 000 000. Array asociativo con isset: 250 · 1 = 250. Ahorro = 1 000 000 − 250 = 999 750.",
+            "solution_steps": [
+                "Paso 1: datos → n = 4 000, q = 250; incógnita → operaciones(in_array) − operaciones(isset).",
+                "Paso 2: in_array = 250 · 4 000 = 1 000 000.",
+                "Paso 3: isset = 250.",
+                "Paso 4: ahorro = 999 750."
+            ],
+            "common_mistakes": [
+                "Responder 1 000 000 sin restar las 250 operaciones que siguen haciéndose.",
+                "Pensar que isset también recorre todo el array."
+            ],
+            "tags": ["coste", "mapa", "php", "búsqueda"]
+        }
+    ]
+}

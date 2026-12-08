@@ -1,0 +1,386 @@
+{
+    "lessons": [
+        {
+            "topic": "comp.variables",
+            "title": "Variables: seguir sus valores con una tabla",
+            "summary": "Una variable guarda un solo valor que se sobrescribe en cada asignación. La tabla de variables evita perder la cuenta.",
+            "body": "Una variable es una caja con nombre que guarda un valor. Cada asignación (x = …) borra el valor anterior y pone uno nuevo. La expresión de la derecha se calcula primero con los valores actuales, y solo después se guarda el resultado en la variable de la izquierda.\n\nPor eso total = total * 3 tiene sentido: toma el total actual, lo multiplica y guarda el resultado en el mismo sitio. Los operadores abreviados funcionan igual: c += 5 es c = c + 5.\n\nPara no equivocarte, haz una tabla con una columna por variable y una fila por instrucción. En cada fila, copia los valores que no cambian y actualiza solo la variable asignada. No intentes llevar los valores de memoria.\n\nError típico: intercambiar dos variables con x = y; y = x. Tras la primera línea, el valor original de x se ha perdido y ambas quedan iguales. Hace falta una variable temporal (tmp = x; x = y; y = tmp).",
+            "method": {
+                "name": "Tabla de variables",
+                "steps": [
+                    "Crea una columna por variable y una fila por instrucción.",
+                    "En cada fila, calcula la parte derecha con los valores de la fila anterior.",
+                    "Escribe el nuevo valor solo en la variable asignada y copia las demás.",
+                    "Al final, lee la última fila para responder."
+                ]
+            },
+            "worked_example": {
+                "problem": "a = 3\nb = 5\na = a + b\nb = a - b\na = a - b\n¿Cuánto valen a y b al final?",
+                "steps": [
+                    "Fila 1 y 2: a = 3, b = 5.",
+                    "a = a + b = 3 + 5 → a = 8, b = 5.",
+                    "b = a - b = 8 - 5 → a = 8, b = 3.",
+                    "a = a - b = 8 - 3 → a = 5, b = 3."
+                ],
+                "answer": "a = 5 y b = 3 (se han intercambiado)."
+            },
+            "key_ideas": [
+                "Una asignación sobrescribe el valor anterior.",
+                "La parte derecha se evalúa antes de guardar.",
+                "La tabla sustituye a la memoria."
+            ],
+            "common_pitfalls": [
+                "Intercambiar con x = y; y = x sin variable temporal.",
+                "Usar un valor antiguo después de que se haya sobrescrito."
+            ]
+        },
+        {
+            "topic": "comp.conditionals",
+            "title": "Condicionales: orden de las ramas y valores frontera",
+            "summary": "En una cadena if / else if solo se ejecuta la primera rama verdadera. Cómo trazarla y probar los valores frontera.",
+            "body": "En una cadena if / else if / else, las condiciones se evalúan de arriba abajo y solo se ejecuta la primera que es verdadera; las demás se ignoran aunque también lo sean.\n\nEsto hace que el orden importe. Si escribes if (total >= 100) descuento = 10; else if (total >= 500) descuento = 25;, la segunda rama nunca se ejecuta: cualquier total de 500 o más ya cumplió la primera. Las condiciones más restrictivas deben ir primero.\n\nFíjate también en las fronteras: >= frente a >. Con «nota >= 70 es B», un 70 es B, pero un 69 no. Para probar un condicional, elige un valor de cada rama y los valores justo en cada frontera.\n\nPara negar condiciones compuestas usa las leyes de De Morgan: !(a > 5 && b < 3) equivale a (a <= 5 || b >= 3). Se niega cada parte y el && pasa a ||.",
+            "method": {
+                "name": "Traza de la primera rama verdadera",
+                "steps": [
+                    "Escribe el valor de entrada.",
+                    "Evalúa las condiciones de arriba abajo, anotando verdadero o falso.",
+                    "Detente en la primera verdadera: esa es la rama que se ejecuta.",
+                    "Repite con los valores frontera de cada condición."
+                ]
+            },
+            "worked_example": {
+                "problem": "function clasificar(nota) {\n  if (nota >= 90) return \"A\";\n  else if (nota >= 70) return \"B\";\n  else if (nota >= 50) return \"C\";\n  else return \"D\";\n}\n¿Qué devuelve con 70, con 49 y con 90?",
+                "steps": [
+                    "nota = 70: 70 >= 90 falso; 70 >= 70 verdadero → \"B\".",
+                    "nota = 49: 49 >= 90 falso; 49 >= 70 falso; 49 >= 50 falso → else → \"D\".",
+                    "nota = 90: 90 >= 90 verdadero → \"A\" (no se evalúa nada más)."
+                ],
+                "answer": "70 → \"B\", 49 → \"D\", 90 → \"A\"."
+            },
+            "key_ideas": [
+                "Solo se ejecuta la primera rama verdadera.",
+                "Las condiciones más restrictivas van primero.",
+                "Prueba siempre los valores frontera."
+            ],
+            "common_pitfalls": [
+                "Ordenar las condiciones de menos a más restrictiva.",
+                "Confundir >= con >."
+            ]
+        },
+        {
+            "topic": "comp.loops",
+            "title": "Bucles: contar iteraciones y trazar el acumulador",
+            "summary": "Cómo saber cuántas veces se repite un bucle y qué valor tiene la variable acumuladora al final.",
+            "body": "Un bucle for tiene tres partes: inicio (i = 2), condición (i < 15) y actualización (i += 4). Se comprueba la condición antes de cada vuelta; cuando es falsa, el bucle termina sin ejecutar el cuerpo.\n\nPara contar iteraciones, lista los valores que toma i: 2, 6, 10, 14. El siguiente sería 18, que ya no cumple i < 15, así que hay 4 iteraciones. Con paso 1, for (i = 0; i < n; i++) se ejecuta n veces y for (i = 1; i <= n; i++) también n veces; for (i = 0; i <= n; i++) se ejecuta n + 1 veces.\n\nPara saber qué calcula el bucle, usa una tabla con una fila por iteración: valor de i, si se cumple la condición y valor del acumulador después del cuerpo.\n\nError típico: el error de uno (off-by-one), por confundir < con <= o empezar en 1 en vez de en 0. Comprueba siempre la primera y la última iteración.",
+            "method": {
+                "name": "Tabla de iteraciones",
+                "steps": [
+                    "Anota el valor inicial de la variable de control y del acumulador.",
+                    "Comprueba la condición; si es falsa, termina.",
+                    "Ejecuta el cuerpo y anota el nuevo valor del acumulador.",
+                    "Aplica la actualización y vuelve a comprobar.",
+                    "Cuenta las filas para saber las iteraciones."
+                ]
+            },
+            "worked_example": {
+                "problem": "suma = 0\nfor (i = 2; i < 15; i += 4) {\n  suma += i;\n}\n¿Cuántas iteraciones hay y cuánto vale suma?",
+                "steps": [
+                    "i = 2: 2 < 15 sí → suma = 2.",
+                    "i = 6: sí → suma = 8.",
+                    "i = 10: sí → suma = 18.",
+                    "i = 14: sí → suma = 32.",
+                    "i = 18: 18 < 15 no → fin. 4 iteraciones."
+                ],
+                "answer": "4 iteraciones; suma = 32."
+            },
+            "key_ideas": [
+                "La condición se comprueba antes de cada vuelta.",
+                "Lista los valores de i para contar.",
+                "Revisa la primera y la última iteración."
+            ],
+            "common_pitfalls": [
+                "Confundir < con <= (error de uno).",
+                "Contar también el valor que ya no cumple la condición."
+            ]
+        },
+        {
+            "topic": "comp.code_tracing",
+            "title": "Trazado de código: ejecutar a mano línea a línea",
+            "summary": "Leer código como lo haría el ordenador: una línea cada vez, con una tabla de variables y la salida anotada aparte.",
+            "body": "Trazar código es ejecutarlo a mano, exactamente como lo haría el ordenador, sin suponer lo que «debería» hacer. Es la habilidad base para depurar y para revisar código ajeno.\n\nUsa una tabla: una columna por variable, otra para la condición que se evalúa y otra para lo que se imprime. Avanza una línea cada vez. En los bucles, añade una fila por iteración; en los condicionales, anota si la condición es verdadera o falsa antes de decidir qué rama sigue.\n\nPresta atención a detalles que cambian el resultado: división entera (7 // 2 = 3 en Python, intdiv en PHP), índices que empiezan en 0, el orden de las instrucciones dentro del bucle (¿se imprime antes o después de actualizar?) y la diferencia entre = (asignar) y == (comparar).\n\nError típico: saltarse una iteración o aplicar la rama equivocada por leer la condición de memoria. Escríbela siempre con los valores sustituidos.",
+            "method": {
+                "name": "Tabla de traza",
+                "steps": [
+                    "Haz columnas para cada variable, la condición y la salida.",
+                    "Ejecuta una línea cada vez, sustituyendo valores en las expresiones.",
+                    "En cada if, escribe la condición con números y su resultado.",
+                    "En cada iteración, añade una fila nueva.",
+                    "Responde con la columna de salida, en orden."
+                ]
+            },
+            "worked_example": {
+                "problem": "total = 0\nfor x in [3, 8, 2, 7]:\n    if x > 4:\n        total += x\n    else:\n        total -= 1\nprint(total)",
+                "steps": [
+                    "x = 3: 3 > 4 falso → total = 0 - 1 = -1.",
+                    "x = 8: 8 > 4 verdadero → total = -1 + 8 = 7.",
+                    "x = 2: 2 > 4 falso → total = 7 - 1 = 6.",
+                    "x = 7: 7 > 4 verdadero → total = 6 + 7 = 13.",
+                    "print(total) → 13."
+                ],
+                "answer": "13"
+            },
+            "key_ideas": [
+                "El ordenador no interpreta intenciones: ejecuta lo escrito.",
+                "Una fila por línea o iteración.",
+                "Sustituye valores en cada condición."
+            ],
+            "common_pitfalls": [
+                "Saltarse iteraciones.",
+                "Olvidar la división entera o que los índices empiezan en 0."
+            ]
+        },
+        {
+            "topic": "comp.pseudocode",
+            "title": "Pseudocódigo: entrada, proceso y salida",
+            "summary": "Escribir algoritmos en un lenguaje sencillo y estructurado antes de programar, y comprobarlos trazándolos con un ejemplo.",
+            "body": "El pseudocódigo describe un algoritmo con palabras simples y estructuras de programación (LEER, SI … ENTONCES, PARA, MIENTRAS, DEVOLVER), sin preocuparse por la sintaxis de un lenguaje concreto. Sirve para pensar la solución antes de escribir código.\n\nUna estructura que funciona casi siempre: 1) Entrada: qué datos recibe. 2) Inicialización: variables auxiliares (contadores a 0, acumuladores a 0, máximo con el primer elemento). 3) Proceso: el bucle o las decisiones. 4) Salida: qué devuelve o escribe.\n\nEscribe un paso por línea, con sangría para lo que va dentro de un bucle o un SI. Usa nombres claros (contadorLentos mejor que c).\n\nUn pseudocódigo no está terminado hasta que lo trazas con un ejemplo pequeño y un caso límite (por ejemplo, la lista vacía).\n\nError típico: olvidar inicializar el contador o dividir por el total sin comprobar que no es cero.",
+            "method": {
+                "name": "Entrada, inicialización, proceso, salida",
+                "steps": [
+                    "Escribe qué entrada recibe y qué salida debe producir.",
+                    "Inicializa las variables auxiliares.",
+                    "Escribe el proceso con PARA, MIENTRAS o SI, un paso por línea.",
+                    "Escribe la salida.",
+                    "Traza con un ejemplo pequeño y con un caso límite."
+                ]
+            },
+            "worked_example": {
+                "problem": "Escribe pseudocódigo que reciba una lista de tiempos de respuesta en ms y devuelva el porcentaje de respuestas lentas (más de 500 ms). Si la lista está vacía, devuelve 0. Trázalo con [120, 650, 300, 900].",
+                "steps": [
+                    "Pseudocódigo:\nSI longitud(tiempos) = 0 ENTONCES DEVOLVER 0\nlentas ← 0\nPARA CADA t EN tiempos HACER\n    SI t > 500 ENTONCES lentas ← lentas + 1\nDEVOLVER lentas / longitud(tiempos) * 100",
+                    "Traza: longitud 4, no es 0. t = 120 → no; t = 650 → lentas = 1; t = 300 → no; t = 900 → lentas = 2.",
+                    "Salida: 2 / 4 * 100 = 50.",
+                    "Caso límite: lista vacía → devuelve 0 sin dividir."
+                ],
+                "answer": "50 (%), y 0 para la lista vacía."
+            },
+            "key_ideas": [
+                "Primero entrada y salida; después el proceso.",
+                "Inicializa antes del bucle.",
+                "Traza con un ejemplo y un caso límite."
+            ],
+            "common_pitfalls": [
+                "No inicializar contadores.",
+                "Dividir sin comprobar que el total no es cero."
+            ]
+        },
+        {
+            "topic": "comp.decomposition",
+            "title": "Descomposición: dividir un problema en subproblemas",
+            "summary": "Partir una tarea grande en pasos pequeños con entrada y salida claras, y ordenarlos según sus dependencias.",
+            "body": "Un problema grande («generar y enviar la factura mensual de cada cliente») resulta difícil porque mezcla muchas cosas. Descomponer es partirlo en subproblemas pequeños, cada uno con una responsabilidad clara, que se puedan resolver y probar por separado.\n\nUn buen subproblema se puede describir con una frase que empieza por un verbo y tiene una entrada y una salida concretas: «calcular el importe: recibe los consumos, devuelve subtotal, IVA y total».\n\nDespués ordena los subproblemas según sus dependencias: un paso va después de los que producen los datos que necesita. No puedes generar el PDF antes de calcular el importe.\n\nComprueba la descomposición recorriendo un caso concreto de principio a fin: ¿falta algún paso? ¿hay pasos que hacen dos cosas a la vez? Piensa también en qué pasa si un paso falla (por ejemplo, un email que no se envía).\n\nError típico: pasos demasiado vagos («procesar los datos») o pasos que mezclan varias responsabilidades.",
+            "method": {
+                "name": "Subproblemas con entrada y salida",
+                "steps": [
+                    "Escribe el objetivo final en una frase.",
+                    "Lista los subproblemas, cada uno con un verbo, su entrada y su salida.",
+                    "Ordénalos según qué datos necesita cada uno.",
+                    "Recorre un caso concreto para detectar pasos que faltan o sobran.",
+                    "Añade qué hacer si un paso falla."
+                ]
+            },
+            "worked_example": {
+                "problem": "Descompón: «Cada mes, generar y enviar por email la factura de cada cliente activo».",
+                "steps": [
+                    "Objetivo: cada cliente activo recibe su factura del mes.",
+                    "Subproblemas: 1) Obtener clientes activos (salida: lista). 2) Para cada cliente, obtener sus consumos del mes. 3) Calcular importe (subtotal, IVA, total). 4) Generar el PDF de la factura. 5) Enviar el email con el PDF. 6) Registrar el envío y los fallos.",
+                    "Dependencias: 3 necesita 2; 4 necesita 3; 5 necesita 4; 6 va al final.",
+                    "Caso concreto: un cliente sin consumos → decidir si se envía factura a 0 o se omite; un email que falla → queda registrado para reintentar."
+                ],
+                "answer": "Seis subproblemas en orden: obtener clientes, obtener consumos, calcular importe, generar PDF, enviar email, registrar envío; con reglas para clientes sin consumo y envíos fallidos."
+            },
+            "key_ideas": [
+                "Cada subproblema: un verbo, una entrada, una salida.",
+                "El orden lo marcan las dependencias.",
+                "Valida la descomposición con un caso concreto."
+            ],
+            "common_pitfalls": [
+                "Pasos vagos como «procesar datos».",
+                "Olvidar el manejo de fallos."
+            ]
+        },
+        {
+            "topic": "comp.algorithms_basic",
+            "title": "Algoritmos básicos: acumulador, contador, máximo y filtro",
+            "summary": "Los cuatro patrones que resuelven la mayoría de recorridos de listas y cómo inicializarlos correctamente.",
+            "body": "Muchos algoritmos sobre listas son variaciones de cuatro patrones:\n\nAcumulador: suma = 0; para cada x, suma += x. Contador: c = 0; para cada x que cumpla la condición, c++. Máximo o mínimo: guarda el mejor valor visto hasta ahora y compáralo con cada elemento. Filtro: crea una lista nueva y añade solo los elementos que cumplen la condición.\n\nLa inicialización es donde más se falla. El máximo no debe empezar en 0: si todos los números son negativos, el resultado sería 0, que ni siquiera está en la lista. Empieza con el primer elemento y recorre desde el segundo.\n\nPara una media, combina acumulador y contador, y divide solo si el contador es mayor que 0.\n\nUna vez identificado el patrón, traza con una lista pequeña que incluya un caso incómodo (negativos, ceros, valores repetidos).",
+            "method": {
+                "name": "Identificar el patrón y su inicialización",
+                "steps": [
+                    "Decide qué patrón necesitas: acumular, contar, máximo/mínimo o filtrar.",
+                    "Elige la inicialización correcta (0, lista vacía o primer elemento).",
+                    "Escribe el recorrido y la actualización.",
+                    "Traza con una lista pequeña que incluya un caso incómodo."
+                ]
+            },
+            "worked_example": {
+                "problem": "Queremos el máximo de [-4, -2, -9]. ¿Qué devuelve el algoritmo si inicializamos max = 0? ¿Y si inicializamos max con el primer elemento?",
+                "steps": [
+                    "Con max = 0: -4 > 0 no; -2 > 0 no; -9 > 0 no → devuelve 0, que no está en la lista. Incorrecto.",
+                    "Con max = lista[0] = -4: recorremos desde el segundo. -2 > -4 sí → max = -2.",
+                    "-9 > -2 no → max sigue en -2.",
+                    "Devuelve -2."
+                ],
+                "answer": "Con max = 0 devuelve 0 (incorrecto); con max = primer elemento devuelve -2 (correcto)."
+            },
+            "key_ideas": [
+                "Cuatro patrones: acumulador, contador, máximo/mínimo, filtro.",
+                "El máximo empieza en el primer elemento, no en 0.",
+                "Media: divide solo si hay elementos."
+            ],
+            "common_pitfalls": [
+                "Inicializar el máximo a 0.",
+                "Dividir entre 0 en la media de una lista vacía."
+            ]
+        },
+        {
+            "topic": "comp.search",
+            "title": "Búsqueda: lineal y binaria",
+            "summary": "Cuándo basta con recorrer la lista y cómo la búsqueda binaria reduce el problema a la mitad en cada paso si los datos están ordenados.",
+            "body": "Búsqueda lineal: recorre la lista de principio a fin hasta encontrar el valor. Funciona siempre, ordenada o no, pero en el peor caso mira todos los elementos (n comparaciones).\n\nBúsqueda binaria: solo funciona si la lista está ordenada. Mira el elemento central; si es el buscado, termina; si el buscado es mayor, descarta la mitad izquierda; si es menor, la derecha. Cada paso divide el rango a la mitad, por eso con 1.000.000 de elementos bastan unas 20 comparaciones (2^20 = 1.048.576).\n\nPara trazarla usa una tabla con lo, hi, mid y el valor en mid. mid = (lo + hi) // 2 con división entera. Si el valor central es menor que el buscado, lo = mid + 1; si es mayor, hi = mid - 1. Termina cuando lo supera a hi (no está).\n\nError típico: actualizar lo = mid en lugar de lo = mid + 1, lo que puede producir un bucle infinito.",
+            "method": {
+                "name": "Tabla lo / hi / mid",
+                "steps": [
+                    "Comprueba que la lista está ordenada.",
+                    "Empieza con lo = 0 y hi = último índice.",
+                    "Calcula mid = (lo + hi) // 2 y compara el valor central con el buscado.",
+                    "Actualiza lo = mid + 1 o hi = mid - 1 según el caso.",
+                    "Repite hasta encontrarlo o hasta que lo > hi."
+                ]
+            },
+            "worked_example": {
+                "problem": "Busca 57 con búsqueda binaria en [3, 8, 12, 15, 23, 31, 42, 57, 60] (índices 0 a 8). ¿Cuántas comparaciones con el valor central hacen falta?",
+                "steps": [
+                    "lo = 0, hi = 8, mid = 4 → valor 23 < 57 → lo = 5.",
+                    "lo = 5, hi = 8, mid = 6 → valor 42 < 57 → lo = 7.",
+                    "lo = 7, hi = 8, mid = 7 → valor 57 = 57 → encontrado en el índice 7."
+                ],
+                "answer": "3 comparaciones; 57 está en el índice 7."
+            },
+            "key_ideas": [
+                "Binaria exige datos ordenados.",
+                "Cada paso descarta la mitad: unas log2(n) comparaciones.",
+                "lo = mid + 1 y hi = mid - 1."
+            ],
+            "common_pitfalls": [
+                "Aplicar búsqueda binaria a una lista desordenada.",
+                "Usar lo = mid y crear un bucle infinito."
+            ]
+        },
+        {
+            "topic": "comp.sorting",
+            "title": "Ordenamiento: trazar pasadas de burbuja, selección e inserción",
+            "summary": "Cómo funcionan los algoritmos de ordenación sencillos, cómo trazar sus pasadas y qué significa que un ordenamiento sea estable.",
+            "body": "Tres algoritmos clásicos:\n\nBurbuja: recorre la lista comparando parejas vecinas e intercambiándolas si están desordenadas. Al final de cada pasada, el mayor de la parte no ordenada queda al final. Si en una pasada no hay intercambios, la lista ya está ordenada.\n\nSelección: en cada pasada busca el mínimo de la parte no ordenada y lo intercambia con la primera posición de esa parte.\n\nInserción: toma el siguiente elemento y lo inserta en su lugar dentro de la parte ya ordenada de la izquierda, desplazando los mayores.\n\nLos tres hacen del orden de n² comparaciones en el peor caso. Un ordenamiento es estable si mantiene el orden original entre elementos iguales: importa al ordenar por un segundo criterio (por departamento una lista ya ordenada por nombre).\n\nPara trazar, escribe la lista completa después de cada intercambio, no solo al final de la pasada. Error típico: hacer de golpe varios intercambios en la cabeza y perder uno.",
+            "method": {
+                "name": "Lista completa tras cada intercambio",
+                "steps": [
+                    "Escribe la lista inicial.",
+                    "Aplica la regla del algoritmo a una pareja o posición cada vez.",
+                    "Reescribe la lista completa tras cada intercambio.",
+                    "Marca el final de cada pasada y la parte ya ordenada.",
+                    "Detente según la regla del algoritmo (por ejemplo, pasada sin intercambios)."
+                ]
+            },
+            "worked_example": {
+                "problem": "Ordena [3, 1, 4, 2] de menor a mayor con el método de la burbuja. ¿Cómo queda la lista tras cada pasada?",
+                "steps": [
+                    "Pasada 1: (3,1) intercambia → [1,3,4,2]; (3,4) no; (4,2) intercambia → [1,3,2,4]. El 4 queda fijo al final.",
+                    "Pasada 2: (1,3) no; (3,2) intercambia → [1,2,3,4]. El 3 queda fijo.",
+                    "Pasada 3: (1,2) no hay intercambios → la lista está ordenada."
+                ],
+                "answer": "Tras la pasada 1: [1, 3, 2, 4]; tras la pasada 2: [1, 2, 3, 4]; la pasada 3 confirma que está ordenada."
+            },
+            "key_ideas": [
+                "Burbuja: el mayor «sube» al final en cada pasada.",
+                "Selección busca el mínimo; inserción coloca en la parte ordenada.",
+                "Estable: respeta el orden entre iguales."
+            ],
+            "common_pitfalls": [
+                "Hacer varios intercambios de memoria y perder uno.",
+                "Confundir selección con inserción."
+            ]
+        },
+        {
+            "topic": "comp.edge_cases",
+            "title": "Casos límite: dónde se rompen los programas",
+            "summary": "Una lista de comprobación de entradas especiales (vacío, un elemento, cero, negativos, null, fronteras) para probar cualquier función.",
+            "body": "Un programa suele funcionar con el ejemplo «normal» y fallar en los extremos. Los casos límite son esas entradas especiales donde se esconden los errores.\n\nLista de comprobación: 1) Vacío: lista vacía, cadena vacía, cero elementos. 2) Un solo elemento. 3) Todos iguales o repetidos. 4) Cero y negativos. 5) Valores en la frontera de una condición (si la regla es «>= 100», prueba 99, 100 y 101). 6) null o datos ausentes. 7) Valores muy grandes.\n\nPara cada caso, escribe antes qué debería devolver según el requisito, y después traza la función. Si el requisito no dice qué hacer con la lista vacía, es una pregunta que hay que resolver, no algo que adivinar.\n\nEjemplo clásico: una media que hace suma / longitud falla con la lista vacía (división entre cero o NaN). Otro: en Java, rol.equals(\"admin\") lanza NullPointerException si rol es null; \"admin\".equals(rol) es seguro.",
+            "method": {
+                "name": "Lista de comprobación de casos límite",
+                "steps": [
+                    "Escribe el requisito exacto, incluido qué hacer en los casos especiales.",
+                    "Recorre la lista: vacío, un elemento, repetidos, cero y negativos, fronteras, null, grandes.",
+                    "Para cada caso, escribe la salida esperada antes de trazar.",
+                    "Traza la función con cada caso y compara.",
+                    "Corrige y vuelve a probar los casos que fallaban."
+                ]
+            },
+            "worked_example": {
+                "problem": "Requisito: mediaPositivos(lista) devuelve la media de los números estrictamente positivos; si no hay ninguno, devuelve 0. Escribe la salida esperada para [] , [5], [0, 0, 6], [-2, 4, 8] y [-1, 0].",
+                "steps": [
+                    "Vacío: [] → no hay positivos → 0.",
+                    "Un elemento: [5] → 5 / 1 = 5.",
+                    "Ceros: [0, 0, 6] → el 0 no cuenta → 6 / 1 = 6.",
+                    "Negativos: [-2, 4, 8] → (4 + 8) / 2 = 6.",
+                    "Sin positivos: [-1, 0] → 0 (sin dividir entre cero)."
+                ],
+                "answer": "[] → 0; [5] → 5; [0, 0, 6] → 6; [-2, 4, 8] → 6; [-1, 0] → 0."
+            },
+            "key_ideas": [
+                "El error suele estar en los extremos.",
+                "Escribe la salida esperada antes de trazar.",
+                "Prueba justo en la frontera y a cada lado."
+            ],
+            "common_pitfalls": [
+                "Probar solo con el ejemplo normal.",
+                "Dividir sin comprobar que hay elementos."
+            ]
+        },
+        {
+            "topic": "comp.complexity",
+            "title": "Complejidad intuitiva: contar operaciones",
+            "summary": "Estimar cómo crece el trabajo de un algoritmo contando cuántas veces se ejecuta su operación principal en función de n.",
+            "body": "La complejidad no mide segundos, sino cómo crece el número de operaciones cuando crece la entrada (n). Se estima contando cuántas veces se ejecuta la operación principal.\n\nPatrones: una operación fija, sin bucles → constante, O(1). Un bucle que recorre los n elementos → lineal, O(n): si n se duplica, el tiempo se duplica. Dos bucles anidados sobre n → cuadrática, O(n²): si n se duplica, el tiempo se multiplica por 4. Un bucle que divide el problema a la mitad en cada paso (búsqueda binaria) → logarítmica, O(log n).\n\nSi el bucle interno empieza en i + 1 (comparar cada pareja una sola vez), el número exacto es n(n − 1)/2, pero sigue creciendo como n².\n\nPara contar, escribe cuántas vueltas da cada bucle y multiplica los anidados; los bucles seguidos (uno después de otro) se suman.\n\nError típico: sumar los bucles anidados en lugar de multiplicarlos, o pensar que un algoritmo cuadrático escala igual que uno lineal.",
+            "method": {
+                "name": "Contar vueltas de bucles",
+                "steps": [
+                    "Identifica la operación principal (comparación, acceso, suma).",
+                    "Para cada bucle, escribe cuántas vueltas da en función de n.",
+                    "Multiplica los bucles anidados y suma los consecutivos.",
+                    "Quédate con el término que más crece (n, n², log n).",
+                    "Predice qué pasa al duplicar n."
+                ]
+            },
+            "worked_example": {
+                "problem": "for (i = 0; i < n; i++)\n  for (j = i + 1; j < n; j++)\n    comparar(i, j);\n¿Cuántas comparaciones hay con n = 5? Si con n = 1.000 tarda 1 s, ¿cuánto esperas con n = 2.000?",
+                "steps": [
+                    "Vueltas del bucle interno: i = 0 → 4; i = 1 → 3; i = 2 → 2; i = 3 → 1; i = 4 → 0.",
+                    "Total con n = 5: 4 + 3 + 2 + 1 = 10 = 5 · 4 / 2.",
+                    "Fórmula general n(n − 1)/2 → crece como n², cuadrática.",
+                    "Al duplicar n, el trabajo se multiplica por unas 4 → unos 4 s."
+                ],
+                "answer": "10 comparaciones; unos 4 segundos con n = 2.000."
+            },
+            "key_ideas": [
+                "Bucles anidados se multiplican; seguidos se suman.",
+                "Lineal ×2 al duplicar n; cuadrática ×4.",
+                "Dividir a la mitad cada paso: log n."
+            ],
+            "common_pitfalls": [
+                "Sumar bucles anidados.",
+                "Confundir tiempo absoluto con ritmo de crecimiento."
+            ]
+        }
+    ]
+}

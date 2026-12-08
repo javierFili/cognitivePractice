@@ -1,0 +1,905 @@
+{
+    "lessons": [
+        {
+            "topic": "logic.propositions",
+            "title": "Proposiciones: frases que son verdaderas o falsas",
+            "summary": "Aprende a reconocer una proposición y a traducir una frase compuesta a letras y conectores antes de razonar con ella.",
+            "body": "Una proposición es una frase que tiene que ser verdadera o falsa, aunque ahora no sepas cuál. «El build ha fallado» es una proposición. «¿Ha fallado el build?», «¡Arregla el build!» u «Ojalá pase» no lo son: una pregunta, una orden o un deseo no son ni verdaderos ni falsos.\n\nLas proposiciones simples (atómicas) se nombran con letras: p, q, r. Las compuestas se forman uniéndolas con conectores: no (¬), y (∧), o (∨), si... entonces (→), si y solo si (↔). Pasar una frase a esta forma es el primer paso de casi cualquier problema de lógica, porque te obliga a ver exactamente qué se afirma.\n\nPara traducir, busca primero las piezas que no se pueden partir más y escribe cada una en positivo. La negación se añade después con ¬. Así no mezclas «el servidor responde» con «el servidor no responde» como si fueran dos letras distintas.\n\nError típico: asignar una letra a una frase que ya contiene un conector (por ejemplo, p = «el test pasa y el build es rápido»). Al hacerlo pierdes información y luego no puedes negar ni combinar bien.",
+            "method": {
+                "name": "Prueba V/F y traducción a letras",
+                "steps": [
+                    "Pregúntate: ¿esta frase puede ser verdadera o falsa? Si es pregunta, orden o deseo, no es proposición.",
+                    "Subraya las piezas mínimas y escribe cada una en positivo con una letra (p, q, r).",
+                    "Marca las palabras conectoras: no, y, pero, o, si... entonces, solo si.",
+                    "Escribe la fórmula usando paréntesis para agrupar como dice la frase.",
+                    "Comprueba leyendo la fórmula en voz alta: debe decir lo mismo que la frase original."
+                ]
+            },
+            "worked_example": {
+                "problem": "Traduce a fórmula: «Si el despliegue falla y no hay rollback, el servicio se cae».",
+                "steps": [
+                    "Prueba V/F: la frase afirma algo que puede cumplirse o no, así que es una proposición.",
+                    "Piezas mínimas en positivo: p = «el despliegue falla», q = «hay rollback», r = «el servicio se cae».",
+                    "Conectores: «y» entre p y «no hay rollback» (¬q); «si... entonces» entre esa condición y r.",
+                    "Agrupa la condición entre paréntesis: (p ∧ ¬q) → r.",
+                    "Lectura de comprobación: «si p y no q, entonces r» = «si el despliegue falla y no hay rollback, el servicio se cae». Coincide."
+                ],
+                "answer": "(p ∧ ¬q) → r, con p = el despliegue falla, q = hay rollback, r = el servicio se cae."
+            },
+            "key_ideas": [
+                "Proposición = frase que es verdadera o falsa.",
+                "Preguntas, órdenes y deseos no son proposiciones.",
+                "Cada letra representa una pieza mínima escrita en positivo.",
+                "Los paréntesis muestran qué va con qué."
+            ],
+            "common_pitfalls": [
+                "Dar una letra a una frase que ya contiene «y» u «o».",
+                "Usar una letra nueva para la versión negada en lugar de ¬.",
+                "Olvidar los paréntesis y cambiar el sentido de la frase."
+            ]
+        },
+        {
+            "topic": "logic.connectives",
+            "title": "Conectores lógicos: cuándo es verdadera cada frase",
+            "summary": "Cada conector tiene una regla fija de verdad. Aprende cuándo es verdadero y, o, si... entonces y si y solo si, y en especial el único caso en que falla un condicional.",
+            "body": "Los conectores tienen reglas fijas. «p ∧ q» (y) es verdadera solo si las dos partes son verdaderas. «p ∨ q» (o) es verdadera si al menos una lo es; en lógica el «o» es inclusivo: las dos a la vez también vale. «p ↔ q» (si y solo si) es verdadera cuando ambas tienen el mismo valor.\n\nEl más importante es el condicional «p → q» (si p, entonces q). Es una promesa: solo se rompe cuando p ocurre y q no ocurre. Si p no ocurre, la promesa no se ha incumplido, así que el condicional es verdadero. Por eso, para saber si alguien incumple una norma del tipo «si p, entonces q», busca el caso p verdadero y q falso. Ningún otro caso la incumple.\n\nTraducciones útiles del español: «pero», «aunque» y «además» equivalen a ∧. «p solo si q» es p → q (q es necesaria). «p a menos que q» equivale a ¬q → p. «Es necesario q para p» es p → q.\n\nError típico: pensar que «si llueve, llevo paraguas» se incumple cuando no llueve y llevo paraguas. No se incumple: la norma no dice nada sobre los días sin lluvia.",
+            "method": {
+                "name": "Buscar el caso que hace falsa la frase",
+                "steps": [
+                    "Traduce la frase a fórmula con letras y conectores.",
+                    "Escribe la regla del conector principal: ∧ falla si alguna parte es F; ∨ falla solo si ambas son F; → falla solo con V → F.",
+                    "Busca exactamente el caso (o casos) que hace falsa la fórmula.",
+                    "Compara cada situación del problema con ese caso: solo las que coinciden incumplen la frase."
+                ]
+            },
+            "worked_example": {
+                "problem": "Norma: «Si un pull request modifica /billing, entonces necesita dos aprobaciones». ¿Cuál incumple la norma? (a) Modifica /billing y tiene dos aprobaciones. (b) No modifica /billing y tiene una aprobación. (c) Modifica /billing y tiene una aprobación. (d) No modifica /billing y tiene dos aprobaciones.",
+                "steps": [
+                    "Traducción: p = «modifica /billing», q = «tiene dos aprobaciones». La norma es p → q.",
+                    "Regla de →: solo es falsa cuando p es V y q es F.",
+                    "Caso que incumple: modifica /billing (p V) y NO tiene dos aprobaciones (q F).",
+                    "Comparación: (a) V,V cumple; (b) F,F cumple; (c) V,F incumple; (d) F,V cumple."
+                ],
+                "answer": "Solo la (c) incumple la norma."
+            },
+            "key_ideas": [
+                "∧ necesita las dos partes verdaderas.",
+                "∨ es inclusivo: basta una verdadera.",
+                "p → q solo es falso cuando p es V y q es F.",
+                "«p solo si q» se escribe p → q."
+            ],
+            "common_pitfalls": [
+                "Creer que p → q se incumple cuando p es falso.",
+                "Leer el «o» como exclusivo.",
+                "Traducir «p solo si q» como q → p."
+            ]
+        },
+        {
+            "topic": "logic.negation",
+            "title": "Negar bien: De Morgan y cuantificadores",
+            "summary": "Negar una frase compuesta no es poner un «no» delante de cada palabra. Aprende las reglas de De Morgan y la negación de «todos» y «alguno».",
+            "body": "Negar una frase es escribir otra que sea verdadera exactamente cuando la original es falsa. Con frases simples basta con ¬. Con frases compuestas hay reglas.\n\nLeyes de De Morgan: la negación de «p y q» es «no p o no q». La negación de «p o q» es «no p y no q». El conector cambia: el «y» pasa a «o» y el «o» pasa a «y». La negación de un condicional «si p, entonces q» es «p y no q» (el único caso en que falla).\n\nCon cuantificadores: la negación de «todos son X» es «al menos uno no es X» (no «ninguno es X»). La negación de «alguno es X» es «ninguno es X». Basta un contraejemplo para tumbar un «todos».\n\nError típico: negar «todos los tests pasan» como «ningún test pasa». Si fallan 2 de 100 tests, la frase original ya es falsa, y sin embargo «ningún test pasa» también es falsa. La negación correcta es «algún test no pasa».\n\nTruco de comprobación: la frase y su negación nunca pueden ser verdaderas a la vez ni falsas a la vez. Piensa una situación concreta y comprueba que exactamente una de las dos es verdadera.",
+            "method": {
+                "name": "Negación paso a paso con comprobación",
+                "steps": [
+                    "Identifica el conector o cuantificador principal (y, o, si... entonces, todos, alguno).",
+                    "Aplica la regla: ¬(p∧q) = ¬p∨¬q; ¬(p∨q) = ¬p∧¬q; ¬(p→q) = p∧¬q; ¬todos = alguno no; ¬alguno = ninguno.",
+                    "Niega cada parte interior si hace falta, de fuera hacia dentro.",
+                    "Comprueba con una situación concreta: exactamente una de las dos frases debe ser verdadera."
+                ]
+            },
+            "worked_example": {
+                "problem": "Niega: «Todos los tests pasan y el build tarda menos de 5 minutos».",
+                "steps": [
+                    "Conector principal: «y» entre p = «todos los tests pasan» y q = «el build tarda menos de 5 minutos».",
+                    "De Morgan: ¬(p ∧ q) = ¬p ∨ ¬q.",
+                    "Parte interior: ¬«todos los tests pasan» = «algún test no pasa». ¬q = «el build tarda 5 minutos o más».",
+                    "Resultado: «Algún test no pasa o el build tarda 5 minutos o más».",
+                    "Comprobación: si todos pasan pero el build tarda 7 minutos, la original es falsa y la negación es verdadera (segunda parte). Correcto."
+                ],
+                "answer": "«Algún test no pasa o el build tarda 5 minutos o más»."
+            },
+            "key_ideas": [
+                "Al negar, «y» se convierte en «o» y viceversa.",
+                "¬(todos son X) = alguno no es X.",
+                "¬(si p entonces q) = p y no q.",
+                "Frase y negación: siempre exactamente una es verdadera."
+            ],
+            "common_pitfalls": [
+                "Negar «todos» como «ninguno».",
+                "Mantener el «y» al negar una conjunción.",
+                "Negar un condicional como «si no p, entonces no q»."
+            ]
+        },
+        {
+            "topic": "logic.truth_tables",
+            "title": "Tablas de verdad: revisar todos los casos",
+            "summary": "Una tabla de verdad lista todas las combinaciones posibles y evalúa la fórmula en cada una. Es la forma más segura de no dejarse ningún caso.",
+            "body": "Una tabla de verdad es una enumeración completa. Con n variables hay 2 elevado a n combinaciones: 2 variables dan 4 filas, 3 dan 8, 4 dan 16. Si las listas todas y evalúas la fórmula fila a fila, es imposible olvidar un caso. Precisamente el error más frecuente en lógica es razonar solo con el caso que nos viene a la cabeza.\n\nPara no saltarte filas usa un orden fijo. Con tres variables p, q, r: la columna de p alterna en bloques de 4 (VVVV FFFF), la de q en bloques de 2 (VV FF VV FF) y la de r de uno en uno (V F V F...).\n\nNo calcules la fórmula entera de golpe. Añade columnas intermedias: primero las negaciones, luego los paréntesis interiores y al final el conector principal. Cada columna depende solo de columnas que ya tienes.\n\nCon la tabla puedes responder muchas preguntas: en cuántos casos se cumple una regla, si dos fórmulas son equivalentes (columnas finales idénticas) o si una fórmula es siempre verdadera.\n\nError típico: contar mal las filas o repetir una combinación. Comprueba siempre que tienes 2 elevado a n filas distintas.",
+            "method": {
+                "name": "Tabla de verdad con columnas intermedias",
+                "steps": [
+                    "Cuenta las variables n y prepara 2 elevado a n filas.",
+                    "Rellena las variables con el patrón fijo: bloques de mitad, cuarto, octavo...",
+                    "Añade una columna por cada subfórmula, de dentro hacia fuera.",
+                    "Calcula la columna final fila a fila con la regla del conector principal.",
+                    "Responde la pregunta contando o comparando la columna final y revisa el total de filas."
+                ]
+            },
+            "worked_example": {
+                "problem": "¿En cuántas de las combinaciones posibles es verdadera la fórmula (p ∨ q) ∧ ¬r?",
+                "steps": [
+                    "Variables: p, q, r, así que 2³ = 8 filas.",
+                    "Columnas intermedias: p ∨ q y ¬r. Conector principal: ∧ (necesita ambas V).",
+                    "Filas (p,q,r → p∨q, ¬r → resultado): VVV → V,F → F; VVF → V,V → V; VFV → V,F → F; VFF → V,V → V.",
+                    "FVV → V,F → F; FVF → V,V → V; FFV → F,F → F; FFF → F,V → F.",
+                    "Cuenta de V en la columna final: filas VVF, VFF y FVF = 3. Comprobación: 8 filas revisadas, ninguna repetida."
+                ],
+                "answer": "3 de las 8 combinaciones."
+            },
+            "key_ideas": [
+                "n variables = 2 elevado a n filas.",
+                "Usa siempre el mismo patrón para rellenar las variables.",
+                "Columnas intermedias evitan errores de cálculo.",
+                "Dos fórmulas son equivalentes si su columna final coincide."
+            ],
+            "common_pitfalls": [
+                "Saltarse o repetir filas.",
+                "Calcular la fórmula completa de cabeza sin columnas intermedias.",
+                "Olvidar que p → q es verdadero cuando p es falso."
+            ]
+        },
+        {
+            "topic": "logic.deduction",
+            "title": "Deducción: qué se sigue necesariamente",
+            "summary": "Una conclusión es válida si no puede ser falsa cuando las premisas son verdaderas. Aprende las dos formas válidas del condicional y las dos trampas más comunes.",
+            "body": "Deducir es sacar solo lo que se sigue necesariamente de las premisas, sin añadir nada que «parece lógico». Con un condicional «si p, entonces q» hay cuatro esquemas que conviene reconocer.\n\nVálidos: Modus ponens: p → q, p; por tanto q. Modus tollens: p → q, no q; por tanto no p (si p hubiera ocurrido, q también; como q no ocurrió, p tampoco).\n\nNo válidos: Afirmar el consecuente: p → q, q; por tanto p. Falla porque q puede tener otras causas. Negar el antecedente: p → q, no p; por tanto no q. Falla por lo mismo.\n\nLos condicionales se encadenan: p → q y q → r dan p → r. Así puedes recorrer una cadena hacia delante (con ponens) o hacia atrás (con tollens), un eslabón cada vez.\n\nPara saber si un argumento es válido busca un contraejemplo: una situación en la que todas las premisas son verdaderas y la conclusión es falsa. Si existe, el argumento no es válido.\n\nError típico: «Si hay fuga de memoria, la RAM crece. La RAM crece. Luego hay fuga». Es afirmar el consecuente: la RAM también puede crecer por más tráfico.",
+            "method": {
+                "name": "Formalizar, encadenar y buscar contraejemplo",
+                "steps": [
+                    "Traduce cada premisa a letras y flechas.",
+                    "Identifica el esquema: ponens, tollens, afirmar el consecuente o negar el antecedente.",
+                    "Avanza eslabón a eslabón por la cadena, escribiendo cada conclusión intermedia.",
+                    "Antes de aceptar la conclusión, intenta construir un contraejemplo con premisas verdaderas y conclusión falsa."
+                ]
+            },
+            "worked_example": {
+                "problem": "Premisas: 1) Si la caché está activa, la respuesta tarda menos de 50 ms. 2) Si la respuesta tarda menos de 50 ms, el test de rendimiento pasa. 3) El test de rendimiento no pasó. ¿Qué se concluye sobre la caché?",
+                "steps": [
+                    "Formaliza: p = caché activa, q = respuesta < 50 ms, r = test pasa. Premisas: p → q, q → r, ¬r.",
+                    "Eslabón 1: q → r y ¬r. Esquema modus tollens: ¬q (la respuesta no tardó menos de 50 ms).",
+                    "Eslabón 2: p → q y ¬q. Modus tollens otra vez: ¬p.",
+                    "Contraejemplo: ¿puede la caché estar activa con todas las premisas verdaderas? Entonces q sería V y r sería V, contradiciendo ¬r. No hay contraejemplo."
+                ],
+                "answer": "La caché no está activa (dos modus tollens encadenados)."
+            },
+            "key_ideas": [
+                "Válidos: modus ponens y modus tollens.",
+                "Afirmar el consecuente y negar el antecedente no son válidos.",
+                "Un solo contraejemplo invalida un argumento.",
+                "Recorre las cadenas un eslabón cada vez."
+            ],
+            "common_pitfalls": [
+                "Concluir p a partir de q.",
+                "Concluir no q a partir de no p.",
+                "Añadir información que no está en las premisas."
+            ]
+        },
+        {
+            "topic": "logic.syllogisms",
+            "title": "Silogismos con diagramas de Venn",
+            "summary": "Dibuja las premisas en un diagrama de Venn de tres círculos y lee si la conclusión queda obligada. Así no dependes de la intuición.",
+            "body": "Un silogismo tiene dos premisas sobre grupos («todos», «ningún», «algunos») y una conclusión. La intuición falla a menudo porque la conclusión suena razonable aunque no se siga. El diagrama de Venn lo resuelve de forma mecánica.\n\nDibuja tres círculos que se solapan, uno por grupo. Cada premisa se representa así: «Todos los A son B»: sombrea la parte de A que queda fuera de B (ahí no hay nadie). «Ningún A es B»: sombrea la intersección de A y B. «Algunos A son B»: pon una X en la intersección de A y B. «Algunos A no son B»: pon una X en A fuera de B.\n\nOrden importante: dibuja primero las premisas universales (sombreados) y después las particulares (X). Si una X podría ir en dos zonas que no están sombreadas, colócala sobre la línea entre ellas: significa que no sabes en cuál está.\n\nDespués lee la conclusión en el diagrama. Es válida solo si el dibujo ya la muestra sin añadir nada. Si una X está sobre una línea y la conclusión necesita saber de qué lado está, no es válida.\n\nError típico: «Todos los senior hacen review. Lucía hace review. Luego Lucía es senior». En el diagrama, Lucía puede estar en la parte de «review» fuera de «senior».",
+            "method": {
+                "name": "Diagrama de Venn de tres círculos",
+                "steps": [
+                    "Dibuja un círculo por cada grupo (tres en total) solapados.",
+                    "Sombrea las zonas vacías que imponen las premisas universales (todos, ningún).",
+                    "Coloca las X de las premisas particulares (algunos); si dudas entre dos zonas, ponla sobre la línea.",
+                    "Lee la conclusión: es válida solo si el dibujo la muestra sin suposiciones extra."
+                ]
+            },
+            "worked_example": {
+                "problem": "Premisas: 1) Ningún contratista externo tiene acceso a producción. 2) Algunos desarrolladores son contratistas externos. ¿Se concluye que algunos desarrolladores no tienen acceso a producción?",
+                "steps": [
+                    "Círculos: C = contratistas externos, P = con acceso a producción, D = desarrolladores.",
+                    "Premisa universal 1: «Ningún C es P» → sombrea toda la intersección C∩P (incluida la parte dentro de D).",
+                    "Premisa particular 2: «Algunos D son C» → X en D∩C. La parte D∩C∩P está sombreada, así que la X solo puede ir en D∩C fuera de P.",
+                    "Lectura: hay una X dentro de D y fuera de P, es decir, existe un desarrollador sin acceso a producción. La conclusión está en el dibujo."
+                ],
+                "answer": "Sí, la conclusión es válida: algunos desarrolladores no tienen acceso a producción."
+            },
+            "key_ideas": [
+                "Universales se sombrean; particulares se marcan con X.",
+                "Primero sombreados, después X.",
+                "X sobre una línea = no sabes en qué zona está.",
+                "Válido solo si el dibujo obliga a la conclusión."
+            ],
+            "common_pitfalls": [
+                "Colocar la X antes de sombrear.",
+                "Invertir «todos los A son B» en «todos los B son A».",
+                "Aceptar una conclusión porque es cierta en la vida real aunque no se siga de las premisas."
+            ]
+        },
+        {
+            "topic": "logic.constraints",
+            "title": "Restricciones con tabla de doble entrada",
+            "summary": "En los problemas de emparejar personas con atributos, una tabla de doble entrada con marcas X y O evita perder pistas y casos.",
+            "body": "Muchos acertijos piden emparejar elementos: cada persona tiene un lenguaje distinto, un turno distinto, etc. Retener todas las pistas de memoria lleva a errores. La herramienta es la tabla de doble entrada: filas para un grupo (personas), columnas para otro (lenguajes). Si hay tres grupos, usa una tabla por cada par.\n\nMarca con X lo que es imposible y con O lo confirmado. La regla clave del emparejamiento uno a uno: cada fila y cada columna tienen exactamente una O. Por eso, cuando pones una O, tachas con X el resto de su fila y de su columna. Y cuando en una fila (o columna) quedan todas X menos una casilla, esa casilla es O.\n\nEmpieza por las pistas directas («Bruno no usa Python») y después vuelve a recorrer todas las pistas: cada nueva O puede activar una pista que antes no decía nada. Repite hasta que no cambie nada.\n\nAl final, comprueba la solución contra cada pista una por una. Si alguna falla, revisa la última deducción.\n\nError típico: deducir algo «porque parece» sin escribirlo y luego olvidar que se había usado una pista. Escribe cada marca y anota qué pista la justifica.",
+            "method": {
+                "name": "Tabla de doble entrada con X y O",
+                "steps": [
+                    "Dibuja una tabla: filas = un grupo, columnas = otro grupo.",
+                    "Aplica las pistas directas marcando X (imposible) u O (seguro).",
+                    "Cada O tacha con X el resto de su fila y columna; una fila o columna con una sola casilla libre recibe O.",
+                    "Recorre de nuevo todas las pistas hasta que no cambie nada.",
+                    "Comprueba la solución final con cada pista."
+                ]
+            },
+            "worked_example": {
+                "problem": "Ana, Bruno y Carla usan cada uno un lenguaje distinto: PHP, Java o Python. Pistas: 1) Bruno no usa Python. 2) Quien usa Java no es Ana ni Bruno. ¿Qué usa cada uno?",
+                "steps": [
+                    "Tabla 3×3: filas Ana, Bruno, Carla; columnas PHP, Java, Python.",
+                    "Pista 1: X en Bruno-Python. Pista 2: X en Ana-Java y Bruno-Java.",
+                    "Columna Java: Ana X, Bruno X → Carla-Java = O. Tacha Carla-PHP y Carla-Python.",
+                    "Fila Bruno: Java X, Python X → Bruno-PHP = O. Tacha Ana-PHP. Fila Ana: solo queda Python → O.",
+                    "Comprobación: pista 1, Bruno usa PHP (no Python) ✓; pista 2, Java es de Carla ✓."
+                ],
+                "answer": "Ana: Python; Bruno: PHP; Carla: Java."
+            },
+            "key_ideas": [
+                "Una O por fila y por columna.",
+                "Cada O tacha su fila y su columna.",
+                "Relee todas las pistas tras cada avance.",
+                "Comprueba la solución contra cada pista."
+            ],
+            "common_pitfalls": [
+                "Resolver de memoria sin tabla.",
+                "Olvidar tachar la columna al poner una O.",
+                "Leer una sola vez las pistas y no volver a ellas."
+            ]
+        },
+        {
+            "topic": "logic.combined",
+            "title": "Problemas combinados: hipótesis por casos",
+            "summary": "Cuando varias afirmaciones dependen de un dato desconocido, prueba cada posible valor del dato en una tabla y descarta los que contradicen las condiciones.",
+            "body": "Los problemas lógicos combinados mezclan conectores, condiciones numéricas («exactamente uno dice la verdad») y emparejamientos. Intentar resolverlos con una cadena de intuiciones suele dejar casos sin revisar. El método fiable es el análisis por casos: elige la incógnita que tiene pocas posibilidades y prueba cada una.\n\nPara cada caso evalúa todas las afirmaciones (V o F) y comprueba la condición global (por ejemplo, cuántas son verdaderas). Si un caso la incumple, se descarta. Si solo queda un caso, es la solución. Si quedan varios, el problema necesita otra pista; si no queda ninguno, hay un error en la tabla.\n\nOrganiza el trabajo en una tabla: filas = casos posibles, columnas = afirmaciones, última columna = ¿cumple la condición? Así ves de un vistazo qué caso sobrevive.\n\nEste método funciona porque es exhaustivo: no dependes de adivinar por dónde empezar. Con 3 o 4 casos se hace en un minuto.\n\nError típico: encontrar un caso que funciona y parar sin comprobar los demás. Si otro caso también funciona, la respuesta no es única.",
+            "method": {
+                "name": "Tabla de casos con condición global",
+                "steps": [
+                    "Elige la incógnita con menos valores posibles y lista todos sus casos.",
+                    "Para cada caso, evalúa cada afirmación como V o F.",
+                    "Comprueba la condición global (cuántas son verdaderas, qué reglas se cumplen).",
+                    "Descarta los casos que la incumplen y verifica que sobrevive exactamente uno."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un error está en exactamente uno de tres módulos: X, Y o Z. Ana dice: «Está en Y». Beto dice: «No está en Y». Celia dice: «No está en X». Exactamente una de las tres frases es verdadera. ¿Dónde está el error?",
+                "steps": [
+                    "Casos posibles: X, Y, Z. Columnas: Ana, Beto, Celia, nº de verdaderas.",
+                    "Caso X: Ana F, Beto V, Celia F → 1 verdadera. Cumple.",
+                    "Caso Y: Ana V, Beto F, Celia V → 2 verdaderas. No cumple.",
+                    "Caso Z: Ana F, Beto V, Celia V → 2 verdaderas. No cumple.",
+                    "Sobrevive solo el caso X, así que la solución es única."
+                ],
+                "answer": "El error está en el módulo X."
+            },
+            "key_ideas": [
+                "Prueba todos los casos, no solo el primero que funciona.",
+                "Una tabla caso × afirmación evita olvidos.",
+                "Si sobreviven varios casos, falta información.",
+                "Si no sobrevive ninguno, revisa tus cálculos."
+            ],
+            "common_pitfalls": [
+                "Parar en el primer caso válido.",
+                "Evaluar las afirmaciones de memoria sin escribirlas.",
+                "Confundir «no está en Y» con «está en X»."
+            ]
+        },
+        {
+            "topic": "logic.truth_tellers",
+            "title": "Veraces y mentirosos: enumerar todos los casos",
+            "summary": "En los acertijos de veraces (siempre dicen la verdad) y mentirosos (siempre mienten), supón un tipo para cada persona y comprueba si hay contradicción.",
+            "body": "En estos acertijos cada persona es veraz (todo lo que dice es verdad) o mentirosa (todo lo que dice es falso). La clave es que lo que dice una persona debe coincidir con su tipo: si es veraz, su frase es verdadera; si es mentirosa, su frase es falsa.\n\nEl método seguro es suponer y comprobar. Supón que A dice la verdad. Entonces su frase es verdadera: escribe qué implica. Sigue con lo que dicen los demás. Si llegas a una contradicción (alguien veraz diciendo algo falso, o un mentiroso diciendo algo verdadero), la suposición era imposible. Después supón lo contrario (A miente) y repite.\n\nCon dos personas hay solo 4 combinaciones (VV, VM, MV, MM); con tres, 8. Lo más seguro es revisarlas todas en una tabla: para cada combinación, calcula si cada frase es verdadera y compárala con el tipo de quien la dice. Solo valen las filas sin ninguna contradicción.\n\nError típico: razonar «A dice que B miente, así que B miente» olvidando que A podría ser el mentiroso. Nunca te fíes de una frase sin haber fijado antes el tipo de quien la dice.",
+            "method": {
+                "name": "Suponer y comprobar contradicciones",
+                "steps": [
+                    "Lista todas las combinaciones de tipos (2 personas = 4, 3 personas = 8).",
+                    "En cada combinación, calcula si cada frase es verdadera o falsa con esos tipos.",
+                    "Compara: veraz debe decir V, mentiroso debe decir F. Cualquier desajuste descarta la fila.",
+                    "Quédate con las filas sin contradicción y comprueba que la respuesta es única."
+                ]
+            },
+            "worked_example": {
+                "problem": "A dice: «B es mentiroso». B dice: «A y yo somos del mismo tipo». ¿Qué es cada uno?",
+                "steps": [
+                    "Combinaciones (A, B): VV, VM, MV, MM.",
+                    "VV: frase de A («B miente») es F, pero A es veraz → contradicción.",
+                    "VM: frase de A es V (B miente) y A es veraz ✓. Frase de B («mismo tipo») es F y B miente ✓. Sin contradicción.",
+                    "MV: frase de A es F y A miente ✓. Frase de B: tipos distintos, es F, pero B es veraz → contradicción.",
+                    "MM: frase de A («B miente») es V, pero A miente → contradicción. Solo sobrevive VM."
+                ],
+                "answer": "A es veraz y B es mentiroso."
+            },
+            "key_ideas": [
+                "Primero fija el tipo, después evalúa la frase.",
+                "Veraz → frase V; mentiroso → frase F.",
+                "Revisa todas las combinaciones, no solo una.",
+                "Una sola contradicción descarta la combinación."
+            ],
+            "common_pitfalls": [
+                "Creer una frase sin saber si quien la dice es veraz.",
+                "Revisar solo la suposición «A es veraz» y no la contraria.",
+                "Olvidar comprobar las frases de todas las personas en cada caso."
+            ]
+        },
+        {
+            "topic": "ct.claims_evidence",
+            "title": "Afirmaciones y evidencia",
+            "summary": "Separa lo que alguien afirma de las razones que da, y evalúa si esas razones son datos comprobables y suficientes para la afirmación.",
+            "body": "Todo mensaje persuasivo tiene una afirmación (lo que quieren que creas o hagas) y, a veces, evidencia (los datos que la apoyan). Pensar críticamente empieza por separarlas. Muchas frases que parecen evidencia son en realidad opiniones («todo el mundo sabe que...») o repiten la afirmación con otras palabras.\n\nUna buena evidencia es concreta y comprobable: una medición, un experimento, un registro. Después hay que preguntar si es suficiente: ¿cuántos casos?, ¿en qué condiciones?, ¿se comparó con algo?\n\nUn caso muy frecuente es la correlación: dos cosas ocurren juntas y se concluye que una causa la otra. Antes de aceptarlo busca explicaciones alternativas: una tercera causa común, la causalidad al revés o el azar.\n\nError típico: aceptar una afirmación porque la evidencia es real, sin ver que no apoya exactamente lo afirmado. Que un equipo cerrara más tickets tras un cambio no prueba que el cambio fuera la causa, ni que funcione igual en otros equipos.",
+            "method": {
+                "name": "Separar afirmación, evidencia y huecos",
+                "steps": [
+                    "Escribe la afirmación principal en una frase.",
+                    "Lista la evidencia ofrecida y marca cuál es dato comprobable y cuál es opinión.",
+                    "Pregunta si la evidencia es suficiente: cuántos casos, qué comparación, qué condiciones.",
+                    "Busca al menos una explicación alternativa a la que propone el autor.",
+                    "Decide qué dato adicional haría falta para aceptar la afirmación."
+                ]
+            },
+            "worked_example": {
+                "problem": "«Debemos eliminar la reunión diaria en todos los equipos: desde que el equipo B la eliminó, cierra un 30 % más de tickets.» Evalúa el argumento.",
+                "steps": [
+                    "Afirmación: eliminar la reunión diaria en todos los equipos.",
+                    "Evidencia: el equipo B cierra un 30 % más de tickets tras eliminarla. Es un dato comprobable.",
+                    "Suficiencia: es un solo equipo, sin grupo de comparación; no sabemos si cambió algo más (tamaño de tickets, personas, época del año).",
+                    "Alternativa: quizá los tickets recientes eran más pequeños, o entró una persona nueva al equipo.",
+                    "Dato necesario: comparar con equipos que mantuvieron la reunión en el mismo periodo, y medir tickets de tamaño similar."
+                ],
+                "answer": "La evidencia es real pero insuficiente: un solo equipo sin comparación no permite atribuir la mejora a eliminar la reunión ni generalizarla a todos."
+            },
+            "key_ideas": [
+                "Afirmación ≠ evidencia.",
+                "Buena evidencia es concreta y comprobable.",
+                "Correlación no implica causa: busca alternativas.",
+                "Pregunta siempre: ¿comparado con qué?"
+            ],
+            "common_pitfalls": [
+                "Confundir una opinión repetida con un dato.",
+                "Generalizar desde un único caso.",
+                "No buscar una tercera causa."
+            ]
+        },
+        {
+            "topic": "ct.fallacies",
+            "title": "Falacias: razonamientos con trampa",
+            "summary": "Una falacia es un argumento que parece convincente pero cuyo razonamiento no se sostiene. Aprende a localizar el salto entre la razón y la conclusión.",
+            "body": "Una falacia es un error de razonamiento que suena convincente. Conocer las más comunes ayuda a detectarlas rápido:\n\nAtaque a la persona (ad hominem): criticar a quien argumenta en lugar del argumento. Hombre de paja: deformar la postura del otro para atacarla mejor. Falso dilema: presentar solo dos opciones cuando hay más. Generalización apresurada: concluir algo general desde pocos casos. Apelación a la tradición: «siempre se ha hecho así». Apelación a la autoridad o a la mayoría: «lo dice un experto famoso» o «lo usa todo el mundo», fuera de su campo o sin datos. Post hoc: «ocurrió después, luego fue la causa». Pendiente resbaladiza: una cadena de consecuencias cada vez peores sin justificar cada paso.\n\nNo hace falta memorizar nombres para detectarlas. Lo esencial es encontrar la conclusión, la razón que se ofrece y preguntarse qué hace falta suponer para pasar de una a otra. Si esa suposición es claramente falsa o no se justifica, hay falacia.\n\nError típico: pensar que si un argumento tiene una falacia su conclusión es falsa. No: solo significa que ese argumento no la demuestra.",
+            "method": {
+                "name": "Conclusión, razón y salto",
+                "steps": [
+                    "Localiza la conclusión: qué quieren que creas o hagas.",
+                    "Localiza la razón que dan para ella.",
+                    "Pregunta qué hay que suponer para pasar de la razón a la conclusión.",
+                    "Compara ese salto con los patrones conocidos (persona, deformación, dos opciones, pocos casos, tradición, autoridad, después luego por eso, cadena).",
+                    "Nombra la falacia y di qué haría falta para que el argumento fuera bueno."
+                ]
+            },
+            "worked_example": {
+                "problem": "«Desde que Marta entró en el equipo en marzo hay más bugs en producción. Está claro que los bugs los causa Marta.» ¿Qué falacia se comete?",
+                "steps": [
+                    "Conclusión: Marta causa los bugs.",
+                    "Razón: el aumento de bugs empezó después de que ella llegara.",
+                    "Salto: suponer que lo que ocurre después de algo es causado por ello.",
+                    "Patrón: «ocurrió después, luego fue la causa» = post hoc. No se ha descartado nada más (más despliegues, nuevo módulo, menos tests).",
+                    "Para que fuera un buen argumento haría falta mostrar que los bugs provienen del código de Marta."
+                ],
+                "answer": "Falacia post hoc (confundir sucesión temporal con causa)."
+            },
+            "key_ideas": [
+                "Busca el salto entre razón y conclusión.",
+                "Atacar a la persona no refuta el argumento.",
+                "Después no significa por causa de.",
+                "Una falacia no hace falsa la conclusión, solo no la demuestra."
+            ],
+            "common_pitfalls": [
+                "Confundir hombre de paja con ataque a la persona.",
+                "Ver falso dilema donde realmente solo hay dos opciones.",
+                "Rechazar una conclusión solo porque el argumento era malo."
+            ]
+        },
+        {
+            "topic": "ct.argumentation",
+            "title": "Argumentación: estructura y objeción más fuerte",
+            "summary": "Descompón un argumento en conclusión, premisas y supuesto oculto. La mejor crítica suele atacar el supuesto que el autor no ha dicho.",
+            "body": "Un argumento tiene una conclusión y una o varias premisas que la apoyan. Casi siempre hay además un supuesto oculto: una idea que el autor no dice pero que es necesaria para que las premisas lleven a la conclusión.\n\nPara encontrar el supuesto oculto pregúntate: ¿qué tendría que ser verdad para que, aceptando las premisas, la conclusión se siga? Una prueba útil es negarlo: si al negar el supuesto el argumento se cae, has encontrado el correcto.\n\nPara evaluar un argumento revisa dos cosas: si las premisas son verdaderas y si apoyan de verdad la conclusión. La objeción más fuerte normalmente no discute los datos sino el supuesto: muestra que las premisas pueden ser ciertas y la conclusión, aun así, mala.\n\nTambién puedes reforzar un argumento: añade un dato que haga más creíble el supuesto oculto.\n\nError típico: criticar un detalle poco importante (una cifra exacta, un ejemplo secundario) en lugar del supuesto del que depende todo el argumento.",
+            "method": {
+                "name": "Mapa del argumento y prueba de negación",
+                "steps": [
+                    "Escribe la conclusión en una frase.",
+                    "Lista las premisas explícitas.",
+                    "Formula el supuesto oculto que une premisas y conclusión.",
+                    "Prueba de negación: si niegas el supuesto, ¿se cae el argumento? Si sí, es el correcto.",
+                    "Construye la objeción más fuerte atacando ese supuesto."
+                ]
+            },
+            "worked_example": {
+                "problem": "«Hay que reescribir el frontend con el framework X, porque es el más popular según la encuesta de desarrolladores de este año.» Encuentra el supuesto oculto y la objeción más fuerte.",
+                "steps": [
+                    "Conclusión: reescribir el frontend con X.",
+                    "Premisa: X es el framework más popular en la encuesta.",
+                    "Supuesto oculto: lo más popular es lo mejor para nuestro proyecto y compensa el coste de reescribir.",
+                    "Prueba de negación: si lo popular no fuera mejor para nosotros o el coste no compensara, la popularidad ya no justificaría reescribir. El argumento se cae.",
+                    "Objeción: no se menciona ningún problema del frontend actual ni el coste de la reescritura; la popularidad no mide si X resuelve nuestras necesidades."
+                ],
+                "answer": "Supuesto oculto: popularidad = mejor opción para nosotros y beneficio mayor que el coste. Objeción más fuerte: no hay evidencia de problemas actuales ni de que el beneficio supere el coste de reescribir."
+            },
+            "key_ideas": [
+                "Argumento = conclusión + premisas + supuesto oculto.",
+                "Niega el supuesto para comprobar que es el clave.",
+                "La mejor objeción ataca el supuesto, no un detalle.",
+                "Reforzar = aportar evidencia del supuesto."
+            ],
+            "common_pitfalls": [
+                "Confundir una premisa con la conclusión.",
+                "Criticar un dato secundario.",
+                "Proponer como supuesto algo que el argumento no necesita."
+            ]
+        },
+        {
+            "topic": "ct.evaluation",
+            "title": "Evaluación de decisiones con criterios ponderados",
+            "summary": "Para decidir entre opciones, lista alternativas (incluida no hacer nada), define criterios con peso, puntúa y comprueba qué dato podría cambiar la decisión.",
+            "body": "Evaluar una decisión no es elegir lo que suena mejor, sino comparar opciones con criterios explícitos. Un método sencillo es la matriz de decisión.\n\nPrimero lista las alternativas, y añade siempre «no hacer nada»: sirve de referencia. Después elige pocos criterios relevantes (impacto, coste, riesgo, reversibilidad, tiempo) y dales un peso según su importancia. Puntúa cada opción en cada criterio (por ejemplo, de 1 a 5, donde más es mejor) y calcula la suma de puntuación × peso.\n\nEl número final no decide solo. Si dos opciones están muy cerca, la decisión es sensible: pregúntate qué dato concreto, si cambiara, daría la vuelta al resultado. Ese dato es el que conviene conseguir antes de decidir. También mira la reversibilidad: entre opciones parecidas, la que se puede deshacer fácilmente es menos arriesgada.\n\nError típico: evaluar solo los beneficios de la opción favorita y no sus costes, o comparar contra una alternativa débil en lugar de contra la mejor alternativa disponible.",
+            "method": {
+                "name": "Matriz de decisión ponderada",
+                "steps": [
+                    "Lista las alternativas, incluida «no hacer nada».",
+                    "Elige 3 o 4 criterios y asigna un peso a cada uno.",
+                    "Puntúa cada opción en cada criterio con la misma escala (más es mejor).",
+                    "Calcula la suma de puntuación × peso de cada opción.",
+                    "Si la diferencia es pequeña, identifica qué dato cambiaría el resultado y reúnelo antes de decidir."
+                ]
+            },
+            "worked_example": {
+                "problem": "La API va lenta. Opciones: A) añadir caché, B) reescribir las consultas, C) no hacer nada. Criterios y pesos: impacto 3, coste 2, reversibilidad 1 (puntuaciones de 1 a 5, más es mejor). A: impacto 4, coste 3, reversibilidad 5. B: impacto 5, coste 2, reversibilidad 3. C: impacto 1, coste 5, reversibilidad 5. ¿Qué opción gana y qué tan sólida es la decisión?",
+                "steps": [
+                    "Alternativas: A, B y C (no hacer nada como referencia). Pesos: impacto 3, coste 2, reversibilidad 1.",
+                    "A: 4×3 + 3×2 + 5×1 = 12 + 6 + 5 = 23.",
+                    "B: 5×3 + 2×2 + 3×1 = 15 + 4 + 3 = 22.",
+                    "C: 1×3 + 5×2 + 5×1 = 3 + 10 + 5 = 18.",
+                    "A gana por solo 1 punto: la decisión es sensible. Si el impacto real de la caché fuera 3 en vez de 4, A bajaría a 20 y ganaría B. Conviene medir el impacto de la caché (por ejemplo, porcentaje de peticiones repetidas) antes de decidir."
+                ],
+                "answer": "Gana A (23 puntos) frente a B (22) y C (18), pero por poco: hay que verificar el impacto real de la caché antes de decidir."
+            },
+            "key_ideas": [
+                "Incluye siempre «no hacer nada».",
+                "Criterios con peso hacen visible lo que importa.",
+                "Diferencias pequeñas = decisión sensible.",
+                "Busca el dato que cambiaría la decisión."
+            ],
+            "common_pitfalls": [
+                "Mirar solo beneficios y no costes.",
+                "Usar escalas distintas en cada criterio.",
+                "Tomar el número final como verdad absoluta."
+            ]
+        },
+        {
+            "topic": "ct.evidence_bias",
+            "title": "Evidencia, estudios y sesgos",
+            "summary": "Revisa si un estudio tiene grupo de control y muestra suficiente, distingue correlación de causa, usa la tasa base y detecta sesgos como el de confirmación o el de supervivencia.",
+            "body": "Para saber si una intervención funciona hace falta compararla con algo. Un grupo de control (igual, pero sin la intervención) permite separar el efecto real de lo que habría pasado de todas formas. Lo ideal es que la asignación a cada grupo sea al azar.\n\nEl tamaño de muestra importa: con 5 casos el azar puede producir diferencias grandes que desaparecen con 500. La correlación no implica causa: dos cosas pueden moverse juntas por una causa común.\n\nLa tasa base es la frecuencia real de algo antes de cualquier prueba. Si algo es raro, incluso una prueba bastante buena dará muchas alarmas falsas. Para no equivocarte, trabaja con frecuencias naturales: imagina 1000 casos y calcula cuántos caen en cada grupo.\n\nSesgos frecuentes: confirmación (buscar solo datos que nos dan la razón), supervivencia (mirar solo los casos que sobrevivieron, como las startups exitosas), anclaje (quedarse pegado al primer número que se oye) y disponibilidad (juzgar por lo que recordamos con facilidad).\n\nError típico: pensar que si una alarma acierta el 90 % de las veces que hay problema, cuando salta hay un 90 % de probabilidad de problema. Depende de la tasa base.",
+            "method": {
+                "name": "Frecuencias naturales y checklist de estudio",
+                "steps": [
+                    "Pregunta: ¿hay grupo de control? ¿la muestra es suficiente? ¿podría haber otra causa?",
+                    "Para probabilidades, imagina una población concreta (por ejemplo, 1000 casos).",
+                    "Reparte la población según la tasa base y después según los aciertos y fallos de la prueba.",
+                    "Calcula la proporción que te piden con esos recuentos.",
+                    "Revisa si algún sesgo (confirmación, supervivencia, anclaje) influye en la conclusión."
+                ]
+            },
+            "worked_example": {
+                "problem": "De cada 1000 builds, el 2 % tienen un defecto real. Un detector marca el 90 % de los builds defectuosos y también, por error, el 5 % de los builds correctos. Si el detector marca un build, ¿qué probabilidad hay de que tenga un defecto real?",
+                "steps": [
+                    "Población: 1000 builds.",
+                    "Tasa base: 2 % de 1000 = 20 defectuosos; 980 correctos.",
+                    "Aciertos: 90 % de 20 = 18 defectuosos marcados. Falsas alarmas: 5 % de 980 = 49 correctos marcados.",
+                    "Total marcados: 18 + 49 = 67. Proporción defectuosos entre los marcados: 18 / 67 ≈ 0,27.",
+                    "Comprobación del sesgo: el 90 % de aciertos es tentador como respuesta, pero ignora que los builds correctos son muchos más (tasa base)."
+                ],
+                "answer": "Aproximadamente un 27 % (18 de 67 builds marcados)."
+            },
+            "key_ideas": [
+                "Sin grupo de control no se puede atribuir el efecto.",
+                "Muestras pequeñas engañan.",
+                "Usa frecuencias naturales para la tasa base.",
+                "Busca activamente datos que te contradigan."
+            ],
+            "common_pitfalls": [
+                "Ignorar la tasa base.",
+                "Confundir correlación con causa.",
+                "Mirar solo los casos de éxito (sesgo de supervivencia)."
+            ]
+        },
+        {
+            "topic": "solve.method",
+            "title": "Método de resolución en 4 pasos",
+            "summary": "Entender, representar, resolver y comprobar. Un procedimiento fijo evita empezar a calcular sin saber qué se busca y olvidar casos.",
+            "body": "Muchos errores en problemas no vienen de no saber, sino de empezar a calcular demasiado pronto. Un método fijo de 4 pasos lo evita.\n\n1. Entender: escribe los datos, la incógnita (lo que te piden) y las condiciones. Si puedes, reformula el problema con tus palabras.\n\n2. Representar: elige una representación que muestre la estructura: una tabla, un dibujo, una ecuación o una lista de casos. Representar convierte un texto confuso en algo que se puede manipular.\n\n3. Resolver: aplica la representación. Si hay pocos casos, enuméralos todos de forma ordenada; si hay una ecuación, resuélvela paso a paso, escribiendo cada paso.\n\n4. Comprobar: sustituye la respuesta en el enunciado original y verifica que cumple todas las condiciones. Pregúntate también si tiene sentido (no puede haber 2,5 personas ni un número negativo de coches).\n\nError típico: saltarse el paso 4. Comprobar cuesta segundos y detecta la mayoría de fallos de cálculo y de interpretación.",
+            "method": {
+                "name": "Entender, representar, resolver, comprobar",
+                "steps": [
+                    "Entender: escribe datos, incógnita y condiciones.",
+                    "Representar: elige tabla, dibujo, ecuación o lista de casos.",
+                    "Resolver: aplica la representación paso a paso o enumera los casos en orden.",
+                    "Comprobar: sustituye en el enunciado original y revisa que la respuesta tenga sentido."
+                ]
+            },
+            "worked_example": {
+                "problem": "En un aparcamiento hay coches y motos: 20 vehículos y 56 ruedas en total. ¿Cuántas motos hay?",
+                "steps": [
+                    "Entender: datos 20 vehículos, 56 ruedas, coche = 4 ruedas, moto = 2. Incógnita: número de motos.",
+                    "Representar: c = coches, m = motos. Ecuaciones: c + m = 20 y 4c + 2m = 56.",
+                    "Resolver: de la primera, m = 20 − c. Sustituye: 4c + 2(20 − c) = 56 → 2c + 40 = 56 → c = 8, m = 12.",
+                    "Comprobar: 8 + 12 = 20 vehículos ✓; 8×4 + 12×2 = 32 + 24 = 56 ruedas ✓. Números enteros y positivos ✓."
+                ],
+                "answer": "12 motos (y 8 coches)."
+            },
+            "key_ideas": [
+                "No calcules antes de saber qué buscas.",
+                "Una buena representación hace visible la estructura.",
+                "Con pocos casos, enumera todos.",
+                "Comprueba siempre en el enunciado original."
+            ],
+            "common_pitfalls": [
+                "Empezar a operar sin escribir la incógnita.",
+                "Responder a otra pregunta (coches en vez de motos).",
+                "No comprobar la respuesta."
+            ]
+        },
+        {
+            "topic": "solve.planning",
+            "title": "Planificación con dependencias y camino crítico",
+            "summary": "Dibuja las tareas como un grafo de dependencias, ordénalas topológicamente y calcula la duración mínima con el camino más largo.",
+            "body": "Cuando unas tareas dependen de otras (no puedes desplegar sin compilar), conviene dibujar un grafo de dependencias: cada tarea es un nodo y una flecha A → B significa que B no puede empezar hasta que A termine.\n\nUn orden topológico es una forma de ordenar las tareas respetando todas las flechas. Se obtiene así: toma una tarea sin prerrequisitos pendientes, ponla en la lista, táchala, y repite. Si en algún momento no queda ninguna disponible, hay un ciclo y el plan es imposible.\n\nSi varias tareas pueden hacerse en paralelo, la duración mínima del proyecto la marca el camino crítico: la cadena de dependencias más larga en tiempo. Para calcularla, recorre las tareas en orden topológico y anota para cada una su inicio más temprano (el máximo de los finales de sus prerrequisitos) y su final (inicio + duración). El final más tardío es la duración mínima.\n\nError típico: sumar todas las duraciones (eso sería hacerlo todo en serie) o, al calcular el inicio de una tarea con dos prerrequisitos, tomar el menor en lugar del mayor. Una tarea espera al prerrequisito que más tarda.",
+            "method": {
+                "name": "Grafo, orden topológico y camino crítico",
+                "steps": [
+                    "Dibuja un nodo por tarea y una flecha de cada prerrequisito a la tarea que lo necesita.",
+                    "Obtén un orden topológico: elige siempre una tarea sin prerrequisitos pendientes.",
+                    "Recorre ese orden calculando inicio = máximo de los finales de sus prerrequisitos, y final = inicio + duración.",
+                    "La duración mínima es el mayor final; el camino crítico es la cadena que lo produce.",
+                    "Comprueba sumando las duraciones del camino crítico."
+                ]
+            },
+            "worked_example": {
+                "problem": "Tareas: A (2 días), B (3 días, necesita A), C (4 días, necesita A), D (1 día, necesita B y C), E (2 días, necesita D). Hay personas suficientes para trabajar en paralelo. ¿Cuál es la duración mínima del proyecto?",
+                "steps": [
+                    "Grafo: A → B, A → C, B → D, C → D, D → E.",
+                    "Orden topológico: A, B, C, D, E (A no tiene prerrequisitos; luego B y C; D cuando ambas terminan; E al final).",
+                    "A: 0–2. B: 2–5. C: 2–6. D: inicio = máx(5, 6) = 6, fin 7. E: 7–9.",
+                    "Mayor final: 9 días. Camino crítico: A → C → D → E.",
+                    "Comprobación: 2 + 4 + 1 + 2 = 9 ✓. B tiene 1 día de margen (termina en 5 y D empieza en 6)."
+                ],
+                "answer": "9 días, con camino crítico A → C → D → E."
+            },
+            "key_ideas": [
+                "Flecha = «tiene que terminar antes».",
+                "Orden topológico: siempre una tarea sin pendientes.",
+                "Una tarea empieza cuando acaba su prerrequisito más tardío.",
+                "Duración mínima = camino más largo, no la suma total."
+            ],
+            "common_pitfalls": [
+                "Sumar todas las duraciones.",
+                "Usar el mínimo en vez del máximo de los prerrequisitos.",
+                "Olvidar una dependencia al dibujar el grafo."
+            ]
+        },
+        {
+            "topic": "solve.routes",
+            "title": "Caminos de coste mínimo de forma sistemática",
+            "summary": "Para encontrar el camino más corto en un grafo pequeño, no te fíes de la ruta directa: anota el mejor coste conocido de cada nodo y actualízalo de forma ordenada.",
+            "body": "En un problema de rutas tienes lugares (nodos) unidos por conexiones con un coste (distancia, tiempo, precio). La intuición suele elegir la conexión directa o la primera que parece corta, y a menudo falla: un desvío por un nodo intermedio puede salir más barato.\n\nCon grafos muy pequeños puedes listar todos los caminos sin repetir nodos y sumar sus costes. Para no olvidar ninguno, organízalos por el primer paso.\n\nUn método más sistemático, que escala mejor, es anotar el mejor coste conocido para llegar a cada nodo. Empiezas con 0 en el origen e infinito en los demás. Repite: elige el nodo no visitado con menor coste anotado, márcalo como definitivo y, desde él, mira cada vecino: si coste del nodo + coste de la conexión mejora lo anotado en el vecino, actualízalo. Termina cuando el destino es definitivo. Es el algoritmo de Dijkstra.\n\nError típico: parar en cuanto encuentras un camino que llega al destino, sin comprobar si otro, con más tramos, es más barato.",
+            "method": {
+                "name": "Mejor coste conocido por nodo (Dijkstra)",
+                "steps": [
+                    "Dibuja el grafo con el coste de cada conexión.",
+                    "Anota coste 0 en el origen e infinito en el resto.",
+                    "Elige el nodo no definitivo con menor coste, márcalo definitivo y actualiza a sus vecinos si mejoran.",
+                    "Repite hasta que el destino sea definitivo.",
+                    "Reconstruye el camino hacia atrás y comprueba sumando sus tramos."
+                ]
+            },
+            "worked_example": {
+                "problem": "Conexiones con su coste: S–A 4, S–B 1, B–A 2, A–T 1, B–T 6. ¿Cuál es el camino más barato de S a T?",
+                "steps": [
+                    "Inicio: S = 0; A, B, T = infinito.",
+                    "Definitivo S (0). Vecinos: A = 4, B = 1.",
+                    "Definitivo B (1, el menor). Desde B: A = mín(4, 1+2) = 3; T = 1+6 = 7.",
+                    "Definitivo A (3). Desde A: T = mín(7, 3+1) = 4. Definitivo T (4).",
+                    "Camino: S → B → A → T. Comprobación: 1 + 2 + 1 = 4. Otras rutas: S–A–T = 5, S–B–T = 7, S–A–B–T = 12."
+                ],
+                "answer": "S → B → A → T, con coste 4."
+            },
+            "key_ideas": [
+                "La ruta directa no es necesariamente la más barata.",
+                "Anota el mejor coste conocido de cada nodo.",
+                "Procesa siempre el nodo con menor coste pendiente.",
+                "Comprueba sumando los tramos del camino final."
+            ],
+            "common_pitfalls": [
+                "Parar en el primer camino que llega.",
+                "Olvidar actualizar un vecino.",
+                "No listar todas las rutas cuando el grafo es pequeño."
+            ]
+        },
+        {
+            "topic": "solve.optimization",
+            "title": "Optimización con enumeración acotada",
+            "summary": "Para elegir la mejor opción que cumple varias condiciones, acota cuántos casos hay, enuméralos todos en una tabla y demuestra que ninguno es mejor.",
+            "body": "Un problema de optimización pide la mejor opción (mínimo coste, máximo beneficio) entre las que cumplen unas condiciones. El error habitual es elegir una opción que parece buena y no comprobar si hay otra mejor.\n\nCon números pequeños el método más fiable es la enumeración acotada. Primero fija una variable y averigua su rango máximo útil: por ejemplo, nunca tiene sentido comprar más servidores grandes de los que bastan por sí solos para cubrir la demanda. Después, para cada valor de esa variable, calcula el mínimo necesario de la otra y el coste resultante. Pon todo en una tabla.\n\nAl final elige el mejor de la tabla. Como has revisado todos los casos posibles dentro del rango, esa tabla es también la demostración de que no hay otra opción mejor. Explica por qué los valores fuera del rango no pueden mejorar el resultado.\n\nError típico: suponer que la opción con mejor relación precio/capacidad siempre gana. Al tener que comprar unidades enteras, a veces una mezcla sale más barata.",
+            "method": {
+                "name": "Enumeración acotada en tabla",
+                "steps": [
+                    "Escribe la función objetivo (qué minimizas o maximizas) y las condiciones.",
+                    "Elige una variable y acota su rango útil (de 0 hasta el valor que basta por sí solo).",
+                    "Para cada valor, calcula lo mínimo necesario de las demás variables y el valor objetivo.",
+                    "Elige el mejor de la tabla y descarta los casos fuera del rango con un argumento.",
+                    "Comprueba que la opción elegida cumple todas las condiciones."
+                ]
+            },
+            "worked_example": {
+                "problem": "Necesitas una capacidad total de al menos 13 unidades. Un servidor pequeño da 3 unidades y cuesta 2; uno grande da 5 unidades y cuesta 3. ¿Qué combinación cuesta menos?",
+                "steps": [
+                    "Objetivo: minimizar coste = 2·P + 3·G. Condición: 3·P + 5·G ≥ 13.",
+                    "Rango de G: 0 a 3, porque 3 grandes ya dan 15 ≥ 13; con 4 o más el coste sería al menos 12, peor que cualquier fila.",
+                    "G = 0: faltan 13 → P = 5 (15), coste 10. G = 1: faltan 8 → P = 3 (14), coste 3 + 6 = 9.",
+                    "G = 2: faltan 3 → P = 1 (13), coste 6 + 2 = 8. G = 3: P = 0 (15), coste 9.",
+                    "Mínimo: 8 con G = 2, P = 1. Comprobación: 2·5 + 1·3 = 13 ≥ 13 ✓; coste 2·3 + 1·2 = 8 ✓."
+                ],
+                "answer": "2 servidores grandes y 1 pequeño, con coste 8."
+            },
+            "key_ideas": [
+                "Acota el rango antes de enumerar.",
+                "Para cada valor, usa el mínimo necesario del resto.",
+                "La tabla completa es la demostración.",
+                "Unidades enteras: las mezclas pueden ganar."
+            ],
+            "common_pitfalls": [
+                "Elegir solo por la mejor relación precio/capacidad.",
+                "Parar en la primera opción válida.",
+                "No justificar por qué no hace falta revisar más casos."
+            ]
+        },
+        {
+            "topic": "instr.multistep",
+            "title": "Instrucciones de varios pasos sin perderse",
+            "summary": "Numera cada paso, marca la acción y el objeto, ejecuta uno cada vez anotando el resultado intermedio y revisa que no te saltaste ninguno.",
+            "body": "Las instrucciones largas fallan por dos motivos: saltarse un paso o aplicar un paso al dato equivocado. La memoria de trabajo no puede retener todo a la vez, así que hay que sacarlo al papel.\n\nAntes de empezar, lee la instrucción completa una vez sin ejecutar nada. Después divídela en pasos numerados: cada paso tiene una acción (multiplica, invierte, elimina, ordena) y un objeto (el resultado anterior, el número inicial, la segunda palabra). Fíjate en los pasos condicionales («si es par...»): decide la rama solo cuando llegues a ese paso, con el valor que tengas en ese momento.\n\nEjecuta un paso cada vez y escribe el resultado intermedio. No hagas dos pasos de cabeza a la vez. Atención especial a las referencias hacia atrás como «el número inicial» o «el resultado del paso 2»: no son lo mismo que «el resultado actual».\n\nAl final, comprueba que has usado todos los pasos numerados y que la respuesta tiene la forma pedida (número, palabra, lista).\n\nError típico: aplicar la condición con el valor inicial en lugar del valor actual.",
+            "method": {
+                "name": "Numerar, ejecutar y anotar",
+                "steps": [
+                    "Lee toda la instrucción una vez sin ejecutar.",
+                    "Divide en pasos numerados con acción y objeto.",
+                    "Ejecuta un paso cada vez y anota el resultado intermedio.",
+                    "En pasos condicionales, evalúa la condición con el valor actual.",
+                    "Comprueba que usaste todos los pasos y que la respuesta tiene la forma pedida."
+                ]
+            },
+            "worked_example": {
+                "problem": "Empieza con 7. Multiplica por 3. Si el resultado es par, súmale 5; si es impar, réstale 4. Invierte el orden de las cifras. Por último, resta el número inicial.",
+                "steps": [
+                    "Pasos: 1) ×3; 2) condicional par/impar; 3) invertir cifras; 4) restar el número inicial (7).",
+                    "Paso 1: 7 × 3 = 21.",
+                    "Paso 2: 21 es impar → 21 − 4 = 17.",
+                    "Paso 3: invertir 17 → 71.",
+                    "Paso 4: 71 − 7 = 64. Revisión: 4 pasos usados; «número inicial» es 7, no 21."
+                ],
+                "answer": "64."
+            },
+            "key_ideas": [
+                "Lee todo antes de empezar.",
+                "Un paso cada vez, con resultado escrito.",
+                "Las condiciones se evalúan con el valor actual.",
+                "«Número inicial» no es «resultado actual»."
+            ],
+            "common_pitfalls": [
+                "Saltarse un paso intermedio.",
+                "Usar el valor inicial en una condición posterior.",
+                "Hacer varios pasos de cabeza y equivocarse en uno."
+            ]
+        },
+        {
+            "topic": "instr.rule_switching",
+            "title": "Reglas que cambian durante la tarea",
+            "summary": "Cuando la regla cambia a mitad de la tarea, escribe las reglas visibles, marca los puntos de cambio y antes de cada elemento pregúntate qué regla está vigente.",
+            "body": "En algunas tareas la regla cambia: primero clasificas por paridad, después por tamaño, y luego vuelves a la primera. El fallo típico no es no saber aplicar la regla, sino seguir aplicando la anterior por inercia. A esto se le llama perseverar.\n\nLa solución es hacer explícito qué regla toca. Antes de empezar, escribe cada regla con un nombre corto (Regla A, Regla B) y su significado. Después marca en la secuencia los puntos donde cambia la regla, por ejemplo subrayando la señal de cambio.\n\nAl procesar cada elemento, haz dos preguntas en este orden: primero «¿qué regla está vigente ahora?» y después «¿qué da esta regla para este elemento?». Escribir la letra de la regla al lado de cada respuesta ayuda a no confundirse.\n\nAtención a los cambios de vuelta: si la señal alterna (cada señal cambia a la otra regla), cuenta las señales para saber en cuál estás.\n\nError típico: aplicar la regla nueva al elemento que estaba justo antes de la señal, o seguir con la regla vieja en el primer elemento tras la señal.",
+            "method": {
+                "name": "Regla vigente antes de cada respuesta",
+                "steps": [
+                    "Escribe cada regla con un nombre corto y su significado.",
+                    "Marca en la secuencia cada señal de cambio de regla.",
+                    "Antes de cada elemento, di qué regla está vigente.",
+                    "Aplica esa regla y anota la letra de la regla junto a la respuesta.",
+                    "Revisa los elementos justo antes y después de cada cambio."
+                ]
+            },
+            "worked_example": {
+                "problem": "Regla A: número par → «P», impar → «I». Regla B: número mayor o igual que 5 → «A», menor que 5 → «B». Empiezas con la regla A y cada asterisco (*) cambia a la otra regla. Secuencia: 4, 7, *, 3, 8, *, 6.",
+                "steps": [
+                    "Reglas escritas: A = paridad (P/I); B = tamaño (A si ≥ 5, B si < 5).",
+                    "Cambios marcados: tras el primer * pasa a B; tras el segundo * vuelve a A.",
+                    "Tramo con regla A: 4 → par → P; 7 → impar → I.",
+                    "Tramo con regla B: 3 → menor que 5 → B; 8 → ≥ 5 → A.",
+                    "Tramo con regla A: 6 → par → P. Revisión de los bordes: 7 (antes del *) usa A; 3 (después) usa B ✓."
+                ],
+                "answer": "P, I, B, A, P."
+            },
+            "key_ideas": [
+                "Pregunta primero qué regla toca.",
+                "Marca visiblemente los puntos de cambio.",
+                "Cuenta las señales si la regla alterna.",
+                "Revisa los elementos junto a cada cambio."
+            ],
+            "common_pitfalls": [
+                "Seguir con la regla anterior por inercia.",
+                "Aplicar la regla nueva antes de la señal.",
+                "Perder la cuenta de las señales de cambio."
+            ]
+        },
+        {
+            "topic": "instr.relevant_data",
+            "title": "Datos relevantes, sobrantes y que faltan",
+            "summary": "Reformula la pregunta, escribe la incógnita y para cada dato decide si lo necesitas. Así detectas los datos de relleno y los que faltan.",
+            "body": "Los enunciados reales incluyen datos que no hacen falta y, a veces, les falta alguno imprescindible. Si usas todos los números que aparecen solo porque están ahí, es fácil hacer cálculos que no responden a la pregunta.\n\nEl primer paso es reformular la pregunta con tus palabras y escribir la incógnita de forma precisa, con su unidad: «número de tickets que quedan abiertos», no «los tickets». Después decide qué relación o fórmula lleva a esa incógnita. Solo entonces revisa los datos: cada uno o entra en esa fórmula o sobra.\n\nSi la fórmula necesita un dato que el enunciado no da, falta información. En ese caso la respuesta correcta es decirlo, no inventar un valor.\n\nUna buena costumbre es tachar los datos que sobran: así ves con claridad lo que queda.\n\nError típico: pensar que si un dato aparece en el enunciado es porque hay que usarlo. Muchas veces está para distraer.",
+            "method": {
+                "name": "Incógnita primero, datos después",
+                "steps": [
+                    "Reformula la pregunta con tus palabras.",
+                    "Escribe la incógnita con su unidad.",
+                    "Decide la relación o fórmula que da la incógnita.",
+                    "Para cada dato, pregunta si entra en esa fórmula; tacha los que sobran.",
+                    "Si falta algún dato necesario, indícalo en lugar de inventarlo."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un equipo de 5 desarrolladores trabaja 8 horas al día. El sprint dura 10 días laborables y tiene 34 tickets. Cada desarrollador cobra 30 € por hora. En los primeros 4 días se han cerrado 12 tickets. ¿Cuántos tickets quedan por cerrar?",
+                "steps": [
+                    "Reformulación: de los tickets del sprint, ¿cuántos siguen abiertos?",
+                    "Incógnita: número de tickets abiertos. Relación: tickets totales − tickets cerrados.",
+                    "Datos necesarios: 34 tickets totales y 12 cerrados.",
+                    "Datos que sobran (tachados): 5 desarrolladores, 8 horas, 10 días, 30 €/h, 4 días.",
+                    "Cálculo: 34 − 12 = 22. Comprobación: 22 + 12 = 34 ✓."
+                ],
+                "answer": "22 tickets."
+            },
+            "key_ideas": [
+                "La incógnita decide qué datos importan.",
+                "No todos los números del enunciado se usan.",
+                "Si falta un dato, dilo.",
+                "Tacha lo que sobra."
+            ],
+            "common_pitfalls": [
+                "Usar un dato solo porque aparece.",
+                "Responder con una unidad distinta a la pedida.",
+                "Inventar un dato que falta."
+            ]
+        },
+        {
+            "topic": "info.tables",
+            "title": "Lectura de tablas: localizar, comparar, combinar",
+            "summary": "Lee título, encabezados y unidades antes de buscar cifras; localiza la fila y columna exactas y distingue diferencias absolutas de porcentuales.",
+            "body": "Una tabla organiza datos en filas y columnas. Antes de buscar cualquier número lee tres cosas: el título (qué se mide), los encabezados (qué es cada fila y columna) y las unidades (euros, miles de euros, porcentaje, milisegundos). Saltarse las unidades es una fuente frecuente de errores.\n\nPara responder, localiza la celda exacta cruzando fila y columna, y escribe el número con su etiqueta, por ejemplo «B, T1 = 20». Si la pregunta combina datos (sumar, restar, calcular un porcentaje), escribe la operación completa antes de hacerla.\n\nCuidado con dos tipos de comparación. La diferencia absoluta es la resta (50 − 40 = 10). La diferencia relativa o porcentual divide esa resta entre el valor inicial (10 / 40 = 25 %). «Crecer más» puede significar cualquiera de las dos; lee bien qué piden.\n\nComprueba con los totales si la tabla los tiene: la suma de las partes debe coincidir.\n\nError típico: responder con el mayor aumento absoluto cuando la pregunta pide el mayor crecimiento porcentual.",
+            "method": {
+                "name": "Encabezados, celda exacta, operación escrita",
+                "steps": [
+                    "Lee título, encabezados y unidades.",
+                    "Localiza cada celda que necesitas y anótala con su etiqueta.",
+                    "Escribe la operación completa (absoluta o porcentual, según la pregunta).",
+                    "Calcula y compara.",
+                    "Comprueba con totales o con una estimación rápida."
+                ]
+            },
+            "worked_example": {
+                "problem": "Ventas trimestrales en miles de euros. Producto A: T1 = 40, T4 = 50. Producto B: T1 = 20, T4 = 28. Producto C: T1 = 60, T4 = 72. ¿Qué producto creció más en porcentaje entre T1 y T4?",
+                "steps": [
+                    "Unidades: miles de euros. Pregunta: crecimiento porcentual, no absoluto.",
+                    "Celdas: A 40 → 50; B 20 → 28; C 60 → 72.",
+                    "Operación: (T4 − T1) / T1 × 100.",
+                    "A: 10/40 = 25 %. B: 8/20 = 40 %. C: 12/60 = 20 %.",
+                    "Comparación: B gana en porcentaje, aunque C tiene el mayor aumento absoluto (12 mil €). Responde a lo que se pregunta: porcentaje."
+                ],
+                "answer": "El producto B, con un 40 %."
+            },
+            "key_ideas": [
+                "Primero unidades y encabezados.",
+                "Anota cada celda con su etiqueta.",
+                "Absoluto = resta; relativo = resta / valor inicial.",
+                "Responde exactamente lo que se pregunta."
+            ],
+            "common_pitfalls": [
+                "Ignorar «en miles».",
+                "Confundir aumento absoluto con porcentual.",
+                "Leer la fila o columna de al lado."
+            ]
+        },
+        {
+            "topic": "info.charts",
+            "title": "Gráficos y series: ejes, unidades y escala",
+            "summary": "Antes de interpretar un gráfico lee los ejes, las unidades y dónde empieza la escala. Calcula con los valores, no con la altura aparente.",
+            "body": "Un gráfico transmite una impresión visual rápida, pero esa impresión puede engañar. Antes de sacar conclusiones lee: qué hay en el eje horizontal (normalmente tiempo o categorías), qué hay en el eje vertical, en qué unidades, y si el eje vertical empieza en cero.\n\nSi el eje no empieza en cero, las diferencias parecen mucho mayores de lo que son. Una barra que parece el triple de alta puede representar solo un 5 % más. La regla: compara los valores numéricos, no las alturas.\n\nPara describir una serie busca: la tendencia general (sube, baja, estable), el máximo y el mínimo con su momento, los cambios bruscos y la variación entre dos puntos (absoluta y porcentual).\n\nSi el gráfico tiene varias series, comprueba la leyenda y si comparten eje; a veces hay dos ejes verticales con escalas distintas.\n\nError típico: decir «se duplicó» porque la línea o la barra se ve el doble de alta, sin comprobar los números del eje.",
+            "method": {
+                "name": "Ejes, unidades, escala y números",
+                "steps": [
+                    "Lee el eje horizontal, el vertical y sus unidades.",
+                    "Comprueba dónde empieza el eje vertical y si hay varias escalas.",
+                    "Extrae los valores numéricos de los puntos que necesitas.",
+                    "Calcula la comparación (diferencia y porcentaje) con esos valores.",
+                    "Contrasta el resultado con la impresión visual."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un gráfico de líneas muestra el tiempo medio de respuesta de una API. Eje vertical: milisegundos, de 180 a 200. Valores: lunes 190, martes 195, miércoles 185, jueves 198, viernes 192. Visualmente, el punto del jueves parece más de tres veces más alto que el del miércoles. ¿Fue el jueves más del doble de lento?",
+                "steps": [
+                    "Ejes: horizontal = días; vertical = ms, de 180 a 200 (no empieza en cero).",
+                    "Escala: la altura visible es valor − 180. Miércoles: 185 − 180 = 5; jueves: 198 − 180 = 18. Por eso parece 3,6 veces más alto.",
+                    "Valores reales: miércoles 185 ms, jueves 198 ms.",
+                    "Comparación: 198 − 185 = 13 ms; 13 / 185 ≈ 7 %.",
+                    "Contraste: la impresión visual (más del triple) es falsa por el eje recortado."
+                ],
+                "answer": "No. El jueves fue unos 13 ms (alrededor de un 7 %) más lento que el miércoles; la diferencia parece enorme porque el eje empieza en 180."
+            },
+            "key_ideas": [
+                "Lee ejes y unidades antes que la forma.",
+                "Eje que no empieza en cero exagera las diferencias.",
+                "Compara valores, no alturas.",
+                "Describe tendencia, máximo, mínimo y cambios."
+            ],
+            "common_pitfalls": [
+                "Juzgar por la altura visual.",
+                "No mirar dónde empieza el eje.",
+                "Confundir dos series o dos escalas."
+            ]
+        },
+        {
+            "topic": "info.technical_docs",
+            "title": "Leer documentación técnica con precisión",
+            "summary": "Localiza en la documentación la sección que necesitas (parámetros, valores por defecto, límites, errores) y aplica cada condición literalmente a tu caso.",
+            "body": "La documentación técnica es densa y cada palabra cuenta. No se lee de principio a fin como una novela: se busca lo que se necesita. Antes de leer, escribe tu pregunta concreta (por ejemplo, «cuántas peticiones necesito para descargar 450 pedidos»).\n\nDespués localiza las secciones relevantes. En una API suelen ser: parámetros (obligatorios u opcionales), valores por defecto, rangos y máximos, formato de la respuesta, códigos de error y límites de uso (rate limits). Anota cada dato que afecta a tu pregunta.\n\nLee las condiciones literalmente. «Debe» es obligatorio; «puede» es opcional. «Máximo 100» significa que 100 está permitido. Mira qué pasa en los bordes: si un valor fuera de rango da error o se recorta, si la numeración de páginas empieza en 0 o en 1, si las unidades son segundos o milisegundos.\n\nPor último, aplica los datos a tu caso con un cálculo explícito y revisa los casos límite (la última página incompleta, el límite de peticiones).\n\nError típico: suponer el comportamiento habitual de otra API (páginas desde 0, sin límite) en lugar de leer lo que dice esta documentación.",
+            "method": {
+                "name": "Pregunta, sección, condiciones literales, aplicación",
+                "steps": [
+                    "Escribe tu pregunta concreta antes de leer.",
+                    "Localiza las secciones relevantes: parámetros, valores por defecto, máximos, errores, límites.",
+                    "Anota cada condición literalmente, con sus unidades y bordes.",
+                    "Aplica las condiciones a tu caso con un cálculo explícito.",
+                    "Revisa los casos límite: última página, valores fuera de rango, límites de uso."
+                ]
+            },
+            "worked_example": {
+                "problem": "Documentación: «GET /orders?limit=N&page=P. limit: opcional, por defecto 20, máximo 100; valores mayores se recortan a 100. page: empieza en 1. Límite: 60 peticiones por minuto.» Quieres descargar 450 pedidos con el menor número de peticiones. ¿Cuántas necesitas y con qué parámetros?",
+                "steps": [
+                    "Pregunta: mínimo de peticiones para obtener 450 pedidos.",
+                    "Datos relevantes: limit máximo 100 (más se recorta), page empieza en 1, 60 peticiones por minuto.",
+                    "Usa limit=100. Peticiones: 450 / 100 = 4,5 → redondeando hacia arriba, 5.",
+                    "Parámetros: page=1 a page=5 con limit=100; la página 5 devuelve solo 50 pedidos.",
+                    "Límites: 5 peticiones es menos que 60 por minuto, así que no hay problema de rate limit. Pedir limit=500 no sirve: se recortaría a 100."
+                ],
+                "answer": "5 peticiones, con limit=100 y page de 1 a 5 (la última trae 50 pedidos)."
+            },
+            "key_ideas": [
+                "Empieza por tu pregunta concreta.",
+                "Valores por defecto y máximos cambian el resultado.",
+                "Lee literalmente: «máximo 100» incluye 100.",
+                "Revisa siempre los casos límite."
+            ],
+            "common_pitfalls": [
+                "Suponer que las páginas empiezan en 0.",
+                "Usar el valor por defecto sin darte cuenta.",
+                "Ignorar el límite de peticiones."
+            ]
+        }
+    ]
+}

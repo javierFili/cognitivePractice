@@ -1,0 +1,344 @@
+{
+    "topic": "app.integrated",
+    "exercises": [
+        {
+            "code": "app-int-001",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Estimar el coste mensual de servidores a partir de una especificación en inglés.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Nota de infraestructura (en inglés):\n\n\"Each instance costs $0.12 per hour. We need 4 instances during business hours (08:00–20:00) and 2 instances at night (20:00–08:00). Assume a 30-day month.\"\n\n¿Cuál es el coste mensual en dólares?",
+            "payload": {
+                "unit": "$"
+            },
+            "answer_key": {
+                "value": 259.2,
+                "tolerance": 0.01,
+                "expression": "(4*12+2*12)*0.12*30"
+            },
+            "options": [],
+            "hints": [
+                "Calcula cuántas horas-instancia hay en un día: horario laboral y noche por separado.",
+                "08:00–20:00 son 12 horas; la noche son las otras 12."
+            ],
+            "explanation": "Día: 4 · 12 + 2 · 12 = 72 horas-instancia. Coste diario: 72 · 0,12 = 8,64 $. Mes: 8,64 · 30 = 259,20 $.",
+            "solution_steps": [
+                "Horas-instancia/día = 48 + 24 = 72.",
+                "72 × 0,12 = 8,64 $/día.",
+                "8,64 × 30 = 259,20 $."
+            ],
+            "common_mistakes": [
+                "Contar 4 instancias las 24 horas (345,60 $).",
+                "Considerar 8 horas laborales en lugar de 12."
+            ],
+            "tags": ["costes cloud", "inglés técnico", "tasas"]
+        },
+        {
+            "code": "app-int-002",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Elegir un algoritmo de búsqueda justificándolo con un recuento aproximado de operaciones.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Tienes una lista NO ordenada de 1.000.000 de IDs y debes hacer 10.000 búsquedas. Estimaciones: búsqueda lineal ≈ n/2 = 500.000 comparaciones por búsqueda; ordenar una vez ≈ n · log₂ n ≈ 20.000.000 operaciones; búsqueda binaria en una lista ordenada ≈ log₂ n ≈ 20 comparaciones. ¿Qué estrategia hace menos operaciones en total?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Búsqueda lineal en cada consulta, porque no requiere ordenar.",
+                    "correct": false,
+                    "mistake_tag": "ignored_repeated_queries",
+                    "feedback": "Con 10.000 búsquedas suma 5.000 millones de comparaciones."
+                },
+                {
+                    "key": "B",
+                    "label": "Ordenar la lista una vez y usar búsqueda binaria en cada consulta.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Búsqueda binaria directamente sobre la lista sin ordenar.",
+                    "correct": false,
+                    "mistake_tag": "precondition_violated",
+                    "feedback": "La búsqueda binaria exige datos ordenados; sin ordenar da resultados erróneos."
+                },
+                {
+                    "key": "D",
+                    "label": "Ordenar la lista antes de cada consulta y luego usar búsqueda binaria.",
+                    "correct": false,
+                    "mistake_tag": "repeated_preprocessing",
+                    "feedback": "Ordenar 10.000 veces cuesta unos 2 · 10¹¹: hay que ordenar solo una vez."
+                }
+            ],
+            "hints": [
+                "Calcula el total de cada estrategia para las 10.000 búsquedas.",
+                "Recuerda que la búsqueda binaria solo funciona sobre datos ordenados."
+            ],
+            "explanation": "Lineal: 10.000 · 500.000 = 5.000.000.000. Ordenar una vez + binaria: 20.000.000 + 10.000 · 20 = 20.200.000, unas 250 veces menos. Ordenar antes de cada búsqueda: 10.000 · 20.000.000 = 2 · 10¹¹, mucho peor. La binaria directa sobre la lista desordenada da resultados incorrectos.",
+            "solution_steps": [
+                "Lineal: 5 · 10⁹ operaciones.",
+                "Ordenar una vez + binaria: ≈ 2,02 · 10⁷.",
+                "Ordenar en cada búsqueda: 2 · 10¹¹; binaria sin ordenar: incorrecta."
+            ],
+            "common_mistakes": [
+                "Elegir lineal porque «no hay que ordenar», sin considerar las búsquedas repetidas.",
+                "Aplicar búsqueda binaria sobre datos desordenados."
+            ],
+            "tags": ["algoritmos", "complejidad", "búsqueda", "estimación"]
+        },
+        {
+            "code": "app-int-003",
+            "type": "reading_comprehension",
+            "difficulty": 4,
+            "estimated_seconds": 240,
+            "learning_objective": "Interpretar una nota técnica en inglés sobre límites de peticiones y aplicarla con números.",
+            "instructions": "Lee el texto en inglés y responde a las preguntas.",
+            "prompt": "Lee la documentación del límite de peticiones (rate limit) y responde.",
+            "payload": {
+                "passage": "Rate limits\n\nEach API key can send up to 100 requests per minute. The limit uses a fixed window: the counter resets to zero at the start of every minute (for example, at 10:00:00, 10:01:00, and so on). If a client sends more requests than the limit in the same window, the server rejects the extra requests with the status code 429 Too Many Requests. Each 429 response includes a Retry-After header. Its value is the number of seconds the client must wait before sending new requests. Clients must not retry immediately. Limits apply to each API key separately, so an organization with several keys can send more requests in total.",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "A client with one API key sends 250 requests between 10:05:00 and 10:05:30. How many requests are rejected with 429?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "100"
+                            },
+                            {
+                                "key": "B",
+                                "label": "150"
+                            },
+                            {
+                                "key": "C",
+                                "label": "200"
+                            },
+                            {
+                                "key": "D",
+                                "label": "0"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "What should a client do after receiving a 429 response?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "Retry the same request immediately."
+                            },
+                            {
+                                "key": "B",
+                                "label": "Create a new API key for every request."
+                            },
+                            {
+                                "key": "C",
+                                "label": "Wait the number of seconds in the Retry-After header."
+                            },
+                            {
+                                "key": "D",
+                                "label": "Wait exactly one minute in all cases."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "An organization has 3 API keys. What is the maximum number of accepted requests per minute in total?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "100"
+                            },
+                            {
+                                "key": "B",
+                                "label": "103"
+                            },
+                            {
+                                "key": "C",
+                                "label": "300"
+                            },
+                            {
+                                "key": "D",
+                                "label": "33"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "B",
+                    "q2": "C",
+                    "q3": "C"
+                }
+            },
+            "options": [],
+            "hints": [
+                "El límite es por clave de API y por minuto, y se reinicia al empezar cada minuto.",
+                "Para la pregunta de las claves, multiplica el límite por el número de claves."
+            ],
+            "explanation": "Con 100 peticiones por minuto, de 250 enviadas en el mismo minuto se aceptan 100 y se rechazan 150 con 429. Ante un 429 hay que esperar los segundos de la cabecera Retry-After. Con 3 claves, el máximo es 3 · 100 = 300 peticiones por minuto.",
+            "solution_steps": [
+                "Límite: 100/min por clave → 250 − 100 = 150 rechazadas.",
+                "Respuesta correcta a un 429: esperar Retry-After segundos.",
+                "3 claves × 100 = 300 por minuto."
+            ],
+            "common_mistakes": [
+                "Pensar que el límite se reparte por segundos y calcular otra cifra.",
+                "Reintentar inmediatamente tras un 429."
+            ],
+            "tags": ["inglés técnico", "APIs", "rate limiting"]
+        },
+        {
+            "code": "app-int-004",
+            "type": "numeric",
+            "difficulty": 5,
+            "estimated_seconds": 240,
+            "learning_objective": "Modelar crecimiento compuesto para planificar capacidad de almacenamiento.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Una base de datos ocupa hoy 400 GB y crece un 5 % cada mes (crecimiento compuesto). El disco tiene 1.000 GB y salta una alerta cuando el uso supera el 80 % del disco. ¿Al final de qué mes (contando desde hoy, mes 1, 2, …) se supera el umbral por primera vez?",
+            "payload": {
+                "unit": "meses"
+            },
+            "answer_key": {
+                "value": 15,
+                "tolerance": 0.001,
+                "expression": "ceil(log(2)/log(1.05))"
+            },
+            "options": [],
+            "hints": [
+                "El umbral es el 80 % de 1.000 GB.",
+                "Tamaño tras n meses = 400 · 1,05ⁿ. Busca el primer n con más de 800 GB (pista: duplicar al 5 % mensual tarda algo más de 14 meses)."
+            ],
+            "explanation": "Umbral: 800 GB. Hay que cumplir 400 · 1,05ⁿ > 800 → 1,05ⁿ > 2 → n > log 2 / log 1,05 ≈ 14,2. Comprobación: 1,05¹⁴ ≈ 1,980 → 792 GB (aún no); 1,05¹⁵ ≈ 2,079 → 831,6 GB (supera). Respuesta: mes 15.",
+            "solution_steps": [
+                "Umbral = 0,8 × 1.000 = 800 GB.",
+                "400 · 1,05ⁿ > 800 → 1,05ⁿ > 2 → n > 14,2.",
+                "Mes 14: 792 GB; mes 15: 831,6 GB → mes 15."
+            ],
+            "common_mistakes": [
+                "Usar crecimiento lineal: 5 % de 400 = 20 GB/mes → mes 21.",
+                "Usar 1.000 GB como umbral en lugar del 80 %.",
+                "Redondear 14,2 hacia abajo."
+            ],
+            "tags": ["crecimiento compuesto", "capacidad", "logaritmos"]
+        },
+        {
+            "code": "app-int-005",
+            "type": "debugging",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Detectar el error de división entera al calcular un porcentaje en Java.",
+            "instructions": "Indica la línea con el error y elige el arreglo correcto.",
+            "prompt": "Este programa Java debería imprimir «Error rate: 15.0%» (3 errores de 20 peticiones), pero imprime «Error rate: 0.0%». Encuentra la línea con el error y elige el arreglo.",
+            "payload": {
+                "language": "java",
+                "code": "public class ErrorRate {\n    public static void main(String[] args) {\n        int errors = 3;\n        int total = 20;\n        double rate = errors / total * 100;\n        System.out.println(\"Error rate: \" + rate + \"%\");\n    }\n}"
+            },
+            "answer_key": {
+                "line": 5
+            },
+            "options": [
+                {
+                    "key": "A",
+                    "label": "double rate = errors / total * 100.0;",
+                    "correct": false,
+                    "mistake_tag": "late_double_conversion",
+                    "feedback": "errors / total se evalúa primero como int (0); 0 * 100.0 sigue siendo 0.0."
+                },
+                {
+                    "key": "B",
+                    "label": "double rate = (double) errors / total * 100;",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "double rate = errors / (total * 100);",
+                    "correct": false,
+                    "mistake_tag": "wrong_grouping",
+                    "feedback": "Sigue siendo división entera (3 / 2000 = 0) y además la fórmula es incorrecta."
+                },
+                {
+                    "key": "D",
+                    "label": "int rate = errors / total * 100;",
+                    "correct": false,
+                    "mistake_tag": "type_change_wrong_side",
+                    "feedback": "Cambiar el tipo del resultado no cambia la división entera de la derecha."
+                }
+            ],
+            "hints": [
+                "Fíjate en el tipo de las variables que se dividen.",
+                "En Java, int / int da un int: 3 / 20 = 0 antes de multiplicar por 100."
+            ],
+            "explanation": "En la línea 5, errors / total es una división entera: 3 / 20 = 0, y 0 * 100 = 0, que luego se convierte a 0.0. Convirtiendo un operando a double antes de dividir, (double) errors / total = 0.15, y × 100 = 15.0. Poner 100.0 al final no sirve porque la división entera ya se ha hecho antes.",
+            "solution_steps": [
+                "Línea 5: errors / total con dos int → 0.",
+                "Convertir a double antes de dividir: (double) errors / total * 100 = 15.0."
+            ],
+            "common_mistakes": [
+                "Pensar que guardar el resultado en un double evita la división entera.",
+                "Cambiar solo el 100 por 100.0, que se aplica después de la división."
+            ],
+            "tags": ["java", "división entera", "porcentajes", "depuración"]
+        },
+        {
+            "code": "app-int-006",
+            "type": "multiple_choice",
+            "difficulty": 5,
+            "estimated_seconds": 240,
+            "learning_objective": "Traducir un SLA en inglés a minutos de caída permitidos y razonar sobre disponibilidad combinada.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "Contrato de servicio (en inglés):\n\n\"The provider guarantees 99.9% monthly uptime. A month is counted as 30 days.\"\n\n¿Qué afirmaciones son correctas?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La caída máxima permitida es de unos 43,2 minutos al mes.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Dos caídas de 25 minutos en el mismo mes incumplen el SLA.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "El SLA permite hasta 7,2 horas de caída al mes.",
+                    "correct": false,
+                    "mistake_tag": "decimal_place_error_nines",
+                    "feedback": "7,2 h = 432 min sería el 1 % (SLA del 99 %), diez veces más."
+                },
+                {
+                    "key": "D",
+                    "label": "Si una petición necesita dos servicios independientes con 99,9 % cada uno, su disponibilidad es 99,9 %.",
+                    "correct": false,
+                    "mistake_tag": "series_availability_not_multiplied",
+                    "feedback": "En serie se multiplican: 0,999 × 0,999 ≈ 99,8 %."
+                },
+                {
+                    "key": "E",
+                    "label": "Con un SLA del 99,99 %, la caída permitida bajaría a unos 4,3 minutos al mes.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Un mes de 30 días tiene 30 · 24 · 60 = 43.200 minutos.",
+                "El 0,1 % de caída permitido es 0,001 × 43.200. Para dos servicios en serie, multiplica disponibilidades."
+            ],
+            "explanation": "Caída permitida: 0,001 · 43.200 = 43,2 min/mes (A ✓). Dos caídas de 25 min suman 50 min > 43,2 → se incumple (B ✓). 7,2 horas (432 min) corresponderían a un 99 % (C ✗). Dos servicios en serie: 0,999 · 0,999 ≈ 0,998 → 99,8 %, no 99,9 % (D ✗). Con 99,99 %: 0,0001 · 43.200 = 4,32 min (E ✓).",
+            "solution_steps": [
+                "Minutos al mes: 43.200.",
+                "99,9 % → 43,2 min; 99,99 % → 4,32 min; 99 % → 432 min.",
+                "En serie: 0,999² ≈ 0,998."
+            ],
+            "common_mistakes": [
+                "Equivocarse en un orden de magnitud al pasar de «nueves» a minutos.",
+                "Pensar que dos servicios en serie conservan la disponibilidad de cada uno."
+            ],
+            "tags": ["SLA", "disponibilidad", "porcentajes", "inglés técnico"]
+        }
+    ]
+}

@@ -1,0 +1,451 @@
+{
+    "topic": "abs.generalization",
+    "exercises": [
+        {
+            "code": "abs-generalization-01",
+            "family": "abs-generalization-f01",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Inducir una regla lineal a partir de una tabla de casos y aplicarla a un caso lejano.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Con palillos se forman cuadrados en fila, compartiendo lados:\n- 1 cuadrado: 4 palillos\n- 2 cuadrados: 7 palillos\n- 3 cuadrados: 10 palillos\n¿Cuántos palillos hacen falta para 10 cuadrados?",
+            "payload": {},
+            "answer_key": {
+                "value": 31,
+                "tolerance": 0.001,
+                "expression": "3*10+1"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla n → palillos y mira cuánto aumenta cada vez.",
+                "Cada cuadrado nuevo añade 3 palillos; el primero necesita uno más."
+            ],
+            "explanation": "Método: tabla de casos y diferencia constante. 4, 7, 10: aumenta de 3 en 3. Regla: palillos = 3n + 1 (cada cuadrado aporta 3 y hay un palillo inicial). Comprobación: n = 1 → 4 ✓, n = 3 → 10 ✓. Para n = 10: 31.",
+            "solution_steps": [
+                "Paso 1: diferencias: +3, +3 → regla de la forma 3n + algo.",
+                "Paso 2: n = 1 → 3 + 1 = 4: regla 3n + 1.",
+                "Paso 3: n = 10 → 31."
+            ],
+            "common_mistakes": [
+                "Multiplicar 4 × 10 = 40 sin tener en cuenta los lados compartidos."
+            ],
+            "tags": ["generalización", "regla-lineal"]
+        },
+        {
+            "code": "abs-generalization-02",
+            "family": "abs-generalization-f01",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Inducir una regla lineal a partir de una tabla de casos y aplicarla a un caso lejano.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Se juntan mesas cuadradas en una fila. En cada lado libre de una mesa se sienta una persona:\n- 1 mesa: 4 personas\n- 2 mesas: 6 personas\n- 3 mesas: 8 personas\n¿Cuántas personas se pueden sentar con 12 mesas en fila?",
+            "payload": {},
+            "answer_key": {
+                "value": 26,
+                "tolerance": 0.001,
+                "expression": "2*12+2"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla n → personas y mira cuánto aumenta cada vez.",
+                "Cada mesa añadida suma 2 personas; quedan además las dos cabeceras."
+            ],
+            "explanation": "Método: tabla de casos y diferencia constante. 4, 6, 8: aumenta de 2 en 2. Regla: personas = 2n + 2 (una persona arriba y otra abajo por mesa, más las dos cabeceras). Comprobación: n = 1 → 4 ✓. Para n = 12: 26.",
+            "solution_steps": [
+                "Paso 1: diferencias: +2, +2 → regla 2n + algo.",
+                "Paso 2: n = 1 → 2 + 2 = 4: regla 2n + 2.",
+                "Paso 3: n = 12 → 26."
+            ],
+            "common_mistakes": [
+                "Calcular 4 × 12 = 48 como si las mesas estuvieran separadas."
+            ],
+            "tags": ["generalización", "regla-lineal"]
+        },
+        {
+            "code": "abs-generalization-03",
+            "family": "abs-generalization-f01",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 75,
+            "learning_objective": "Inducir una regla lineal a partir de una tabla de casos y aplicarla a un caso lejano.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Con palillos se forman triángulos en fila, alternando uno hacia arriba y otro hacia abajo y compartiendo lados:\n- 1 triángulo: 3 palillos\n- 2 triángulos: 5 palillos\n- 3 triángulos: 7 palillos\n¿Cuántos palillos hacen falta para 20 triángulos?",
+            "payload": {},
+            "answer_key": {
+                "value": 41,
+                "tolerance": 0.001,
+                "expression": "2*20+1"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla n → palillos y mira cuánto aumenta cada vez.",
+                "Cada triángulo nuevo añade 2 palillos."
+            ],
+            "explanation": "Método: tabla de casos y diferencia constante. 3, 5, 7: aumenta de 2 en 2. Regla: palillos = 2n + 1. Comprobación: n = 2 → 5 ✓. Para n = 20: 41.",
+            "solution_steps": [
+                "Paso 1: diferencias: +2, +2 → regla 2n + algo.",
+                "Paso 2: n = 1 → 2 + 1 = 3: regla 2n + 1.",
+                "Paso 3: n = 20 → 41."
+            ],
+            "common_mistakes": [
+                "Calcular 3 × 20 = 60 sin descontar los lados compartidos."
+            ],
+            "tags": ["generalización", "regla-lineal"]
+        },
+        {
+            "code": "abs-generalization-04",
+            "family": "abs-generalization-f02",
+            "context": "abstract",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Inducir una regla de transformación a partir de varios ejemplos, comprobarla en todos y aplicarla a un caso nuevo.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una máquina transforma palabras así:\n- GATO → OTAG4\n- SOL → LOS3\n- MESA → ASEM4\n¿Qué produce con LUNA?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "ANUL",
+                    "correct": false,
+                    "mistake_tag": "rule_incomplete",
+                    "error_category": "incomplete",
+                    "feedback": "La regla tiene dos partes: invertir y añadir algo al final. Te falta la segunda."
+                },
+                {
+                    "key": "B",
+                    "label": "ANUL4",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "LUNA4",
+                    "correct": false,
+                    "mistake_tag": "rule_incomplete",
+                    "error_category": "incomplete",
+                    "feedback": "Falta invertir la palabra."
+                },
+                {
+                    "key": "D",
+                    "label": "ANUL5",
+                    "correct": false,
+                    "mistake_tag": "rule_misinduced",
+                    "error_category": "reasoning",
+                    "feedback": "El número es la cantidad de letras: LUNA tiene 4."
+                }
+            ],
+            "hints": [
+                "Compara cada entrada con su salida: ¿qué pasa con las letras? ¿Y de dónde sale el número?",
+                "Comprueba tu regla en los tres ejemplos antes de aplicarla."
+            ],
+            "explanation": "Método: formula una hipótesis y compruébala en todos los ejemplos. Hipótesis: «escribe la palabra al revés y añade su número de letras». GATO → OTAG + 4 ✓; SOL → LOS + 3 ✓; MESA → ASEM + 4 ✓. LUNA → ANUL + 4 = ANUL4.",
+            "solution_steps": [
+                "Paso 1: las letras aparecen invertidas.",
+                "Paso 2: el número coincide con la longitud de la palabra.",
+                "Paso 3: LUNA → ANUL4."
+            ],
+            "common_mistakes": ["Inducir solo parte de la regla."],
+            "tags": ["generalización", "transformaciones"]
+        },
+        {
+            "code": "abs-generalization-05",
+            "family": "abs-generalization-f02",
+            "context": "abstract",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Inducir una regla de transformación a partir de varios ejemplos, comprobarla en todos y aplicarla a un caso nuevo.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un código secreto transforma palabras así:\n- CASA → DBTB\n- PERRO → QFSSP\n- MIEL → NJFM\n¿Cómo se codifica SOL?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "TPM",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "RNK",
+                    "correct": false,
+                    "mistake_tag": "rule_direction",
+                    "error_category": "procedural",
+                    "feedback": "Has movido cada letra una posición hacia atrás; en los ejemplos avanza (C → D)."
+                },
+                {
+                    "key": "C",
+                    "label": "TPL",
+                    "correct": false,
+                    "mistake_tag": "rule_incomplete",
+                    "error_category": "attention",
+                    "feedback": "La regla se aplica a todas las letras, también a la última."
+                },
+                {
+                    "key": "D",
+                    "label": "LOS",
+                    "correct": false,
+                    "mistake_tag": "rule_misinduced",
+                    "error_category": "reasoning",
+                    "feedback": "Los ejemplos no invierten la palabra: cada letra cambia por otra."
+                }
+            ],
+            "hints": [
+                "Compara letra a letra: C con D, A con B…",
+                "Comprueba tu regla con PERRO y MIEL antes de aplicarla."
+            ],
+            "explanation": "Método: hipótesis y comprobación letra a letra. Hipótesis: «cada letra se sustituye por la siguiente del alfabeto». CASA → DBTB ✓; PERRO → QFSSP ✓; MIEL → NJFM ✓. SOL → S→T, O→P, L→M: TPM.",
+            "solution_steps": [
+                "Paso 1: C→D, A→B, S→T: cada letra avanza una posición.",
+                "Paso 2: la regla se cumple en los tres ejemplos.",
+                "Paso 3: SOL → TPM."
+            ],
+            "common_mistakes": ["Aplicar la regla en sentido contrario."],
+            "tags": ["generalización", "transformaciones"]
+        },
+        {
+            "code": "abs-generalization-06",
+            "family": "abs-generalization-f02",
+            "context": "abstract",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Inducir una regla de transformación a partir de varios ejemplos, comprobarla en todos y aplicarla a un caso nuevo.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una regla transforma números de dos cifras así:\n- 23 → 6\n- 45 → 20\n- 71 → 7\n- 38 → 24\n¿Qué produce con 56?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "11",
+                    "correct": false,
+                    "mistake_tag": "rule_misinduced",
+                    "error_category": "reasoning",
+                    "feedback": "Sumar las cifras no funciona: 4 + 5 = 9, no 20."
+                },
+                {
+                    "key": "B",
+                    "label": "65",
+                    "correct": false,
+                    "mistake_tag": "rule_misinduced",
+                    "error_category": "reasoning",
+                    "feedback": "Invertir las cifras no cuadra con ningún ejemplo."
+                },
+                {
+                    "key": "C",
+                    "label": "30",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "35",
+                    "correct": false,
+                    "mistake_tag": "rule_misinduced",
+                    "error_category": "procedural",
+                    "feedback": "35 no sale de ninguna regla que cumpla los cuatro ejemplos. Prueba tu hipótesis con 71 → 7."
+                }
+            ],
+            "hints": [
+                "Prueba operaciones sencillas entre las dos cifras.",
+                "Comprueba la hipótesis en los cuatro ejemplos: 71 → 7 es una buena prueba."
+            ],
+            "explanation": "Método: prueba hipótesis y descarta las que fallan en algún ejemplo. Suma de cifras: 2 + 3 = 5 ≠ 6 ✗. Producto de cifras: 2·3 = 6 ✓, 4·5 = 20 ✓, 7·1 = 7 ✓, 3·8 = 24 ✓. Para 56: 5 · 6 = 30.",
+            "solution_steps": [
+                "Paso 1: hipótesis «suma de cifras»: falla con 23.",
+                "Paso 2: hipótesis «producto de cifras»: funciona en los cuatro.",
+                "Paso 3: 56 → 30."
+            ],
+            "common_mistakes": [
+                "Quedarse con la primera hipótesis sin comprobarla en todos los ejemplos."
+            ],
+            "tags": ["generalización", "transformaciones"]
+        },
+        {
+            "code": "abs-generalization-07",
+            "family": "abs-generalization-f03",
+            "context": "abstract",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Inducir una regla de clasificación «si… entonces» descartando hipótesis que no cumplen todos los casos.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una regla clasifica números en el grupo A o en el B:\n12 → A, 7 → B, 20 → A, 15 → B, 9 → B, 4 → A, 6 → A.\n¿En qué grupo va el 18?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En el A.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "En el B.",
+                    "correct": false,
+                    "mistake_tag": "rule_misinduced",
+                    "error_category": "reasoning",
+                    "feedback": "Comprueba la hipótesis que te lleva a B con todos los casos; por ejemplo, «múltiplo de 4 → A» falla con el 6."
+                },
+                {
+                    "key": "C",
+                    "label": "No se puede saber con estos datos.",
+                    "correct": false,
+                    "mistake_tag": "underinduction",
+                    "error_category": "strategy",
+                    "feedback": "Hay una regla sencilla que encaja con todos los casos. Busca qué tienen en común los del grupo A."
+                },
+                {
+                    "key": "D",
+                    "label": "En los dos grupos.",
+                    "correct": false,
+                    "mistake_tag": "rule_misinduced",
+                    "error_category": "conceptual",
+                    "feedback": "Cada número va a un solo grupo según la regla."
+                }
+            ],
+            "hints": [
+                "Separa los números en dos listas: grupo A y grupo B. ¿Qué tienen en común los de cada lista?",
+                "Prueba «si es par, entonces A» con todos los casos."
+            ],
+            "explanation": "Método: lista los casos por grupo y busca la propiedad común. A: 12, 20, 4, 6. B: 7, 15, 9. Hipótesis «mayor que 10 → A» falla (15 está en B). «Múltiplo de 4 → A» falla (6 está en A). «Par → A; impar → B» encaja con todos. 18 es par → A.",
+            "solution_steps": [
+                "Paso 1: A = {12, 20, 4, 6}; B = {7, 15, 9}.",
+                "Paso 2: descarta hipótesis que fallan; «par → A» encaja con todos.",
+                "Paso 3: 18 es par → A."
+            ],
+            "common_mistakes": [
+                "Aceptar una regla que encaja con algunos casos pero no con todos."
+            ],
+            "tags": ["generalización", "si-entonces"]
+        },
+        {
+            "code": "abs-generalization-08",
+            "family": "abs-generalization-f03",
+            "context": "abstract",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Inducir una regla de clasificación «si… entonces» descartando hipótesis que no cumplen todos los casos.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Una regla decide si una figura es SÍ o NO:\n- Círculo rojo grande → SÍ\n- Cuadrado rojo pequeño → SÍ\n- Círculo azul grande → NO\n- Triángulo rojo grande → SÍ\n- Cuadrado azul pequeño → NO\n¿Qué corresponde a un triángulo azul pequeño?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "SÍ, porque las figuras pequeñas son SÍ.",
+                    "correct": false,
+                    "mistake_tag": "rule_misinduced",
+                    "error_category": "reasoning",
+                    "feedback": "El cuadrado azul pequeño es NO: el tamaño no decide. Mira qué comparten todas las figuras SÍ."
+                },
+                {
+                    "key": "B",
+                    "label": "NO.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "No se puede saber con estos datos.",
+                    "correct": false,
+                    "mistake_tag": "underinduction",
+                    "error_category": "strategy",
+                    "feedback": "Hay un atributo que separa perfectamente los SÍ de los NO."
+                },
+                {
+                    "key": "D",
+                    "label": "SÍ, porque los triángulos siempre son SÍ.",
+                    "correct": false,
+                    "mistake_tag": "overgeneralization",
+                    "error_category": "reasoning",
+                    "feedback": "Solo hay un triángulo en los ejemplos, y es rojo. La forma no decide: un círculo es SÍ y otro es NO."
+                }
+            ],
+            "hints": [
+                "Haz una tabla con columnas forma, color, tamaño y resultado.",
+                "Busca el atributo cuyo valor cambia siempre que cambia el resultado."
+            ],
+            "explanation": "Método: tabla de atributos. Forma: hay círculos SÍ y NO → no decide. Tamaño: hay grandes SÍ y NO → no decide. Color: todos los rojos son SÍ y todos los azules NO → regla «si es rojo, SÍ; si es azul, NO». Triángulo azul pequeño → NO.",
+            "solution_steps": [
+                "Paso 1: tabla con forma, color, tamaño y resultado.",
+                "Paso 2: forma y tamaño no separan los casos; el color sí.",
+                "Paso 3: azul → NO."
+            ],
+            "common_mistakes": [
+                "Generalizar a partir de un solo ejemplo parecido."
+            ],
+            "tags": ["generalización", "si-entonces"]
+        },
+        {
+            "code": "abs-generalization-09",
+            "family": "abs-generalization-f04",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Deducir la fórmula general de una secuencia de figuras y aplicarla a un caso lejano.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Se dibujan cuadrados de puntos, pero solo el borde (sin puntos interiores):\n- Figura 2 (cuadrado de 2 × 2 puntos): 4 puntos\n- Figura 3 (3 × 3 puntos, solo el borde): 8 puntos\n- Figura 4 (4 × 4 puntos, solo el borde): 12 puntos\n¿Cuántos puntos tiene la figura 25?",
+            "payload": {},
+            "answer_key": {
+                "value": 96,
+                "tolerance": 0.001,
+                "expression": "4*25-4"
+            },
+            "options": [],
+            "hints": [
+                "Cada lado de la figura n tiene n puntos. ¿Qué pasa con las esquinas si sumas los 4 lados?",
+                "4 lados de n puntos cuentan cada esquina dos veces."
+            ],
+            "explanation": "Método: cuenta por estructura y comprueba con la tabla. Cada lado tiene n puntos: 4n, pero las 4 esquinas se cuentan dos veces → 4n − 4. Comprobación: n = 3 → 8 ✓, n = 4 → 12 ✓. Para n = 25: 100 − 4 = 96.",
+            "solution_steps": [
+                "Paso 1: 4 lados × n puntos = 4n.",
+                "Paso 2: resta las 4 esquinas contadas dos veces: 4n − 4 (comprueba: 4, 8, 12 ✓).",
+                "Paso 3: n = 25 → 96."
+            ],
+            "common_mistakes": [
+                "Contar 4n sin restar las esquinas repetidas (daría 100)."
+            ],
+            "tags": ["generalización", "figuras"]
+        },
+        {
+            "code": "abs-generalization-10",
+            "family": "abs-generalization-f04",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Deducir la fórmula general de una secuencia de figuras y aplicarla a un caso lejano.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Una escalera se construye con cubos: la figura n tiene n columnas, de alturas 1, 2, …, n.\n- Figura 1: 1 cubo\n- Figura 2: 3 cubos\n- Figura 3: 6 cubos\n- Figura 4: 10 cubos\n¿Cuántos cubos tiene la figura 12?",
+            "payload": {},
+            "answer_key": {
+                "value": 78,
+                "tolerance": 0.001,
+                "expression": "12*13/2"
+            },
+            "options": [],
+            "hints": [
+                "Las diferencias no son constantes (+2, +3, +4): la regla no es lineal.",
+                "Junta dos escaleras iguales, una girada: forman un rectángulo de n × (n + 1)."
+            ],
+            "explanation": "Método: busca la estructura de la figura. La figura n tiene 1 + 2 + … + n cubos. Dos escaleras iguales encajan en un rectángulo de n × (n + 1), así que una escalera tiene n(n + 1) ÷ 2. Comprobación: n = 4 → 10 ✓. Para n = 12: 12 · 13 ÷ 2 = 78.",
+            "solution_steps": [
+                "Paso 1: figura n = 1 + 2 + … + n cubos.",
+                "Paso 2: fórmula n(n + 1) ÷ 2 (comprueba: 1, 3, 6, 10 ✓).",
+                "Paso 3: n = 12 → 78."
+            ],
+            "common_mistakes": [
+                "Suponer una regla lineal porque los primeros términos crecen poco."
+            ],
+            "tags": ["generalización", "figuras"]
+        }
+    ]
+}

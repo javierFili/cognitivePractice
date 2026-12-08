@@ -1,0 +1,274 @@
+{
+    "topic": "comp.edge_cases",
+    "exercises": [
+        {
+            "code": "comp-edge-001",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Prever qué ocurre con una entrada vacía en una función de media.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "function media(arr) {\n  let s = 0;\n  for (const x of arr) s += x;\n  return s / arr.length;\n}\n\n¿Qué devuelve media([]) en JavaScript?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "NaN",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "0",
+                    "correct": false,
+                    "mistake_tag": "assumes_safe_default",
+                    "feedback": "0 / 0 no es 0 en JavaScript."
+                },
+                {
+                    "key": "C",
+                    "label": "Lanza un error de división por cero",
+                    "correct": false,
+                    "mistake_tag": "other_language_behavior",
+                    "feedback": "Eso pasaría en otros lenguajes (Java con enteros, PHP 8); JavaScript devuelve NaN."
+                },
+                {
+                    "key": "D",
+                    "label": "undefined",
+                    "correct": false,
+                    "mistake_tag": "confuses_nan_undefined",
+                    "feedback": "La función sí devuelve un valor: el resultado de 0 / 0."
+                }
+            ],
+            "hints": [
+                "Con [], el bucle no se ejecuta: ¿cuánto vale s?",
+                "¿Cuánto vale arr.length?"
+            ],
+            "explanation": "Con un array vacío, s = 0 y arr.length = 0. En JavaScript 0 / 0 es NaN («no es un número»). La función debería tratar el caso vacío por separado.",
+            "solution_steps": ["s = 0.", "arr.length = 0.", "0 / 0 → NaN."],
+            "common_mistakes": ["No probar nunca la entrada vacía."],
+            "tags": ["casos límite", "entrada vacía", "javascript"]
+        },
+        {
+            "code": "comp-edge-002",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Elegir casos de prueba que cubran los casos límite de una función.",
+            "instructions": "Marca todas las opciones correctas.",
+            "prompt": "Vas a probar una función maximo(lista) que devuelve el mayor número de una lista. ¿Qué casos de prueba son importantes incluir?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Lista vacía",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Lista con un solo elemento",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Lista con todos los números negativos",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Solo [1, 2, 3], porque si funciona ahí funciona siempre",
+                    "correct": false,
+                    "mistake_tag": "happy_path_only",
+                    "feedback": "Un único caso normal no detecta errores con entradas especiales."
+                },
+                {
+                    "key": "E",
+                    "label": "Repetir el mismo test 100 veces",
+                    "correct": false,
+                    "mistake_tag": "repetition_not_coverage",
+                    "feedback": "Repetir el mismo caso no prueba nada nuevo: la función es determinista."
+                }
+            ],
+            "hints": [
+                "Piensa en entradas en los «bordes»: tamaño mínimo, valores extremos.",
+                "¿Qué pasa si alguien inicializa el máximo a 0?"
+            ],
+            "explanation": "Vacía (¿error o valor especial?), un elemento (el bucle casi no se ejecuta) y todos negativos (detecta inicializar el máximo a 0) son casos límite clásicos.",
+            "solution_steps": [
+                "Tamaño mínimo: vacía y un elemento.",
+                "Valores especiales: negativos.",
+                "Descarta tests que no aportan casos nuevos."
+            ],
+            "common_mistakes": ["Probar solo el «camino feliz»."],
+            "tags": ["casos límite", "testing"]
+        },
+        {
+            "code": "comp-edge-003",
+            "type": "debugging",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Detectar un error en el límite de una condición (cero incluido por error).",
+            "instructions": "Indica la línea con el error y elige la corrección.",
+            "prompt": "Requisito: calcular la media de los números ESTRICTAMENTE positivos (el 0 no cuenta). Con [0, 0, 6] debería devolver 6.0, pero devuelve 2.0. Encuentra el error.",
+            "payload": {
+                "language": "php",
+                "code": "<?php\nfunction mediaPositivos(array $nums): float {\n    $suma = 0;\n    $cuenta = 0;\n    foreach ($nums as $n) {\n        if ($n >= 0) {\n            $suma += $n;\n            $cuenta++;\n        }\n    }\n    return $cuenta > 0 ? $suma / $cuenta : 0.0;\n}"
+            },
+            "answer_key": {
+                "line": 6
+            },
+            "options": [
+                {
+                    "key": "A",
+                    "label": "if ($n > 0) {",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "if ($n >= 1) {",
+                    "correct": false,
+                    "mistake_tag": "integer_assumption",
+                    "feedback": "Excluiría positivos como 0.5."
+                },
+                {
+                    "key": "C",
+                    "label": "return $suma / count($nums);",
+                    "correct": false,
+                    "mistake_tag": "wrong_denominator",
+                    "feedback": "Dividiría entre todos los elementos, incluidos los ceros."
+                },
+                {
+                    "key": "D",
+                    "label": "$cuenta = 1;",
+                    "correct": false,
+                    "mistake_tag": "patch_symptom",
+                    "feedback": "Inicializar en 1 da resultados falsos en todos los casos."
+                }
+            ],
+            "hints": [
+                "¿El 0 es estrictamente positivo?",
+                "Traza [0, 0, 6]: ¿cuánto vale $cuenta al final?"
+            ],
+            "explanation": "Con >= 0 los ceros se cuentan: suma 6, cuenta 3 → 2.0. Con > 0 solo cuenta el 6 → 6.0. La línea 11 ya protege el caso sin positivos.",
+            "solution_steps": [
+                "Traza [0, 0, 6]: $cuenta = 3 con la condición actual.",
+                "El 0 no debe contar → cambia >= por >.",
+                "Ahora $cuenta = 1 → 6.0."
+            ],
+            "common_mistakes": ["Confundir «positivo» con «no negativo»."],
+            "tags": ["casos límite", "cero", "php", "depuración"]
+        },
+        {
+            "code": "comp-edge-004",
+            "type": "code_tracing",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Descubrir un caso límite inesperado (n = 0) en una función aparentemente correcta.",
+            "instructions": "Escribe cada línea impresa en una línea distinta.",
+            "prompt": "La función debería devolver los n últimos elementos. ¿Qué imprime? (slice(i) con i negativo cuenta desde el final; -0 es igual a 0.)",
+            "payload": {
+                "language": "javascript",
+                "code": "function ultimos(arr, n) {\n  return arr.slice(-n);\n}\nconsole.log(ultimos([1, 2, 3, 4], 2).join(\",\"));\nconsole.log(ultimos([1, 2, 3, 4], 0).join(\",\"));"
+            },
+            "answer_key": {
+                "output": "3,4\n1,2,3,4",
+                "accepted": ["3,4\n1,2,3,4"]
+            },
+            "options": [],
+            "hints": [
+                "slice(-2) toma los 2 últimos.",
+                "-0 vale 0: ¿qué devuelve slice(0)?"
+            ],
+            "explanation": "slice(-2) devuelve [3, 4]. Pero con n = 0, -n es -0, que equivale a 0, y slice(0) devuelve el array entero: se esperaban 0 elementos y se obtienen 4. Hay que tratar n = 0 aparte.",
+            "solution_steps": [
+                "Primera llamada: slice(-2) → [3,4] → \"3,4\".",
+                "Segunda: slice(-0) = slice(0) → [1,2,3,4] → \"1,2,3,4\"."
+            ],
+            "common_mistakes": [
+                "Suponer que slice(-0) devuelve un array vacío (línea vacía)."
+            ],
+            "tags": ["casos límite", "cero", "javascript"]
+        },
+        {
+            "code": "comp-edge-005",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Evitar NullPointerException al comparar una cadena que puede ser null en Java.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "En Java, rol puede llegar como null desde una petición. ¿Qué comprobación es segura y correcta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "if (\"admin\".equals(rol))",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "if (rol.equals(\"admin\"))",
+                    "correct": false,
+                    "mistake_tag": "null_receiver",
+                    "feedback": "Si rol es null, llamar a rol.equals lanza NullPointerException."
+                },
+                {
+                    "key": "C",
+                    "label": "if (rol == \"admin\")",
+                    "correct": false,
+                    "mistake_tag": "reference_equality",
+                    "feedback": "== compara referencias, no el contenido de las cadenas."
+                },
+                {
+                    "key": "D",
+                    "label": "if (rol.length() > 0 && rol.equals(\"admin\"))",
+                    "correct": false,
+                    "mistake_tag": "null_check_missing",
+                    "feedback": "rol.length() también lanza NullPointerException si rol es null."
+                }
+            ],
+            "hints": [
+                "¿Qué pasa al llamar a un método sobre null?",
+                "Un literal de texto nunca es null."
+            ],
+            "explanation": "\"admin\".equals(rol) llama al método sobre el literal, que nunca es null, y equals(null) devuelve false sin error. También valdría rol != null && rol.equals(\"admin\").",
+            "solution_steps": [
+                "Identifica qué expresión puede ser null: rol.",
+                "No llames métodos sobre ella sin comprobar.",
+                "Invierte la llamada: \"admin\".equals(rol)."
+            ],
+            "common_mistakes": ["Comprobar la longitud antes que la nulidad."],
+            "tags": ["casos límite", "null", "java"]
+        },
+        {
+            "code": "comp-edge-006",
+            "type": "code_tracing",
+            "difficulty": 5,
+            "estimated_seconds": 120,
+            "learning_objective": "Reconocer que 0 es un valor «falsy» y puede confundirse con la ausencia de dato.",
+            "instructions": "Escribe cada línea impresa en una línea distinta.",
+            "prompt": "Función para mostrar precios en una tienda online. ¿Qué imprime?",
+            "payload": {
+                "language": "javascript",
+                "code": "function etiqueta(precio) {\n  return precio ? precio.toFixed(2) + \" EUR\" : \"Sin precio\";\n}\nconsole.log(etiqueta(9.5));\nconsole.log(etiqueta(0));\nconsole.log(etiqueta(null));"
+            },
+            "answer_key": {
+                "output": "9.50 EUR\nSin precio\nSin precio",
+                "accepted": ["9.50 EUR\nSin precio\nSin precio"]
+            },
+            "options": [],
+            "hints": [
+                "En una condición, ¿qué valores se consideran falsos en JavaScript?",
+                "0 y null se comportan igual en un if."
+            ],
+            "explanation": "9.5 es verdadero → \"9.50 EUR\". Pero 0 es falsy, igual que null: un producto gratuito (precio 0) aparece como «Sin precio». La comprobación correcta sería precio !== null && precio !== undefined (o precio != null).",
+            "solution_steps": [
+                "etiqueta(9.5) → 9.50 EUR.",
+                "etiqueta(0) → 0 es falsy → Sin precio.",
+                "etiqueta(null) → Sin precio."
+            ],
+            "common_mistakes": ["Esperar \"0.00 EUR\" para el precio 0."],
+            "tags": ["casos límite", "falsy", "javascript"]
+        }
+    ]
+}

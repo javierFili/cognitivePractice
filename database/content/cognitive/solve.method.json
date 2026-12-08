@@ -1,0 +1,531 @@
+{
+    "topic": "solve.method",
+    "exercises": [
+        {
+            "code": "solve-method-01",
+            "family": "solve-method-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Identificar el dato que falta para poder resolver un problema antes de calcular.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Lucía compra cuadernos a 2,50 € cada uno y paga con un billete de 20 €. ¿Cuánto cambio recibe?\n\nAntes de calcular: ¿qué dato falta para poder responder?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Cuántos cuadernos compra.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El precio de cada cuaderno.",
+                    "correct": false,
+                    "mistake_tag": "missing_data_given_one",
+                    "error_category": "attention",
+                    "feedback": "Ese dato sí aparece: 2,50 € cada uno. Repasa la lista de datos del enunciado."
+                },
+                {
+                    "key": "C",
+                    "label": "Con qué billete paga.",
+                    "correct": false,
+                    "mistake_tag": "missing_data_given_one",
+                    "error_category": "attention",
+                    "feedback": "El enunciado dice que paga con 20 €. Ese dato ya está."
+                },
+                {
+                    "key": "D",
+                    "label": "No falta nada: el cambio es 17,50 €.",
+                    "correct": false,
+                    "mistake_tag": "assumed_missing_value",
+                    "error_category": "haste",
+                    "feedback": "Para obtener 17,50 € has supuesto que compra un solo cuaderno, algo que el enunciado no dice."
+                }
+            ],
+            "hints": [
+                "Paso 1 del método: escribe en una lista los datos que tienes y la incógnita.",
+                "Cambio = pago − coste total. ¿Puedes calcular el coste total con lo que sabes?"
+            ],
+            "explanation": "Método: separa datos e incógnita antes de operar. Datos: precio unitario 2,50 €, pago 20 €. Incógnita: cambio = 20 − coste total. El coste total es precio × número de cuadernos, y el número de cuadernos no aparece. Sin él no hay respuesta única.",
+            "solution_steps": [
+                "Paso 1: lista los datos (2,50 € por cuaderno, paga 20 €) y la incógnita (cambio).",
+                "Paso 2: escribe la relación: cambio = 20 − 2,50 × n.",
+                "Paso 3: n no aparece en el enunciado, así que ese es el dato que falta."
+            ],
+            "common_mistakes": [
+                "Suponer un valor que el enunciado no da (por ejemplo, un cuaderno)."
+            ],
+            "tags": ["datos-incógnita", "entender"]
+        },
+        {
+            "code": "solve-method-02",
+            "family": "solve-method-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Identificar el dato que falta para poder resolver un problema antes de calcular.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un tren sale a las 9:15 y viaja a una velocidad constante de 120 km/h. ¿A qué hora llega a su destino?\n\nAntes de calcular: ¿qué dato falta para poder responder?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La velocidad del tren.",
+                    "correct": false,
+                    "mistake_tag": "missing_data_given_one",
+                    "error_category": "attention",
+                    "feedback": "La velocidad sí está: 120 km/h."
+                },
+                {
+                    "key": "B",
+                    "label": "La hora de salida.",
+                    "correct": false,
+                    "mistake_tag": "missing_data_given_one",
+                    "error_category": "attention",
+                    "feedback": "La hora de salida aparece: 9:15."
+                },
+                {
+                    "key": "C",
+                    "label": "La distancia hasta el destino.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "El número de paradas intermedias.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_as_missing",
+                    "error_category": "interpretation",
+                    "feedback": "Con velocidad constante, las paradas no entran en el cálculo. Mira qué hace falta en tiempo = distancia ÷ velocidad."
+                }
+            ],
+            "hints": [
+                "Escribe la relación entre las magnitudes: tiempo, distancia y velocidad.",
+                "Tiempo = distancia ÷ velocidad. ¿Cuál de esos dos valores tienes?"
+            ],
+            "explanation": "Método: datos → incógnita → relación. Datos: salida 9:15, velocidad 120 km/h. Incógnita: hora de llegada = 9:15 + tiempo de viaje. Tiempo = distancia ÷ velocidad, y la distancia no aparece.",
+            "solution_steps": [
+                "Paso 1: datos: 9:15 y 120 km/h. Incógnita: hora de llegada.",
+                "Paso 2: relación: llegada = salida + distancia ÷ velocidad.",
+                "Paso 3: la distancia no está en el enunciado: es el dato que falta."
+            ],
+            "common_mistakes": [
+                "Buscar un dato extra que no interviene en la relación."
+            ],
+            "tags": ["datos-incógnita", "entender"]
+        },
+        {
+            "code": "solve-method-03",
+            "family": "solve-method-f01",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Identificar el dato que falta para poder resolver un problema antes de calcular.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un script procesa 40 archivos por minuto. Empezó a ejecutarse a las 10:00. ¿A qué hora terminará?\n\nAntes de calcular: ¿qué dato falta para poder responder?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La velocidad del script.",
+                    "correct": false,
+                    "mistake_tag": "missing_data_given_one",
+                    "error_category": "attention",
+                    "feedback": "La velocidad aparece: 40 archivos por minuto."
+                },
+                {
+                    "key": "B",
+                    "label": "El número total de archivos que tiene que procesar.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "El lenguaje en que está escrito el script.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_as_missing",
+                    "error_category": "interpretation",
+                    "feedback": "El lenguaje no cambia el cálculo si ya conoces la velocidad."
+                },
+                {
+                    "key": "D",
+                    "label": "No falta nada: termina a las 10:40.",
+                    "correct": false,
+                    "mistake_tag": "assumed_missing_value",
+                    "error_category": "haste",
+                    "feedback": "Para dar 10:40 has inventado una cantidad de archivos. El enunciado no dice cuántos hay."
+                }
+            ],
+            "hints": [
+                "¿Qué fórmula da la duración?",
+                "Duración = total de archivos ÷ archivos por minuto."
+            ],
+            "explanation": "Método: datos → incógnita → relación. Datos: 40 archivos/min, inicio 10:00. Incógnita: hora de fin = 10:00 + duración. Duración = total ÷ 40, pero el total no aparece.",
+            "solution_steps": [
+                "Paso 1: datos: 40 archivos/min y 10:00. Incógnita: hora de fin.",
+                "Paso 2: relación: fin = 10:00 + total ÷ 40.",
+                "Paso 3: falta el total de archivos."
+            ],
+            "common_mistakes": ["Inventar una cantidad para poder calcular."],
+            "tags": ["datos-incógnita", "entender"]
+        },
+        {
+            "code": "solve-method-04",
+            "family": "solve-method-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Localizar en qué paso del método de 4 pasos (entender, plan, ejecutar, comprobar) se produce un error.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Problema: «Un huerto rectangular mide 8 m de largo y 5 m de ancho. ¿Cuántos metros de valla hacen falta para rodearlo?»\n\nResolución de Pablo: «8 × 5 = 40. Respuesta: 40 m de valla.»\n\n¿Dónde está el error principal?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En entender el problema: se pide el contorno (perímetro) y Pablo calculó la superficie (área).",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "En ejecutar: 8 × 5 no es 40.",
+                    "correct": false,
+                    "mistake_tag": "wrong_step_execution",
+                    "error_category": "procedural",
+                    "feedback": "La multiplicación es correcta. El fallo está antes: en qué había que calcular."
+                },
+                {
+                    "key": "C",
+                    "label": "No hay error: rodear un huerto de 8 × 5 m requiere 40 m.",
+                    "correct": false,
+                    "mistake_tag": "no_error_seen",
+                    "error_category": "haste",
+                    "feedback": "Comprueba las unidades: 8 × 5 da metros cuadrados, no metros de valla."
+                },
+                {
+                    "key": "D",
+                    "label": "En comprobar: debería haber redondeado el resultado.",
+                    "correct": false,
+                    "mistake_tag": "wrong_step_check",
+                    "error_category": "reasoning",
+                    "feedback": "Redondear no arregla nada aquí. El resultado es incorrecto por la operación elegida."
+                }
+            ],
+            "hints": [
+                "Pregúntate primero: ¿qué se pide exactamente? ¿Una longitud o una superficie?",
+                "Valla para rodear = suma de los cuatro lados."
+            ],
+            "explanation": "Método de 4 pasos: 1) entender qué se pide; 2) plan; 3) ejecutar; 4) comprobar. Aquí se pide la longitud del contorno: perímetro = 2 × (8 + 5) = 26 m. Pablo calculó el área (40 m²): leyó mal la pregunta. Una comprobación de unidades (m² frente a m) lo habría detectado.",
+            "solution_steps": [
+                "Paso 1 (entender): la incógnita es una longitud: el perímetro.",
+                "Paso 2: Pablo multiplicó largo × ancho, que es el área.",
+                "Paso 3: lo correcto es 2 × (8 + 5) = 26 m."
+            ],
+            "common_mistakes": [
+                "Confundir área y perímetro por no releer la pregunta."
+            ],
+            "tags": ["método-4-pasos", "entender"]
+        },
+        {
+            "code": "solve-method-05",
+            "family": "solve-method-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Localizar en qué paso del método de 4 pasos (entender, plan, ejecutar, comprobar) se produce un error.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Problema: «Ana tiene el triple de cromos que Luis. Entre los dos tienen 48. ¿Cuántos tiene Luis?»\n\nResolución de Marta:\n- Plan: Luis = x, Ana = 3x, así que x + 3x = 48.\n- Ejecución: 4x = 48, luego x = 16.\n- Respuesta: Luis tiene 16.\n\n¿Dónde está el error?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En el plan: la ecuación debería ser x + 3 = 48.",
+                    "correct": false,
+                    "mistake_tag": "wrong_step_plan",
+                    "error_category": "conceptual",
+                    "feedback": "«El triple» es 3x, no x + 3. El plan de Marta es correcto."
+                },
+                {
+                    "key": "B",
+                    "label": "En entender: la pregunta es cuántos tiene Ana.",
+                    "correct": false,
+                    "mistake_tag": "misread_question",
+                    "error_category": "interpretation",
+                    "feedback": "La pregunta es por Luis, y Marta lo ha llamado x correctamente."
+                },
+                {
+                    "key": "C",
+                    "label": "No hay error.",
+                    "correct": false,
+                    "mistake_tag": "no_error_seen",
+                    "error_category": "haste",
+                    "feedback": "Comprueba: si Luis tiene 16 y Ana 48, entre los dos suman 64, no 48."
+                },
+                {
+                    "key": "D",
+                    "label": "En ejecutar: 48 ÷ 4 es 12, no 16.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Revisa cada paso por separado: ¿el planteamiento es correcto? ¿Y la cuenta?",
+                "Haz la comprobación: sustituye x = 16 en el enunciado."
+            ],
+            "explanation": "Método: revisa paso a paso. Entender: incógnita = cromos de Luis (bien). Plan: x + 3x = 48 (bien). Ejecutar: 4x = 48 → x = 12 (Marta escribió 16: error de cálculo). Comprobar: 12 + 36 = 48 ✓. Con 16 la comprobación falla: 16 + 48 = 64.",
+            "solution_steps": [
+                "Paso 1: entender y plan son correctos.",
+                "Paso 2: 4x = 48 → x = 12.",
+                "Paso 3: comprobar: 12 + 3·12 = 48 ✓; con 16 daría 64."
+            ],
+            "common_mistakes": [
+                "Saltarse el paso de comprobar, que habría detectado el fallo."
+            ],
+            "tags": ["método-4-pasos", "ejecutar", "comprobar"]
+        },
+        {
+            "code": "solve-method-06",
+            "family": "solve-method-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Localizar en qué paso del método de 4 pasos (entender, plan, ejecutar, comprobar) se produce un error.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Problema: «Una chaqueta cuesta 40 € y tiene un 25 % de descuento. ¿Cuánto pagas?»\n\nResolución de Iván: «40 × 0,25 = 10. Respuesta: pago 10 €.»\n\n¿Dónde está el error principal?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En ejecutar: 40 × 0,25 no es 10.",
+                    "correct": false,
+                    "mistake_tag": "wrong_step_execution",
+                    "error_category": "procedural",
+                    "feedback": "La cuenta está bien: el 25 % de 40 es 10. El problema es qué hace con ese número."
+                },
+                {
+                    "key": "B",
+                    "label": "En el plan: solo calcula el descuento; faltaba restarlo del precio.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "En entender: el descuento debería aplicarse sobre 100 €.",
+                    "correct": false,
+                    "mistake_tag": "misread_question",
+                    "error_category": "interpretation",
+                    "feedback": "El descuento se aplica sobre el precio de la chaqueta, 40 €."
+                },
+                {
+                    "key": "D",
+                    "label": "No hay error.",
+                    "correct": false,
+                    "mistake_tag": "no_error_seen",
+                    "error_category": "haste",
+                    "feedback": "Comprueba si tiene sentido: con un 25 % de descuento deberías pagar la mayor parte del precio, no solo 10 €."
+                }
+            ],
+            "hints": [
+                "¿Qué representa el 10 que ha calculado: lo que pagas o lo que te ahorras?",
+                "Precio final = precio − descuento."
+            ],
+            "explanation": "Método de 4 pasos. Entender: se pide el precio final. Plan correcto: descuento = 40 × 0,25 y luego precio final = 40 − descuento (o directamente 40 × 0,75). Iván se quedó en el descuento: su plan estaba incompleto. Precio final = 40 − 10 = 30 €. Comprobar: pagar 10 € por algo de 40 € con un 25 % de descuento no es razonable.",
+            "solution_steps": [
+                "Paso 1: el 10 es el descuento (el 25 % de 40).",
+                "Paso 2: el plan debía incluir la resta: 40 − 10 = 30 €.",
+                "Paso 3: comprobación de sentido: 30 € es el 75 % de 40 ✓."
+            ],
+            "common_mistakes": [
+                "Dar el descuento como si fuera el precio final."
+            ],
+            "tags": ["método-4-pasos", "plan"]
+        },
+        {
+            "code": "solve-method-07",
+            "family": "solve-method-f03",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Enumerar de forma sistemática todos los casos que cumplen una condición.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "¿Cuántos números de dos cifras (del 10 al 99) tienen cifras que suman 9?",
+            "payload": {},
+            "answer_key": {
+                "value": 9,
+                "tolerance": 0.001,
+                "expression": "9"
+            },
+            "options": [],
+            "hints": [
+                "Recorre la cifra de las decenas de 1 a 9 y, para cada una, calcula qué unidad la completa hasta 9.",
+                "No olvides el caso en que la cifra de las unidades es 0."
+            ],
+            "explanation": "Método: enumeración ordenada por la cifra de las decenas. Para cada decena d (1 a 9), la unidad es 9 − d, que siempre está entre 0 y 8. Casos: 18, 27, 36, 45, 54, 63, 72, 81, 90. Total: 9.",
+            "solution_steps": [
+                "Paso 1: fija la decena de 1 a 9 (el 0 no vale: no sería de dos cifras).",
+                "Paso 2: unidad = 9 − decena: 18, 27, 36, 45, 54, 63, 72, 81, 90.",
+                "Paso 3: cuenta: 9 números."
+            ],
+            "common_mistakes": [
+                "Olvidar el 90 o contar el 09, que no es de dos cifras."
+            ],
+            "tags": ["enumeración", "casos"]
+        },
+        {
+            "code": "solve-method-08",
+            "family": "solve-method-f03",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Enumerar de forma sistemática todos los casos que cumplen una condición.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Tienes muchas monedas de 1 €, 2 € y 5 €. ¿De cuántas formas distintas puedes pagar exactamente 10 €? (El orden de las monedas no importa.)",
+            "payload": {},
+            "answer_key": {
+                "value": 10,
+                "tolerance": 0.001,
+                "expression": "1+3+6"
+            },
+            "options": [],
+            "hints": [
+                "Organiza los casos por el número de monedas de 5 € (0, 1 o 2).",
+                "Para cada caso, cuenta cuántas monedas de 2 € caben en lo que queda; el resto se completa con monedas de 1 €."
+            ],
+            "explanation": "Método: tabla de casos ordenada por la moneda más grande. Dos de 5 €: 1 forma. Una de 5 €: quedan 5 €, con 0, 1 o 2 monedas de 2 € → 3 formas. Ninguna de 5 €: quedan 10 €, con 0 a 5 monedas de 2 € → 6 formas. Total: 1 + 3 + 6 = 10.",
+            "solution_steps": [
+                "Paso 1: tabla por número de monedas de 5 €: 2, 1, 0.",
+                "Paso 2: para cada fila, el número de monedas de 2 € va de 0 al máximo que cabe; el resto en monedas de 1 €.",
+                "Paso 3: 1 + 3 + 6 = 10 formas."
+            ],
+            "common_mistakes": [
+                "Enumerar sin orden y saltarse o repetir combinaciones."
+            ],
+            "tags": ["enumeración", "tabla-de-casos"]
+        },
+        {
+            "code": "solve-method-09",
+            "family": "solve-method-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Elegir la representación más adecuada para resolver un problema.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "En una clase de 30 alumnos, 18 juegan al fútbol, 12 al baloncesto y 5 juegan a los dos deportes. ¿Cuántos no juegan a ninguno?\n\n¿Qué representación ayuda más a resolverlo sin errores?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una tabla de estados con una fila por alumno.",
+                    "correct": false,
+                    "mistake_tag": "representation_too_detailed",
+                    "error_category": "strategy",
+                    "feedback": "Una fila por alumno (30 filas) es mucho trabajo y no muestra el solapamiento entre los dos grupos."
+                },
+                {
+                    "key": "B",
+                    "label": "Una línea temporal.",
+                    "correct": false,
+                    "mistake_tag": "representation_mismatch",
+                    "error_category": "strategy",
+                    "feedback": "Aquí no hay sucesos en el tiempo; hay grupos que se solapan."
+                },
+                {
+                    "key": "C",
+                    "label": "Un diagrama de Venn con dos círculos que se solapan.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Sumar 18 + 12 directamente, sin dibujar nada.",
+                    "correct": false,
+                    "mistake_tag": "no_representation",
+                    "error_category": "reasoning",
+                    "feedback": "Sumar sin más cuenta dos veces a los 5 que juegan a ambos deportes. Ese es justo el error que evita una buena representación."
+                }
+            ],
+            "hints": [
+                "¿Hay elementos que pertenecen a dos grupos a la vez?",
+                "Cuando dos grupos comparten elementos, piensa en círculos que se solapan."
+            ],
+            "explanation": "Método: elige una representación que muestre la estructura del problema. Hay dos grupos que se solapan, así que lo mejor es un diagrama de Venn. Zona común: 5. Solo fútbol: 18 − 5 = 13. Solo baloncesto: 12 − 5 = 7. Al menos uno: 13 + 5 + 7 = 25. Ninguno: 30 − 25 = 5.",
+            "solution_steps": [
+                "Paso 1: dibuja dos círculos solapados y escribe 5 en la intersección.",
+                "Paso 2: completa: solo fútbol 13, solo baloncesto 7.",
+                "Paso 3: ninguno = 30 − 25 = 5."
+            ],
+            "common_mistakes": [
+                "Sumar los dos grupos sin restar la intersección."
+            ],
+            "tags": ["representación", "venn"]
+        },
+        {
+            "code": "solve-method-10",
+            "family": "solve-method-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Elegir la representación más adecuada para resolver un problema.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un caracol está en el fondo de un pozo de 10 m. Cada día sube 3 m y cada noche resbala 2 m. ¿Qué día llega arriba?\n\n¿Qué representación ayuda más a resolverlo sin errores?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una tabla de estados: una fila por día, con la altura al final del día y al final de la noche.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Una ecuación: 10 ÷ (3 − 2) = 10 días.",
+                    "correct": false,
+                    "mistake_tag": "formula_without_states",
+                    "error_category": "reasoning",
+                    "feedback": "La ecuación ignora que el último día sube 3 m y ya no resbala. Sin seguir los estados, se escapa ese caso."
+                },
+                {
+                    "key": "C",
+                    "label": "Un diagrama de Venn.",
+                    "correct": false,
+                    "mistake_tag": "representation_mismatch",
+                    "error_category": "strategy",
+                    "feedback": "No hay grupos que se solapen; hay una cantidad que cambia paso a paso."
+                },
+                {
+                    "key": "D",
+                    "label": "Una lista de las posibles alturas finales ordenadas.",
+                    "correct": false,
+                    "mistake_tag": "representation_mismatch",
+                    "error_category": "strategy",
+                    "feedback": "Ordenar alturas no muestra qué pasa cada día y cada noche."
+                }
+            ],
+            "hints": [
+                "Hay una cantidad que cambia en cada paso: ¿cómo seguirías su valor?",
+                "Anota la altura al final de cada día y al final de cada noche."
+            ],
+            "explanation": "Método: cuando un valor cambia paso a paso, usa una tabla de estados. Al final de cada noche la altura es 1, 2, 3… m (día n: n m). El día 8 empieza a 7 m, sube a 10 m y llega arriba antes de resbalar. Respuesta: el día 8. La fórmula 10 ÷ 1 = 10 falla porque el último día no hay noche.",
+            "solution_steps": [
+                "Paso 1: tabla: día n, empieza a n − 1 m, sube a n + 2 m, por la noche baja a n m.",
+                "Paso 2: busca el primer día en que n + 2 ≥ 10: n = 8.",
+                "Paso 3: comprobación: día 8 empieza a 7 m y sube a 10 m ✓."
+            ],
+            "common_mistakes": [
+                "Usar una fórmula de ritmo medio que ignora el último paso."
+            ],
+            "tags": ["representación", "tabla-de-estados"]
+        }
+    ]
+}

@@ -1,0 +1,610 @@
+{
+    "topic": "design.scenarios",
+    "exercises": [
+        {
+            "code": "design-scen-01",
+            "family": "design.scenarios-f01",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Priorizar riesgos calculando probabilidad × impacto.",
+            "instructions": "Haz una tabla con probabilidad × impacto (riesgo esperado) para cada riesgo y elige el que atenderías primero.",
+            "prompt": "Antes del lanzamiento de una tienda online el equipo estima estos riesgos para el primer mes:\n- R1: ataque que filtra datos de clientes. Probabilidad 0,02; coste 300 000 €.\n- R2: la pasarela de pago falla algunas horas. Probabilidad 0,6; coste 12 000 €.\n- R3: el pico de tráfico tumba la web el día de la campaña. Probabilidad 0,25; coste 40 000 €.\n\nSi solo puedes atender uno esta semana, ¿cuál priorizas según el riesgo esperado?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "R1, la filtración de datos",
+                    "correct": false,
+                    "mistake_tag": "risk_impact_only",
+                    "error_category": "reasoning",
+                    "feedback": "Has mirado solo el impacto. Con probabilidad 0,02 su riesgo esperado es 6 000 €, menor que el de otro riesgo."
+                },
+                {
+                    "key": "B",
+                    "label": "R2, el fallo de la pasarela",
+                    "correct": false,
+                    "mistake_tag": "risk_probability_only",
+                    "error_category": "reasoning",
+                    "feedback": "Has mirado solo la probabilidad. Multiplica por su coste: 7 200 €, que no es el mayor."
+                },
+                {
+                    "key": "C",
+                    "label": "R3, la caída por el pico de tráfico",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Cualquiera: los tres tienen el mismo riesgo esperado",
+                    "correct": false,
+                    "mistake_tag": "risk_not_computed",
+                    "error_category": "procedural",
+                    "feedback": "Calcula los tres productos: salen valores distintos."
+                }
+            ],
+            "hints": [
+                "No te guíes solo por la probabilidad ni solo por el coste.",
+                "Multiplica probabilidad por coste en cada fila y compara."
+            ],
+            "explanation": "Método: tabla con columnas riesgo, probabilidad, impacto y producto. R1: 0,02 · 300 000 = 6 000 €. R2: 0,6 · 12 000 = 7 200 €. R3: 0,25 · 40 000 = 10 000 €. El mayor riesgo esperado es R3. Fíjate en que no es ni el más probable (R2) ni el de mayor impacto (R1).",
+            "solution_steps": [
+                "Paso 1: tabla riesgo | probabilidad | impacto | producto.",
+                "Paso 2: R1 = 6 000; R2 = 7 200; R3 = 10 000.",
+                "Paso 3: prioridad → R3."
+            ],
+            "common_mistakes": [
+                "Priorizar el riesgo más probable sin mirar su impacto.",
+                "Priorizar el riesgo más grave sin mirar su probabilidad."
+            ],
+            "tags": ["riesgos", "probabilidad por impacto", "priorización"]
+        },
+        {
+            "code": "design-scen-02",
+            "family": "design.scenarios-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Priorizar riesgos calculando probabilidad × impacto.",
+            "instructions": "Haz una tabla con probabilidad × impacto (riesgo esperado) para cada riesgo y elige el que atenderías primero.",
+            "prompt": "Organizas una fiesta de empresa al aire libre y estimas estos riesgos:\n- R1: llueve y hay que alquilar una carpa urgente. Probabilidad 0,4; coste 1 500 €.\n- R2: el catering no se presenta y hay que reorganizarlo todo. Probabilidad 0,02; coste 20 000 €.\n- R3: falla el equipo de sonido y hay que alquilar otro de urgencia. Probabilidad 0,15; coste 5 000 €.\n\nSi solo puedes preparar un plan de contingencia, ¿cuál priorizas según el riesgo esperado?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "R1, la lluvia",
+                    "correct": false,
+                    "mistake_tag": "risk_probability_only",
+                    "error_category": "reasoning",
+                    "feedback": "Has mirado solo la probabilidad. 0,4 · 1 500 = 600 €, que no es el mayor."
+                },
+                {
+                    "key": "B",
+                    "label": "R2, el catering",
+                    "correct": false,
+                    "mistake_tag": "risk_impact_only",
+                    "error_category": "reasoning",
+                    "feedback": "Has mirado solo el coste. Con probabilidad 0,02 su riesgo esperado es 400 €, el menor."
+                },
+                {
+                    "key": "C",
+                    "label": "R3, el equipo de sonido",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Ninguno: con probabilidades tan bajas no merece la pena planificar",
+                    "correct": false,
+                    "mistake_tag": "risk_dismiss_low_probability",
+                    "error_category": "reasoning",
+                    "feedback": "Los riesgos esperados son de cientos de euros: compensa al menos un plan para el mayor."
+                }
+            ],
+            "hints": [
+                "Ni el más probable ni el más caro tienen por qué ser el prioritario.",
+                "Calcula probabilidad × coste en cada fila."
+            ],
+            "explanation": "Método: tabla con riesgo, probabilidad, impacto y producto. R1: 0,4 · 1 500 = 600 €. R2: 0,02 · 20 000 = 400 €. R3: 0,15 · 5 000 = 750 €. El mayor riesgo esperado es R3, aunque no es el más probable (R1) ni el más grave (R2).",
+            "solution_steps": [
+                "Paso 1: tabla riesgo | probabilidad | impacto | producto.",
+                "Paso 2: R1 = 600; R2 = 400; R3 = 750.",
+                "Paso 3: prioridad → R3."
+            ],
+            "common_mistakes": [
+                "Elegir la lluvia por ser lo más probable.",
+                "Elegir el catering por ser lo más caro."
+            ],
+            "tags": ["riesgos", "probabilidad por impacto", "priorización"]
+        },
+        {
+            "code": "design-scen-03",
+            "family": "design.scenarios-f01",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Priorizar riesgos calculando probabilidad × impacto con impacto medido en horas.",
+            "instructions": "Haz una tabla con probabilidad × impacto (riesgo esperado) para cada riesgo y elige el que atenderías primero.",
+            "prompt": "Para el despliegue del viernes el equipo estima estos riesgos (impacto en horas de servicio perdidas):\n- R1: caduca el certificado TLS durante el despliegue. Probabilidad 0,5; impacto 2 h.\n- R2: se pierden datos por un fallo de copia. Probabilidad 0,005; impacto 150 h.\n- R3: la migración bloquea la tabla de pedidos. Probabilidad 0,2; impacto 8 h.\n\n¿Qué riesgo priorizas según el riesgo esperado?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "R1, el certificado TLS",
+                    "correct": false,
+                    "mistake_tag": "risk_probability_only",
+                    "error_category": "reasoning",
+                    "feedback": "Has mirado solo la probabilidad. 0,5 · 2 = 1 h, menos que otro riesgo."
+                },
+                {
+                    "key": "B",
+                    "label": "R2, la pérdida de datos",
+                    "correct": false,
+                    "mistake_tag": "risk_impact_only",
+                    "error_category": "reasoning",
+                    "feedback": "Has mirado solo el impacto. Con probabilidad 0,005 su valor esperado es 0,75 h, el menor."
+                },
+                {
+                    "key": "C",
+                    "label": "R3, el bloqueo de la migración",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "R1 y R3 empatan, así que da igual",
+                    "correct": false,
+                    "mistake_tag": "risk_calc_error",
+                    "error_category": "procedural",
+                    "feedback": "Revisa las multiplicaciones: 0,5 · 2 y 0,2 · 8 no dan lo mismo."
+                }
+            ],
+            "hints": [
+                "Usa la misma unidad (horas) para todos y multiplica.",
+                "Compara los tres productos, no las probabilidades ni los impactos por separado."
+            ],
+            "explanation": "Método: tabla con riesgo, probabilidad, impacto y producto. R1: 0,5 · 2 = 1 h. R2: 0,005 · 150 = 0,75 h. R3: 0,2 · 8 = 1,6 h. El mayor riesgo esperado es R3.",
+            "solution_steps": [
+                "Paso 1: tabla riesgo | probabilidad | impacto | producto.",
+                "Paso 2: R1 = 1 h; R2 = 0,75 h; R3 = 1,6 h.",
+                "Paso 3: prioridad → R3."
+            ],
+            "common_mistakes": [
+                "Elegir el certificado por ser lo más probable.",
+                "Elegir la pérdida de datos por ser lo más grave."
+            ],
+            "tags": ["riesgos", "probabilidad por impacto", "despliegue"]
+        },
+        {
+            "code": "design-scen-04",
+            "family": "design.scenarios-f02",
+            "context": "programming",
+            "type": "multiple_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Enumerar casos límite relevantes para una operación de transferencia.",
+            "instructions": "Marca TODOS los casos que conviene probar. Recorre: valores límite, entradas vacías o inválidas, coincidencias y concurrencia.",
+            "prompt": "Vas a probar una función transferir(origen, destino, importe) que mueve dinero entre dos cuentas si hay saldo suficiente. ¿Qué casos límite conviene probar?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El saldo del origen es exactamente igual al importe",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El importe es 0 o negativo",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "El nombre del titular está escrito en mayúsculas",
+                    "correct": false,
+                    "mistake_tag": "edge_irrelevant_case",
+                    "error_category": "interpretation",
+                    "feedback": "El nombre no interviene en la regla de saldo ni en el movimiento de dinero; no es un caso límite de esta función."
+                },
+                {
+                    "key": "D",
+                    "label": "La cuenta de origen y la de destino son la misma",
+                    "correct": true
+                },
+                {
+                    "key": "E",
+                    "label": "La transferencia se hace un martes",
+                    "correct": false,
+                    "mistake_tag": "edge_irrelevant_case",
+                    "error_category": "interpretation",
+                    "feedback": "La función no tiene ninguna regla que dependa del día; probarlo no descubre fallos de esta lógica."
+                }
+            ],
+            "hints": [
+                "¿Dónde está el borde de la condición «saldo suficiente»?",
+                "¿Qué pasa si los dos parámetros de cuenta son iguales?"
+            ],
+            "explanation": "Método: lista de comprobación de casos límite: 1) valores en el borde de una condición, 2) entradas inválidas o vacías, 3) datos que coinciden entre sí, 4) operaciones simultáneas. Saldo exactamente igual al importe (borde de «saldo suficiente»), importe 0 o negativo (inválido) y origen igual a destino (coincidencia) son casos límite. El formato del nombre del titular y el día de la semana no afectan a la lógica de la transferencia.",
+            "solution_steps": [
+                "Paso 1: borde → saldo exactamente igual al importe.",
+                "Paso 2: inválido → importe 0 o negativo.",
+                "Paso 3: coincidencia → origen = destino.",
+                "Paso 4: descartar datos que no intervienen en la lógica (nombre, día)."
+            ],
+            "common_mistakes": [
+                "Probar solo el caso normal.",
+                "Incluir datos que no participan en la lógica."
+            ],
+            "tags": ["casos límite", "pruebas", "escenarios"]
+        },
+        {
+            "code": "design-scen-05",
+            "family": "design.scenarios-f02",
+            "context": "everyday",
+            "type": "multiple_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Enumerar casos límite relevantes para un sistema de reservas.",
+            "instructions": "Marca TODOS los casos que conviene probar. Recorre: valores límite, entradas vacías o inválidas, coincidencias y concurrencia.",
+            "prompt": "Un restaurante abre de 13:00 a 16:00 y sus reservas duran 90 minutos. Vas a revisar el sistema que acepta reservas de mesa. ¿Qué casos límite conviene probar?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una reserva a las 14:30, que terminaría exactamente a la hora de cierre",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Un cliente que prefiere vino tinto",
+                    "correct": false,
+                    "mistake_tag": "edge_irrelevant_case",
+                    "error_category": "interpretation",
+                    "feedback": "La preferencia de bebida no interviene en si una reserva es válida o choca con otra."
+                },
+                {
+                    "key": "C",
+                    "label": "Dos clientes intentan reservar la misma mesa a la misma hora a la vez",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Un grupo con más personas que la mesa más grande del local",
+                    "correct": true
+                },
+                {
+                    "key": "E",
+                    "label": "Un cliente que pide mantel de color azul",
+                    "correct": false,
+                    "mistake_tag": "edge_irrelevant_case",
+                    "error_category": "interpretation",
+                    "feedback": "El mantel no forma parte de las reglas de horario, capacidad ni disponibilidad."
+                }
+            ],
+            "hints": [
+                "¿Cuál es la última hora a la que se puede empezar una reserva?",
+                "¿Qué pasa si dos personas piden lo mismo al mismo tiempo?"
+            ],
+            "explanation": "Método: lista de comprobación de casos límite: bordes, entradas inválidas, coincidencias y simultaneidad. Una reserva a las 14:30 termina justo a las 16:00 (borde del horario). Dos clientes reservando la misma mesa a la vez es simultaneidad. Un grupo mayor que cualquier mesa es una entrada fuera de rango. La bebida preferida o el color del mantel no afectan a la lógica de reservas.",
+            "solution_steps": [
+                "Paso 1: borde → reserva de 14:30 a 16:00, que termina justo al cierre.",
+                "Paso 2: simultaneidad → dos reservas de la misma mesa a la vez.",
+                "Paso 3: fuera de rango → grupo más grande que la mesa más grande.",
+                "Paso 4: descartar datos sin efecto en la lógica."
+            ],
+            "common_mistakes": [
+                "Olvidar los casos de simultaneidad.",
+                "No probar el borde exacto del horario."
+            ],
+            "tags": ["casos límite", "reservas", "escenarios"]
+        },
+        {
+            "code": "design-scen-06",
+            "family": "design.scenarios-f02",
+            "context": "programming",
+            "type": "multiple_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Enumerar casos límite relevantes para una subida de archivos.",
+            "instructions": "Marca TODOS los casos que conviene probar. Recorre: valores límite, entradas vacías o inválidas, coincidencias y concurrencia.",
+            "prompt": "Una API permite subir la foto de perfil: solo imágenes JPG o PNG de hasta 2 MB. ¿Qué casos límite conviene probar?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La foto muestra un paisaje en lugar de una cara",
+                    "correct": false,
+                    "mistake_tag": "edge_irrelevant_case",
+                    "error_category": "interpretation",
+                    "feedback": "La API valida tipo y tamaño, no el contenido de la imagen; este caso no prueba ninguna regla."
+                },
+                {
+                    "key": "B",
+                    "label": "Un archivo de exactamente 2 MB",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Un archivo de 0 bytes",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Un archivo llamado foto.jpg cuyo contenido es un PDF",
+                    "correct": true
+                },
+                {
+                    "key": "E",
+                    "label": "El usuario cambió su contraseña hace un mes",
+                    "correct": false,
+                    "mistake_tag": "edge_irrelevant_case",
+                    "error_category": "interpretation",
+                    "feedback": "La contraseña no interviene en la validación del archivo."
+                }
+            ],
+            "hints": [
+                "¿Qué pasa justo en el límite de tamaño?",
+                "¿Basta con mirar la extensión para saber que es una imagen?"
+            ],
+            "explanation": "Método: lista de comprobación de casos límite: bordes, entradas vacías o inválidas, datos engañosos. Un archivo de exactamente 2 MB es el borde del límite. Un archivo de 0 bytes es una entrada vacía. Un archivo con extensión .jpg cuyo contenido no es una imagen es una entrada inválida disfrazada. El tema de la foto o cuándo cambió el usuario su contraseña no afectan a la validación.",
+            "solution_steps": [
+                "Paso 1: borde → exactamente 2 MB.",
+                "Paso 2: vacío → 0 bytes.",
+                "Paso 3: inválido disfrazado → .jpg que no es imagen.",
+                "Paso 4: descartar lo que no interviene en la validación."
+            ],
+            "common_mistakes": [
+                "Fiarse de la extensión del archivo.",
+                "No probar el valor exacto del límite."
+            ],
+            "tags": ["casos límite", "validación", "archivos"]
+        },
+        {
+            "code": "design-scen-07",
+            "family": "design.scenarios-f03",
+            "context": "programming",
+            "type": "ordering",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Ordenar las fases de un plan de contingencia ante un fallo tras un despliegue.",
+            "instructions": "Ordena las acciones del plan de contingencia: detectar → confirmar → mitigar → verificar → analizar la causa → prevenir.",
+            "prompt": "Diez minutos después de un despliegue, el checkout de la tienda empieza a fallar. Ordena las acciones del equipo.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Hacer rollback a la versión anterior"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Analizar con calma la causa raíz"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Recibir la alerta de aumento de errores 500 en /checkout"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Añadir un test y una alarma que habrían detectado el fallo antes"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Comprobar que la tasa de errores vuelve a la normalidad"
+                    },
+                    {
+                        "id": "f",
+                        "label": "Confirmar que el inicio de los errores coincide con el despliegue"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["c", "f", "a", "e", "b", "d"]
+            },
+            "options": [],
+            "hints": [
+                "Primero se reduce el daño; el análisis profundo viene después.",
+                "No puedes verificar una mitigación que aún no has hecho."
+            ],
+            "explanation": "Método: un plan de contingencia sigue seis fases: detectar, confirmar el alcance, mitigar (reducir el daño cuanto antes), verificar que la mitigación funciona, analizar la causa con calma y prevenir que se repita. Primero va la alerta, luego se confirma que coincide con el despliegue, se hace rollback, se comprueba que los errores vuelven a la normalidad, se analiza la causa y por último se añaden un test y una alarma.",
+            "solution_steps": [
+                "Paso 1: detectar → alerta de errores 500 en el checkout.",
+                "Paso 2: confirmar → coincide con el despliegue.",
+                "Paso 3: mitigar → rollback.",
+                "Paso 4: verificar → la tasa de errores vuelve a la normalidad.",
+                "Paso 5: causa raíz → análisis.",
+                "Paso 6: prevenir → test y alarma nuevos."
+            ],
+            "common_mistakes": [
+                "Investigar la causa raíz antes de mitigar, alargando la caída.",
+                "Dar el incidente por cerrado sin verificar."
+            ],
+            "tags": ["contingencia", "incidentes", "despliegue"]
+        },
+        {
+            "code": "design-scen-08",
+            "family": "design.scenarios-f03",
+            "context": "everyday",
+            "type": "ordering",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Ordenar las fases de un plan de contingencia ante una avería cotidiana.",
+            "instructions": "Ordena las acciones del plan de contingencia: detectar → confirmar → mitigar → verificar → analizar la causa → prevenir.",
+            "prompt": "A las 10:00, en la cocina de un restaurante, salta la alarma de la cámara frigorífica. Ordena las acciones del equipo.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Comprobar que la nevera de reserva se mantiene a 4 °C o menos"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Ver que la alarma marca 9 °C en la cámara"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Añadir una revisión semanal del termostato al plan de mantenimiento"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Pasar los productos más perecederos a la nevera de reserva"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Medir con un termómetro de mano para confirmar que no es una falsa alarma"
+                    },
+                    {
+                        "id": "f",
+                        "label": "Llamar al técnico para encontrar la causa de la avería"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "e", "d", "a", "f", "c"]
+            },
+            "options": [],
+            "hints": [
+                "¿Qué hay que proteger primero: el género o la explicación de la avería?",
+                "Antes de mover todo, asegúrate de que la alarma no es falsa."
+            ],
+            "explanation": "Método: las mismas seis fases: detectar, confirmar, mitigar, verificar, analizar la causa y prevenir. Se ve la alarma, se confirma con un termómetro de mano que la temperatura ha subido de verdad, se pasan los productos perecederos a la nevera de reserva, se comprueba que esta mantiene la temperatura, se llama al técnico para encontrar la causa y se añade una revisión periódica al plan de mantenimiento.",
+            "solution_steps": [
+                "Paso 1: detectar → la alarma marca 9 °C.",
+                "Paso 2: confirmar → termómetro de mano.",
+                "Paso 3: mitigar → pasar perecederos a la nevera de reserva.",
+                "Paso 4: verificar → la nevera de reserva mantiene 4 °C o menos.",
+                "Paso 5: causa → técnico.",
+                "Paso 6: prevenir → revisión periódica."
+            ],
+            "common_mistakes": [
+                "Llamar al técnico y esperar sin proteger antes los alimentos.",
+                "Mover el género sin comprobar que la nevera de reserva enfría bien."
+            ],
+            "tags": ["contingencia", "restaurante", "planificación"]
+        },
+        {
+            "code": "design-scen-09",
+            "family": "design.scenarios-f04",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Identificar el punto único de fallo de mayor impacto en una arquitectura y elegir su mitigación.",
+            "instructions": "Haz una tabla: componente | ¿tiene respaldo? | ¿qué pasa si falla? Elige el punto único de fallo más grave y su mejor mitigación.",
+            "prompt": "Arquitectura actual de una aplicación:\n- Balanceador gestionado por el proveedor de nube, con alta disponibilidad.\n- 2 servidores web idénticos.\n- 1 base de datos, sin réplica, con copia de seguridad cada noche.\n- 1 Redis usado solo como caché: si falla, la aplicación consulta la base de datos (va más lenta, pero funciona).\n\n¿Qué es lo más prioritario?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Añadir un tercer servidor web",
+                    "correct": false,
+                    "mistake_tag": "spof_already_redundant",
+                    "error_category": "reasoning",
+                    "feedback": "Ya hay dos servidores web: si falla uno, el otro atiende. Reforzarlos no elimina el punto único de fallo."
+                },
+                {
+                    "key": "B",
+                    "label": "Añadir una réplica de Redis",
+                    "correct": false,
+                    "mistake_tag": "spof_degradation_vs_outage",
+                    "error_category": "reasoning",
+                    "feedback": "Si Redis falla, la aplicación sigue funcionando (más lenta). Hay un componente cuyo fallo es mucho más grave."
+                },
+                {
+                    "key": "C",
+                    "label": "Añadir una réplica de la base de datos con conmutación automática y hacer copias más frecuentes y probadas",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Contratar un segundo balanceador",
+                    "correct": false,
+                    "mistake_tag": "spof_misread_ha",
+                    "error_category": "interpretation",
+                    "feedback": "El enunciado dice que el balanceador ya tiene alta disponibilidad gestionada por el proveedor."
+                }
+            ],
+            "hints": [
+                "Para cada componente pregunta: si falla mañana, ¿la aplicación sigue funcionando?",
+                "Distingue «va más lento» de «deja de funcionar y pierde datos»."
+            ],
+            "explanation": "Método: tabla componente | respaldo | efecto si falla. Balanceador: tiene alta disponibilidad. Web: hay 2, si cae uno el otro atiende. Redis: si falla, todo sigue funcionando más lento. Base de datos: sin respaldo; si falla, caída total y se pueden perder los datos desde la última copia nocturna. Es el punto único de fallo más grave: la mitigación es una réplica con conmutación por error y copias más frecuentes y probadas.",
+            "solution_steps": [
+                "Paso 1: tabla de componentes con respaldo y efecto.",
+                "Paso 2: balanceador, web y Redis tienen respaldo o degradan sin caer.",
+                "Paso 3: BD → sin respaldo: caída total + pérdida de hasta un día de datos.",
+                "Paso 4: mitigación → réplica con conmutación + copias frecuentes y probadas."
+            ],
+            "common_mistakes": [
+                "Reforzar lo que ya tiene redundancia.",
+                "Confundir una degradación (más lento) con una caída."
+            ],
+            "tags": ["punto único de fallo", "escenarios", "arquitectura"]
+        },
+        {
+            "code": "design-scen-10",
+            "family": "design.scenarios-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Identificar el punto único de fallo de mayor impacto en un evento y elegir su mitigación.",
+            "instructions": "Haz una tabla: componente | ¿tiene respaldo? | ¿qué pasa si falla? Elige el punto único de fallo más grave y su mejor mitigación.",
+            "prompt": "Preparas una charla en un congreso. Recursos previstos:\n- Proyector de la sala y otro de repuesto en el almacén.\n- Wifi del recinto y un router 4G de respaldo.\n- Micrófono inalámbrico y otro con cable de repuesto.\n- La presentación está solo en el portátil del ponente, sin ninguna copia.\n\n¿Qué es lo más prioritario?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Conseguir un tercer proyector",
+                    "correct": false,
+                    "mistake_tag": "spof_already_redundant",
+                    "error_category": "reasoning",
+                    "feedback": "Ya hay un proyector de repuesto; un tercero no cubre el riesgo que no tiene respaldo."
+                },
+                {
+                    "key": "B",
+                    "label": "Guardar copias de la presentación en un USB y en la nube, y tener un segundo equipo desde el que presentar",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Contratar un segundo router 4G",
+                    "correct": false,
+                    "mistake_tag": "spof_already_redundant",
+                    "error_category": "reasoning",
+                    "feedback": "La conexión ya tiene respaldo; además la charla puede darse sin internet si la presentación está disponible."
+                },
+                {
+                    "key": "D",
+                    "label": "Pedir un tercer micrófono",
+                    "correct": false,
+                    "mistake_tag": "spof_already_redundant",
+                    "error_category": "reasoning",
+                    "feedback": "El micrófono ya tiene repuesto. Busca el recurso que existe una sola vez."
+                }
+            ],
+            "hints": [
+                "Para cada recurso pregunta: si falla, ¿hay algo que lo sustituya?",
+                "Busca lo que existe una sola vez."
+            ],
+            "explanation": "Método: tabla recurso | respaldo | efecto si falla. Proyector, conexión y micrófono tienen repuesto. La presentación solo existe en un portátil: si el portátil falla o se pierde, no hay charla. Es el punto único de fallo; la mitigación es tener copias (USB y nube) y poder presentar desde otro equipo.",
+            "solution_steps": [
+                "Paso 1: tabla de recursos con respaldo y efecto.",
+                "Paso 2: proyector, wifi y micrófono tienen repuesto.",
+                "Paso 3: portátil con la única copia → sin respaldo: sin charla.",
+                "Paso 4: mitigación → copias en USB y nube + equipo alternativo."
+            ],
+            "common_mistakes": [
+                "Reforzar recursos que ya tienen repuesto.",
+                "No considerar el fallo del propio ponente o su equipo."
+            ],
+            "tags": ["punto único de fallo", "escenarios", "planificación"]
+        }
+    ]
+}

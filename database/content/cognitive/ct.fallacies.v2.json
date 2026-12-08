@@ -1,0 +1,413 @@
+{
+    "topic": "ct.fallacies",
+    "exercises": [
+        {
+            "code": "ct-fallacies-v2-01",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.fallacies-f01",
+            "context": "everyday",
+            "learning_objective": "Identificar una falacia de ataque personal, falso dilema o apelación a la mayoría en una frase cotidiana.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«No hagas caso a Laura sobre el plan de ahorro de la comunidad: siempre llega tarde a las reuniones.»\n¿Qué falacia se comete?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Falso dilema: presenta solo dos opciones cuando hay más.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_false_dilemma",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se reducen las opciones a solo dos. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "B",
+                    "label": "Ataque personal (ad hominem): critica a la persona en lugar de su argumento.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Apelación a la mayoría: algo es cierto o bueno porque mucha gente lo cree o lo hace.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_bandwagon",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se apela a lo que piensa o hace la mayoría. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "D",
+                    "label": "Generalización apresurada: saca una regla general de pocos casos.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_hasty_generalization",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se generaliza a partir de pocos casos. Vuelve a mirar qué tipo de razón se ofrece."
+                }
+            ],
+            "hints": [
+                "Separa la conclusión y la razón que se ofrece para ella.",
+                "Pregúntate: ¿la razón habla del tema, de la persona, de cuántos lo creen o de cuántas opciones hay?"
+            ],
+            "explanation": "Paso 1: separa lo que se concluye y la razón que se da. Paso 2: La razón («llega tarde») habla de Laura, no de su plan de ahorro. Atacar a la persona en vez del argumento es un ataque personal.",
+            "solution_steps": [
+                "Conclusión: no hagas caso al plan de Laura.",
+                "Razón: Laura llega tarde (dato sobre la persona).",
+                "La razón no evalúa el plan → ataque personal."
+            ],
+            "common_mistakes": [
+                "Elegir la falacia por una palabra suelta sin mirar qué tipo de razón se da."
+            ],
+            "tags": ["falacias", "ad_hominem"]
+        },
+        {
+            "code": "ct-fallacies-v2-02",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.fallacies-f01",
+            "context": "everyday",
+            "learning_objective": "Identificar una falacia de ataque personal, falso dilema o apelación a la mayoría en una frase cotidiana.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«O apoyas que el nuevo parque se construya aquí, o estás en contra de los niños del barrio.»\n¿Qué falacia se comete?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Generalización apresurada: saca una regla general de pocos casos.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_hasty_generalization",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se generaliza a partir de pocos casos. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "B",
+                    "label": "Ataque personal (ad hominem): critica a la persona en lugar de su argumento.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_ad_hominem",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se critica a la persona que argumenta. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "C",
+                    "label": "Apelación a la mayoría: algo es cierto o bueno porque mucha gente lo cree o lo hace.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_bandwagon",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se apela a lo que piensa o hace la mayoría. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "D",
+                    "label": "Falso dilema: presenta solo dos opciones cuando hay más.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Separa la conclusión y la razón que se ofrece para ella.",
+                "Pregúntate: ¿la razón habla del tema, de la persona, de cuántos lo creen o de cuántas opciones hay?"
+            ],
+            "explanation": "Paso 1: separa lo que se concluye y la razón que se da. Paso 2: Se presentan solo dos posibilidades cuando hay más (por ejemplo, querer un parque en otro sitio). Es un falso dilema.",
+            "solution_steps": [
+                "Conclusión implícita: debes apoyar el parque aquí.",
+                "Razón: solo hay dos opciones.",
+                "Existen más opciones → falso dilema."
+            ],
+            "common_mistakes": [
+                "Elegir la falacia por una palabra suelta sin mirar qué tipo de razón se da."
+            ],
+            "tags": ["falacias", "false_dilemma"]
+        },
+        {
+            "code": "ct-fallacies-v2-03",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.fallacies-f01",
+            "context": "everyday",
+            "learning_objective": "Identificar una falacia de ataque personal, falso dilema o apelación a la mayoría en una frase cotidiana.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "«Este libro tiene que ser bueno: lo han comprado millones de personas.»\n¿Qué falacia se comete?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Falso dilema: presenta solo dos opciones cuando hay más.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_false_dilemma",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se reducen las opciones a solo dos. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "B",
+                    "label": "Ataque personal (ad hominem): critica a la persona en lugar de su argumento.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_ad_hominem",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se critica a la persona que argumenta. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "C",
+                    "label": "Apelación a la mayoría: algo es cierto o bueno porque mucha gente lo cree o lo hace.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Generalización apresurada: saca una regla general de pocos casos.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_hasty_generalization",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se generaliza a partir de pocos casos. Vuelve a mirar qué tipo de razón se ofrece."
+                }
+            ],
+            "hints": [
+                "Separa la conclusión y la razón que se ofrece para ella.",
+                "Pregúntate: ¿la razón habla del tema, de la persona, de cuántos lo creen o de cuántas opciones hay?"
+            ],
+            "explanation": "Paso 1: separa lo que se concluye y la razón que se da. Paso 2: La única razón es cuántas personas lo compraron; la popularidad no demuestra calidad. Es una apelación a la mayoría.",
+            "solution_steps": [
+                "Conclusión: el libro es bueno.",
+                "Razón: mucha gente lo ha comprado.",
+                "Popularidad ≠ calidad → apelación a la mayoría."
+            ],
+            "common_mistakes": [
+                "Elegir la falacia por una palabra suelta sin mirar qué tipo de razón se da."
+            ],
+            "tags": ["falacias", "bandwagon"]
+        },
+        {
+            "code": "ct-fallacies-v2-04",
+            "type": "true_false",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.fallacies-f02",
+            "context": "everyday",
+            "learning_objective": "Distinguir cuándo apoyarse en un experto es razonable y cuándo es una falacia.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Razonamiento: «La médica me ha diagnosticado una infección bacteriana y me ha recetado un antibiótico durante 7 días; seguiré su indicación.»\nEste razonamiento comete la falacia de apelación a la autoridad.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "Una crítica a la persona solo es falaz si no tiene relación con lo que se discute.",
+                "Pregúntate si la razón que se da es pertinente para la conclusión."
+            ],
+            "explanation": "Paso 1: comprueba las dos condiciones de una apelación a la autoridad legítima: la persona es experta en el tema (una médica sobre una infección) y da una razón concreta (el diagnóstico). Paso 2: ambas se cumplen, así que no es falacia. Sería falaz si la autoridad no fuera experta en ese tema o se usara como única prueba en contra de la evidencia.",
+            "solution_steps": [
+                "¿Es experta en el tema? Sí: medicina e infecciones.",
+                "¿Hay una razón concreta? Sí: el diagnóstico.",
+                "Conclusión: es razonable, no es una falacia."
+            ],
+            "common_mistakes": [
+                "Etiquetar como falacia cualquier mención a un experto."
+            ],
+            "tags": ["falacias", "autoridad"]
+        },
+        {
+            "code": "ct-fallacies-v2-05",
+            "type": "true_false",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.fallacies-f02",
+            "context": "everyday",
+            "learning_objective": "Distinguir cuándo una crítica a la persona es un ataque personal falaz.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Razonamiento: «Miguel dice que el puente del pueblo es seguro, pero Miguel tiene deudas, así que el puente no es seguro.»\nEste razonamiento comete la falacia de ataque personal (ad hominem).",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "Una crítica a la persona solo es falaz si no tiene relación con lo que se discute.",
+                "Pregúntate si la razón que se da es pertinente para la conclusión."
+            ],
+            "explanation": "Paso 1: separa conclusión («el puente no es seguro») y razón («Miguel tiene deudas»). Paso 2: las deudas de Miguel no tienen ninguna relación con la seguridad del puente. Rechazar su afirmación por un rasgo personal irrelevante es un ataque personal.",
+            "solution_steps": [
+                "Conclusión: el puente no es seguro.",
+                "Razón: Miguel tiene deudas.",
+                "La razón no tiene relación con el puente → ataque personal."
+            ],
+            "common_mistakes": [
+                "No reconocer el ataque personal cuando se presenta como un dato."
+            ],
+            "tags": ["falacias", "ad_hominem"]
+        },
+        {
+            "code": "ct-fallacies-v2-06",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "family": "ct.fallacies-f03",
+            "context": "everyday",
+            "learning_objective": "Distinguir el hombre de paja de la pendiente resbaladiza y otras falacias en un intercambio.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Ana: «Propongo reducir un poco el tráfico de coches en el centro.»\nLuis: «Ana quiere prohibir todos los coches y que vayamos andando a todas partes.»\n¿Qué falacia comete Luis?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Hombre de paja: deforma la postura del otro para atacarla más fácilmente.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Ataque personal (ad hominem): critica a la persona en lugar de su argumento.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_ad_hominem",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se critica a la persona que argumenta. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "C",
+                    "label": "Falso dilema: presenta solo dos opciones cuando hay más.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_false_dilemma",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se reducen las opciones a solo dos. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "D",
+                    "label": "Pendiente resbaladiza: supone una cadena de consecuencias cada vez peores sin justificarla.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_slippery_slope",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se encadena una serie de consecuencias cada vez peores. Vuelve a mirar qué tipo de razón se ofrece."
+                }
+            ],
+            "hints": [
+                "Compara lo que dijo la primera persona con lo que se critica o se predice.",
+                "¿Se exagera la postura del otro, o se encadenan consecuencias sin justificar cada paso?"
+            ],
+            "explanation": "Paso 1: separa lo que se concluye y la razón que se da. Paso 2: Ana habla de «reducir un poco», y Luis responde a una versión exagerada («prohibir todos los coches»). Deformar la postura del otro para atacarla es un hombre de paja.",
+            "solution_steps": [
+                "Postura real: reducir un poco el tráfico.",
+                "Postura que Luis critica: prohibir todos los coches.",
+                "Son distintas: Luis deforma la postura → hombre de paja."
+            ],
+            "common_mistakes": [
+                "Elegir la falacia por una palabra suelta sin mirar qué tipo de razón se da."
+            ],
+            "tags": ["falacias", "straw_man"]
+        },
+        {
+            "code": "ct-fallacies-v2-07",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "family": "ct.fallacies-f03",
+            "context": "everyday",
+            "learning_objective": "Distinguir el hombre de paja de la pendiente resbaladiza y otras falacias en un intercambio.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "En una reunión de padres: «Si dejamos que los alumnos usen el móvil en el recreo, luego lo usarán en clase, después dejarán de estudiar y acabarán suspendiendo todo.»\n¿Qué falacia se comete?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Hombre de paja: deforma la postura del otro para atacarla más fácilmente.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_straw_man",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se deforma lo que otra persona ha dicho. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "B",
+                    "label": "Falso dilema: presenta solo dos opciones cuando hay más.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_false_dilemma",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se reducen las opciones a solo dos. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "C",
+                    "label": "Generalización apresurada: saca una regla general de pocos casos.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_hasty_generalization",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se generaliza a partir de pocos casos. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "D",
+                    "label": "Pendiente resbaladiza: supone una cadena de consecuencias cada vez peores sin justificarla.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Compara lo que dijo la primera persona con lo que se critica o se predice.",
+                "¿Se exagera la postura del otro, o se encadenan consecuencias sin justificar cada paso?"
+            ],
+            "explanation": "Paso 1: separa lo que se concluye y la razón que se da. Paso 2: Se encadena una serie de consecuencias cada vez peores (recreo → clase → no estudiar → suspender) sin justificar ningún paso. Es una pendiente resbaladiza.",
+            "solution_steps": [
+                "Punto de partida: móvil en el recreo.",
+                "Cadena: clase → dejar de estudiar → suspender todo.",
+                "Ningún paso se justifica → pendiente resbaladiza."
+            ],
+            "common_mistakes": [
+                "Elegir la falacia por una palabra suelta sin mirar qué tipo de razón se da."
+            ],
+            "tags": ["falacias", "slippery_slope"]
+        },
+        {
+            "code": "ct-fallacies-v2-08",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "family": "ct.fallacies-f03",
+            "context": "programming",
+            "learning_objective": "Distinguir el hombre de paja de la pendiente resbaladiza y otras falacias en un intercambio.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Marta: «Deberíamos añadir tests automáticos a los módulos críticos.»\nJorge: «Marta quiere que dejemos de entregar funcionalidades para escribir tests de todo el código.»\n¿Qué falacia comete Jorge?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Hombre de paja: deforma la postura del otro para atacarla más fácilmente.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Ataque personal (ad hominem): critica a la persona en lugar de su argumento.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_ad_hominem",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se critica a la persona que argumenta. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "C",
+                    "label": "Pendiente resbaladiza: supone una cadena de consecuencias cada vez peores sin justificarla.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_slippery_slope",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se encadena una serie de consecuencias cada vez peores. Vuelve a mirar qué tipo de razón se ofrece."
+                },
+                {
+                    "key": "D",
+                    "label": "Apelación a la mayoría: algo es cierto o bueno porque mucha gente lo cree o lo hace.",
+                    "correct": false,
+                    "mistake_tag": "confuses_with_bandwagon",
+                    "error_category": "conceptual",
+                    "feedback": "Aquí no se apela a lo que piensa o hace la mayoría. Vuelve a mirar qué tipo de razón se ofrece."
+                }
+            ],
+            "hints": [
+                "Compara lo que dijo la primera persona con lo que se critica o se predice.",
+                "¿Se exagera la postura del otro, o se encadenan consecuencias sin justificar cada paso?"
+            ],
+            "explanation": "Paso 1: separa lo que se concluye y la razón que se da. Paso 2: Marta propone tests en los módulos críticos, y Jorge critica una versión exagerada («dejar de entregar» y «tests de todo el código»). Deformar la propuesta es un hombre de paja.",
+            "solution_steps": [
+                "Postura real: tests en los módulos críticos.",
+                "Postura criticada: parar entregas y testear todo.",
+                "Son distintas → hombre de paja."
+            ],
+            "common_mistakes": [
+                "Elegir la falacia por una palabra suelta sin mirar qué tipo de razón se da."
+            ],
+            "tags": ["falacias", "straw_man"]
+        }
+    ]
+}

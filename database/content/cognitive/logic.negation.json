@@ -1,0 +1,412 @@
+{
+    "topic": "logic.negation",
+    "exercises": [
+        {
+            "code": "logic-neg-001",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Negar correctamente una proposición universal.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «Todos los endpoints de la API tienen autenticación»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Ningún endpoint de la API tiene autenticación.",
+                    "correct": false,
+                    "mistake_tag": "negation_universal_as_none",
+                    "feedback": "Para negar «todos» basta un contraejemplo; no hace falta que fallen todos."
+                },
+                {
+                    "key": "B",
+                    "label": "Al menos un endpoint de la API no tiene autenticación.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Algún endpoint de la API tiene autenticación.",
+                    "correct": false,
+                    "mistake_tag": "negation_keeps_predicate",
+                    "feedback": "Esto es compatible con la frase original; no la contradice."
+                },
+                {
+                    "key": "D",
+                    "label": "Todos los endpoints de la API son públicos.",
+                    "correct": false,
+                    "mistake_tag": "negation_universal_as_contrary",
+                    "feedback": "Es un contrario: más fuerte de lo necesario."
+                }
+            ],
+            "hints": [
+                "¿Qué tendrías que encontrar para demostrar que la frase original es falsa?",
+                "Un solo caso que no cumpla basta."
+            ],
+            "explanation": "La negación de «todos cumplen P» es «al menos uno no cumple P». Para que la afirmación original sea falsa basta un endpoint sin autenticación.",
+            "solution_steps": [
+                "Identifica el cuantificador: «todos».",
+                "Aplica ¬∀x P(x) ≡ ∃x ¬P(x): «existe al menos un endpoint sin autenticación»."
+            ],
+            "common_mistakes": [
+                "Confundir la negación de «todos» con «ninguno»."
+            ],
+            "tags": ["negación", "cuantificadores"]
+        },
+        {
+            "code": "logic-neg-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "learning_objective": "Negar una proposición existencial.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «Algún servidor del clúster está caído»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Algún servidor del clúster no está caído.",
+                    "correct": false,
+                    "mistake_tag": "existential_negation_keeps_quantifier",
+                    "feedback": "Esto puede ser verdad a la vez que la original; no la contradice."
+                },
+                {
+                    "key": "B",
+                    "label": "Ningún servidor del clúster está caído.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Todos los servidores del clúster están caídos.",
+                    "correct": false,
+                    "mistake_tag": "negation_as_strengthening",
+                    "feedback": "Esto no niega la original: la hace más fuerte."
+                },
+                {
+                    "key": "D",
+                    "label": "No todos los servidores del clúster están caídos.",
+                    "correct": false,
+                    "mistake_tag": "negation_wrong_quantifier",
+                    "feedback": "Es la negación de «todos están caídos», no de «alguno está caído»."
+                }
+            ],
+            "hints": [
+                "La original dice que existe al menos uno caído.",
+                "Para que sea falsa, ¿cuántos servidores caídos puede haber?"
+            ],
+            "explanation": "«Algún servidor está caído» significa que existe al menos uno caído. Su negación es que no existe ninguno: «Ningún servidor del clúster está caído» (es decir, todos funcionan).",
+            "solution_steps": [
+                "Identifica el cuantificador existencial: «algún».",
+                "Aplica ¬∃x P(x) ≡ ∀x ¬P(x): «todos los servidores no están caídos» = «ninguno está caído»."
+            ],
+            "common_mistakes": ["Negar solo el predicado y mantener «algún»."],
+            "tags": ["negación", "cuantificadores"]
+        },
+        {
+            "code": "logic-neg-003",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "learning_objective": "Aplicar la ley de De Morgan a una conjunción.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «El pedido está pagado y enviado»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El pedido no está pagado y no está enviado.",
+                    "correct": false,
+                    "mistake_tag": "de_morgan_keeps_connective",
+                    "feedback": "Al negar una conjunción, «y» se convierte en «o»."
+                },
+                {
+                    "key": "B",
+                    "label": "El pedido no está pagado o no está enviado.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "El pedido está pagado o enviado.",
+                    "correct": false,
+                    "mistake_tag": "de_morgan_forgets_negation",
+                    "feedback": "Has cambiado el conector, pero falta negar cada parte."
+                },
+                {
+                    "key": "D",
+                    "label": "El pedido no está pagado, pero sí enviado.",
+                    "correct": false,
+                    "mistake_tag": "negation_single_case",
+                    "feedback": "Es solo uno de los casos posibles de la negación."
+                }
+            ],
+            "hints": [
+                "Piensa cuándo es falsa la frase original.",
+                "Ley de De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q."
+            ],
+            "explanation": "La frase original es falsa si falla al menos una de las dos partes. Por De Morgan, ¬(p ∧ q) ≡ ¬p ∨ ¬q: «no está pagado o no está enviado».",
+            "solution_steps": [
+                "Formaliza: p ∧ q.",
+                "Aplica De Morgan: niega cada parte y cambia ∧ por ∨."
+            ],
+            "common_mistakes": ["Negar cada parte pero mantener el «y»."],
+            "tags": ["negación", "de_morgan"]
+        },
+        {
+            "code": "logic-neg-004",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 40,
+            "learning_objective": "Detectar un error al aplicar De Morgan a una disyunción.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "La negación de «El ticket es urgente o es de seguridad» es «El ticket no es urgente o no es de seguridad».",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "¿Cuándo es falsa una disyunción?",
+                "Al negar, el conector también cambia."
+            ],
+            "explanation": "Falso. ¬(p ∨ q) ≡ ¬p ∧ ¬q. La negación correcta es «El ticket no es urgente y no es de seguridad». La frase propuesta mantiene el «o», y eso no es la negación.",
+            "solution_steps": [
+                "Formaliza: p ∨ q.",
+                "Aplica De Morgan: ¬p ∧ ¬q («no es urgente y no es de seguridad»).",
+                "Compara: la propuesta usa «o», así que es incorrecta."
+            ],
+            "common_mistakes": ["Olvidar cambiar «o» por «y» al negar."],
+            "tags": ["negación", "de_morgan"]
+        },
+        {
+            "code": "logic-neg-005",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 80,
+            "learning_objective": "Negar correctamente un condicional.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «Si el cliente paga con tarjeta, se le cobra una comisión»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Si el cliente no paga con tarjeta, no se le cobra comisión.",
+                    "correct": false,
+                    "mistake_tag": "conditional_negation_as_inverse",
+                    "feedback": "Eso es el inverso del condicional, no su negación."
+                },
+                {
+                    "key": "B",
+                    "label": "Si el cliente paga con tarjeta, no se le cobra comisión.",
+                    "correct": false,
+                    "mistake_tag": "conditional_negation_keeps_if",
+                    "feedback": "La negación de un condicional no es otro condicional."
+                },
+                {
+                    "key": "C",
+                    "label": "El cliente paga con tarjeta y no se le cobra comisión.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "El cliente no paga con tarjeta y se le cobra comisión.",
+                    "correct": false,
+                    "mistake_tag": "conditional_negation_wrong_side",
+                    "feedback": "Este caso no contradice la regla original."
+                }
+            ],
+            "hints": [
+                "¿En qué único caso es falso un condicional?",
+                "La negación describe exactamente ese caso."
+            ],
+            "explanation": "p → q es falso solo cuando p es verdadera y q es falsa. Por eso ¬(p → q) ≡ p ∧ ¬q: «el cliente paga con tarjeta y no se le cobra comisión».",
+            "solution_steps": [
+                "Formaliza: p → q, con p = «paga con tarjeta» y q = «se cobra comisión».",
+                "Aplica ¬(p → q) ≡ p ∧ ¬q."
+            ],
+            "common_mistakes": [
+                "Responder con el inverso (¬p → ¬q).",
+                "Mantener el «si... entonces» en la negación."
+            ],
+            "tags": ["negación", "condicional"]
+        },
+        {
+            "code": "logic-neg-006",
+            "type": "matching",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Emparejar proposiciones cuantificadas con sus negaciones.",
+            "instructions": "Relaciona cada frase con su negación.",
+            "prompt": "Relaciona cada afirmación con su negación lógica.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "Todos los usuarios verificaron su email."
+                    },
+                    {
+                        "id": "l2",
+                        "label": "Ningún usuario verificó su email."
+                    },
+                    {
+                        "id": "l3",
+                        "label": "Algún usuario verificó su email."
+                    },
+                    {
+                        "id": "l4",
+                        "label": "Algún usuario no verificó su email."
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "Algún usuario no verificó su email."
+                    },
+                    {
+                        "id": "r2",
+                        "label": "Algún usuario verificó su email."
+                    },
+                    {
+                        "id": "r3",
+                        "label": "Ningún usuario verificó su email."
+                    },
+                    {
+                        "id": "r4",
+                        "label": "Todos los usuarios verificaron su email."
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4"
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Todos» se niega con «algún... no».",
+                "«Algún» se niega con «ninguno» (o «todos... no»)."
+            ],
+            "explanation": "Reglas: ¬(todos P) = algún no P; ¬(ninguno P) = algún P; ¬(algún P) = ninguno P; ¬(algún no P) = todos P. Cada par es contradictorio: uno es verdadero exactamente cuando el otro es falso.",
+            "solution_steps": [
+                "Para cada frase, piensa qué basta para que sea falsa.",
+                "Aplica: ∀ ↔ ∃ y niega el predicado."
+            ],
+            "common_mistakes": [
+                "Emparejar «todos» con «ninguno» (son contrarios, no contradictorios)."
+            ],
+            "tags": ["negación", "cuantificadores"]
+        },
+        {
+            "code": "logic-neg-007",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Reconocer formulaciones equivalentes de la negación de un universal.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "Cada despliegue termina como «exitoso» o como «fallido». ¿Qué frases son equivalentes a «No es cierto que todos los despliegues de ayer fueran exitosos»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Al menos un despliegue de ayer no fue exitoso.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Algún despliegue de ayer falló.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Ningún despliegue de ayer fue exitoso.",
+                    "correct": false,
+                    "mistake_tag": "negation_universal_as_none",
+                    "feedback": "Basta con que falle uno; no hace falta que fallen todos."
+                },
+                {
+                    "key": "D",
+                    "label": "Todos los despliegues de ayer fallaron.",
+                    "correct": false,
+                    "mistake_tag": "negation_as_contrary",
+                    "feedback": "Es mucho más fuerte que la negación."
+                },
+                {
+                    "key": "E",
+                    "label": "No todos los despliegues de ayer fueron exitosos.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "La frase dice que «todos exitosos» es falso.",
+                "Como solo hay dos resultados, «no exitoso» equivale a «fallido»."
+            ],
+            "explanation": "¬(todos exitosos) ≡ al menos uno no exitoso. Como cada despliegue es exitoso o fallido, «no exitoso» = «fallido», así que B también vale. E es la misma frase reformulada. C y D exigen que fallen todos, lo cual es más fuerte.",
+            "solution_steps": [
+                "Aplica ¬∀ ≡ ∃¬: «al menos uno no fue exitoso».",
+                "Usa el dato de que solo hay dos resultados para traducir «no exitoso» a «fallido».",
+                "Descarta las opciones que dicen «ninguno» o «todos fallaron»."
+            ],
+            "common_mistakes": ["Elegir «ninguno fue exitoso»."],
+            "tags": ["negación", "cuantificadores", "equivalencia"]
+        },
+        {
+            "code": "logic-neg-008",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Negar una proposición con dos cuantificadores anidados.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál es la negación de «Para todo pedido existe un repartidor disponible»?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Existe un pedido para el que ningún repartidor está disponible.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Existe un repartidor que no está disponible para ningún pedido.",
+                    "correct": false,
+                    "mistake_tag": "quantifier_order_swapped",
+                    "feedback": "Cambia el orden de los cuantificadores y habla de otra cosa."
+                },
+                {
+                    "key": "C",
+                    "label": "Para todo pedido existe un repartidor no disponible.",
+                    "correct": false,
+                    "mistake_tag": "negates_only_predicate",
+                    "feedback": "Solo niega la parte final; los cuantificadores también cambian."
+                },
+                {
+                    "key": "D",
+                    "label": "Ningún pedido tiene un repartidor disponible.",
+                    "correct": false,
+                    "mistake_tag": "negation_universal_as_none",
+                    "feedback": "Es demasiado fuerte: basta con un pedido sin repartidor."
+                }
+            ],
+            "hints": [
+                "Niega de fuera hacia dentro, un cuantificador cada vez.",
+                "¬∀x ∃y P ≡ ∃x ¬∃y P ≡ ∃x ∀y ¬P."
+            ],
+            "explanation": "Formalmente: ∀pedido ∃repartidor Disponible. La negación es ∃pedido ∀repartidor ¬Disponible: «existe un pedido para el que ningún repartidor está disponible».",
+            "solution_steps": [
+                "Niega el primer cuantificador: ∀ pasa a ∃ (existe un pedido...).",
+                "Niega el segundo: ∃ pasa a ∀ con el predicado negado (todos los repartidores no disponibles = ninguno disponible)."
+            ],
+            "common_mistakes": [
+                "Cambiar el orden de los cuantificadores.",
+                "Negar solo el predicado final."
+            ],
+            "tags": ["negación", "cuantificadores_anidados"]
+        }
+    ]
+}

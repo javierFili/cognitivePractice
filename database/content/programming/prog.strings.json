@@ -1,0 +1,227 @@
+{
+    "topic": "prog.strings",
+    "exercises": [
+        {
+            "code": "prog-str-001",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Encadenar métodos de cadena (trim, toUpperCase, length).",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código?",
+            "payload": {
+                "language": "javascript",
+                "code": "const s = \"  Backend Dev  \";\nconsole.log(s.trim().toUpperCase().length);"
+            },
+            "answer_key": {
+                "output": "11",
+                "accepted": ["11"]
+            },
+            "options": [],
+            "hints": [
+                "trim quita los espacios del principio y del final, no los de en medio.",
+                "Cuenta también el espacio entre las palabras."
+            ],
+            "explanation": "trim deja \"Backend Dev\": 7 letras + 1 espacio + 3 letras = 11. toUpperCase no cambia la longitud.",
+            "solution_steps": [
+                "trim → \"Backend Dev\".",
+                "toUpperCase → \"BACKEND DEV\".",
+                "length → 11."
+            ],
+            "common_mistakes": [
+                "Contar los espacios exteriores (15).",
+                "Olvidar el espacio interior (10)."
+            ],
+            "tags": ["cadenas", "javascript"]
+        },
+        {
+            "code": "prog-str-002",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Usar strtolower y explode para extraer partes de una cadena.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP?",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$email = \"Ana.Lopez@Empresa.com\";\n$partes = explode(\"@\", strtolower($email));\necho $partes[1];"
+            },
+            "answer_key": {
+                "output": "empresa.com",
+                "accepted": ["empresa.com"]
+            },
+            "options": [],
+            "hints": [
+                "explode divide la cadena por el separador y devuelve un array.",
+                "El índice 1 es la segunda parte."
+            ],
+            "explanation": "strtolower → \"ana.lopez@empresa.com\". explode(\"@\") → [\"ana.lopez\", \"empresa.com\"]. $partes[1] = \"empresa.com\".",
+            "solution_steps": [
+                "Pasar a minúsculas.",
+                "Dividir por @.",
+                "Tomar el índice 1."
+            ],
+            "common_mistakes": [
+                "Tomar $partes[1] como la primera parte.",
+                "Mantener las mayúsculas originales."
+            ],
+            "tags": ["cadenas", "explode", "php"]
+        },
+        {
+            "code": "prog-str-003",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Prever la conversión de tipos al usar + con una cadena en JavaScript.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "En JavaScript, ¿qué imprime console.log(\"5\" + 3)?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "53",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "8",
+                    "correct": false,
+                    "mistake_tag": "assumes_numeric_addition",
+                    "feedback": "Si uno de los operandos de + es una cadena, JavaScript concatena."
+                },
+                {
+                    "key": "C",
+                    "label": "NaN",
+                    "correct": false,
+                    "mistake_tag": "assumes_invalid_operation",
+                    "feedback": "No hay operación inválida: se convierte 3 en \"3\" y se concatena."
+                },
+                {
+                    "key": "D",
+                    "label": "Error de tipos",
+                    "correct": false,
+                    "mistake_tag": "assumes_strict_typing",
+                    "feedback": "JavaScript convierte tipos automáticamente; no lanza error aquí."
+                }
+            ],
+            "hints": [
+                "En PHP la concatenación es con «.»; en JavaScript, + hace las dos cosas.",
+                "¿Qué pasa si uno de los dos es texto?"
+            ],
+            "explanation": "Con + y una cadena, JavaScript convierte el otro operando a cadena y concatena: \"5\" + \"3\" = \"53\". (En cambio \"5\" - 3 da 2.) Por eso conviene convertir con Number() antes de sumar.",
+            "solution_steps": [
+                "\"5\" es una cadena.",
+                "+ con una cadena → concatenación.",
+                "Resultado: \"53\"."
+            ],
+            "common_mistakes": [
+                "Asumir el comportamiento de PHP, donde \"5\" + 3 es 8."
+            ],
+            "tags": ["cadenas", "conversión de tipos", "javascript"]
+        },
+        {
+            "code": "prog-str-004",
+            "type": "short_programming",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Invertir una cadena encadenando split, reverse y join.",
+            "instructions": "Completa los huecos con nombres de métodos.",
+            "prompt": "Completa el código JavaScript para invertir una cadena.",
+            "payload": {
+                "language": "javascript",
+                "template": "const s = \"deploy\";\nconst invertida = s.___1___(\"\").___2___().___3___(\"\");\n// invertida === \"yolped\"",
+                "description": "Convierte la cadena en array de letras, invierte el array y vuelve a unirlo."
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["split"],
+                    "2": ["reverse"],
+                    "3": ["join"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "Las cadenas no tienen reverse(), pero los arrays sí.",
+                "Primero cadena → array, al final array → cadena."
+            ],
+            "explanation": "split(\"\") convierte la cadena en un array de caracteres, reverse() invierte el array y join(\"\") lo une de nuevo en una cadena.",
+            "solution_steps": [
+                "split(\"\") → [\"d\",\"e\",\"p\",\"l\",\"o\",\"y\"].",
+                "reverse() → [\"y\",\"o\",\"l\",\"p\",\"e\",\"d\"].",
+                "join(\"\") → \"yolped\"."
+            ],
+            "common_mistakes": [
+                "Llamar a s.reverse() directamente sobre la cadena."
+            ],
+            "tags": ["cadenas", "arrays", "javascript"]
+        },
+        {
+            "code": "prog-str-005",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Combinar split, slicing y conversión entre texto y número.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código Python?",
+            "payload": {
+                "language": "python",
+                "code": "codigo = \"ORD-2024-0042\"\npartes = codigo.split(\"-\")\nprint(partes[1][2:] + \"/\" + str(int(partes[2])))"
+            },
+            "answer_key": {
+                "output": "24/42",
+                "accepted": ["24/42"]
+            },
+            "options": [],
+            "hints": [
+                "partes = [\"ORD\", \"2024\", \"0042\"].",
+                "[2:] toma desde el índice 2 hasta el final; int(\"0042\") quita los ceros a la izquierda."
+            ],
+            "explanation": "partes[1] = \"2024\" y [2:] → \"24\". int(\"0042\") = 42 y str → \"42\". Resultado: \"24/42\".",
+            "solution_steps": [
+                "split(\"-\") → [\"ORD\", \"2024\", \"0042\"].",
+                "\"2024\"[2:] → \"24\".",
+                "str(int(\"0042\")) → \"42\".",
+                "\"24\" + \"/\" + \"42\"."
+            ],
+            "common_mistakes": [
+                "Interpretar [2:] como «los 2 primeros» (\"20\").",
+                "Mantener los ceros (\"0042\")."
+            ],
+            "tags": ["cadenas", "slicing", "python"]
+        },
+        {
+            "code": "prog-str-006",
+            "type": "code_tracing",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Combinar split, recorrido y comparación de longitudes para encontrar la palabra más larga.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código?",
+            "payload": {
+                "language": "javascript",
+                "code": "const frase = \"el log del servidor dice error de red\";\nconst palabras = frase.split(\" \");\nlet larga = \"\";\nfor (const p of palabras) {\n  if (p.length > larga.length) larga = p;\n}\nconsole.log(larga + \":\" + palabras.length);"
+            },
+            "answer_key": {
+                "output": "servidor:8",
+                "accepted": ["servidor:8"]
+            },
+            "options": [],
+            "hints": [
+                "Cuenta cuántas palabras salen al dividir por espacios.",
+                "larga solo cambia si la nueva palabra es estrictamente más larga."
+            ],
+            "explanation": "Hay 8 palabras. La más larga es \"servidor\" (8 letras); \"error\" (5) no la supera.",
+            "solution_steps": [
+                "split → [el, log, del, servidor, dice, error, de, red] (8).",
+                "Recorrido: el → log → servidor; nada la supera.",
+                "Imprime servidor:8."
+            ],
+            "common_mistakes": [
+                "Contar letras en vez de palabras para length.",
+                "Quedarse con la última palabra larga en lugar de la más larga."
+            ],
+            "tags": ["cadenas", "máximo", "javascript"]
+        }
+    ]
+}

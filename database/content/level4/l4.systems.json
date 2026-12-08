@@ -1,0 +1,1145 @@
+{
+    "topic": "l4.systems",
+    "exercises": [
+        {
+            "code": "l4-systems-01",
+            "family": "l4.systems-f01",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 2,
+            "estimated_seconds": 240,
+            "learning_objective": "Dimensionar la capacidad de un servicio comparando la demanda media con la capacidad y observando cómo se acumula la cola.",
+            "instructions": "Ajusta los controles y usa las pruebas disponibles para ver la evolución antes de enviar. Piensa primero en el comportamiento medio y en los picos.",
+            "prompt": "Un equipo de soporte recibe tickets con un patrón que se repite cada 4 horas: 8, 14, 20 y 10 tickets por hora. Cada agente resuelve 4 tickets por hora y al empezar hay 6 tickets pendientes. Elige cuántos agentes poner durante 12 horas para que la cola nunca supere 12 tickets, usando el mínimo de agentes.",
+            "payload": {
+                "model": "queue",
+                "params": {
+                    "initial": 6,
+                    "arrivals": [8, 14, 20, 10],
+                    "service_rate": 4
+                },
+                "steps": 12,
+                "max_runs": 3,
+                "controls": [
+                    {
+                        "id": "servers",
+                        "label": "Agentes",
+                        "min": 1,
+                        "max": 8,
+                        "step": 1,
+                        "initial": 1,
+                        "unit": "agentes"
+                    }
+                ],
+                "goal": {
+                    "metric": "max_queue",
+                    "op": "<=",
+                    "value": 12,
+                    "description": "Cola máxima de 12 tickets o menos, con el mínimo de agentes.",
+                    "optimize": {
+                        "control": "servers",
+                        "direction": "min"
+                    }
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Calcula la demanda media del ciclo de 4 horas.",
+                "Si la capacidad es menor que la media, la cola crece en cada ciclo."
+            ],
+            "explanation": "La demanda media es (8 + 14 + 20 + 10) / 4 = 13 tickets por hora. Con 3 agentes la capacidad es 12 por hora, menor que la media: la cola crece en cada ciclo y llega a 20. Con 4 agentes (16 por hora) la capacidad supera la media y solo los picos de 20 dejan algo de cola (máximo 4). La respuesta óptima es 4 agentes.",
+            "solution_steps": [
+                "Demanda media: 52 / 4 = 13 tickets/hora.",
+                "3 agentes = 12/hora < 13 → la cola crece sin parar (máximo 20).",
+                "4 agentes = 16/hora → máximo 4 tickets en cola: cumple con el mínimo."
+            ],
+            "common_mistakes": [
+                "Dimensionar solo para la hora media sin comprobar que la cola no se acumula.",
+                "Dimensionar para el pico (5 agentes) cuando no hace falta."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Integra pensamiento sistémico (una cola es un stock que crece cuando entrada > salida) con la interpretación de un patrón de llegadas y la resolución de un problema de optimización con pocas pruebas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-02",
+            "family": "l4.systems-f01",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 3,
+            "estimated_seconds": 300,
+            "learning_objective": "Distinguir entre capacidad igual a la demanda media y capacidad suficiente para absorber picos.",
+            "instructions": "Ajusta los controles y usa las pruebas disponibles para ver la evolución antes de enviar. Piensa primero en el comportamiento medio y en los picos.",
+            "prompt": "Un servicio web recibe peticiones en lotes que se repiten cada 4 intervalos: 30, 45, 60 y 25 peticiones. Cada proceso trabajador atiende 10 peticiones por intervalo; al empezar no hay cola. Durante 12 intervalos, la espera acumulada (suma de la cola al final de cada intervalo) debe ser de 40 o menos. Usa el mínimo de trabajadores.",
+            "payload": {
+                "model": "queue",
+                "params": {
+                    "initial": 0,
+                    "arrivals": [30, 45, 60, 25],
+                    "service_rate": 10
+                },
+                "steps": 12,
+                "max_runs": 3,
+                "controls": [
+                    {
+                        "id": "servers",
+                        "label": "Trabajadores",
+                        "min": 1,
+                        "max": 8,
+                        "step": 1,
+                        "initial": 1,
+                        "unit": "procesos"
+                    }
+                ],
+                "goal": {
+                    "metric": "total_waiting",
+                    "op": "<=",
+                    "value": 40,
+                    "description": "Espera acumulada de 40 o menos, con el mínimo de trabajadores.",
+                    "optimize": {
+                        "control": "servers",
+                        "direction": "min"
+                    }
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "¿Qué pasa con la cola en el intervalo de 60 si la capacidad es exactamente la media?",
+                "La espera acumulada suma la cola de todos los intervalos."
+            ],
+            "explanation": "La media es 160 / 4 = 40 peticiones por intervalo. Con 4 trabajadores la capacidad iguala la media, pero los picos (45 y 60) dejan cola que solo se recupera en el intervalo de 25: la espera acumulada es 120. Con 5 trabajadores (50 por intervalo) solo el pico de 60 deja 10 en cola, que se vacía enseguida: espera acumulada 30. Mínimo: 5.",
+            "solution_steps": [
+                "Media = 40 por intervalo: 4 trabajadores igualan la media.",
+                "Con capacidad justa, los picos dejan cola persistente → espera 120.",
+                "5 trabajadores: solo 10 en cola tras el pico → espera 30 ≤ 40."
+            ],
+            "common_mistakes": [
+                "Creer que capacidad = demanda media basta.",
+                "Confundir cola máxima con espera acumulada."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Exige leer un patrón de demanda, razonar sobre el sistema (capacidad justa no absorbe picos) y optimizar la decisión con un número limitado de pruebas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-03",
+            "family": "l4.systems-f01",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 4,
+            "estimated_seconds": 360,
+            "learning_objective": "Detectar que la capacidad perdida cuando la cola está vacía impide recuperar un retraso inicial.",
+            "instructions": "Ajusta los controles y usa las pruebas disponibles para ver la evolución antes de enviar. Piensa primero en el comportamiento medio y en los picos.",
+            "prompt": "Un mostrador de recogida tiene 10 clientes esperando al abrir. Las llegadas siguen un ciclo de 6 tramos de 10 minutos: 5, 9, 16, 22, 12 y 6 clientes. Cada puesto atiende 3 clientes por tramo. Tras 18 tramos (tres ciclos), la cola debe quedar a cero. Usa el mínimo de puestos.",
+            "payload": {
+                "model": "queue",
+                "params": {
+                    "initial": 10,
+                    "arrivals": [5, 9, 16, 22, 12, 6],
+                    "service_rate": 3
+                },
+                "steps": 18,
+                "max_runs": 3,
+                "controls": [
+                    {
+                        "id": "servers",
+                        "label": "Puestos abiertos",
+                        "min": 1,
+                        "max": 8,
+                        "step": 1,
+                        "initial": 1,
+                        "unit": "puestos"
+                    }
+                ],
+                "goal": {
+                    "metric": "final_queue",
+                    "op": "<=",
+                    "value": 0,
+                    "description": "Cola final igual a 0, con el mínimo de puestos.",
+                    "optimize": {
+                        "control": "servers",
+                        "direction": "min"
+                    }
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Calcula la media, pero revisa también qué pasa en el tramo en que la cola se vacía.",
+                "La capacidad no usada en un tramo no se acumula para el siguiente."
+            ],
+            "explanation": "La media es 70 / 6 ≈ 11,7 clientes por tramo y 4 puestos atienden 12: parece suficiente. Pero en el segundo tramo la cola se vacía y sobra capacidad que no se puede guardar; después llegan los picos de 16 y 22 y cada ciclo termina con 8 personas esperando. Con 5 puestos (15 por tramo) la cola acaba cada ciclo en 0. Mínimo: 5.",
+            "solution_steps": [
+                "4 puestos = 12 por tramo, apenas por encima de la media de 11,7.",
+                "La capacidad sobrante en tramos tranquilos se pierde: cada ciclo acaba con 8 en cola.",
+                "5 puestos = 15 por tramo → cola final 0."
+            ],
+            "common_mistakes": [
+                "Confiar en que capacidad media > demanda media garantiza vaciar la cola.",
+                "Mirar solo el primer ciclo."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Integra pensamiento sistémico (capacidad perecedera y acumulación), lectura de un patrón temporal y resolución de problemas: la intuición basada en promedios falla y hay que comprobar la dinámica.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-04",
+            "family": "l4.systems-f02",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 3,
+            "estimated_seconds": 300,
+            "learning_objective": "Usar el equilibrio entre entrada fija y salida proporcional para fijar el nivel de un stock.",
+            "instructions": "Ajusta los controles y usa las pruebas disponibles para ver la evolución antes de enviar. Piensa primero en el comportamiento medio y en los picos.",
+            "prompt": "Una caché empieza con 100 entradas. Cada minuto se añaden nuevas entradas (control) y se expulsa el 10 % de las que hay. Elige la entrada por minuto para que, a los 30 minutos, la caché tenga entre 380 y 420 entradas.",
+            "payload": {
+                "model": "stock_flow",
+                "params": {
+                    "initial": 100,
+                    "outflow_pct": 10
+                },
+                "steps": 30,
+                "max_runs": 4,
+                "controls": [
+                    {
+                        "id": "inflow",
+                        "label": "Entradas nuevas por minuto",
+                        "min": 10,
+                        "max": 80,
+                        "step": 5,
+                        "initial": 10,
+                        "unit": "entradas/min"
+                    }
+                ],
+                "goal": {
+                    "metric": "final_stock",
+                    "op": "between",
+                    "value": 380,
+                    "value2": 420,
+                    "description": "Entre 380 y 420 entradas al cabo de 30 minutos."
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "¿Para qué stock la salida del 10 % iguala exactamente la entrada?",
+                "Partiendo de 100, el stock se acerca al equilibrio sin llegar del todo."
+            ],
+            "explanation": "El stock se estabiliza cuando lo que entra iguala lo que sale: entrada = 10 % del stock, es decir, stock de equilibrio = 10 × entrada. Para unas 400 entradas hace falta una entrada de 40 por minuto; en 30 minutos el sistema se acerca a ese equilibrio (llega a 392). Con 35 se queda en 343 y con 45 sube a 440.",
+            "solution_steps": [
+                "Equilibrio: entrada = 0,10 × stock → stock = 10 × entrada.",
+                "Objetivo ≈ 400 → entrada ≈ 40.",
+                "Comprobación: con 40 se alcanzan 392 entradas, dentro del rango."
+            ],
+            "common_mistakes": [
+                "Sumar la entrada 30 veces sin descontar la salida.",
+                "Elegir la entrada para 400 sin tener en cuenta que en 30 minutos aún no se alcanza del todo el equilibrio."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algebra",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Combina diseño de sistemas (stock y flujos), álgebra (resolver el equilibrio entrada = porcentaje × stock) y resolución de problemas con pruebas limitadas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-05",
+            "family": "l4.systems-f02",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 4,
+            "estimated_seconds": 300,
+            "learning_objective": "Elegir la tasa de salida mínima que mantiene un stock bajo un límite, razonando con el equilibrio.",
+            "instructions": "Ajusta los controles y usa las pruebas disponibles para ver la evolución antes de enviar. Piensa primero en el comportamiento medio y en los picos.",
+            "prompt": "Un embalse tiene 300 hm³ y recibe 60 hm³ al día. Cada día se desembalsa un porcentaje de lo almacenado (control). Durante 24 días el nivel nunca debe superar 500 hm³, y se quiere desembalsar lo menos posible.",
+            "payload": {
+                "model": "stock_flow",
+                "params": {
+                    "initial": 300,
+                    "inflow": 60
+                },
+                "steps": 24,
+                "max_runs": 4,
+                "controls": [
+                    {
+                        "id": "outflow_pct",
+                        "label": "Desembalse diario",
+                        "min": 2,
+                        "max": 30,
+                        "step": 2,
+                        "initial": 2,
+                        "unit": "%"
+                    }
+                ],
+                "goal": {
+                    "metric": "max_stock",
+                    "op": "<=",
+                    "value": 500,
+                    "description": "Nivel máximo de 500 hm³ o menos, con el menor desembalse.",
+                    "optimize": {
+                        "control": "outflow_pct",
+                        "direction": "min"
+                    }
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Escribe la condición de equilibrio: lo que sale = lo que entra.",
+                "El nivel sube desde 300 hacia el equilibrio sin pasarse."
+            ],
+            "explanation": "El nivel tiende al equilibrio en que el desembalse iguala la entrada: p % × nivel = 60, es decir, nivel = 6000 / p. Para que ese equilibrio no pase de 500 hace falta p ≥ 12. Con un 12 % el embalse sube desde 300 hacia 500 sin superarlo (llega a 494). Con un 10 % el equilibrio sería 600 y en 24 días ya pasa de 500 (581).",
+            "solution_steps": [
+                "Equilibrio: (p/100) × nivel = 60 → nivel = 6000 / p.",
+                "Nivel ≤ 500 → p ≥ 12.",
+                "Con 12 % el máximo es 494; con 10 % llega a 581."
+            ],
+            "common_mistakes": [
+                "Elegir un porcentaje muy alto «por seguridad», que no es el mínimo.",
+                "Pensar que el nivel crece sin límite con cualquier porcentaje."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algebra",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Integra pensamiento sistémico (equilibrio de un stock), álgebra (despejar la tasa) y optimización bajo una restricción, con verificación por simulación.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-06",
+            "family": "l4.systems-f02",
+            "context": "everyday",
+            "type": "simulation",
+            "format": "simulation",
+            "difficulty": 5,
+            "estimated_seconds": 420,
+            "learning_objective": "Reconocer que varias combinaciones de entrada y salida producen el mismo equilibrio y elegir una que cumpla el objetivo.",
+            "instructions": "Ajusta los controles y usa las pruebas disponibles para ver la evolución antes de enviar. Piensa primero en el comportamiento medio y en los picos.",
+            "prompt": "Una aplicación tiene 1000 usuarios activos. Cada semana se captan usuarios nuevos (control 1) y abandona un porcentaje de los activos (control 2). Tras 36 semanas se quieren entre 1450 y 1550 usuarios activos. Ajusta las dos palancas.",
+            "payload": {
+                "model": "stock_flow",
+                "params": {
+                    "initial": 1000
+                },
+                "steps": 36,
+                "max_runs": 4,
+                "controls": [
+                    {
+                        "id": "inflow",
+                        "label": "Captación semanal",
+                        "min": 50,
+                        "max": 200,
+                        "step": 25,
+                        "initial": 50,
+                        "unit": "usuarios"
+                    },
+                    {
+                        "id": "outflow_pct",
+                        "label": "Abandono semanal",
+                        "min": 4,
+                        "max": 12,
+                        "step": 2,
+                        "initial": 12,
+                        "unit": "%"
+                    }
+                ],
+                "goal": {
+                    "metric": "final_stock",
+                    "op": "between",
+                    "value": 1450,
+                    "value2": 1550,
+                    "description": "Entre 1450 y 1550 usuarios activos en la semana 36."
+                }
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Hay más de una solución: busca la relación entre las dos palancas.",
+                "Prueba con una pareja cuyo equilibrio sea cercano a 1500."
+            ],
+            "explanation": "El número de usuarios tiende a captación × 100 / abandono. Para unos 1500 hace falta que la captación sea unas 15 veces el porcentaje de abandono: 150 con un 10 % (equilibrio 1500, se alcanzan 1493), 125 con un 8 % (llega a 1540) o 175 con un 12 % (1458). Combinaciones como 100 y 6 % se pasan (1603) porque su equilibrio está en 1667.",
+            "solution_steps": [
+                "Equilibrio: captación = (abandono/100) × usuarios → usuarios = 100 × captación / abandono.",
+                "Objetivo 1500 → captación ≈ 15 × abandono.",
+                "Válidas, por ejemplo: 150 y 10 %, 125 y 8 %, 175 y 12 %."
+            ],
+            "common_mistakes": [
+                "Mover solo una palanca y alejarse del objetivo con la otra.",
+                "Olvidar que con abandono bajo el equilibrio sube mucho."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "algebra",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Exige un modelo mental del sistema (equilibrio de dos flujos), álgebra para relacionar las palancas y resolución de problemas abiertos con varias soluciones válidas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-07",
+            "family": "l4.systems-f03",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "learning_objective": "Encontrar la ruta de menor latencia en una arquitectura sumando costes por tramo.",
+            "instructions": "Selecciona los nodos uno a uno, desde el inicio hasta el final. Los números de cada enlace son su coste. Se valora que el recorrido sea válido y de coste mínimo.",
+            "prompt": "Arquitectura de una aplicación: la petición del Usuario pasa por un Balanceador, uno de dos servidores de aplicación, opcionalmente una Caché, y llega a la Base de datos. Cada enlace indica su latencia en milisegundos. Marca el recorrido de menor latencia total.",
+            "payload": {
+                "task": "graph_path",
+                "from": "U",
+                "to": "DB",
+                "nodes": [
+                    {
+                        "id": "U",
+                        "label": "Usuario",
+                        "x": 5,
+                        "y": 50
+                    },
+                    {
+                        "id": "LB",
+                        "label": "Balanceador",
+                        "x": 28,
+                        "y": 50
+                    },
+                    {
+                        "id": "A1",
+                        "label": "App 1",
+                        "x": 52,
+                        "y": 20
+                    },
+                    {
+                        "id": "A2",
+                        "label": "App 2",
+                        "x": 52,
+                        "y": 80
+                    },
+                    {
+                        "id": "CA",
+                        "label": "Caché",
+                        "x": 75,
+                        "y": 20
+                    },
+                    {
+                        "id": "DB",
+                        "label": "Base de datos",
+                        "x": 95,
+                        "y": 50
+                    }
+                ],
+                "edges": [
+                    {
+                        "from": "U",
+                        "to": "LB",
+                        "weight": 2
+                    },
+                    {
+                        "from": "LB",
+                        "to": "A1",
+                        "weight": 3
+                    },
+                    {
+                        "from": "LB",
+                        "to": "A2",
+                        "weight": 1
+                    },
+                    {
+                        "from": "A1",
+                        "to": "CA",
+                        "weight": 1
+                    },
+                    {
+                        "from": "A1",
+                        "to": "DB",
+                        "weight": 6
+                    },
+                    {
+                        "from": "A2",
+                        "to": "DB",
+                        "weight": 9
+                    },
+                    {
+                        "from": "CA",
+                        "to": "DB",
+                        "weight": 2
+                    },
+                    {
+                        "from": "A2",
+                        "to": "CA",
+                        "weight": 5
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "No te quedes con el primer tramo más barato.",
+                "Suma la ruta completa hasta la Base de datos."
+            ],
+            "explanation": "Rutas posibles: Usuario–Balanceador–App 1–Caché–Base de datos = 2 + 3 + 1 + 2 = 8 ms; por App 1 directo a la base = 2 + 3 + 6 = 11 ms; por App 2 y Caché = 2 + 1 + 5 + 2 = 10 ms; por App 2 directo = 2 + 1 + 9 = 12 ms. La mejor es pasar por App 1 y la Caché (8 ms), aunque App 2 parezca más rápida en el primer tramo.",
+            "solution_steps": [
+                "Enumera las rutas y suma sus latencias.",
+                "App 1 + Caché = 8 ms; las demás cuestan 10, 11 o 12 ms.",
+                "Elige la de 8 ms."
+            ],
+            "common_mistakes": [
+                "Elegir App 2 porque su primer tramo cuesta 1 ms.",
+                "Contar saltos en lugar de sumar latencias."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra diseño de sistemas (latencias y dependencias entre componentes), lectura de un diagrama con pesos y resolución de problemas: el recorrido con menos saltos no es necesariamente el más barato.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-08",
+            "family": "l4.systems-f03",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 3,
+            "estimated_seconds": 200,
+            "learning_objective": "Calcular el camino de coste mínimo en una red de reparto comparando rutas parciales.",
+            "instructions": "Selecciona los nodos uno a uno, desde el inicio hasta el final. Los números de cada enlace son su coste. Se valora que el recorrido sea válido y de coste mínimo.",
+            "prompt": "Red de reparto: del Almacén al Cliente hay varios cruces (B a G). Cada enlace indica minutos de trayecto. Marca el recorrido más rápido.",
+            "payload": {
+                "task": "graph_path",
+                "from": "A",
+                "to": "H",
+                "nodes": [
+                    {
+                        "id": "A",
+                        "label": "Almacén",
+                        "x": 5,
+                        "y": 50
+                    },
+                    {
+                        "id": "B",
+                        "label": "B",
+                        "x": 25,
+                        "y": 20
+                    },
+                    {
+                        "id": "C",
+                        "label": "C",
+                        "x": 25,
+                        "y": 80
+                    },
+                    {
+                        "id": "D",
+                        "label": "D",
+                        "x": 45,
+                        "y": 50
+                    },
+                    {
+                        "id": "E",
+                        "label": "E",
+                        "x": 60,
+                        "y": 15
+                    },
+                    {
+                        "id": "F",
+                        "label": "F",
+                        "x": 65,
+                        "y": 85
+                    },
+                    {
+                        "id": "G",
+                        "label": "G",
+                        "x": 80,
+                        "y": 50
+                    },
+                    {
+                        "id": "H",
+                        "label": "Cliente",
+                        "x": 95,
+                        "y": 50
+                    }
+                ],
+                "edges": [
+                    {
+                        "from": "A",
+                        "to": "B",
+                        "weight": 4
+                    },
+                    {
+                        "from": "A",
+                        "to": "C",
+                        "weight": 2
+                    },
+                    {
+                        "from": "B",
+                        "to": "D",
+                        "weight": 1
+                    },
+                    {
+                        "from": "C",
+                        "to": "D",
+                        "weight": 5
+                    },
+                    {
+                        "from": "B",
+                        "to": "E",
+                        "weight": 7
+                    },
+                    {
+                        "from": "D",
+                        "to": "E",
+                        "weight": 2
+                    },
+                    {
+                        "from": "D",
+                        "to": "F",
+                        "weight": 6
+                    },
+                    {
+                        "from": "C",
+                        "to": "F",
+                        "weight": 8
+                    },
+                    {
+                        "from": "E",
+                        "to": "G",
+                        "weight": 3
+                    },
+                    {
+                        "from": "F",
+                        "to": "G",
+                        "weight": 1
+                    },
+                    {
+                        "from": "G",
+                        "to": "H",
+                        "weight": 2
+                    },
+                    {
+                        "from": "E",
+                        "to": "H",
+                        "weight": 7
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Empezar por C (2 min) no garantiza el mejor total.",
+                "Anota el mejor coste conocido para cada cruce."
+            ],
+            "explanation": "Coste mínimo hasta cada cruce: C = 2, B = 4, D = 5 (por B), E = 7 (por D), F = 10 (por C; por D serían 11), G = 10 (por E), Cliente = 12 (por G). Recorrido: Almacén–B–D–E–G–Cliente = 4 + 1 + 2 + 3 + 2 = 12 min. La alternativa Almacén–C–F–G–Cliente cuesta 13 y Almacén–B–D–E–Cliente, 14.",
+            "solution_steps": [
+                "Calcula el coste mínimo a cada cruce, de cerca a lejos.",
+                "D se alcanza antes por B (5) que por C (7).",
+                "Llega al Cliente por G: total 12 min."
+            ],
+            "common_mistakes": [
+                "Elegir el enlace más barato en cada cruce sin mirar el total.",
+                "Ir directo de E al Cliente (7) en lugar de pasar por G (3 + 2)."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra diseño de sistemas (latencias y dependencias entre componentes), lectura de un diagrama con pesos y resolución de problemas: el recorrido con menos saltos no es necesariamente el más barato.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-09",
+            "family": "l4.systems-f03",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 4,
+            "estimated_seconds": 240,
+            "learning_objective": "Aplicar de forma sistemática la búsqueda del camino más barato en una red con muchas alternativas.",
+            "instructions": "Selecciona los nodos uno a uno, desde el inicio hasta el final. Los números de cada enlace son su coste. Se valora que el recorrido sea válido y de coste mínimo.",
+            "prompt": "Red de diez nodos entre Inicio y Fin con costes en cada enlace (por ejemplo, tiempo de transferencia entre centros de datos). Marca el recorrido de menor coste total.",
+            "payload": {
+                "task": "graph_path",
+                "from": "S",
+                "to": "T",
+                "nodes": [
+                    {
+                        "id": "S",
+                        "label": "Inicio",
+                        "x": 5,
+                        "y": 50
+                    },
+                    {
+                        "id": "A",
+                        "label": "A",
+                        "x": 22,
+                        "y": 20
+                    },
+                    {
+                        "id": "B",
+                        "label": "B",
+                        "x": 22,
+                        "y": 80
+                    },
+                    {
+                        "id": "C",
+                        "label": "C",
+                        "x": 40,
+                        "y": 50
+                    },
+                    {
+                        "id": "D",
+                        "label": "D",
+                        "x": 55,
+                        "y": 15
+                    },
+                    {
+                        "id": "E",
+                        "label": "E",
+                        "x": 55,
+                        "y": 85
+                    },
+                    {
+                        "id": "F",
+                        "label": "F",
+                        "x": 70,
+                        "y": 50
+                    },
+                    {
+                        "id": "G",
+                        "label": "G",
+                        "x": 85,
+                        "y": 20
+                    },
+                    {
+                        "id": "H",
+                        "label": "H",
+                        "x": 85,
+                        "y": 80
+                    },
+                    {
+                        "id": "T",
+                        "label": "Fin",
+                        "x": 96,
+                        "y": 50
+                    }
+                ],
+                "edges": [
+                    {
+                        "from": "S",
+                        "to": "A",
+                        "weight": 3
+                    },
+                    {
+                        "from": "S",
+                        "to": "B",
+                        "weight": 1
+                    },
+                    {
+                        "from": "A",
+                        "to": "C",
+                        "weight": 1
+                    },
+                    {
+                        "from": "B",
+                        "to": "C",
+                        "weight": 4
+                    },
+                    {
+                        "from": "A",
+                        "to": "D",
+                        "weight": 6
+                    },
+                    {
+                        "from": "C",
+                        "to": "D",
+                        "weight": 2
+                    },
+                    {
+                        "from": "C",
+                        "to": "E",
+                        "weight": 3
+                    },
+                    {
+                        "from": "B",
+                        "to": "E",
+                        "weight": 7
+                    },
+                    {
+                        "from": "D",
+                        "to": "F",
+                        "weight": 2
+                    },
+                    {
+                        "from": "E",
+                        "to": "F",
+                        "weight": 2
+                    },
+                    {
+                        "from": "D",
+                        "to": "G",
+                        "weight": 4
+                    },
+                    {
+                        "from": "F",
+                        "to": "G",
+                        "weight": 3
+                    },
+                    {
+                        "from": "F",
+                        "to": "H",
+                        "weight": 2
+                    },
+                    {
+                        "from": "E",
+                        "to": "H",
+                        "weight": 6
+                    },
+                    {
+                        "from": "G",
+                        "to": "T",
+                        "weight": 3
+                    },
+                    {
+                        "from": "H",
+                        "to": "T",
+                        "weight": 2
+                    }
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Calcula el coste mínimo de cada nodo antes de seguir.",
+                "El primer enlace más barato no siempre está en la mejor ruta."
+            ],
+            "explanation": "Costes mínimos: B = 1, A = 3, C = 4 (por A), D = 6 (por C), E = 7 (por C), F = 8 (por D), G = 10 (por D), H = 10 (por F), Fin = 12 (por H). Recorrido: Inicio–A–C–D–F–H–Fin = 3 + 1 + 2 + 2 + 2 + 2 = 12. Empezar por B (coste 1) parece atractivo, pero de B a C cuesta 4 y la ruta sube a 13.",
+            "solution_steps": [
+                "Calcula el mejor coste para cada nodo de izquierda a derecha.",
+                "C es más barato por A (3 + 1) que por B (1 + 4).",
+                "Fin por H: total 12."
+            ],
+            "common_mistakes": [
+                "Elegir B por su primer tramo de coste 1.",
+                "Pasar por G (13) sin comparar con H."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra diseño de sistemas (latencias y dependencias entre componentes), lectura de un diagrama con pesos y resolución de problemas: el recorrido con menos saltos no es necesariamente el más barato.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-10",
+            "family": "l4.systems-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "scenario",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Reconocer un bucle de refuerzo en un sistema técnico y anticipar su efecto.",
+            "instructions": "Piensa en cómo cada efecto vuelve a actuar sobre su causa. Elige una opción.",
+            "prompt": "Un servicio reintenta automáticamente hasta 3 veces cada petición que supera el tiempo de espera. Un día la base de datos se vuelve lenta y empiezan a aparecer tiempos de espera. Si no se cambia nada, ¿qué es lo más probable?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Los reintentos multiplican la carga sobre la base de datos, que se vuelve aún más lenta.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Los reintentos compensan la lentitud y el sistema se estabiliza solo.",
+                    "correct": false,
+                    "feedback": "Cada reintento añade carga a un recurso ya saturado.",
+                    "mistake_tag": "missed_feedback_loop",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "C",
+                    "label": "No hay efecto: un reintento no añade carga si la primera petición falló.",
+                    "correct": false,
+                    "feedback": "La petición fallida ya consumió recursos y el reintento consume más.",
+                    "mistake_tag": "missed_feedback_loop",
+                    "error_category": "conceptual"
+                },
+                {
+                    "key": "D",
+                    "label": "La carga baja porque las peticiones fallidas se descartan.",
+                    "correct": false,
+                    "feedback": "Se reintentan, no se descartan.",
+                    "mistake_tag": "misread_scenario",
+                    "error_category": "interpretation"
+                }
+            ],
+            "hints": [
+                "¿Qué provoca cada reintento en la base de datos?",
+                "¿Ese efecto aumenta o reduce la causa inicial?"
+            ],
+            "explanation": "Cada petición que falla genera hasta tres más. Esas peticiones extra llegan a una base de datos que ya está lenta, que se vuelve aún más lenta y provoca más tiempos de espera, que a su vez generan más reintentos. Es un bucle de refuerzo: el mecanismo que pretendía dar robustez amplifica el problema. Se suele cortar con esperas crecientes entre reintentos o con un límite de carga.",
+            "solution_steps": [
+                "Lentitud → tiempos de espera → reintentos.",
+                "Reintentos → más carga → más lentitud.",
+                "El bucle se refuerza a sí mismo: la carga crece."
+            ],
+            "common_mistakes": [
+                "Ver los reintentos como una solución neutral."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "critical_thinking",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra pensamiento sistémico (bucles causales) con interpretación de una situación técnica y juicio crítico frente a la intuición de que los reintentos siempre ayudan.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-11",
+            "family": "l4.systems-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "scenario",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Identificar cuándo la salida de un sistema realimenta su entrada y explica un efecto secundario.",
+            "instructions": "Busca la explicación que conecta la medida con el efecto observado. Elige una opción.",
+            "prompt": "Para reducir la cola de soporte, un equipo cierra automáticamente los tickets que llevan 48 horas sin respuesta del usuario. Un mes después la cola es más corta, pero los tickets nuevos han aumentado un 30 %. ¿Cuál es la explicación más coherente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Es casualidad: la medida no puede influir en los tickets nuevos.",
+                    "correct": false,
+                    "feedback": "Hay un mecanismo directo: los problemas cerrados sin resolver vuelven.",
+                    "mistake_tag": "ignores_mechanism",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "B",
+                    "label": "Los usuarios cuyos tickets se cierran sin resolver vuelven a abrir otros por el mismo problema.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "La cola más corta demuestra que los problemas se resuelven antes.",
+                    "correct": false,
+                    "feedback": "La cola bajó por cierres automáticos, no por resolución.",
+                    "mistake_tag": "metric_confusion",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "D",
+                    "label": "Ha crecido el número de usuarios de la aplicación.",
+                    "correct": false,
+                    "feedback": "No hay ningún dato que lo apoye; la medida explica el efecto sin suponer nada más.",
+                    "mistake_tag": "unsupported_cause",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "¿Qué ocurre con el problema del usuario cuando su ticket se cierra solo?",
+                "Prefiere la explicación que no necesita datos que no tienes."
+            ],
+            "explanation": "Cerrar tickets sin resolver acorta la cola, pero los problemas siguen ahí: los usuarios abren tickets nuevos por lo mismo. La salida del sistema (cierres) realimenta su entrada (tickets nuevos). La cola menor no demuestra que haya menos problemas; la medida desplazó el trabajo en lugar de eliminarlo.",
+            "solution_steps": [
+                "Medida: más salidas de la cola sin resolver el problema.",
+                "Efecto: los mismos problemas regresan como tickets nuevos.",
+                "Conclusión: realimentación de la salida hacia la entrada."
+            ],
+            "common_mistakes": ["Tomar la cola como única medida de éxito."],
+            "secondary_skills": [
+                {
+                    "skill": "critical_thinking",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina pensamiento sistémico (realimentación y efectos secundarios), interpretación de dos indicadores que se mueven en sentidos opuestos y crítica de una métrica engañosa.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-systems-12",
+            "family": "l4.systems-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "scenario",
+            "difficulty": 5,
+            "estimated_seconds": 180,
+            "learning_objective": "Reconocer una dinámica de escalada generada por las reglas de reparto de un recurso compartido.",
+            "instructions": "Sigue cómo reacciona cada equipo a la regla y qué hace el otro. Elige una opción.",
+            "prompt": "Dos equipos comparten un clúster de servidores. Para no quedarse cortos, cada equipo reserva un 20 % más de lo que necesita. Cuando la demanda supera la capacidad, se reparte en proporción a lo reservado. ¿Qué dinámica es más probable con el tiempo?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Las reservas se ajustan solas al uso real.",
+                    "correct": false,
+                    "feedback": "La regla premia reservar de más; nada empuja hacia el uso real.",
+                    "mistake_tag": "missed_feedback_loop",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "B",
+                    "label": "El clúster queda infrautilizado porque nadie reserva.",
+                    "correct": false,
+                    "feedback": "Ocurre lo contrario: los equipos tienen incentivo para reservar más.",
+                    "mistake_tag": "misread_scenario",
+                    "error_category": "interpretation"
+                },
+                {
+                    "key": "C",
+                    "label": "Las reservas crecen en escalada sin que aumente el uso real.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "El reparto proporcional elimina el incentivo a reservar de más.",
+                    "correct": false,
+                    "feedback": "El reparto proporcional a lo reservado es precisamente el incentivo.",
+                    "mistake_tag": "missed_incentive",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "¿Qué gana un equipo si reserva más que el otro?",
+                "¿Cómo responde el otro equipo?"
+            ],
+            "explanation": "Cuando el clúster se llena, cada equipo recibe menos de lo que reservó y, para asegurarse lo que necesita, reserva aún más en la siguiente ronda. Como el reparto es proporcional a la reserva, el otro equipo responde igual. Las reservas crecen en escalada sin que cambie el uso real, y la información de reservas deja de servir para planificar. Se corrige repartiendo según el uso medido, no según lo reservado.",
+            "solution_steps": [
+                "Regla: más reserva → más parte del reparto.",
+                "Cada equipo responde a recibir menos reservando más.",
+                "Ambos lo hacen → escalada de reservas sin cambio en el uso."
+            ],
+            "common_mistakes": [
+                "Analizar a un solo equipo sin considerar la respuesta del otro."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "critical_thinking",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra pensamiento sistémico (arquetipo de escalada), razonamiento sobre incentivos y resolución de problemas al identificar qué regla del diseño provoca la dinámica.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        }
+    ]
+}

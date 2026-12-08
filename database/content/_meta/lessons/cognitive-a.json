@@ -1,0 +1,768 @@
+{
+    "lessons": [
+        {
+            "topic": "attention.selective",
+            "title": "Atención selectiva: buscar un objetivo entre distractores parecidos",
+            "summary": "Cómo contar o localizar un carácter concreto cuando hay otros muy parecidos (O y 0, Q y D, 12 y 21) sin saltarte ninguno.",
+            "body": "La atención selectiva consiste en fijarte solo en lo que buscas e ignorar lo que se le parece. El problema casi nunca es «no ver»: es que el ojo salta, agrupa caracteres parecidos y da por buena una coincidencia aproximada.\n\nLa solución es convertir la búsqueda en un procedimiento. Primero dices en voz baja qué buscas exactamente y qué distractores se le parecen. Después partes la cadena en bloques cortos de 4 o 5 caracteres, que caben de un vistazo, y recorres cada bloque con el cursor o el dedo, anotando un conteo parcial por bloque. Así, si te pierdes, solo repites un bloque y no toda la cadena.\n\nPara comparar dos textos (un identificador, un hash, una IP), haz lo mismo: compara bloque contra bloque, posición a posición, en lugar de mirar «la forma» general. Los números con dígitos cambiados de sitio (12 y 21) se ven iguales de lejos.\n\nError típico: contar de una pasada larga y perder la cuenta en medio, o confundir la letra O con el cero porque no se definió el objetivo antes de empezar.",
+            "method": {
+                "name": "Objetivo, bloques y conteo parcial",
+                "steps": [
+                    "Di en voz baja qué buscas exactamente y qué distractores se le parecen (por ejemplo: letra O, no el cero ni la Q).",
+                    "Divide la cadena en bloques de 4 o 5 caracteres.",
+                    "Recorre cada bloque con el cursor y anota cuántos objetivos tiene.",
+                    "Suma los conteos parciales.",
+                    "Verifica recorriendo una vez más en sentido inverso; si no coincide, repite solo los bloques dudosos."
+                ]
+            },
+            "worked_example": {
+                "problem": "¿Cuántas veces aparece la letra O mayúscula en esta cadena?\n\nOQ0OD0OOQ0",
+                "steps": [
+                    "Objetivo: la letra O. Distractores: el cero 0, la Q y la D.",
+                    "Bloques de 5: OQ0OD | 0OOQ0.",
+                    "Bloque 1: O, Q, 0, O, D → 2 letras O.",
+                    "Bloque 2: 0, O, O, Q, 0 → 2 letras O.",
+                    "Suma: 2 + 2 = 4. Verificación en sentido inverso: posiciones 8, 7, 4 y 1 → 4."
+                ],
+                "answer": "4"
+            },
+            "key_ideas": [
+                "Define el objetivo y sus distractores antes de mirar.",
+                "Los bloques cortos evitan perder la cuenta.",
+                "Compara posición a posición, no por la forma general."
+            ],
+            "common_pitfalls": [
+                "Confundir la O con el cero o la Q por ir rápido.",
+                "Contar de una sola pasada larga sin conteos parciales.",
+                "Dar por iguales dos identificadores porque empiezan y terminan igual."
+            ]
+        },
+        {
+            "topic": "attention.sustained",
+            "title": "Atención sostenida: revisar listas largas sin perder el criterio",
+            "summary": "Un método para recorrer logs y listas largas línea a línea, con un criterio fijo y un contador escrito, para no saltarte la línea que importa.",
+            "body": "La atención sostenida es mantener el mismo nivel de cuidado de la primera a la última línea. En tareas largas el fallo típico no aparece al principio, sino a la mitad: el criterio se relaja, se leen dos líneas a la vez o se olvida una de las condiciones.\n\nEl método consiste en fijar el criterio por escrito antes de empezar y procesar una línea cada vez, con una decisión sí/no por línea. Si el criterio tiene dos condiciones (por ejemplo, nivel ERROR y servicio payments), comprueba las dos en cada línea, no solo la más llamativa.\n\nEn secuencias que deberían seguir una regla (horas crecientes, un registro cada 5 segundos, números de versión), calcula el valor esperado de la siguiente línea antes de mirarla. Si lo que ves no coincide con lo esperado, has encontrado la anomalía.\n\nLleva un contador escrito en lugar de recordarlo, y al final haz una comprobación rápida: recuenta, o revisa las líneas marcadas.\n\nError típico: contar todas las líneas ERROR olvidando la segunda condición, o detectar la anomalía pero dar la hora equivocada por no calcular el valor esperado.",
+            "method": {
+                "name": "Criterio fijo, una línea, valor esperado",
+                "steps": [
+                    "Escribe el criterio completo antes de empezar (todas sus condiciones).",
+                    "Procesa una sola línea cada vez y decide sí o no para esa línea.",
+                    "En secuencias con regla, calcula el valor esperado de la siguiente línea antes de mirarla.",
+                    "Anota el contador o las líneas marcadas por escrito.",
+                    "Al terminar, revisa las líneas marcadas para confirmar que cumplen todo el criterio."
+                ]
+            },
+            "worked_example": {
+                "problem": "Un healthcheck se registra cada 10 segundos. ¿Qué registro falta?\n\n08:00:00 OK\n08:00:10 OK\n08:00:20 OK\n08:00:40 OK\n08:00:50 OK",
+                "steps": [
+                    "Criterio: cada línea debe ser la anterior más 10 segundos.",
+                    "Tras 08:00:00 espero 08:00:10 → coincide. Tras 08:00:10 espero 08:00:20 → coincide.",
+                    "Tras 08:00:20 espero 08:00:30, pero veo 08:00:40 → no coincide.",
+                    "Tras 08:00:40 espero 08:00:50 → coincide. Solo hay un hueco."
+                ],
+                "answer": "Falta el registro de las 08:00:30."
+            },
+            "key_ideas": [
+                "Un criterio escrito no se relaja a mitad de la lista.",
+                "Calcular el valor esperado convierte la búsqueda en una comparación.",
+                "Comprueba todas las condiciones en cada línea."
+            ],
+            "common_pitfalls": [
+                "Comprobar solo una de las dos condiciones del criterio.",
+                "Leer dos líneas de golpe y saltarse una.",
+                "Dar como respuesta la línea siguiente al hueco en lugar de la que falta."
+            ]
+        },
+        {
+            "topic": "wm.digit_span",
+            "title": "Amplitud de memoria: agrupar dígitos en bloques",
+            "summary": "Recordar una serie de 5 a 8 dígitos es más fácil si la conviertes en 2 o 3 bloques que repites en voz baja hasta escribirlos.",
+            "body": "La memoria de trabajo mantiene muy pocos elementos a la vez. Siete dígitos sueltos son siete elementos; los mismos siete dígitos en tres bloques son solo tres. Esta técnica se llama agrupar (chunking) y es la que usas, sin darte cuenta, para recordar un número de teléfono.\n\nMientras ves la serie, pártela en bloques de 2 o 3 dígitos y lee cada bloque como un número: 394 se dice «trescientos noventa y cuatro». Repite los bloques en voz baja, en bucle, mientras siguen en pantalla y en el tiempo de espera. Esa repetición (repaso articulatorio) mantiene activa la información.\n\nAl responder, escribe en cuanto puedas, bloque por bloque, en el mismo orden en que los repetías.\n\nError típico: intentar «mirar» los dígitos como una imagen sin decirlos, o cambiar la forma de agrupar a mitad del ejercicio. Decide los bloques nada más empezar: con 5 dígitos, 3+2; con 6, 3+3; con 7, 3+2+2; con 8, 3+3+2.",
+            "method": {
+                "name": "Agrupar y repetir",
+                "steps": [
+                    "Decide los bloques al empezar: 5 = 3+2, 6 = 3+3, 7 = 3+2+2, 8 = 3+3+2.",
+                    "Lee cada bloque como un número entero (394 = trescientos noventa y cuatro).",
+                    "Repite los bloques en voz baja, en bucle, hasta que tengas que responder.",
+                    "Escribe inmediatamente, bloque por bloque, en el mismo orden."
+                ]
+            },
+            "worked_example": {
+                "problem": "Memoriza esta serie de 7 dígitos: 3 9 4 7 1 6 2",
+                "steps": [
+                    "7 dígitos → bloques 3+2+2: 394 | 71 | 62.",
+                    "Se leen como números: «trescientos noventa y cuatro, setenta y uno, sesenta y dos».",
+                    "Se repiten en bucle mientras la serie está visible y durante la espera.",
+                    "Al responder se escribe bloque por bloque: 394, luego 71, luego 62."
+                ],
+                "answer": "3947162"
+            },
+            "key_ideas": [
+                "Tres bloques se recuerdan mejor que siete dígitos sueltos.",
+                "Decir los bloques en voz baja los mantiene activos.",
+                "Escribe en cuanto puedas: la información se pierde en segundos."
+            ],
+            "common_pitfalls": [
+                "No decidir los bloques al principio y agrupar a medias.",
+                "Esperar demasiado antes de escribir.",
+                "Repetir solo el último bloque y olvidar el primero."
+            ]
+        },
+        {
+            "topic": "wm.reverse_span",
+            "title": "Secuencias inversas: agrupar en directo, invertir al responder",
+            "summary": "Para escribir una serie al revés, memorízala en bloques en el orden normal y, al responder, invierte cada bloque empezando por el último.",
+            "body": "Invertir una serie exige dos cosas a la vez: retener los elementos y reordenarlos. Si intentas invertir mientras la estás viendo, haces las dos tareas a la vez y se pierde información.\n\nEl método separa las dos tareas. Mientras ves la serie, memorízala en el orden normal y en bloques de 2 o 3, igual que en la amplitud directa, repitiéndolos en voz baja. Solo al responder haces la inversión: tomas el último bloque, lo lees al revés, y después el bloque anterior, también al revés.\n\nInvertir un bloque de 3 es fácil porque cabe entero en la atención. Invertir 6 elementos sueltos, no.\n\nComprobación final: el primer carácter que escribes debe ser el último que viste, y el último que escribes, el primero que viste.\n\nError típico: invertir el orden de los bloques pero no el interior de cada bloque (escribir 382 916 en lugar de 283 619).",
+            "method": {
+                "name": "Bloques directos, inversión al final",
+                "steps": [
+                    "Mientras ves la serie, agrúpala en bloques de 2 o 3 en el orden normal.",
+                    "Repite los bloques en voz baja en orden directo.",
+                    "Al responder, toma el último bloque y escríbelo al revés.",
+                    "Sigue con el bloque anterior, también al revés, hasta el primero.",
+                    "Comprueba: lo primero que escribes es lo último que viste."
+                ]
+            },
+            "worked_example": {
+                "problem": "Escribe en orden inverso esta serie: 9 1 6 3 8 2",
+                "steps": [
+                    "6 dígitos → bloques 3+3 en orden directo: 916 | 382.",
+                    "Repaso en voz baja: «novecientos dieciséis, trescientos ochenta y dos».",
+                    "Último bloque 382 al revés → 283.",
+                    "Bloque anterior 916 al revés → 619.",
+                    "Comprobación: empiezo por 2 (el último visto) y termino por 9 (el primero visto)."
+                ],
+                "answer": "283619"
+            },
+            "key_ideas": [
+                "Retener e invertir son dos pasos: no los mezcles.",
+                "Invertir un bloque corto es mucho más fácil que invertir la serie entera.",
+                "Hay que invertir el orden de los bloques y también el interior de cada uno."
+            ],
+            "common_pitfalls": [
+                "Invertir solo el orden de los bloques y dejar cada bloque al derecho.",
+                "Intentar invertir mientras la serie aún está en pantalla.",
+                "Con letras y dígitos mezclados, olvidar el tipo de cada carácter: dilos en voz alta (ka, tres, pe)."
+            ]
+        },
+        {
+            "topic": "wm.updating",
+            "title": "Actualización: quedarte solo con el estado actual",
+            "summary": "Cómo seguir una variable que cambia varias veces (saldo, cola, caché, variables de código) anotando el estado tras cada paso y descartando el anterior.",
+            "body": "Los ejercicios de actualización te dan un valor inicial y una lista de cambios. La dificultad no es el cálculo, que suele ser sencillo, sino no mezclar el valor de antes con el de ahora.\n\nEl método es una tabla de estados mínima: una fila por paso con el valor actual de cada variable. Aplicas un cambio, escribes el nuevo estado y tachas (u olvidas) el anterior. Cuando hay varias variables, cada operación se calcula con los valores de la fila anterior.\n\nPara ventanas de tamaño fijo (una caché que guarda las 3 últimas peticiones), el estado es la lista de los N últimos: cuando entra uno nuevo por la derecha, sale el más antiguo por la izquierda. Por ejemplo, con tamaño 3: [A, B, C] y llega D → [B, C, D].\n\nError típico: en «y = x − 1» usar el x inicial en vez del x ya actualizado, o sumar todos los cambios de golpe y equivocarse de signo en uno.",
+            "method": {
+                "name": "Tabla de estados: un paso, un estado",
+                "steps": [
+                    "Escribe el estado inicial de todas las variables (paso 0).",
+                    "Aplica un solo cambio usando los valores del estado más reciente.",
+                    "Escribe el nuevo estado completo y descarta el anterior.",
+                    "En ventanas de tamaño N, al entrar un elemento sale el más antiguo.",
+                    "Al final, responde exactamente lo que se pide (por ejemplo, x + y)."
+                ]
+            },
+            "worked_example": {
+                "problem": "Valores iniciales: x = 3, y = 4.\n1) x = x + y\n2) y = x − 2\n3) x = x × 2\n¿Cuánto vale x + y al final?",
+                "steps": [
+                    "Paso 0: x = 3, y = 4.",
+                    "Paso 1: x = 3 + 4 = 7 → estado x = 7, y = 4.",
+                    "Paso 2: y = 7 − 2 = 5 (con el x actual, 7) → estado x = 7, y = 5.",
+                    "Paso 3: x = 7 × 2 = 14 → estado x = 14, y = 5.",
+                    "Pregunta: x + y = 14 + 5 = 19."
+                ],
+                "answer": "19"
+            },
+            "key_ideas": [
+                "Solo importa el estado más reciente.",
+                "Cada operación usa los valores ya actualizados.",
+                "Una ventana de N elementos pierde el más antiguo al entrar uno nuevo."
+            ],
+            "common_pitfalls": [
+                "Usar un valor antiguo en una operación posterior.",
+                "Saltarse un paso al ir rápido.",
+                "En la caché, quitar el elemento más reciente en vez del más antiguo."
+            ]
+        },
+        {
+            "topic": "wm.complex",
+            "title": "Memoria compleja: procesar y retener a la vez",
+            "summary": "Cuando hay que calcular algo y además recordar un resultado parcial, guarda solo el dato que pide la tarea y acumúlalo sobre la marcha.",
+            "body": "En los ejercicios de memoria de trabajo compleja hay dos tareas mezcladas: procesar (hacer una operación, filtrar palabras, contar eventos) y retener (guardar parte del resultado para el final). Si intentas recordar todos los resultados completos, la memoria se satura.\n\nEl truco es reducir lo que guardas. Antes de empezar, identifica qué dato exacto necesitas al final: ¿la cifra de las unidades?, ¿la inicial?, ¿solo los errores de auth? Procesa un elemento, extrae ese dato y descarta el resto.\n\nSi la tarea final es una suma o una resta, usa un acumulado: en vez de recordar 9, 1 y 2 para sumarlos al final, lleva la suma corriente 9, 10, 12. Si la tarea final es invertir un orden, guarda los datos en bloques y aplica la inversión solo al final.\n\nError típico: olvidar la condición del filtro (por ejemplo «palabras de más de 3 letras») porque la atención se fue al cálculo, o recordar el resultado completo en lugar de solo su última cifra.",
+            "method": {
+                "name": "Filtrar, extraer, acumular",
+                "steps": [
+                    "Lee la pregunta final primero y escribe qué dato exacto necesitas guardar.",
+                    "Procesa un elemento cada vez (calcula, filtra o clasifica).",
+                    "Extrae solo el dato necesario y descarta el resto.",
+                    "Acumula sobre la marcha (suma corriente, contador o lista corta).",
+                    "Al final aplica la operación pedida (restar, invertir) y revisa el filtro."
+                ]
+            },
+            "worked_example": {
+                "problem": "Operaciones:\n5 + 4\n7 × 3\n8 − 6\nSuma la última cifra (unidades) de los tres resultados.",
+                "steps": [
+                    "Dato que guardo: solo la cifra de las unidades; tarea final: sumar → uso un acumulado.",
+                    "5 + 4 = 9 → unidades 9 → acumulado 9.",
+                    "7 × 3 = 21 → unidades 1 → acumulado 9 + 1 = 10.",
+                    "8 − 6 = 2 → unidades 2 → acumulado 10 + 2 = 12."
+                ],
+                "answer": "12"
+            },
+            "key_ideas": [
+                "Guarda el dato mínimo, no el resultado completo.",
+                "Un acumulado ocupa un solo hueco en la memoria.",
+                "Relee el filtro antes de responder."
+            ],
+            "common_pitfalls": [
+                "Sumar los resultados completos en vez de sus unidades.",
+                "Olvidar una condición del filtro.",
+                "Invertir el orden antes de tiempo y perder elementos."
+            ]
+        },
+        {
+            "topic": "wm.offloading",
+            "title": "Descarga en papel: la tabla de estados",
+            "summary": "En problemas de varios pasos, escribir el estado intermedio de cada variable libera la memoria y evita los errores de arrastre.",
+            "body": "Muchos errores en problemas de varios pasos no son de razonamiento, sino de memoria: se pierde un valor intermedio o se usa uno antiguo. Descargar la información en papel (o en un bloc de notas) no es hacer trampa; es la técnica que usa cualquier programador al depurar con una traza.\n\nUna tabla de estados tiene una columna por variable y una fila por paso. La fila 0 es el estado inicial. En cada paso calculas con los valores de la fila anterior y escribes la fila nueva completa, copiando también los valores que no cambian. Así cada fila es una foto del sistema y puedes comprobar cualquier paso sin rehacerlo todo.\n\nLos intercambios (swap) son el caso más delicado: los dos valores cambian a la vez, así que escribe los dos nuevos valores en la misma fila leyendo ambos de la fila anterior.\n\nError típico: no copiar los valores que no cambian y, dos pasos después, no saber cuánto valía una variable.",
+            "method": {
+                "name": "Tabla de estados escrita",
+                "steps": [
+                    "Dibuja una columna por variable y una fila por paso.",
+                    "Escribe en la fila 0 el estado inicial.",
+                    "En cada paso, calcula usando solo los valores de la fila anterior.",
+                    "Escribe la fila nueva completa, copiando los valores que no cambian.",
+                    "En un intercambio, escribe los dos valores nuevos en la misma fila.",
+                    "Lee la respuesta en la última fila y revisa un paso al azar."
+                ]
+            },
+            "worked_example": {
+                "problem": "Estado inicial: a = 2, b = 5, c = 1.\n1) Intercambia a y c.\n2) b = b − a\n3) c = c × b\n4) Intercambia a y b.\n¿Cuál es el estado final?",
+                "steps": [
+                    "Fila 0: a = 2, b = 5, c = 1.",
+                    "Fila 1 (intercambio a y c): a = 1, b = 5, c = 2.",
+                    "Fila 2 (b = b − a = 5 − 1): a = 1, b = 4, c = 2.",
+                    "Fila 3 (c = c × b = 2 × 4): a = 1, b = 4, c = 8.",
+                    "Fila 4 (intercambio a y b): a = 4, b = 1, c = 8."
+                ],
+                "answer": "a = 4, b = 1, c = 8"
+            },
+            "key_ideas": [
+                "Cada fila es una foto completa del estado.",
+                "Calcula siempre desde la fila anterior.",
+                "Escribir libera memoria para razonar."
+            ],
+            "common_pitfalls": [
+                "No copiar las variables que no cambian.",
+                "Hacer el intercambio en dos pasos y perder un valor.",
+                "Usar un valor de dos filas atrás."
+            ]
+        },
+        {
+            "topic": "vm.grid_recall",
+            "title": "Recuerdo de posiciones: convertir coordenadas en una figura",
+            "summary": "Para recordar varias casillas de una cuadrícula, colócalas mentalmente, busca la forma que dibujan y repásalas fila a fila.",
+            "body": "Una lista de coordenadas como A1, B2, C3, D3 es difícil de recordar como texto. En cambio, si la imaginas sobre la cuadrícula, ves una diagonal que se tuerce al final: una sola forma que se recuerda de golpe.\n\nEl método tiene dos partes. Al codificar, imagina la cuadrícula vacía (letras de columna arriba, números de fila a un lado), coloca cada casilla y busca una forma conocida: una diagonal, una L, una letra, una escalera. Después repásalas en un orden fijo, por ejemplo fila a fila de arriba abajo, nombrándolas en voz baja.\n\nAl responder, recorre la cuadrícula imaginada en ese mismo orden y escribe cada casilla marcada. Por último cuenta: el número de casillas escritas debe coincidir con el que decía el enunciado.\n\nError típico: confundir columna y fila (escribir B1 cuando era A2). Recuerda que primero va la letra (columna) y luego el número (fila).",
+            "method": {
+                "name": "Colocar, ver la forma, recorrer en orden",
+                "steps": [
+                    "Imagina la cuadrícula vacía con las letras arriba y los números a un lado.",
+                    "Coloca cada casilla: primero la letra (columna), luego el número (fila).",
+                    "Busca la forma que dibujan (diagonal, L, escalera, letra).",
+                    "Repásalas en orden fijo, fila a fila, en voz baja.",
+                    "Al responder, recorre la cuadrícula en ese orden y comprueba que el total coincide."
+                ]
+            },
+            "worked_example": {
+                "problem": "Cuadrícula 4×4 (columnas A-D, filas 1-4). Casillas marcadas: A1, B2, C3, D3. Memorízalas.",
+                "steps": [
+                    "Coloco cada casilla: A1 arriba a la izquierda, B2 una abajo a la derecha, C3 otra más, D3 a la derecha de C3.",
+                    "Forma: una diagonal de tres casillas (A1, B2, C3) que termina con un paso horizontal hacia la derecha (D3).",
+                    "Repaso fila a fila: fila 1 → A; fila 2 → B; fila 3 → C y D.",
+                    "Al responder recorro las filas: A1, B2, C3, D3. Total 4, como decía el enunciado."
+                ],
+                "answer": "A1, B2, C3, D3"
+            },
+            "key_ideas": [
+                "Una forma se recuerda mejor que una lista.",
+                "Primero la columna (letra), después la fila (número).",
+                "Contar al final detecta olvidos."
+            ],
+            "common_pitfalls": [
+                "Intercambiar columna y fila.",
+                "Recordar la forma pero desplazada una casilla.",
+                "No contar y dejarse una casilla."
+            ]
+        },
+        {
+            "topic": "vm.visualization",
+            "title": "Visualización: mover una ficha paso a paso con coordenadas",
+            "summary": "Convierte las casillas en números (columna, fila), aplica cada movimiento por separado y comprueba límites y paredes en cada paso.",
+            "body": "Seguir un recorrido de varios movimientos solo «con la imaginación» es frágil: un paso mal contado arruina el final. La visualización funciona mejor si la apoyas en coordenadas.\n\nConvierte la columna en número (A = 1, B = 2, C = 3, D = 4, E = 5) y usa el número de fila tal cual. En estas cuadrículas la fila 1 está arriba, así que «arriba» resta 1 a la fila y «abajo» suma 1; «derecha» suma 1 a la columna e «izquierda» resta 1.\n\nAplica un movimiento cada vez y escribe la posición nueva. Si hay paredes o bordes, comprueba en cada paso si el movimiento choca y qué dice la regla del enunciado.\n\nSi hay giros, lleva también la orientación. Girar a la derecha sigue el orden norte → este → sur → oeste → norte; girar a la izquierda, el orden contrario. «Avanzar» depende de hacia dónde miras.\n\nError típico: sumar a la fila al ir «arriba», porque en matemáticas el eje y crece hacia arriba. Aquí es al revés.",
+            "method": {
+                "name": "Coordenadas y un movimiento cada vez",
+                "steps": [
+                    "Convierte la casilla en (columna, fila) con A = 1, B = 2, etc.",
+                    "Recuerda: derecha +1 columna, izquierda −1, arriba −1 fila, abajo +1 fila.",
+                    "Aplica un solo movimiento y escribe la posición nueva.",
+                    "Comprueba en cada paso bordes y paredes.",
+                    "Si hay giros, anota la orientación actual antes de avanzar."
+                ]
+            },
+            "worked_example": {
+                "problem": "Cuadrícula de columnas A-E y filas 1-5 (fila 1 arriba). Un robot está en B5. Movimientos: 3 arriba, 2 a la derecha, 1 abajo, 1 a la izquierda. ¿Dónde queda?",
+                "steps": [
+                    "B5 → (2, 5).",
+                    "3 arriba: fila 5 − 3 = 2 → (2, 2) = B2.",
+                    "2 a la derecha: columna 2 + 2 = 4 → (4, 2) = D2.",
+                    "1 abajo: fila 2 + 1 = 3 → (4, 3) = D3.",
+                    "1 a la izquierda: columna 4 − 1 = 3 → (3, 3) = C3. Ningún paso sale de la cuadrícula."
+                ],
+                "answer": "C3"
+            },
+            "key_ideas": [
+                "Los números evitan contar casillas a ojo.",
+                "Arriba resta fila cuando la fila 1 está arriba.",
+                "Con giros, la orientación es parte del estado."
+            ],
+            "common_pitfalls": [
+                "Sumar a la fila al ir arriba.",
+                "Aplicar dos movimientos a la vez y perder uno.",
+                "Olvidar la orientación tras un giro."
+            ]
+        },
+        {
+            "topic": "ps.symbol_matching",
+            "title": "Comparación de símbolos: rápido y por posiciones",
+            "summary": "Para decidir rápido si dos secuencias son iguales, comprueba la longitud, divídelas en bloques y compara posición a posición.",
+            "body": "En las tareas de velocidad de procesamiento el objetivo es responder rápido sin perder precisión. La forma más rápida de comparar no es mirar las dos secuencias enteras, sino seguir siempre el mismo procedimiento corto.\n\nPrimero comprueba la longitud: si una secuencia tiene un símbolo más, ya son distintas. Después divide en bloques de 3 o 4 símbolos y compara bloque contra bloque, posición a posición. En cuanto encuentres una diferencia ya tienes la respuesta para «¿son iguales?», no hace falta seguir.\n\nConoce los pares que se confunden: ◆ y ◇, ▲ y △, ■ y □, ● y ○, la letra O y el cero, la l minúscula y el 1, la S y el 5. Ante ellos, frena medio segundo.\n\nCon una clave (símbolo = número), consulta la clave para cada símbolo en lugar de fiarte de lo que recuerdas tras verla una vez.\n\nError típico: ver la misma «forma general» y responder «iguales» cuando hay dos símbolos intercambiados de sitio.",
+            "method": {
+                "name": "Longitud, bloques, posición",
+                "steps": [
+                    "Comprueba que las dos secuencias tienen la misma longitud.",
+                    "Divide cada secuencia en bloques de 3 o 4 símbolos.",
+                    "Compara bloque contra bloque, posición a posición.",
+                    "Frena en los pares parecidos (◆/◇, ▲/△, O/0, l/1).",
+                    "Si buscas solo «iguales o no», para en la primera diferencia."
+                ]
+            },
+            "worked_example": {
+                "problem": "¿Son idénticas estas dos secuencias?\n\n◆▲●■◇△   ◆▲●■△◇",
+                "steps": [
+                    "Longitud: 6 y 6, coincide.",
+                    "Bloques: ◆▲● | ■◇△ frente a ◆▲● | ■△◇.",
+                    "Bloque 1: ◆=◆, ▲=▲, ●=● → iguales.",
+                    "Bloque 2: ■=■; posición 5: ◇ frente a △ → diferencia."
+                ],
+                "answer": "No son idénticas: las posiciones 5 y 6 están intercambiadas."
+            },
+            "key_ideas": [
+                "Un procedimiento fijo es más rápido que mirar sin orden.",
+                "La primera diferencia basta para responder «distintas».",
+                "Los pares parecidos merecen una mirada extra."
+            ],
+            "common_pitfalls": [
+                "Mirar la forma global y no ver un intercambio.",
+                "Confundir símbolo lleno y vacío.",
+                "No comprobar la longitud primero."
+            ]
+        },
+        {
+            "topic": "sp2.rotation",
+            "title": "Rotación 2D: seguir un rasgo de referencia",
+            "summary": "Para rotar una figura, fija un rasgo distintivo y sigue a dónde va; para cuadrículas, usa la regla de convertir columnas en filas.",
+            "body": "Rotar una figura entera de golpe en la cabeza es costoso. Es más fiable fijar un rasgo de referencia (una esquina marcada, un símbolo distinto como ●) y seguir solo ese rasgo. Si sabes dónde acaba, puedes descartar casi todas las opciones.\n\nEn un giro de 90° en el sentido de las agujas del reloj (horario), las esquinas se mueven así: arriba-izquierda → arriba-derecha → abajo-derecha → abajo-izquierda → arriba-izquierda. En sentido antihorario, al revés. Un giro de 180° lleva cada esquina a la opuesta. Girar 270° horario es lo mismo que 90° antihorario.\n\nPara reconstruir una cuadrícula completa con un giro de 90° horario: la nueva fila 1 es la columna 1 leída de abajo arriba; la nueva fila 2 es la columna 2 leída de abajo arriba, y así sucesivamente. Para 180°: invierte el orden de las filas y lee cada fila al revés.\n\nError típico: confundir rotar con reflejar. Una rotación nunca convierte una figura en su imagen de espejo.",
+            "method": {
+                "name": "Rasgo de referencia y columnas a filas",
+                "steps": [
+                    "Elige un rasgo distintivo (un ●, una esquina marcada).",
+                    "Sigue a dónde va ese rasgo: en 90° horario, arriba-izquierda pasa a arriba-derecha.",
+                    "Para 90° horario, construye cada fila nueva leyendo una columna de abajo arriba.",
+                    "Para 180°, invierte el orden de las filas y lee cada fila al revés.",
+                    "Verifica que el rasgo de referencia está donde predijiste."
+                ]
+            },
+            "worked_example": {
+                "problem": "Rota 90° en el sentido de las agujas del reloj:\n\n● □ □\n■ ■ □\n□ □ □",
+                "steps": [
+                    "Rasgo de referencia: el ● en la esquina arriba-izquierda; con 90° horario debe acabar arriba-derecha.",
+                    "Nueva fila 1 = columna 1 (●, ■, □) leída de abajo arriba → □ ■ ●.",
+                    "Nueva fila 2 = columna 2 (□, ■, □) leída de abajo arriba → □ ■ □.",
+                    "Nueva fila 3 = columna 3 (□, □, □) → □ □ □.",
+                    "Comprobación: el ● está arriba-derecha, como se predijo."
+                ],
+                "answer": "□ ■ ●\n□ ■ □\n□ □ □"
+            },
+            "key_ideas": [
+                "Seguir un solo rasgo es más fácil que girar toda la figura.",
+                "90° horario: columna leída de abajo arriba = nueva fila.",
+                "Rotar no produce imágenes de espejo."
+            ],
+            "common_pitfalls": [
+                "Confundir sentido horario y antihorario.",
+                "Elegir una respuesta que es un reflejo, no una rotación.",
+                "Leer la columna de arriba abajo en un giro horario."
+            ]
+        },
+        {
+            "topic": "sp2.reflection",
+            "title": "Reflexión y simetría: mismo eje, misma distancia",
+            "summary": "Para reflejar, identifica el eje y lleva cada punto a la misma distancia al otro lado; un espejo vertical invierte izquierda y derecha, uno horizontal invierte arriba y abajo.",
+            "body": "Una reflexión es como un espejo: cada punto se lleva al otro lado del eje, a la misma distancia. Lo primero siempre es identificar el eje.\n\nCon un espejo vertical (a la izquierda o la derecha de la figura) se intercambian izquierda y derecha: cada fila se lee al revés, pero el orden de las filas no cambia. Con un espejo horizontal (encima o debajo, como el reflejo en un lago) se intercambian arriba y abajo: el orden de las filas se invierte, pero cada fila queda igual.\n\nPara un punto en una cuadrícula, cuenta cuántas columnas (o filas) lo separan del eje y colócalo a esa misma distancia al otro lado. Si el punto está sobre el eje, no se mueve.\n\nDos reflexiones seguidas, una vertical y otra horizontal, equivalen a una rotación de 180°. Una figura es simétrica respecto a un eje si su reflejo coincide con ella.\n\nError típico: con un espejo vertical, invertir también el orden de las filas, lo que da una rotación de 180° en lugar de un reflejo.",
+            "method": {
+                "name": "Eje, distancia, otro lado",
+                "steps": [
+                    "Identifica el eje: vertical (izquierda ↔ derecha) u horizontal (arriba ↔ abajo).",
+                    "Espejo vertical: lee cada fila al revés y mantén el orden de las filas.",
+                    "Espejo horizontal: invierte el orden de las filas y deja cada fila igual.",
+                    "Para un punto: cuenta la distancia al eje y ponlo a la misma distancia al otro lado.",
+                    "Comprueba con un rasgo asimétrico que ha cambiado de lado."
+                ]
+            },
+            "worked_example": {
+                "problem": "Cuadrícula 5×5 (columnas A-E, filas 1-5 de arriba abajo). Un punto está en A2. Se refleja respecto al eje vertical que pasa por la columna C y después respecto al eje horizontal que pasa por la fila 3. ¿Dónde queda?",
+                "steps": [
+                    "Primer eje: vertical por la columna C. A está a 2 columnas a la izquierda de C (A, B, C).",
+                    "Al otro lado, 2 columnas a la derecha de C: E. La fila no cambia → E2.",
+                    "Segundo eje: horizontal por la fila 3. La fila 2 está 1 fila por encima.",
+                    "Al otro lado, 1 fila por debajo: fila 4. La columna no cambia → E4."
+                ],
+                "answer": "E4"
+            },
+            "key_ideas": [
+                "Sin eje claro no hay reflejo correcto.",
+                "Espejo vertical: cambia la columna; espejo horizontal: cambia la fila.",
+                "Vertical más horizontal equivale a girar 180°."
+            ],
+            "common_pitfalls": [
+                "Invertir filas y columnas a la vez con un solo espejo.",
+                "Medir la distancia desde el borde en lugar de desde el eje.",
+                "Confundir reflejo con rotación."
+            ]
+        },
+        {
+            "topic": "sp2.paths",
+            "title": "Recorridos en cuadrícula: numerar las casillas",
+            "summary": "Escribe números en las casillas: distancias desde la salida para el camino más corto, y suma de caminos para contar rutas; para giros, cuenta cuartos de vuelta.",
+            "body": "Los problemas de recorridos parecen pedir imaginación espacial, pero se resuelven mejor escribiendo números en la cuadrícula. Hay tres casos frecuentes.\n\nCamino más corto con obstáculos: escribe 0 en la salida, 1 en sus vecinas libres, 2 en las vecinas libres de esas, y así como una onda. El número que llega a la meta es la longitud del camino más corto. Esto evita probar caminos al azar.\n\nContar caminos moviéndote solo a la derecha y hacia abajo: cada intersección del borde superior y del borde izquierdo tiene 1 camino. Cualquier otra intersección tiene tantos caminos como la de arriba más la de la izquierda. El número de la esquina final es la respuesta.\n\nGiros: asigna norte = 0, este = 1, sur = 2, oeste = 3. Girar a la derecha suma 1, a la izquierda resta 1, media vuelta suma 2; cuando pases de 3 vuelve a empezar por 0 (y por debajo de 0, vuelve a 3).\n\nError típico: contar los caminos «a mano» dibujándolos y repetir u olvidar alguno.",
+            "method": {
+                "name": "Numerar la cuadrícula",
+                "steps": [
+                    "Copia la cuadrícula y marca salida, meta y obstáculos.",
+                    "Camino más corto: escribe 0 en la salida y numera hacia fuera (1, 2, 3...) solo por casillas libres.",
+                    "Contar caminos derecha/abajo: bordes superior e izquierdo valen 1; cada casilla = arriba + izquierda.",
+                    "Giros: norte 0, este 1, sur 2, oeste 3; derecha +1, izquierda −1, media vuelta +2.",
+                    "Lee el número de la meta y revisa una casilla al azar."
+                ]
+            },
+            "worked_example": {
+                "problem": "Una red de calles tiene 3 intersecciones de ancho y 3 de alto. Sales de la esquina superior izquierda y llegas a la inferior derecha moviéndote solo hacia la derecha o hacia abajo. ¿Cuántos caminos distintos hay?",
+                "steps": [
+                    "Fila superior: 1, 1, 1 (solo se llega yendo a la derecha).",
+                    "Columna izquierda: 1, 1, 1 (solo se llega bajando).",
+                    "Fila 2: centro = 1 (arriba) + 1 (izquierda) = 2; derecha = 1 + 2 = 3.",
+                    "Fila 3: centro = 2 + 1 = 3; esquina final = 3 (arriba) + 3 (izquierda) = 6."
+                ],
+                "answer": "6"
+            },
+            "key_ideas": [
+                "Escribir números sustituye a imaginar recorridos.",
+                "Cada casilla suma los caminos que llegan a ella.",
+                "Los giros se suman como cuartos de vuelta."
+            ],
+            "common_pitfalls": [
+                "Dibujar caminos uno a uno y repetir alguno.",
+                "Pasar por un obstáculo al numerar.",
+                "Confundir número de casillas con número de intersecciones."
+            ]
+        },
+        {
+            "topic": "sp3.cube_counting",
+            "title": "Conteo de cubos: por capas, por columnas y por posición",
+            "summary": "Cuenta cubos partiendo la figura en capas o columnas con subtotales; para cubos pintados, clasifica cada cubo pequeño por su posición.",
+            "body": "Contar cubos mirando la figura entera lleva a contar dos veces o a olvidar los ocultos. El método es partir la figura en piezas fáciles y sumar subtotales.\n\nSi la figura se describe por capas, cuenta cada capa por separado (un cuadrado de 3 × 3 tiene 9) y suma. Si te dan una vista desde arriba con alturas (cada número indica cuántos cubos hay apilados), suma los números fila a fila, anotando cada subtotal. Para saber cuántos faltan hasta un bloque macizo, calcula el total del bloque (largo × ancho × alto) y resta los que hay.\n\nEn un cubo grande de n × n × n pintado por fuera, clasifica los cubos pequeños por posición: las 8 esquinas tienen 3 caras pintadas; los de las 12 aristas sin las esquinas, 2 caras: 12 × (n − 2); los del centro de las 6 caras, 1 cara: 6 × (n − 2)²; los del interior, ninguna: (n − 2)³. Comprobación: la suma debe dar n³. Para n = 3: 8 + 12 + 6 + 1 = 27.\n\nError típico: olvidar los cubos que no se ven porque están debajo o detrás de otros.",
+            "method": {
+                "name": "Partir, subtotal, sumar, comprobar",
+                "steps": [
+                    "Decide cómo partir la figura: por capas o por columnas (mapa de alturas).",
+                    "Cuenta cada parte por separado y anota su subtotal.",
+                    "Suma los subtotales.",
+                    "Para completar un bloque: total del bloque menos cubos existentes.",
+                    "En cubos pintados, clasifica por posición (esquina, arista, cara, interior) y comprueba que suman n³."
+                ]
+            },
+            "worked_example": {
+                "problem": "Vista desde arriba de una estructura (cada número = cubos apilados):\n\n1 2 0\n3 1 2\n\n¿Cuántos cubos hay? ¿Cuántos faltan para un bloque macizo de 2 × 3 posiciones y 3 de alto?",
+                "steps": [
+                    "Parto por filas del mapa de alturas.",
+                    "Fila 1: 1 + 2 + 0 = 3. Fila 2: 3 + 1 + 2 = 6.",
+                    "Total: 3 + 6 = 9 cubos.",
+                    "Bloque macizo: 2 × 3 × 3 = 18 cubos. Faltan 18 − 9 = 9."
+                ],
+                "answer": "Hay 9 cubos y faltan 9."
+            },
+            "key_ideas": [
+                "Subtotales escritos evitan contar dos veces.",
+                "En un mapa de alturas, cada número ya incluye los cubos ocultos.",
+                "Esquinas, aristas, caras e interior deben sumar n³."
+            ],
+            "common_pitfalls": [
+                "Contar solo los cubos visibles.",
+                "En cubos pintados, contar las esquinas también como aristas.",
+                "Usar n en lugar de n − 2 en las fórmulas."
+            ]
+        },
+        {
+            "topic": "sp3.nets",
+            "title": "Desarrollos del cubo: encontrar caras opuestas sin plegar",
+            "summary": "Reglas rápidas para saber qué caras quedan opuestas al plegar un desarrollo: tres en línea, tira de cuatro, forma de Z y descarte.",
+            "body": "Plegar mentalmente un desarrollo completo es posible, pero lento y propenso a errores. Unas pocas reglas resuelven casi todos los casos.\n\nRegla 1, tres en línea: si tres caras están en una fila o columna recta, la primera y la tercera son opuestas (la del medio hace de suelo y las otras dos se levantan enfrentadas).\n\nRegla 2, tira de cuatro: en una fila recta de cuatro caras, son opuestas la 1.ª con la 3.ª y la 2.ª con la 4.ª.\n\nRegla 3, forma de Z: si cuatro caras forman una Z o una S (dos, salto, dos), las caras de los dos extremos son opuestas. Sirve para los desarrollos en escalera.\n\nRegla 4, descarte: dos caras que se tocan en el desarrollo nunca son opuestas. Cuando ya tienes dos pares, las dos caras que quedan forman el tercero.\n\nComprobación: debe haber exactamente tres pares y cada cara debe aparecer en uno solo. En un dado estándar, además, las caras opuestas suman 7.\n\nError típico: pensar que dos caras alejadas en el dibujo son opuestas solo porque están lejos.",
+            "method": {
+                "name": "Reglas de opuestas y descarte",
+                "steps": [
+                    "Busca filas o columnas rectas de tres caras: la 1.ª y la 3.ª son opuestas.",
+                    "En una tira recta de cuatro: 1.ª con 3.ª y 2.ª con 4.ª.",
+                    "En una forma de Z o S de cuatro caras: los extremos son opuestos.",
+                    "Descarta: las caras que se tocan en el desarrollo no son opuestas.",
+                    "Completa el tercer par con las dos caras restantes y comprueba que cada cara está en un solo par."
+                ]
+            },
+            "worked_example": {
+                "problem": "Este desarrollo se pliega en un cubo:\n\n[A]\n[B][C][D]\n   [E]\n   [F]\n\nEncuentra los tres pares de caras opuestas.",
+                "steps": [
+                    "Fila recta B, C, D (tres en línea): B y D son opuestas.",
+                    "Columna recta C, E, F (tres en línea): C y F son opuestas.",
+                    "Quedan A y E. No se tocan en el desarrollo, así que pueden ser opuestas: forman el tercer par.",
+                    "Comprobación al plegar: con C como base, B y D son paredes laterales, E la pared delantera, F la tapa y A (unida a B) la pared trasera, frente a E."
+                ],
+                "answer": "B-D, C-F y A-E"
+            },
+            "key_ideas": [
+                "Tres en línea: extremos opuestos.",
+                "Caras que se tocan nunca son opuestas.",
+                "Siempre hay exactamente tres pares."
+            ],
+            "common_pitfalls": [
+                "Considerar opuestas dos caras que se tocan en el dibujo.",
+                "Aplicar la regla de tres en línea a caras que no están en línea recta.",
+                "Repetir una cara en dos pares."
+            ]
+        },
+        {
+            "topic": "abs.number_patterns",
+            "title": "Patrones numéricos: la tabla de diferencias",
+            "summary": "Escribe las diferencias entre términos; si no son constantes, prueba cocientes, segundas diferencias, alternancias y sumas de anteriores, y comprueba la regla en todos los términos.",
+            "body": "Ante una serie numérica, intentar adivinar la regla mirando los números suele fallar. Es más eficaz probar las reglas típicas en un orden fijo, de la más simple a la más compleja.\n\nPrimero, escribe debajo de la serie las diferencias entre cada término y el anterior. Si son iguales, la regla es sumar esa cantidad. Si las diferencias crecen siguiendo su propio patrón (3, 5, 7, 9), escribe una segunda fila de diferencias: si esa es constante, ya tienes la regla.\n\nSi las diferencias no ayudan, prueba cocientes (cada término dividido entre el anterior: ×2 es típico en reintentos con espera exponencial). Después prueba patrones conocidos: cuadrados (1, 4, 9, 16), Fibonacci (cada término es la suma de los dos anteriores) o reglas alternas, donde las posiciones pares e impares siguen reglas distintas (−2, ×2, −2, ×2).\n\nSiempre, antes de responder, comprueba la regla en todos los términos de la serie, no solo en los dos primeros.\n\nError típico: quedarte con la primera regla que encaja en dos términos sin verificarla en el resto.",
+            "method": {
+                "name": "Diferencias primero, luego otras reglas",
+                "steps": [
+                    "Escribe las diferencias entre términos consecutivos.",
+                    "Si no son constantes, haz una segunda fila de diferencias.",
+                    "Si no aparece patrón, prueba cocientes (×2, ×3).",
+                    "Prueba patrones conocidos: cuadrados, suma de los dos anteriores, reglas alternas.",
+                    "Comprueba la regla en todos los términos antes de responder."
+                ]
+            },
+            "worked_example": {
+                "problem": "¿Qué número sigue? 2, 5, 10, 17, 26, ?",
+                "steps": [
+                    "Diferencias: 5 − 2 = 3, 10 − 5 = 5, 17 − 10 = 7, 26 − 17 = 9.",
+                    "No son constantes; segunda fila de diferencias: 2, 2, 2 → constante.",
+                    "La siguiente diferencia es 9 + 2 = 11, así que el término es 26 + 11 = 37.",
+                    "Verificación con otra lectura: son los cuadrados más 1 (1+1, 4+1, 9+1, 16+1, 25+1); 36 + 1 = 37."
+                ],
+                "answer": "37"
+            },
+            "key_ideas": [
+                "Las diferencias son la primera herramienta.",
+                "Probar reglas en orden fijo evita bloquearse.",
+                "Una regla vale solo si encaja en todos los términos."
+            ],
+            "common_pitfalls": [
+                "Verificar la regla solo con los dos primeros términos.",
+                "No considerar reglas alternas en posiciones pares e impares.",
+                "Equivocarse en una resta y construir sobre ella."
+            ]
+        },
+        {
+            "topic": "abs.symbol_patterns",
+            "title": "Patrones de símbolos: un atributo cada vez",
+            "summary": "Separa los atributos que cambian (forma, relleno, cantidad, dirección, posición), estudia cada uno como una serie propia y combina las predicciones.",
+            "body": "Una serie de símbolos suele mezclar varios cambios a la vez: la forma cambia en un ciclo, el relleno alterna, la cantidad crece. Mirarlo todo junto confunde. El método es separar atributos.\n\nPrimero haz la lista de atributos que varían: forma (triángulo, cuadrado, círculo), relleno (lleno o vacío), cantidad (cuántos símbolos), dirección (flechas que giran) o posición (qué LED está encendido). Después estudia cada atributo por separado como si fuera una serie sencilla: ¿se repite en un ciclo de 2, 3 o 4?, ¿crece de uno en uno?, ¿gira 45° cada vez?\n\nCuando tengas la predicción de cada atributo, combínalas en un solo símbolo.\n\nCon letras, conviértelas en números (A = 1, B = 2...) y aplica la tabla de diferencias. Por ejemplo B, D, G, K: 2, 4, 7, 11; diferencias 2, 3, 4; la siguiente es 5 → 16 = P.\n\nError típico: fijarte solo en la forma y no ver que el relleno también sigue un patrón.",
+            "method": {
+                "name": "Separar atributos",
+                "steps": [
+                    "Haz la lista de atributos que cambian (forma, relleno, cantidad, dirección, posición).",
+                    "Estudia cada atributo por separado como una serie.",
+                    "Para cada atributo, busca el ciclo o la progresión y predice el siguiente valor.",
+                    "Combina las predicciones en un único símbolo.",
+                    "Con letras, conviértelas en números y usa diferencias."
+                ]
+            },
+            "worked_example": {
+                "problem": "¿Qué símbolo sigue? ■ ○ ▲ □ ● △ ?",
+                "steps": [
+                    "Atributos que cambian: forma y relleno.",
+                    "Forma: cuadrado, círculo, triángulo, cuadrado, círculo, triángulo → ciclo de 3 → sigue cuadrado.",
+                    "Relleno: lleno, vacío, lleno, vacío, lleno, vacío → alterna → sigue lleno.",
+                    "Combino: cuadrado lleno."
+                ],
+                "answer": "■"
+            },
+            "key_ideas": [
+                "Cada atributo puede tener su propio ciclo.",
+                "Predice cada atributo y luego combina.",
+                "Las letras se tratan como números."
+            ],
+            "common_pitfalls": [
+                "Mirar solo la forma e ignorar el relleno.",
+                "Suponer que todos los atributos tienen el mismo ciclo.",
+                "Contar mal la posición de una letra en el alfabeto."
+            ]
+        },
+        {
+            "topic": "abs.matrices",
+            "title": "Matrices: filas, luego columnas, luego diagonal",
+            "summary": "Para completar una matriz 3×3, analiza un atributo cada vez y busca la regla primero en las filas, después en las columnas y por último en las diagonales.",
+            "body": "Una matriz de 3 × 3 con una celda vacía esconde una o varias reglas. Buscarlas sin orden lleva a ver patrones que no existen. El método es sistemático: un atributo cada vez y un recorrido fijo.\n\nElige un atributo (el número, la forma, la cantidad de símbolos, el relleno). Compara las filas completas: ¿qué relación tienen sus tres celdas? Las reglas típicas son: cada valor aparece una vez por fila; la tercera celda es la suma, el producto o una combinación de las otras dos; hay una progresión (doble, triple). Si las filas no muestran nada, repite con las columnas, y después con las diagonales.\n\nCuando un atributo esté resuelto, pasa al siguiente y combina las respuestas.\n\nLa regla tiene que cumplirse en las dos filas completas antes de aplicarla a la fila incompleta. Con números, prueba varias operaciones: si «sumar» funciona en la fila 1 pero no en la 2, no es la regla.\n\nError típico: quedarse con una regla que solo encaja en una fila, o resolver la forma y olvidar la cantidad.",
+            "method": {
+                "name": "Un atributo, tres recorridos",
+                "steps": [
+                    "Elige un atributo (número, forma, cantidad, relleno).",
+                    "Busca la regla en las filas completas.",
+                    "Si no aparece, busca en las columnas; después, en las diagonales.",
+                    "Verifica que la regla se cumple en todas las filas (o columnas) completas.",
+                    "Repite con el siguiente atributo y combina las respuestas en la celda vacía."
+                ]
+            },
+            "worked_example": {
+                "problem": "Completa la matriz:\n\n●     ■■    ▲▲▲\n■■    ▲▲▲   ●\n▲▲▲   ●     ?",
+                "steps": [
+                    "Atributo forma, por filas: la fila 1 tiene ●, ■, ▲; la fila 2, ■, ▲, ●. Regla: cada forma una vez por fila.",
+                    "En la fila 3 ya están ▲ y ● → falta ■.",
+                    "Atributo cantidad, por filas: fila 1 = 1, 2, 3; fila 2 = 2, 3, 1. Regla: 1, 2 y 3 una vez por fila. En la fila 3 hay 3 y 1 → falta 2.",
+                    "Combino: dos cuadrados. Comprobación en la columna 3: ▲▲▲, ●, ■■ → formas distintas y cantidades 3, 1, 2."
+                ],
+                "answer": "■■"
+            },
+            "key_ideas": [
+                "Un atributo cada vez.",
+                "Filas, luego columnas, luego diagonales.",
+                "La regla debe cumplirse en todas las filas completas."
+            ],
+            "common_pitfalls": [
+                "Aceptar una regla que solo funciona en una fila.",
+                "Resolver un atributo y olvidar el otro.",
+                "Con números, probar solo la suma."
+            ]
+        },
+        {
+            "topic": "abs.generalization",
+            "title": "Generalizar una regla: de los casos a la fórmula",
+            "summary": "Ordena los casos en una tabla, mira cuánto cambia el valor al aumentar n en 1, escribe la regla, compruébala en todos los casos y aplícala al caso nuevo.",
+            "body": "Generalizar es pasar de unos pocos ejemplos a una regla que sirve para cualquier caso. El riesgo es saltar a la primera idea, por ejemplo suponer que todo es proporcional.\n\nEl método empieza por una tabla con dos columnas: el número del caso (n) y el valor que se mide (palillos, celdas, pasos). Después miras cuánto cambia el valor cuando n aumenta en 1. Si el cambio es siempre el mismo (d), la regla es lineal: valor = d × n + c. El número c es el valor que tendría el caso n = 0, que se obtiene restando d al valor del caso 1.\n\nSi el cambio no es constante, haz una segunda fila de diferencias, como con las series numéricas, o busca un producto (n × n, n × (n + 1)).\n\nAntes de usar la regla, compruébala en todos los casos de la tabla. Solo entonces aplícala al caso pedido.\n\nError típico: razonar «si 1 cuadrado usa 4 palillos, 20 cuadrados usan 80». Eso supone que no se comparten palillos, y en una fila de cuadrados pegados sí se comparten.",
+            "method": {
+                "name": "Tabla, diferencia, fórmula, comprobación",
+                "steps": [
+                    "Haz una tabla con n (número de caso) y el valor medido.",
+                    "Calcula cuánto cambia el valor cuando n aumenta en 1.",
+                    "Si el cambio d es constante: valor = d × n + c, con c = valor(1) − d.",
+                    "Comprueba la fórmula en todos los casos de la tabla.",
+                    "Aplícala al caso nuevo y revisa que el resultado tiene sentido."
+                ]
+            },
+            "worked_example": {
+                "problem": "Con palillos se forman cuadrados en fila, pegados: 1 cuadrado usa 4 palillos, 2 cuadrados usan 7 y 3 cuadrados usan 10. ¿Cuántos palillos hacen falta para 20 cuadrados?",
+                "steps": [
+                    "Tabla: n = 1 → 4; n = 2 → 7; n = 3 → 10.",
+                    "Cambio al aumentar n en 1: 7 − 4 = 3, 10 − 7 = 3 → d = 3 constante.",
+                    "c = 4 − 3 = 1 → regla: palillos = 3 × n + 1.",
+                    "Comprobación: n = 2 → 7; n = 3 → 10. Correcto.",
+                    "Caso nuevo: n = 20 → 3 × 20 + 1 = 61."
+                ],
+                "answer": "61 palillos"
+            },
+            "key_ideas": [
+                "Una tabla ordenada muestra el patrón.",
+                "Diferencia constante significa regla lineal.",
+                "Comprueba la regla en todos los casos antes de usarla."
+            ],
+            "common_pitfalls": [
+                "Suponer proporcionalidad (multiplicar el caso 1).",
+                "Comprobar la regla solo en un caso.",
+                "Olvidar el término independiente c."
+            ]
+        },
+        {
+            "topic": "verb.analogies",
+            "title": "Analogías: la frase puente",
+            "summary": "Formula la relación del primer par en una frase precisa y prueba esa misma frase con cada opción del segundo par.",
+            "body": "Una analogía (A es a B como C es a ___) pide encontrar la misma relación en dos pares. El error habitual es elegir la palabra que «tiene que ver» con C, sin comprobar que la relación es la misma.\n\nEl método es la frase puente: describe la relación entre A y B con una frase concreta, como «el pez vive en el agua». Después sustituye A y B por C y cada opción: «el ave vive en el aire». La opción correcta es la que hace la frase igual de verdadera.\n\nAyuda clasificar la relación en un tipo conocido: parte-todo (tecla : teclado), función o uso (martillo : clavar), causa-efecto (lluvia : inundación), opuestos (encender : apagar), ejemplar-categoría (Java : lenguaje), molde-producto (plano : edificio, clase : objeto), medida (termómetro : temperatura).\n\nSi varias opciones encajan, haz la frase más específica hasta que solo quede una. Respeta también el orden: A : B no es lo mismo que B : A.\n\nError típico: elegir una palabra muy asociada a C pero con otro tipo de relación, por ejemplo una parte en vez de una función.",
+            "method": {
+                "name": "Frase puente",
+                "steps": [
+                    "Describe la relación entre A y B con una frase concreta.",
+                    "Clasifícala: parte-todo, función, causa-efecto, opuestos, ejemplar-categoría, molde-producto, medida.",
+                    "Sustituye A y B por C y cada opción, y lee la frase.",
+                    "Si encajan varias, haz la frase más específica.",
+                    "Comprueba que el orden de la relación es el mismo."
+                ]
+            },
+            "worked_example": {
+                "problem": "Termómetro es a temperatura como reloj es a ___.\nOpciones: muñeca, tiempo, alarma, minutero.",
+                "steps": [
+                    "Frase puente: «el termómetro sirve para medir la temperatura» (relación de medida).",
+                    "Muñeca: «el reloj sirve para medir la muñeca» → falso (es dónde se lleva).",
+                    "Tiempo: «el reloj sirve para medir el tiempo» → verdadero.",
+                    "Alarma: es una función secundaria, no lo que mide. Minutero: es una parte del reloj (parte-todo)."
+                ],
+                "answer": "tiempo"
+            },
+            "key_ideas": [
+                "Una frase concreta hace visible la relación.",
+                "Mismo tipo de relación, no solo palabras asociadas.",
+                "El orden A : B importa."
+            ],
+            "common_pitfalls": [
+                "Elegir una palabra asociada pero con otra relación.",
+                "Usar una frase puente demasiado vaga («tiene que ver con»).",
+                "Invertir el orden de la relación."
+            ]
+        },
+        {
+            "topic": "verb.inference",
+            "title": "Inferencia verbal: qué se sigue exactamente del texto",
+            "summary": "Identifica las palabras lógicas (todos, algunos, si... entonces), traduce el texto a una forma simple y decide si la conclusión es segura, posible o falsa.",
+            "body": "En la inferencia verbal no se pregunta qué es probable ni qué piensas tú, sino qué se sigue con seguridad de lo que dice el texto. Casi todos los errores vienen de leer más de lo que pone.\n\nPrimero localiza las palabras lógicas: todos, algunos, ninguno, solo, si... entonces, antes, después. Después traduce cada frase a una forma simple: «si P, entonces Q», «algunos A son B».\n\nCon un condicional «si P, entonces Q» hay dos conclusiones válidas: si ocurre P, ocurre Q; y si no ocurre Q, no ocurrió P. Hay dos trampas: si ocurre Q, no se sabe si ocurrió P (puede haber otra causa); y si no ocurre P, no se sabe nada de Q.\n\n«Algunos A son B» no permite concluir nada sobre un A concreto. Y que dos cosas ocurran juntas o una después de otra no prueba que una cause la otra.\n\nAl final clasifica la conclusión: se sigue con seguridad, es posible pero no segura, o contradice el texto.\n\nError típico: aceptar «Marta sabe Java» a partir de «algunos del equipo saben Java y Marta es del equipo».",
+            "method": {
+                "name": "Palabras lógicas y forma simple",
+                "steps": [
+                    "Subraya las palabras lógicas: todos, algunos, ninguno, solo, si... entonces.",
+                    "Traduce cada frase a una forma simple (si P entonces Q; algunos A son B).",
+                    "Con un condicional: P da Q; no Q da no P. Q no prueba P; no P no prueba nada.",
+                    "Con «algunos», no concluyas nada sobre un caso concreto.",
+                    "Clasifica la conclusión: segura, posible pero no segura, o contradictoria."
+                ]
+            },
+            "worked_example": {
+                "problem": "Texto: «Si el servidor está en mantenimiento, la web muestra un aviso. Ahora la web no muestra el aviso.»\nConclusión: el servidor no está en mantenimiento. ¿Se sigue del texto?",
+                "steps": [
+                    "Palabras lógicas: «si... entonces» y «no».",
+                    "Forma simple: P = el servidor está en mantenimiento; Q = la web muestra el aviso. Si P, entonces Q.",
+                    "El texto dice no Q (no hay aviso).",
+                    "De no Q se sigue no P: si estuviera en mantenimiento, habría aviso, y no lo hay.",
+                    "Clasificación: la conclusión es segura."
+                ],
+                "answer": "Sí, se sigue con seguridad."
+            },
+            "key_ideas": [
+                "Solo cuenta lo que dice el texto.",
+                "Si no ocurre Q, no ocurrió P; pero Q no prueba P.",
+                "«Algunos» no dice nada de un individuo concreto."
+            ],
+            "common_pitfalls": [
+                "Concluir P a partir de Q.",
+                "Aplicar «algunos» a una persona concreta.",
+                "Confundir correlación con causa."
+            ]
+        }
+    ]
+}

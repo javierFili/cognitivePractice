@@ -1,0 +1,406 @@
+{
+    "topic": "en.vocab_technical",
+    "exercises": [
+        {
+            "code": "en-tech-001",
+            "type": "matching",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Asociar términos técnicos básicos del desarrollo de software con su significado.",
+            "instructions": "Une cada término con su significado en español. Sobra una opción.",
+            "prompt": "Match each technical term with its meaning.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "deploy"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "rollback"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "bug"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "pull request"
+                    },
+                    {
+                        "id": "l5",
+                        "label": "endpoint"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "error en el código"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "petición para revisar y fusionar cambios de código"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "publicar una versión en un servidor"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "URL de una API que recibe peticiones"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "volver a la versión anterior"
+                    },
+                    {
+                        "id": "r6",
+                        "label": "copia de seguridad de los datos"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r3",
+                    "l2": "r5",
+                    "l3": "r1",
+                    "l4": "r2",
+                    "l5": "r4"
+                }
+            },
+            "options": [],
+            "hints": [
+                "«Roll back» significa literalmente «rodar hacia atrás».",
+                "La opción que sobra se llama «backup» en inglés."
+            ],
+            "explanation": "deploy = desplegar/publicar una versión en un servidor. rollback = volver a la versión anterior cuando algo falla. bug = error en el código. pull request = petición para que revisen y fusionen (merge) tus cambios. endpoint = URL concreta de una API (por ejemplo GET /api/users). «Copia de seguridad» es «backup» y sobra.",
+            "solution_steps": [
+                "Empieza por los que conoces (bug, deploy).",
+                "rollback: «back» = atrás → volver a la versión anterior.",
+                "endpoint: «end point» = punto final de una URL de API.",
+                "Descarta «copia de seguridad» (backup)."
+            ],
+            "common_mistakes": [
+                "Confundir «rollback» con «backup».",
+                "Pensar que un «pull request» es descargar código (eso es «pull»)."
+            ],
+            "tags": ["vocabulario_técnico", "devops", "git", "api"]
+        },
+        {
+            "code": "en-tech-002",
+            "type": "vocabulary",
+            "difficulty": 3,
+            "estimated_seconds": 45,
+            "learning_objective": "Distinguir latency (tiempo de respuesta) de throughput (volumen procesado).",
+            "instructions": "Elige la palabra que completa la frase.",
+            "prompt": "\"After the update, the average response time of the API went from 50 ms to 900 ms. We have a ____ problem.\"",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "latency",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "throughput",
+                    "correct": false,
+                    "mistake_tag": "throughput_vs_latency",
+                    "feedback": "«Throughput» es cuántas peticiones se procesan por segundo, no cuánto tarda cada una."
+                },
+                {
+                    "key": "C",
+                    "label": "storage",
+                    "correct": false,
+                    "mistake_tag": "unrelated_resource",
+                    "feedback": "«Storage» es almacenamiento (espacio en disco). Aquí se habla de tiempo."
+                }
+            ],
+            "hints": [
+                "La frase habla de milisegundos: ¿qué medida es esa?",
+                "Una de las palabras mide «cuánto tarda», otra «cuántas por segundo»."
+            ],
+            "explanation": "«Latency» es el tiempo que tarda una petición en recibir respuesta (se mide en ms). Pasar de 50 ms a 900 ms es un problema de latencia. «Throughput» mide cuántas peticiones procesa el sistema por unidad de tiempo (requests per second).",
+            "solution_steps": [
+                "Identifica la medida: «response time» en milisegundos = tiempo.",
+                "Tiempo de respuesta = latency.",
+                "Descarta throughput (cantidad por segundo) y storage (espacio)."
+            ],
+            "common_mistakes": [
+                "Usar «throughput» como sinónimo de velocidad en general.",
+                "Pensar que más latencia es mejor (más latencia = más lento)."
+            ],
+            "tags": ["vocabulario_técnico", "rendimiento", "latency"]
+        },
+        {
+            "code": "en-tech-003",
+            "type": "matching",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Comprender definiciones en inglés de términos técnicos de backend.",
+            "instructions": "Une cada término con su definición en inglés. Sobra una definición.",
+            "prompt": "Match each term with its definition.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "latency"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "throughput"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "database migration"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "issue"
+                    },
+                    {
+                        "id": "l5",
+                        "label": "staging"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "a ticket that describes a bug, a task or a feature request"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "the time a request takes to get a response"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "an environment similar to production, used for final tests"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "a versioned script that changes the structure of the database"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "the number of requests a system can handle per second"
+                    },
+                    {
+                        "id": "r6",
+                        "label": "a copy of the data that you can use to restore it later"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r2",
+                    "l2": "r5",
+                    "l3": "r4",
+                    "l4": "r1",
+                    "l5": "r3"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Busca palabras clave en cada definición: «time», «per second», «database», «ticket», «production».",
+                "La definición que sobra describe un «backup»."
+            ],
+            "explanation": "latency = el tiempo que tarda una petición en obtener respuesta. throughput = número de peticiones que el sistema procesa por segundo. database migration = script versionado que cambia la estructura de la base de datos (en Laravel: php artisan migrate). issue = ticket que describe un bug, tarea o petición de funcionalidad (GitHub Issues, Jira). staging = entorno parecido a producción para las pruebas finales. La definición de «copy of the data... restore» corresponde a «backup».",
+            "solution_steps": [
+                "Lee cada definición y subraya la palabra clave.",
+                "time → latency; per second → throughput; database structure → migration.",
+                "ticket → issue; similar to production → staging.",
+                "La definición de backup no tiene pareja."
+            ],
+            "common_mistakes": [
+                "Intercambiar latency y throughput.",
+                "Pensar que una migración mueve datos a otro servidor (en este contexto cambia el esquema)."
+            ],
+            "tags": ["vocabulario_técnico", "backend", "definiciones"]
+        },
+        {
+            "code": "en-tech-004",
+            "type": "vocabulary",
+            "difficulty": 3,
+            "estimated_seconds": 45,
+            "learning_objective": "Usar el verbo «roll back» en el contexto de un despliegue fallido.",
+            "instructions": "Elige la opción que completa la frase.",
+            "prompt": "\"The new version has a critical bug. Let's ____ to the previous version, v2.3, while we fix it.\"",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "roll back",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "upgrade",
+                    "correct": false,
+                    "mistake_tag": "direction_confusion",
+                    "feedback": "«Upgrade» es actualizar a una versión más nueva; aquí se vuelve a una anterior."
+                },
+                {
+                    "key": "C",
+                    "label": "merge",
+                    "correct": false,
+                    "mistake_tag": "wrong_git_concept",
+                    "feedback": "«Merge» es fusionar ramas de código, no cambiar la versión que está en producción."
+                },
+                {
+                    "key": "D",
+                    "label": "log in",
+                    "correct": false,
+                    "mistake_tag": "unrelated_verb",
+                    "feedback": "«Log in» es iniciar sesión; no tiene relación con versiones."
+                }
+            ],
+            "hints": [
+                "La frase dice «the previous version»: vamos hacia atrás.",
+                "Es un phrasal verb con la palabra «back»."
+            ],
+            "explanation": "«Roll back» (verbo) = volver a una versión anterior. Se usa cuando una nueva versión tiene un error grave. El sustantivo se escribe junto: «a rollback». «Upgrade» va en la dirección contraria (a una versión más nueva).",
+            "solution_steps": [
+                "Detecta el contexto: error crítico + versión anterior.",
+                "Volver atrás de versión = roll back.",
+                "Descarta upgrade (hacia delante), merge (git) y log in."
+            ],
+            "common_mistakes": [
+                "Confundir roll back con upgrade.",
+                "Usar «merge» para cualquier operación con versiones."
+            ],
+            "tags": ["vocabulario_técnico", "despliegue", "rollback"]
+        },
+        {
+            "code": "en-tech-005",
+            "type": "vocabulary",
+            "difficulty": 3,
+            "estimated_seconds": 45,
+            "learning_objective": "Distinguir «pull request» de «issue» en el flujo de trabajo con Git.",
+            "instructions": "Elige la opción que completa la frase.",
+            "prompt": "\"I opened a ____ with my changes. Can you review it before we merge it into main?\"",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "pull request",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "issue",
+                    "correct": false,
+                    "mistake_tag": "issue_vs_pull_request",
+                    "feedback": "Un «issue» describe un problema o tarea; no contiene cambios de código para fusionar."
+                },
+                {
+                    "key": "C",
+                    "label": "deployment",
+                    "correct": false,
+                    "mistake_tag": "deploy_vs_review",
+                    "feedback": "Un «deployment» publica código en un servidor; no se revisa ni se fusiona en main."
+                }
+            ],
+            "hints": [
+                "La frase menciona «review» y «merge into main».",
+                "Es lo que en GitLab se llama «merge request»."
+            ],
+            "explanation": "Un «pull request» (PR) contiene tus cambios de código y pide a otros que los revisen antes de fusionarlos (merge) en la rama principal. Un «issue» es un ticket que describe un bug o una tarea, pero no contiene código.",
+            "solution_steps": [
+                "Pistas del contexto: «with my changes», «review», «merge into main».",
+                "Eso describe un pull request.",
+                "Descarta issue (ticket sin código) y deployment (publicación)."
+            ],
+            "common_mistakes": [
+                "Usar «issue» para cualquier elemento de GitHub.",
+                "Pensar que el PR ya publica el código en producción."
+            ],
+            "tags": ["vocabulario_técnico", "git", "pull_request"]
+        },
+        {
+            "code": "en-tech-006",
+            "type": "vocabulary",
+            "difficulty": 3,
+            "estimated_seconds": 45,
+            "learning_objective": "Recordar y escribir el verbo «deploy» en contexto.",
+            "instructions": "Escribe UNA palabra en inglés que complete la frase. Te damos la primera letra.",
+            "prompt": "Complete with ONE word (it starts with \"d\"):\n\n\"We d______ the new version to production every Friday afternoon. Before that, we test it on staging.\"",
+            "payload": {},
+            "answer_key": {
+                "accepted": ["deploy", "Deploy"]
+            },
+            "options": [],
+            "hints": [
+                "Es la acción de publicar código en un servidor.",
+                "Tiene 6 letras y en español se suele decir «desplegar»."
+            ],
+            "explanation": "«Deploy» = desplegar, publicar una versión en un entorno (staging, production). Con «we» el verbo en presente simple no lleva -s: «We deploy».",
+            "solution_steps": [
+                "Contexto: llevar una versión nueva a producción.",
+                "Verbo que empieza por d: deploy.",
+                "Sujeto «we» → sin -s."
+            ],
+            "common_mistakes": [
+                "Escribir «deploys» con sujeto «we».",
+                "Escribir el sustantivo «deployment» donde va un verbo."
+            ],
+            "tags": ["vocabulario_técnico", "despliegue", "producción"]
+        },
+        {
+            "code": "en-tech-007",
+            "type": "vocabulary",
+            "difficulty": 5,
+            "estimated_seconds": 75,
+            "learning_objective": "Interpretar el término «breaking change» en un changelog y sus consecuencias para los clientes de una API.",
+            "instructions": "Lee la nota y elige la mejor interpretación.",
+            "prompt": "Changelog v4.0.0:\n\"This release includes a **breaking change** in the /users endpoint: the field `name` is now split into `first_name` and `last_name`.\"\n\nWhat does \"breaking change\" mean here?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "A change that can make existing clients stop working unless they update their code.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "A change that fixes a broken endpoint.",
+                    "correct": false,
+                    "mistake_tag": "literal_breaking_as_fix",
+                    "feedback": "«Breaking» no significa que algo estaba roto; significa que el cambio PUEDE romper a otros."
+                },
+                {
+                    "key": "C",
+                    "label": "A change that makes the endpoint faster.",
+                    "correct": false,
+                    "mistake_tag": "performance_confusion",
+                    "feedback": "La nota no habla de velocidad; habla de la forma de los datos."
+                },
+                {
+                    "key": "D",
+                    "label": "A planned period when the API is not available.",
+                    "correct": false,
+                    "mistake_tag": "downtime_confusion",
+                    "feedback": "Eso es «downtime» o «maintenance window», no «breaking change»."
+                }
+            ],
+            "hints": [
+                "Piensa en un cliente que todavía lee el campo `name`: ¿qué le pasa con la nueva versión?",
+                "«Break» = romper. ¿Quién se rompe: el endpoint o los programas que lo usan?"
+            ],
+            "explanation": "Un «breaking change» es un cambio incompatible con versiones anteriores: el código que usaba la API (por ejemplo, leyendo `name`) puede dejar de funcionar si no se actualiza. Por eso suele ir en una versión mayor (4.0.0 en versionado semántico).",
+            "solution_steps": [
+                "Lee qué cambia: `name` desaparece y aparecen `first_name` y `last_name`.",
+                "Un cliente antiguo que lee `name` ya no lo encontrará → fallará.",
+                "Por tanto, breaking change = cambio que rompe la compatibilidad."
+            ],
+            "common_mistakes": [
+                "Interpretar «breaking» como «arreglar algo roto».",
+                "Confundirlo con una caída o mantenimiento del servicio."
+            ],
+            "tags": ["vocabulario_técnico", "api", "versionado", "changelog"]
+        }
+    ]
+}

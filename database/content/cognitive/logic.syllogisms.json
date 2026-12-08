@@ -1,0 +1,309 @@
+{
+    "topic": "logic.syllogisms",
+    "exercises": [
+        {
+            "code": "logic-syl-001",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "learning_objective": "Aplicar un silogismo categórico universal afirmativo.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Todos los microservicios del equipo de pagos se despliegan con Docker.\n2. El servicio de facturas es un microservicio del equipo de pagos.\n¿Qué se concluye?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El servicio de facturas se despliega con Docker.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Todos los servicios desplegados con Docker son del equipo de pagos.",
+                    "correct": false,
+                    "mistake_tag": "converse_universal",
+                    "feedback": "Invierte la premisa 1; «todos los A son B» no implica «todos los B son A»."
+                },
+                {
+                    "key": "C",
+                    "label": "Algunos microservicios del equipo de pagos no usan Docker.",
+                    "correct": false,
+                    "mistake_tag": "contradicts_premise",
+                    "feedback": "Contradice la premisa 1."
+                },
+                {
+                    "key": "D",
+                    "label": "No se puede concluir nada.",
+                    "correct": false,
+                    "mistake_tag": "misses_valid_inference",
+                    "feedback": "Es un silogismo válido."
+                }
+            ],
+            "hints": [
+                "Si algo pertenece al grupo, comparte lo que tiene todo el grupo.",
+                "Dibuja el conjunto «microservicios de pagos» dentro de «desplegados con Docker»."
+            ],
+            "explanation": "Todo microservicio de pagos está dentro del conjunto «desplegados con Docker». El servicio de facturas está dentro de «microservicios de pagos», luego también dentro de «desplegados con Docker».",
+            "solution_steps": [
+                "Premisa 1: conjunto M ⊆ conjunto D.",
+                "Premisa 2: facturas ∈ M.",
+                "Luego facturas ∈ D."
+            ],
+            "common_mistakes": ["Invertir la premisa universal."],
+            "tags": ["silogismos", "universal_afirmativa"]
+        },
+        {
+            "code": "logic-syl-002",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Detectar la falacia del término medio no distribuido.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Argumento: «Todos los desarrolladores senior hacen code review. Lucía hace code review. Por tanto, Lucía es senior.»\nEste argumento es válido.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "¿Dice la primera premisa que solo los senior hacen code review?",
+                "Dibuja el conjunto de quienes hacen code review: ¿puede haber gente que no sea senior?"
+            ],
+            "explanation": "Falso. La premisa dice que los senior están dentro del grupo «hacen code review», pero ese grupo puede incluir a otras personas (juniors, mid...). Que Lucía esté en ese grupo no la sitúa entre los senior. Es la falacia del término medio no distribuido.",
+            "solution_steps": [
+                "Senior ⊆ CodeReview.",
+                "Lucía ∈ CodeReview no implica Lucía ∈ Senior.",
+                "Contraejemplo: Lucía es mid y hace code review."
+            ],
+            "common_mistakes": [
+                "Leer «todos los senior hacen review» como «solo los senior hacen review»."
+            ],
+            "tags": ["silogismos", "término_medio", "falacias_formales"]
+        },
+        {
+            "code": "logic-syl-003",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 80,
+            "learning_objective": "Sacar la conclusión correcta de una premisa universal negativa y una particular afirmativa.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Ningún contratista externo tiene acceso a la base de datos de producción.\n2. Algunos desarrolladores del proyecto son contratistas externos.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Ningún desarrollador del proyecto tiene acceso a producción.",
+                    "correct": false,
+                    "mistake_tag": "particular_to_universal",
+                    "feedback": "Solo sabemos algo de algunos desarrolladores, no de todos."
+                },
+                {
+                    "key": "B",
+                    "label": "Algunos desarrolladores del proyecto no tienen acceso a la base de datos de producción.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Algunos desarrolladores del proyecto tienen acceso a producción.",
+                    "correct": false,
+                    "mistake_tag": "unsupported_existential",
+                    "feedback": "Puede ser cierto, pero no se deduce de las premisas."
+                },
+                {
+                    "key": "D",
+                    "label": "Todos los contratistas externos son desarrolladores del proyecto.",
+                    "correct": false,
+                    "mistake_tag": "converse_particular",
+                    "feedback": "De «algunos D son C» no se sigue que todos los C sean D."
+                }
+            ],
+            "hints": [
+                "Fíjate en el grupo de desarrolladores que son contratistas.",
+                "¿Qué sabes de ese grupo con la premisa 1?"
+            ],
+            "explanation": "Los desarrolladores que son contratistas (existen, por la premisa 2) no tienen acceso (premisa 1). Por tanto, algunos desarrolladores no tienen acceso. No sabemos nada de los demás desarrolladores.",
+            "solution_steps": [
+                "Toma los desarrolladores que son contratistas (premisa 2).",
+                "Aplica la premisa 1: ninguno de ellos tiene acceso.",
+                "Concluye: algunos desarrolladores no tienen acceso."
+            ],
+            "common_mistakes": ["Generalizar a todos los desarrolladores."],
+            "tags": ["silogismos", "universal_negativa", "particular"]
+        },
+        {
+            "code": "logic-syl-004",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Identificar todas las conclusiones que se siguen de un silogismo y descartar las que no.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "Premisas:\n1. Todos los endpoints públicos tienen rate limiting.\n2. Algunos endpoints de la API v2 son públicos.\n¿Qué conclusiones se siguen necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Algunos endpoints de la API v2 tienen rate limiting.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Todos los endpoints de la API v2 tienen rate limiting.",
+                    "correct": false,
+                    "mistake_tag": "particular_to_universal",
+                    "feedback": "Solo sabemos que algunos de la v2 son públicos."
+                },
+                {
+                    "key": "C",
+                    "label": "Algunos endpoints con rate limiting son de la API v2.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Ningún endpoint privado tiene rate limiting.",
+                    "correct": false,
+                    "mistake_tag": "illicit_inverse",
+                    "feedback": "La premisa 1 no dice nada de los endpoints privados."
+                },
+                {
+                    "key": "E",
+                    "label": "Algunos endpoints de la API v2 no tienen rate limiting.",
+                    "correct": false,
+                    "mistake_tag": "unsupported_existential",
+                    "feedback": "Puede ser cierto o no; no se deduce."
+                }
+            ],
+            "hints": [
+                "Busca primero la conclusión directa sobre los endpoints públicos de la v2.",
+                "«Algunos A son B» equivale a «algunos B son A»."
+            ],
+            "explanation": "Los endpoints de la v2 que son públicos tienen rate limiting: A es válida. Como «algunos v2 tienen rate limiting» equivale a «algunos con rate limiting son v2», C también. B generaliza, D invierte la regla y E no se deduce.",
+            "solution_steps": [
+                "De 1 y 2: algunos v2 son públicos → esos tienen rate limiting (A).",
+                "Convierte la particular afirmativa: algunos con rate limiting son v2 (C).",
+                "Descarta generalizaciones y afirmaciones sobre los privados."
+            ],
+            "common_mistakes": [
+                "Pensar que «todos los públicos tienen X» implica que los no públicos no tienen X."
+            ],
+            "tags": ["silogismos", "conversión", "particular"]
+        },
+        {
+            "code": "logic-syl-005",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Reconocer la forma de silogismo válida entre varias formas abstractas.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "A, B y C son categorías cualesquiera (por ejemplo, tipos de servicios). ¿Cuál de estos silogismos es válido?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Todo A es B. Todo B es C. Por tanto, todo A es C.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Todo A es B. Algún B es C. Por tanto, algún A es C.",
+                    "correct": false,
+                    "mistake_tag": "undistributed_middle",
+                    "feedback": "Los B que son C pueden no ser ninguno de los A."
+                },
+                {
+                    "key": "C",
+                    "label": "Ningún A es B. Ningún B es C. Por tanto, ningún A es C.",
+                    "correct": false,
+                    "mistake_tag": "two_negative_premises",
+                    "feedback": "Con dos premisas negativas no se puede concluir nada: A y C podrían solaparse."
+                },
+                {
+                    "key": "D",
+                    "label": "Todo A es B. Ningún C es A. Por tanto, ningún C es B.",
+                    "correct": false,
+                    "mistake_tag": "illicit_major",
+                    "feedback": "Algunos C podrían ser B sin ser A."
+                }
+            ],
+            "hints": [
+                "Dibuja diagramas de Venn y busca contraejemplos.",
+                "Solo una forma no admite ningún contraejemplo."
+            ],
+            "explanation": "A es la cadena de inclusiones A ⊆ B ⊆ C, luego A ⊆ C (forma válida, «Barbara»). En B, los B que son C pueden estar fuera de A. En C, A y C pueden coincidir aunque ambos estén fuera de B. En D, un C puede ser B sin ser A.",
+            "solution_steps": [
+                "Representa cada premisa como relación entre conjuntos.",
+                "Busca un contraejemplo para cada forma: B, C y D lo tienen.",
+                "A no tiene contraejemplo: es válida."
+            ],
+            "common_mistakes": [
+                "Aceptar una forma porque la conclusión «suena» natural."
+            ],
+            "tags": ["silogismos", "validez", "diagramas_de_venn"]
+        },
+        {
+            "code": "logic-syl-006",
+            "type": "true_false",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Detectar que dos premisas particulares no permiten concluir nada.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Argumento: «Algunos tickets críticos están sin asignar. Algunos tickets sin asignar tienen más de 30 días. Por tanto, algunos tickets críticos tienen más de 30 días.»\nEste argumento es válido.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "Los tickets sin asignar de la primera premisa ¿son necesariamente los mismos que los de la segunda?",
+                "Intenta construir una situación con premisas verdaderas y conclusión falsa."
+            ],
+            "explanation": "Falso. Los tickets sin asignar que son críticos pueden ser distintos de los que tienen más de 30 días. Contraejemplo: T1 es crítico, sin asignar y reciente; T2 no es crítico, sin asignar y antiguo. Premisas verdaderas, conclusión falsa. Con dos premisas particulares no hay conclusión válida.",
+            "solution_steps": [
+                "Construye un contraejemplo con dos tickets distintos.",
+                "Comprueba: premisas V, conclusión F → inválido."
+            ],
+            "common_mistakes": [
+                "Suponer que «algunos» se refiere a los mismos elementos en las dos premisas."
+            ],
+            "tags": ["silogismos", "particular", "contraejemplo"]
+        },
+        {
+            "code": "logic-syl-007",
+            "type": "text_answer",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Aplicar un silogismo con premisa negativa (modus tollens categórico).",
+            "instructions": "Responde con «sí», «no» o «no se sabe».",
+            "prompt": "Premisas:\n1. Todos los servicios desplegados en Kubernetes tienen un health check configurado.\n2. El servicio de informes no tiene health check configurado.\n¿Está desplegado el servicio de informes en Kubernetes? Responde «sí», «no» o «no se sabe».",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": [
+                    "no",
+                    "no.",
+                    "no está",
+                    "no esta",
+                    "no está en kubernetes",
+                    "no esta en kubernetes"
+                ]
+            },
+            "options": [],
+            "hints": [
+                "Si estuviera en Kubernetes, ¿qué tendría?",
+                "Compáralo con lo que dice la premisa 2."
+            ],
+            "explanation": "No. Si el servicio estuviera en Kubernetes, tendría health check (premisa 1). No lo tiene (premisa 2), así que no está en Kubernetes.",
+            "solution_steps": [
+                "Supón que está en Kubernetes: entonces tendría health check.",
+                "Eso contradice la premisa 2, luego no está en Kubernetes."
+            ],
+            "common_mistakes": [
+                "Responder «no se sabe» por no ver la contradicción."
+            ],
+            "tags": ["silogismos", "modus_tollens"]
+        }
+    ]
+}

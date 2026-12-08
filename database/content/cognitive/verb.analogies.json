@@ -1,0 +1,315 @@
+{
+    "topic": "verb.analogies",
+    "exercises": [
+        {
+            "code": "verb-ana-001",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 30,
+            "learning_objective": "Reconocer una relación de hábitat en una analogía sencilla.",
+            "instructions": "Elige la palabra que completa la analogía.",
+            "prompt": "Pez es a agua como ave es a ___.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "nido",
+                    "correct": false,
+                    "mistake_tag": "association_not_relation",
+                    "feedback": "El nido es donde vive o cría, no el medio por el que se mueve."
+                },
+                {
+                    "key": "B",
+                    "label": "aire",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "plumas",
+                    "correct": false,
+                    "mistake_tag": "part_whole_confusion",
+                    "feedback": "Las plumas son parte del ave, no su medio."
+                },
+                {
+                    "key": "D",
+                    "label": "volar",
+                    "correct": false,
+                    "mistake_tag": "category_shift",
+                    "feedback": "«Volar» es una acción; la analogía pide un medio (un sustantivo)."
+                }
+            ],
+            "hints": [
+                "¿Qué relación hay entre el pez y el agua?",
+                "Busca el medio en el que se desplaza el ave."
+            ],
+            "explanation": "El agua es el medio por el que se desplaza el pez; el medio por el que se desplaza el ave es el aire.",
+            "solution_steps": [
+                "Relación: animal → medio en el que se mueve.",
+                "Ave → aire."
+            ],
+            "common_mistakes": [
+                "Elegir algo asociado al ave (nido, plumas) que no es su medio."
+            ],
+            "tags": ["analogías", "relación de medio"]
+        },
+        {
+            "code": "verb-ana-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Reconocer la relación molde-instancia aplicada a programación.",
+            "instructions": "Elige la palabra que completa la analogía.",
+            "prompt": "Clase es a objeto como plano es a ___.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "arquitecto",
+                    "correct": false,
+                    "mistake_tag": "agent_instead_of_product",
+                    "feedback": "El arquitecto crea el plano; no es lo que se obtiene del plano."
+                },
+                {
+                    "key": "B",
+                    "label": "dibujo",
+                    "correct": false,
+                    "mistake_tag": "synonym_confusion",
+                    "feedback": "Un dibujo es casi sinónimo de plano, no su instancia."
+                },
+                {
+                    "key": "C",
+                    "label": "edificio",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "método",
+                    "correct": false,
+                    "mistake_tag": "domain_mixing",
+                    "feedback": "«Método» pertenece al mundo de la clase, no al del plano."
+                }
+            ],
+            "hints": [
+                "En programación, ¿qué es un objeto respecto de su clase?",
+                "Busca lo que se construye a partir de un plano."
+            ],
+            "explanation": "Un objeto es una instancia concreta creada a partir de una clase (el molde). De un plano (el molde) se construye un edificio concreto.",
+            "solution_steps": [
+                "Relación: molde/definición → ejemplar concreto.",
+                "Plano → edificio."
+            ],
+            "common_mistakes": [
+                "Elegir a la persona que hace el plano (arquitecto) en lugar de lo que se obtiene."
+            ],
+            "tags": ["analogías", "tecnología", "molde-instancia"]
+        },
+        {
+            "code": "verb-ana-003",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Reconocer la relación problema-acción correctiva.",
+            "instructions": "Elige la palabra que completa la analogía.",
+            "prompt": "Bug es a depurar como incendio es a ___.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "bombero",
+                    "correct": false,
+                    "mistake_tag": "agent_instead_of_action",
+                    "feedback": "El bombero es quien actúa; la analogía pide la acción."
+                },
+                {
+                    "key": "B",
+                    "label": "apagar",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "quemar",
+                    "correct": false,
+                    "mistake_tag": "cause_effect_reversed",
+                    "feedback": "Quemar es lo que hace el incendio, no lo que lo resuelve."
+                },
+                {
+                    "key": "D",
+                    "label": "humo",
+                    "correct": false,
+                    "mistake_tag": "association_not_relation",
+                    "feedback": "El humo se asocia al incendio, pero no es una acción correctiva."
+                }
+            ],
+            "hints": [
+                "¿Qué se hace con un bug?",
+                "Busca la acción que elimina el problema del segundo par."
+            ],
+            "explanation": "Depurar es la acción que elimina un bug; apagar es la acción que elimina un incendio.",
+            "solution_steps": [
+                "Relación: problema → acción que lo resuelve.",
+                "Incendio → apagar."
+            ],
+            "common_mistakes": [
+                "Elegir una consecuencia (quemar) o un agente (bombero)."
+            ],
+            "tags": ["analogías", "tecnología", "problema-solución"]
+        },
+        {
+            "code": "verb-ana-004",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Reconocer la relación traductor-entrada en un contexto técnico.",
+            "instructions": "Elige la palabra que completa la analogía.",
+            "prompt": "Intérprete es a idioma hablado como compilador es a ___.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "ejecutable",
+                    "correct": false,
+                    "mistake_tag": "output_instead_of_input",
+                    "feedback": "El ejecutable es el resultado; en el primer par, el idioma hablado es lo que se traduce (la entrada)."
+                },
+                {
+                    "key": "B",
+                    "label": "código fuente",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "servidor",
+                    "correct": false,
+                    "mistake_tag": "association_not_relation",
+                    "feedback": "El servidor no es lo que el compilador traduce."
+                },
+                {
+                    "key": "D",
+                    "label": "programador",
+                    "correct": false,
+                    "mistake_tag": "agent_instead_of_object",
+                    "feedback": "El programador escribe el código; no es lo que se traduce."
+                }
+            ],
+            "hints": [
+                "¿Qué transforma un intérprete de idiomas?",
+                "Busca lo que un compilador recibe y transforma."
+            ],
+            "explanation": "Un intérprete transforma lo dicho en un idioma a otro idioma; un compilador transforma código fuente en código máquina o bytecode. El paralelo es «código fuente».",
+            "solution_steps": [
+                "Relación: traductor → aquello que traduce.",
+                "Compilador → código fuente."
+            ],
+            "common_mistakes": [
+                "Elegir el resultado (ejecutable) en lugar de lo que se traduce.",
+                "Elegir el lugar donde se usa (servidor)."
+            ],
+            "tags": ["analogías", "tecnología"]
+        },
+        {
+            "code": "verb-ana-005",
+            "type": "matching",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Clasificar analogías según el tipo de relación que expresan.",
+            "instructions": "Empareja cada par con el tipo de relación que expresa.",
+            "prompt": "Empareja cada par de palabras con su tipo de relación.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "tecla : teclado"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "martillo : clavar"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "lluvia : inundación"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "encender : apagar"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "antónimos"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "parte-todo"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "causa-efecto"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "herramienta-función"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "sinónimos"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r2",
+                    "l2": "r4",
+                    "l3": "r3",
+                    "l4": "r1"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Para cada par, construye una frase: «A es ___ de B».",
+                "Hay un tipo de relación que no corresponde a ningún par."
+            ],
+            "explanation": "Tecla-teclado: la tecla es una parte del teclado (parte-todo). Martillo-clavar: el martillo sirve para clavar (herramienta-función). Lluvia-inundación: la lluvia puede causar una inundación (causa-efecto). Encender-apagar: significan lo contrario (antónimos). Sobra «sinónimos».",
+            "solution_steps": [
+                "Formula la relación de cada par con una frase.",
+                "Asigna el tipo y descarta el tipo sobrante."
+            ],
+            "common_mistakes": [
+                "Confundir causa-efecto con herramienta-función."
+            ],
+            "tags": ["analogías", "tipos de relación"]
+        },
+        {
+            "code": "verb-ana-006",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Comprobar si dos pares de palabras comparten el mismo tipo de relación.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Afirmación: la relación «tabla : base de datos» es del mismo tipo que «capítulo : libro».",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "Formula cada relación con una frase del tipo «A es ___ de B».",
+                "¿Una tabla forma parte de una base de datos? ¿Un capítulo forma parte de un libro?"
+            ],
+            "explanation": "Ambos pares expresan una relación parte-todo: una tabla es una parte de una base de datos, igual que un capítulo es una parte de un libro. La afirmación es verdadera.",
+            "solution_steps": [
+                "Relación 1: la tabla es parte de la base de datos.",
+                "Relación 2: el capítulo es parte del libro.",
+                "Mismo tipo: parte-todo."
+            ],
+            "common_mistakes": [
+                "Fijarse en el tema (tecnología frente a literatura) en lugar del tipo de relación."
+            ],
+            "tags": ["analogías", "parte-todo"]
+        }
+    ]
+}

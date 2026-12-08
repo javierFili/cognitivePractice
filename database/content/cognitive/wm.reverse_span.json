@@ -1,0 +1,98 @@
+{
+    "topic": "wm.reverse_span",
+    "exercises": [
+        {
+            "code": "wm-rev-001",
+            "type": "reverse_sequence",
+            "difficulty": 1,
+            "estimated_seconds": 54,
+            "learning_objective": "Mantener y manipular mentalmente una secuencia de 4 elementos invirtiendo su orden.",
+            "instructions": "Memoriza la secuencia y escríbela al revés (del último al primero).",
+            "prompt": "Se mostrarán 4 dígitos durante 5 segundos. Después, escríbelos en orden inverso: primero el último que viste.",
+            "payload": {
+                "items": ["5", "2", "8", "4"],
+                "display_seconds": 5
+            },
+            "answer_key": {
+                "items": ["4", "8", "2", "5"]
+            },
+            "options": [],
+            "hints": [
+                "Mientras la ves, divide la secuencia en dos mitades.",
+                "Invierte primero la segunda mitad y después la primera."
+            ],
+            "explanation": "Invertir una secuencia exige retenerla y además manipularla. Dividirla en bloques e invertir cada bloque (empezando por el final) reduce la carga.",
+            "solution_steps": [
+                "Memoriza la secuencia en bloques.",
+                "Recupera los bloques empezando por el último e invierte cada uno."
+            ],
+            "common_mistakes": [
+                "Escribir la secuencia en orden directo.",
+                "Invertir los bloques pero no los elementos dentro de cada bloque."
+            ],
+            "tags": ["memoria de trabajo", "span inverso"]
+        },
+        {
+            "code": "wm-rev-002",
+            "type": "reverse_sequence",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Mantener y manipular mentalmente una secuencia de 5 elementos invirtiendo su orden.",
+            "instructions": "Memoriza la secuencia y escríbela al revés (del último al primero).",
+            "prompt": "Se mostrarán 5 caracteres (letras y dígitos) durante 6 segundos. Después, escríbelos en orden inverso: primero el último que viste.",
+            "payload": {
+                "items": ["K", "3", "P", "7", "M"],
+                "display_seconds": 6
+            },
+            "answer_key": {
+                "items": ["M", "7", "P", "3", "K"]
+            },
+            "options": [],
+            "hints": [
+                "Mientras la ves, divide la secuencia en dos mitades.",
+                "Invierte primero la segunda mitad y después la primera."
+            ],
+            "explanation": "Invertir una secuencia exige retenerla y además manipularla. Dividirla en bloques e invertir cada bloque (empezando por el final) reduce la carga.",
+            "solution_steps": [
+                "Memoriza la secuencia en bloques.",
+                "Recupera los bloques empezando por el último e invierte cada uno."
+            ],
+            "common_mistakes": [
+                "Escribir la secuencia en orden directo.",
+                "Invertir los bloques pero no los elementos dentro de cada bloque."
+            ],
+            "tags": ["memoria de trabajo", "span inverso"]
+        },
+        {
+            "code": "wm-rev-003",
+            "type": "reverse_sequence",
+            "difficulty": 3,
+            "estimated_seconds": 66,
+            "learning_objective": "Mantener y manipular mentalmente una secuencia de 6 elementos invirtiendo su orden.",
+            "instructions": "Memoriza la secuencia y escríbela al revés (del último al primero).",
+            "prompt": "Se mostrarán 6 dígitos durante 7 segundos. Después, escríbelos en orden inverso: primero el último que viste.",
+            "payload": {
+                "items": ["9", "1", "6", "3", "8", "2"],
+                "display_seconds": 7
+            },
+            "answer_key": {
+                "items": ["2", "8", "3", "6", "1", "9"]
+            },
+            "options": [],
+            "hints": [
+                "Mientras la ves, divide la secuencia en dos mitades.",
+                "Invierte primero la segunda mitad y después la primera."
+            ],
+            "explanation": "Invertir una secuencia exige retenerla y además manipularla. Dividirla en bloques e invertir cada bloque (empezando por el final) reduce la carga.",
+            "solution_steps": [
+                "Memoriza la secuencia en bloques.",
+                "Recupera los bloques empezando por el último e invierte cada uno."
+            ],
+            "common_mistakes": [
+                "Escribir la secuencia en orden directo.",
+                "Invertir los bloques pero no los elementos dentro de cada bloque."
+            ],
+            "tags": ["memoria de trabajo", "span inverso"]
+        }
+    ]
+}

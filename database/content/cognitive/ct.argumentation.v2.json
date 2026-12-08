@@ -1,0 +1,353 @@
+{
+    "topic": "ct.argumentation",
+    "exercises": [
+        {
+            "code": "ct-argumentation-v2-01",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.argumentation-f01",
+            "context": "everyday",
+            "learning_objective": "Identificar la conclusión de un argumento usando palabras indicadoras, aunque no esté al principio.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Argumento: «El autobús de las 8:00 ya ha pasado y el siguiente tarda 40 minutos. La reunión empieza a las 8:30. Así que llegaré tarde a la reunión.»\n¿Cuál es la conclusión?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El autobús de las 8:00 ya ha pasado.",
+                    "correct": false,
+                    "mistake_tag": "premise_as_conclusion",
+                    "error_category": "interpretation",
+                    "feedback": "Es una de las razones que se dan, no lo que se quiere demostrar."
+                },
+                {
+                    "key": "B",
+                    "label": "Llegaré tarde a la reunión.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "La reunión empieza a las 8:30.",
+                    "correct": false,
+                    "mistake_tag": "premise_as_conclusion",
+                    "error_category": "interpretation",
+                    "feedback": "Es una razón de apoyo; fíjate en qué frase introduce el indicador de conclusión."
+                },
+                {
+                    "key": "D",
+                    "label": "Debería haber salido antes de casa.",
+                    "correct": false,
+                    "mistake_tag": "adds_unstated_conclusion",
+                    "error_category": "reasoning",
+                    "feedback": "Esto no aparece en el texto; es una idea añadida por ti."
+                }
+            ],
+            "hints": [
+                "Busca palabras indicadoras: «así que», «por eso», «por tanto» anuncian la conclusión; «porque», «ya que», «como» anuncian razones.",
+                "La conclusión es lo que el autor quiere que aceptes; las razones son lo que ofrece para convencerte."
+            ],
+            "explanation": "Paso 1: busca indicadores: «así que» introduce la conclusión. Paso 2: diagrama: [bus pasado] + [siguiente en 40 min] + [reunión a las 8:30] → «llegaré tarde». Las tres primeras frases son razones.",
+            "solution_steps": [
+                "Indicador «así que» → lo que sigue es la conclusión.",
+                "Razones: bus pasado, 40 minutos, reunión 8:30.",
+                "Conclusión: llegaré tarde."
+            ],
+            "common_mistakes": [
+                "Tomar la primera frase como conclusión por estar al principio."
+            ],
+            "tags": ["argumentación", "conclusión", "indicadores"]
+        },
+        {
+            "code": "ct-argumentation-v2-02",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.argumentation-f01",
+            "context": "everyday",
+            "learning_objective": "Identificar la conclusión de un argumento usando palabras indicadoras, aunque no esté al principio.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Argumento: «Como el parque cierra a las 20:00 y ya son las 19:50, no merece la pena entrar ahora.»\n¿Cuál es la conclusión?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Mañana deberíamos venir antes.",
+                    "correct": false,
+                    "mistake_tag": "adds_unstated_conclusion",
+                    "error_category": "reasoning",
+                    "feedback": "Esto no aparece en el texto; es una idea añadida por ti."
+                },
+                {
+                    "key": "B",
+                    "label": "El parque cierra a las 20:00.",
+                    "correct": false,
+                    "mistake_tag": "premise_as_conclusion",
+                    "error_category": "interpretation",
+                    "feedback": "Es una de las razones que se dan, no lo que se quiere demostrar."
+                },
+                {
+                    "key": "C",
+                    "label": "No merece la pena entrar ahora.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Ya son las 19:50.",
+                    "correct": false,
+                    "mistake_tag": "premise_as_conclusion",
+                    "error_category": "interpretation",
+                    "feedback": "Es una razón de apoyo; fíjate en qué frase introduce el indicador de conclusión."
+                }
+            ],
+            "hints": [
+                "Busca palabras indicadoras: «así que», «por eso», «por tanto» anuncian la conclusión; «porque», «ya que», «como» anuncian razones.",
+                "La conclusión es lo que el autor quiere que aceptes; las razones son lo que ofrece para convencerte."
+            ],
+            "explanation": "Paso 1: busca indicadores: «como» introduce razones; la conclusión es lo que queda tras ellas. Paso 2: diagrama: [cierra a las 20:00] + [son las 19:50] → «no merece la pena entrar ahora».",
+            "solution_steps": [
+                "«Como…» introduce las razones.",
+                "Razones: cierre a las 20:00 y hora actual 19:50.",
+                "Conclusión: no merece la pena entrar."
+            ],
+            "common_mistakes": [
+                "Tomar la primera frase como conclusión por estar al principio."
+            ],
+            "tags": ["argumentación", "conclusión", "indicadores"]
+        },
+        {
+            "code": "ct-argumentation-v2-03",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.argumentation-f01",
+            "context": "programming",
+            "learning_objective": "Identificar la conclusión de un argumento usando palabras indicadoras, aunque no esté al principio.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Argumento: «La versión 2.3 de la librería tiene un fallo grave de seguridad. Por eso hay que actualizar a la 2.4 cuanto antes, ya que la 2.4 corrige ese fallo.»\n¿Cuál es la conclusión?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La versión 2.4 corrige ese fallo.",
+                    "correct": false,
+                    "mistake_tag": "premise_as_conclusion",
+                    "error_category": "interpretation",
+                    "feedback": "Es una razón de apoyo; fíjate en qué frase introduce el indicador de conclusión."
+                },
+                {
+                    "key": "B",
+                    "label": "Hay que dejar de usar esa librería.",
+                    "correct": false,
+                    "mistake_tag": "adds_unstated_conclusion",
+                    "error_category": "reasoning",
+                    "feedback": "Esto no aparece en el texto; es una idea añadida por ti."
+                },
+                {
+                    "key": "C",
+                    "label": "La versión 2.3 tiene un fallo grave de seguridad.",
+                    "correct": false,
+                    "mistake_tag": "premise_as_conclusion",
+                    "error_category": "interpretation",
+                    "feedback": "Es una de las razones que se dan, no lo que se quiere demostrar."
+                },
+                {
+                    "key": "D",
+                    "label": "Hay que actualizar a la versión 2.4 cuanto antes.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Busca palabras indicadoras: «así que», «por eso», «por tanto» anuncian la conclusión; «porque», «ya que», «como» anuncian razones.",
+                "La conclusión es lo que el autor quiere que aceptes; las razones son lo que ofrece para convencerte."
+            ],
+            "explanation": "Paso 1: busca indicadores: «por eso» introduce la conclusión y «ya que» introduce otra razón. Paso 2: diagrama: [2.3 tiene un fallo] + [2.4 lo corrige] → «hay que actualizar a la 2.4». La conclusión está en medio del texto.",
+            "solution_steps": [
+                "«Por eso» → conclusión; «ya que» → razón.",
+                "Razones: fallo en 2.3 y corrección en 2.4.",
+                "Conclusión: actualizar a la 2.4."
+            ],
+            "common_mistakes": [
+                "Tomar la primera frase como conclusión por estar al principio."
+            ],
+            "tags": ["argumentación", "conclusión", "indicadores"]
+        },
+        {
+            "code": "ct-argumentation-v2-04",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "family": "ct.argumentation-f02",
+            "context": "everyday",
+            "learning_objective": "Identificar el supuesto implícito que hace falta para que un argumento sea válido.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Argumento: «Luis es abogado, así que sabrá resolver tu problema con el contrato de alquiler.»\n¿Qué supuesto implícito necesita este argumento?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Todos los abogados saben resolver problemas con contratos de alquiler.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Los problemas con contratos de alquiler son frecuentes.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_assumption",
+                    "error_category": "reasoning",
+                    "feedback": "No conecta la razón con la conclusión: aunque fuera cierto, la conclusión no se seguiría."
+                },
+                {
+                    "key": "C",
+                    "label": "Algunos abogados saben resolver problemas con contratos de alquiler.",
+                    "correct": false,
+                    "mistake_tag": "some_instead_of_all",
+                    "error_category": "reasoning",
+                    "feedback": "Es demasiado débil: con «algunos» el caso concreto podría quedar fuera, y la conclusión no se seguiría."
+                },
+                {
+                    "key": "D",
+                    "label": "Luis es abogado.",
+                    "correct": false,
+                    "mistake_tag": "stated_premise_as_assumption",
+                    "error_category": "interpretation",
+                    "feedback": "Esto ya lo dice el argumento explícitamente; no es un supuesto oculto."
+                }
+            ],
+            "hints": [
+                "Escribe el argumento como: razón → conclusión. ¿Qué falta para que la conclusión se siga necesariamente?",
+                "El supuesto que falta une la razón con la conclusión; comprueba que no sea demasiado débil (un «algunos» no basta)."
+            ],
+            "explanation": "Paso 1: esquema: razón «Luis es abogado» → conclusión «Luis sabrá resolver el problema». Falta el puente «abogado → sabe resolver contratos de alquiler». Paso 2: en Venn, Luis está en el círculo «abogados»; para que esté seguro dentro de «saben resolver», el círculo «abogados» debe estar entero dentro de él: «todos». Con «algunos», Luis podría quedar fuera.",
+            "solution_steps": [
+                "Razón: Luis es abogado. Conclusión: sabrá resolverlo.",
+                "Puente necesario: abogado → sabe resolver contratos.",
+                "Debe ser «todos»; «algunos» no garantiza que Luis esté incluido."
+            ],
+            "common_mistakes": [
+                "Proponer un supuesto con «algunos», que no basta para la conclusión."
+            ],
+            "tags": ["argumentación", "supuesto_implícito"]
+        },
+        {
+            "code": "ct-argumentation-v2-05",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "family": "ct.argumentation-f02",
+            "context": "everyday",
+            "learning_objective": "Identificar el supuesto implícito que hace falta para que un argumento sea válido.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Argumento: «Este coche es eléctrico, así que no emite gases por el tubo de escape.»\n¿Qué supuesto implícito necesita este argumento?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Este coche es eléctrico.",
+                    "correct": false,
+                    "mistake_tag": "stated_premise_as_assumption",
+                    "error_category": "interpretation",
+                    "feedback": "Esto ya lo dice el argumento explícitamente; no es un supuesto oculto."
+                },
+                {
+                    "key": "B",
+                    "label": "Ningún coche eléctrico emite gases por el tubo de escape.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Los coches eléctricos son más caros que los de gasolina.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_assumption",
+                    "error_category": "reasoning",
+                    "feedback": "No conecta la razón con la conclusión: aunque fuera cierto, la conclusión no se seguiría."
+                },
+                {
+                    "key": "D",
+                    "label": "Algunos coches eléctricos no emiten gases por el tubo de escape.",
+                    "correct": false,
+                    "mistake_tag": "some_instead_of_all",
+                    "error_category": "reasoning",
+                    "feedback": "Es demasiado débil: con «algunos» el caso concreto podría quedar fuera, y la conclusión no se seguiría."
+                }
+            ],
+            "hints": [
+                "Escribe el argumento como: razón → conclusión. ¿Qué falta para que la conclusión se siga necesariamente?",
+                "El supuesto que falta une la razón con la conclusión; comprueba que no sea demasiado débil (un «algunos» no basta)."
+            ],
+            "explanation": "Paso 1: esquema: razón «este coche es eléctrico» → conclusión «no emite gases». Falta el puente «eléctrico → no emite gases». Paso 2: en Venn, el círculo «eléctricos» debe quedar entero fuera de «emiten gases»: «ningún coche eléctrico emite gases». Con «algunos», este coche podría ser una excepción.",
+            "solution_steps": [
+                "Razón: es eléctrico. Conclusión: no emite gases.",
+                "Puente necesario: eléctrico → no emite gases.",
+                "Debe cubrir a todos los eléctricos; «algunos» no basta."
+            ],
+            "common_mistakes": [
+                "Proponer un supuesto con «algunos», que no basta para la conclusión."
+            ],
+            "tags": ["argumentación", "supuesto_implícito"]
+        },
+        {
+            "code": "ct-argumentation-v2-06",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "family": "ct.argumentation-f02",
+            "context": "everyday",
+            "learning_objective": "Identificar el supuesto implícito que hace falta para que un argumento sea válido.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Argumento: «La panadería de la esquina estará cerrada, porque hoy es domingo.»\n¿Qué supuesto implícito necesita este argumento?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Algunas panaderías cierran los domingos.",
+                    "correct": false,
+                    "mistake_tag": "some_instead_of_all",
+                    "error_category": "reasoning",
+                    "feedback": "Es demasiado débil: con «algunos» el caso concreto podría quedar fuera, y la conclusión no se seguiría."
+                },
+                {
+                    "key": "B",
+                    "label": "Hoy es domingo.",
+                    "correct": false,
+                    "mistake_tag": "stated_premise_as_assumption",
+                    "error_category": "interpretation",
+                    "feedback": "Esto ya lo dice el argumento explícitamente; no es un supuesto oculto."
+                },
+                {
+                    "key": "C",
+                    "label": "La panadería de la esquina cierra todos los domingos.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "La panadería de la esquina abre los sábados.",
+                    "correct": false,
+                    "mistake_tag": "irrelevant_assumption",
+                    "error_category": "reasoning",
+                    "feedback": "No conecta la razón con la conclusión: aunque fuera cierto, la conclusión no se seguiría."
+                }
+            ],
+            "hints": [
+                "Escribe el argumento como: razón → conclusión. ¿Qué falta para que la conclusión se siga necesariamente?",
+                "El supuesto que falta une la razón con la conclusión; comprueba que no sea demasiado débil (un «algunos» no basta)."
+            ],
+            "explanation": "Paso 1: esquema: razón «hoy es domingo» → conclusión «la panadería estará cerrada». Falta el puente «domingo → esta panadería cierra». Paso 2: el supuesto debe hablar de esta panadería y de todos los domingos; que algunas panaderías cierren no dice nada de esta.",
+            "solution_steps": [
+                "Razón: hoy es domingo. Conclusión: está cerrada.",
+                "Puente necesario: los domingos esta panadería cierra.",
+                "«Algunas panaderías» no garantiza nada sobre esta."
+            ],
+            "common_mistakes": [
+                "Proponer un supuesto con «algunos», que no basta para la conclusión."
+            ],
+            "tags": ["argumentación", "supuesto_implícito"]
+        }
+    ]
+}

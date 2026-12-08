@@ -1,0 +1,459 @@
+{
+    "topic": "info.charts",
+    "exercises": [
+        {
+            "code": "info-charts-01",
+            "family": "info-charts-f01",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Localizar el valor máximo y el mínimo en un gráfico de barras y calcular su diferencia.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Un gráfico de barras muestra las unidades de helado vendidas cada mes:\n- Mayo: 320\n- Junio: 480\n- Julio: 610\n- Agosto: 590\n- Septiembre: 350\n¿Cuál es la diferencia entre el valor de la barra más alta y el de la más baja (en unidades)?",
+            "payload": {},
+            "answer_key": {
+                "value": 290,
+                "tolerance": 0.001,
+                "expression": "610-320"
+            },
+            "options": [],
+            "hints": [
+                "Recorre todas las barras y marca la más alta y la más baja.",
+                "Diferencia = máximo − mínimo."
+            ],
+            "explanation": "Método: recorre la tabla del gráfico marcando máximo y mínimo. Máximo: julio (610). Mínimo: mayo (320). Diferencia: 610 − 320 = 290.",
+            "solution_steps": [
+                "Paso 1: máximo = 610 (julio).",
+                "Paso 2: mínimo = 320 (mayo).",
+                "Paso 3: 610 − 320 = 290."
+            ],
+            "common_mistakes": [
+                "Restar el primer y el último valor en lugar del máximo y el mínimo."
+            ],
+            "tags": ["gráficos", "máximo-mínimo"]
+        },
+        {
+            "code": "info-charts-02",
+            "family": "info-charts-f01",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Localizar el valor máximo y el mínimo en un gráfico de barras y calcular su diferencia.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Un gráfico de barras muestra la lluvia mensual en una ciudad (en mm):\n- Enero: 80\n- Febrero: 65\n- Marzo: 72\n- Abril: 90\n- Mayo: 40\n¿Cuál es la diferencia entre el valor de la barra más alta y el de la más baja (en mm)?",
+            "payload": {
+                "unit": "mm"
+            },
+            "answer_key": {
+                "value": 50,
+                "tolerance": 0.001,
+                "expression": "90-40"
+            },
+            "options": [],
+            "hints": [
+                "Recorre todas las barras y marca la más alta y la más baja.",
+                "Diferencia = máximo − mínimo."
+            ],
+            "explanation": "Método: recorre la tabla del gráfico marcando máximo y mínimo. Máximo: abril (90). Mínimo: mayo (40). Diferencia: 90 − 40 = 50.",
+            "solution_steps": [
+                "Paso 1: máximo = 90 (abril).",
+                "Paso 2: mínimo = 40 (mayo).",
+                "Paso 3: 90 − 40 = 50."
+            ],
+            "common_mistakes": [
+                "Restar el primer y el último valor en lugar del máximo y el mínimo."
+            ],
+            "tags": ["gráficos", "máximo-mínimo"]
+        },
+        {
+            "code": "info-charts-03",
+            "family": "info-charts-f01",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Localizar el valor máximo y el mínimo en un gráfico de barras y calcular su diferencia.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Un gráfico de barras muestra cuántos errores 500 registró un servicio cada día:\n- Lunes: 12\n- Martes: 7\n- Miércoles: 19\n- Jueves: 4\n- Viernes: 9\n¿Cuál es la diferencia entre el valor de la barra más alta y el de la más baja (en errores)?",
+            "payload": {},
+            "answer_key": {
+                "value": 15,
+                "tolerance": 0.001,
+                "expression": "19-4"
+            },
+            "options": [],
+            "hints": [
+                "Recorre todas las barras y marca la más alta y la más baja.",
+                "Diferencia = máximo − mínimo."
+            ],
+            "explanation": "Método: recorre la tabla del gráfico marcando máximo y mínimo. Máximo: miércoles (19). Mínimo: jueves (4). Diferencia: 19 − 4 = 15.",
+            "solution_steps": [
+                "Paso 1: máximo = 19 (miércoles).",
+                "Paso 2: mínimo = 4 (jueves).",
+                "Paso 3: 19 − 4 = 15."
+            ],
+            "common_mistakes": [
+                "Restar el primer y el último valor en lugar del máximo y el mínimo."
+            ],
+            "tags": ["gráficos", "máximo-mínimo"]
+        },
+        {
+            "code": "info-charts-04",
+            "family": "info-charts-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Identificar en un gráfico de líneas el intervalo con mayor cambio, distinguiendo cambio de nivel.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un gráfico de líneas muestra la temperatura a lo largo de un día:\n- 6 h: 8 °C\n- 9 h: 13 °C\n- 12 h: 20 °C\n- 15 h: 22 °C\n- 18 h: 17 °C\n- 21 h: 11 °C\n¿En qué intervalo de 3 horas cambió más la temperatura (subida o bajada)?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "De 18 h a 21 h.",
+                    "correct": false,
+                    "mistake_tag": "only_decreases",
+                    "error_category": "interpretation",
+                    "feedback": "Es la mayor bajada (6 °C), pero hay una subida mayor."
+                },
+                {
+                    "key": "B",
+                    "label": "De 9 h a 12 h.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "De 12 h a 15 h.",
+                    "correct": false,
+                    "mistake_tag": "level_vs_change",
+                    "error_category": "conceptual",
+                    "feedback": "Ahí están los valores más altos, pero el cambio es solo de 2 °C. Se pregunta por el cambio, no por el nivel."
+                },
+                {
+                    "key": "D",
+                    "label": "De 6 h a 9 h.",
+                    "correct": false,
+                    "mistake_tag": "change_miscomputed",
+                    "error_category": "procedural",
+                    "feedback": "Ahí cambia 5 °C. Calcula todas las diferencias antes de elegir."
+                }
+            ],
+            "hints": [
+                "Añade una columna con la diferencia entre cada punto y el siguiente.",
+                "Compara las diferencias sin tener en cuenta el signo."
+            ],
+            "explanation": "Método: tabla de diferencias consecutivas. 6→9: +5; 9→12: +7; 12→15: +2; 15→18: −5; 18→21: −6. El mayor cambio en valor absoluto es +7, de 9 h a 12 h.",
+            "solution_steps": [
+                "Paso 1: calcula las diferencias: +5, +7, +2, −5, −6.",
+                "Paso 2: compara sus valores absolutos.",
+                "Paso 3: el mayor es 7: de 9 h a 12 h."
+            ],
+            "common_mistakes": [
+                "Confundir el tramo con valores más altos con el tramo de mayor cambio."
+            ],
+            "tags": ["gráficos", "variación"]
+        },
+        {
+            "code": "info-charts-05",
+            "family": "info-charts-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Identificar en un gráfico de líneas el intervalo con mayor cambio, distinguiendo cambio de nivel.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un gráfico de líneas muestra los usuarios activos de una aplicación (en miles) por trimestre:\n- T1: 40\n- T2: 51\n- T3: 49\n- T4: 63\n- T5: 58\n¿Entre qué dos trimestres consecutivos hubo el mayor cambio?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Entre T1 y T2.",
+                    "correct": false,
+                    "mistake_tag": "change_miscomputed",
+                    "error_category": "procedural",
+                    "feedback": "Ahí cambia 11 mil. Calcula todas las diferencias: hay una mayor."
+                },
+                {
+                    "key": "B",
+                    "label": "Entre T4 y T5.",
+                    "correct": false,
+                    "mistake_tag": "level_vs_change",
+                    "error_category": "conceptual",
+                    "feedback": "T4 es el valor más alto, pero de T4 a T5 solo cambia 5 mil."
+                },
+                {
+                    "key": "C",
+                    "label": "Entre T2 y T3.",
+                    "correct": false,
+                    "mistake_tag": "change_miscomputed",
+                    "error_category": "attention",
+                    "feedback": "Ahí solo cambia 2 mil."
+                },
+                {
+                    "key": "D",
+                    "label": "Entre T3 y T4.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Calcula la diferencia entre cada trimestre y el siguiente.",
+                "Compara las diferencias en valor absoluto."
+            ],
+            "explanation": "Método: tabla de diferencias consecutivas. T1→T2: +11; T2→T3: −2; T3→T4: +14; T4→T5: −5. El mayor cambio es +14, entre T3 y T4.",
+            "solution_steps": [
+                "Paso 1: diferencias: +11, −2, +14, −5.",
+                "Paso 2: valores absolutos: 11, 2, 14, 5.",
+                "Paso 3: máximo 14: entre T3 y T4."
+            ],
+            "common_mistakes": [
+                "Mirar dónde está el punto más alto en lugar de la pendiente más pronunciada."
+            ],
+            "tags": ["gráficos", "variación"]
+        },
+        {
+            "code": "info-charts-06",
+            "family": "info-charts-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Identificar en un gráfico de líneas el intervalo con mayor cambio, distinguiendo cambio de nivel.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un gráfico de líneas muestra el precio de la gasolina (€/litro) durante cinco semanas:\n- S1: 1,52\n- S2: 1,58\n- S3: 1,55\n- S4: 1,46\n- S5: 1,51\n¿Entre qué dos semanas consecutivas cambió más el precio?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Entre S3 y S4.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Entre S1 y S2.",
+                    "correct": false,
+                    "mistake_tag": "only_increases",
+                    "error_category": "interpretation",
+                    "feedback": "Es la mayor subida (6 céntimos), pero hay una bajada mayor."
+                },
+                {
+                    "key": "C",
+                    "label": "Entre S4 y S5.",
+                    "correct": false,
+                    "mistake_tag": "level_vs_change",
+                    "error_category": "conceptual",
+                    "feedback": "S4 es el precio más bajo, pero de S4 a S5 solo sube 5 céntimos."
+                },
+                {
+                    "key": "D",
+                    "label": "Entre S2 y S3.",
+                    "correct": false,
+                    "mistake_tag": "change_miscomputed",
+                    "error_category": "attention",
+                    "feedback": "Ahí solo cambia 3 céntimos."
+                }
+            ],
+            "hints": [
+                "Calcula la diferencia entre cada semana y la siguiente (en céntimos es más cómodo).",
+                "Compara sin tener en cuenta si es subida o bajada."
+            ],
+            "explanation": "Método: tabla de diferencias consecutivas (en céntimos). S1→S2: +6; S2→S3: −3; S3→S4: −9; S4→S5: +5. El mayor cambio es −9, entre S3 y S4.",
+            "solution_steps": [
+                "Paso 1: diferencias: +6, −3, −9, +5.",
+                "Paso 2: valores absolutos: 6, 3, 9, 5.",
+                "Paso 3: máximo 9: entre S3 y S4."
+            ],
+            "common_mistakes": ["Buscar solo subidas e ignorar las bajadas."],
+            "tags": ["gráficos", "variación"]
+        },
+        {
+            "code": "info-charts-07",
+            "family": "info-charts-f03",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Calcular la variación porcentual entre dos puntos de un gráfico.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Un gráfico de barras muestra los visitantes anuales de un museo:\n- 2022: 40 000\n- 2023: 50 000\n- 2024: 45 000\n¿Cuál fue la variación porcentual de 2023 a 2024? (Usa signo negativo si es una bajada.)",
+            "payload": {
+                "unit": "%"
+            },
+            "answer_key": {
+                "value": -10,
+                "tolerance": 0.01,
+                "expression": "(45000-50000)/50000*100"
+            },
+            "options": [],
+            "hints": [
+                "Variación porcentual = (valor nuevo − valor anterior) ÷ valor anterior × 100.",
+                "El valor anterior aquí es el de 2023."
+            ],
+            "explanation": "Método: fórmula de variación porcentual con el valor de partida como base. (45 000 − 50 000) ÷ 50 000 × 100 = −5 000 ÷ 50 000 × 100 = −10 %.",
+            "solution_steps": [
+                "Paso 1: identifica valor anterior (2023: 50 000) y nuevo (2024: 45 000).",
+                "Paso 2: diferencia: −5 000.",
+                "Paso 3: −5 000 ÷ 50 000 × 100 = −10 %."
+            ],
+            "common_mistakes": [
+                "Dividir entre el valor nuevo (daría −11,1 %) o usar 2022 como base."
+            ],
+            "tags": ["gráficos", "porcentajes"]
+        },
+        {
+            "code": "info-charts-08",
+            "family": "info-charts-f03",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Calcular la variación porcentual entre dos puntos de un gráfico.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Un gráfico de barras muestra los suscriptores de un boletín:\n- Enero: 800\n- Febrero: 1 000\n- Marzo: 1 300\n¿Cuál fue la variación porcentual de febrero a marzo? (Usa signo negativo si es una bajada.)",
+            "payload": {
+                "unit": "%"
+            },
+            "answer_key": {
+                "value": 30,
+                "tolerance": 0.01,
+                "expression": "(1300-1000)/1000*100"
+            },
+            "options": [],
+            "hints": [
+                "Variación porcentual = (valor nuevo − valor anterior) ÷ valor anterior × 100.",
+                "El valor anterior aquí es el de febrero."
+            ],
+            "explanation": "Método: fórmula de variación porcentual con el valor de partida como base. (1 300 − 1 000) ÷ 1 000 × 100 = 300 ÷ 1 000 × 100 = 30 %.",
+            "solution_steps": [
+                "Paso 1: valor anterior (febrero): 1 000; nuevo (marzo): 1 300.",
+                "Paso 2: diferencia: +300.",
+                "Paso 3: 300 ÷ 1 000 × 100 = 30 %."
+            ],
+            "common_mistakes": [
+                "Usar enero como base o dividir entre 1 300 (daría 23 %)."
+            ],
+            "tags": ["gráficos", "porcentajes"]
+        },
+        {
+            "code": "info-charts-09",
+            "family": "info-charts-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Detectar cuándo un eje vertical recortado exagera visualmente una diferencia y calcular la diferencia real.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un gráfico de barras compara las ventas de dos marcas: A vendió 102 unidades y B vendió 108. El eje vertical empieza en 100 y termina en 110. A simple vista, la barra de B parece cuatro veces más alta que la de A.\n¿Qué conclusión es correcta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "B vende cuatro veces más que A.",
+                    "correct": false,
+                    "mistake_tag": "truncated_axis",
+                    "error_category": "interpretation",
+                    "feedback": "La altura visible se mide desde 100, no desde 0: 2 frente a 8 unidades visibles, pero 102 frente a 108 reales."
+                },
+                {
+                    "key": "B",
+                    "label": "B vende 6 unidades más, es decir, un 60 % más.",
+                    "correct": false,
+                    "mistake_tag": "percent_of_axis",
+                    "error_category": "procedural",
+                    "feedback": "6 unidades sobre 102 es un 5,9 %, no un 60 %. El 60 % sale de compararlo con el rango del eje (10)."
+                },
+                {
+                    "key": "C",
+                    "label": "B vende alrededor de un 6 % más que A; la diferencia parece enorme porque el eje no empieza en 0.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "No se puede comparar sin ver la imagen del gráfico.",
+                    "correct": false,
+                    "mistake_tag": "data_ignored",
+                    "error_category": "strategy",
+                    "feedback": "Los valores están dados: no necesitas la imagen para compararlos."
+                }
+            ],
+            "hints": [
+                "Lee los valores, no las alturas: ¿desde dónde empieza el eje?",
+                "Diferencia relativa = (108 − 102) ÷ 102."
+            ],
+            "explanation": "Método: compara datos, no dibujos. Con el eje desde 100, A sobresale 2 unidades y B 8: por eso B parece 4 veces mayor. Diferencia real: (108 − 102) ÷ 102 ≈ 5,9 %, unos 6 %.",
+            "solution_steps": [
+                "Paso 1: el eje empieza en 100: las alturas visibles son 2 y 8.",
+                "Paso 2: valores reales: 102 y 108.",
+                "Paso 3: (108 − 102) ÷ 102 ≈ 0,059 → un 6 % más."
+            ],
+            "common_mistakes": [
+                "Juzgar la diferencia por la altura de las barras sin mirar dónde empieza el eje."
+            ],
+            "tags": ["gráficos", "escala-engañosa"]
+        },
+        {
+            "code": "info-charts-10",
+            "family": "info-charts-f04",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Detectar cuándo un eje vertical recortado exagera visualmente una diferencia y calcular la diferencia real.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Un gráfico de líneas muestra el tiempo medio de respuesta de un servicio. El eje vertical va de 195 ms a 205 ms. El lunes el valor es 198 ms y el viernes 202 ms. La línea sube desde casi abajo hasta casi arriba del gráfico.\n¿Qué conclusión es correcta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Aumentó unos 4 ms (alrededor de un 2 %); el eje recortado exagera la subida.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El tiempo de respuesta casi se duplicó.",
+                    "correct": false,
+                    "mistake_tag": "truncated_axis",
+                    "error_category": "interpretation",
+                    "feedback": "La línea recorre casi todo el alto porque el eje solo abarca 10 ms. Los valores reales son 198 y 202."
+                },
+                {
+                    "key": "C",
+                    "label": "Subió un 40 %.",
+                    "correct": false,
+                    "mistake_tag": "percent_of_axis",
+                    "error_category": "procedural",
+                    "feedback": "4 ms son el 40 % del rango del eje (10 ms), no del valor inicial (198 ms)."
+                },
+                {
+                    "key": "D",
+                    "label": "Bajó ligeramente.",
+                    "correct": false,
+                    "mistake_tag": "direction_misread",
+                    "error_category": "attention",
+                    "feedback": "De 198 a 202 ms el valor aumenta."
+                }
+            ],
+            "hints": [
+                "Calcula con los números, no con la forma de la línea.",
+                "Variación relativa = (202 − 198) ÷ 198."
+            ],
+            "explanation": "Método: lee los valores y el rango del eje. El eje solo cubre 10 ms, así que un cambio de 4 ms ocupa el 40 % del alto. Cambio real: 4 ÷ 198 ≈ 2 %.",
+            "solution_steps": [
+                "Paso 1: rango del eje: 195–205 ms (10 ms).",
+                "Paso 2: cambio: 202 − 198 = 4 ms.",
+                "Paso 3: 4 ÷ 198 ≈ 0,02 → un 2 %."
+            ],
+            "common_mistakes": [
+                "Calcular el porcentaje sobre el rango del eje en lugar de sobre el valor inicial."
+            ],
+            "tags": ["gráficos", "escala-engañosa"]
+        }
+    ]
+}

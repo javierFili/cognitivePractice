@@ -1,0 +1,737 @@
+{
+    "topic": "l4.spatial_planning",
+    "exercises": [
+        {
+            "code": "l4-spatial-01",
+            "family": "l4.spatial-planning-f01",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "learning_objective": "Planificar una ruta mínima en cuadrícula que pase por un punto intermedio obligatorio.",
+            "instructions": "Traza el camino casilla a casilla (solo movimientos horizontales o verticales). Debe pasar por los puntos obligatorios en el orden indicado y no atravesar muros. Se valora que sea el más corto.",
+            "prompt": "Un robot de almacén debe ir de la salida a la meta pasando por el punto de recogida marcado. Las casillas oscuras son estanterías. Traza la ruta más corta.",
+            "payload": {
+                "task": "grid_path",
+                "rows": 5,
+                "cols": 5,
+                "start": [0, 0],
+                "goal": [4, 4],
+                "walls": [
+                    [1, 1],
+                    [1, 2],
+                    [1, 3],
+                    [3, 1],
+                    [3, 2],
+                    [3, 3]
+                ],
+                "must_visit": [[2, 2]]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": ["Divide la ruta en dos tramos y resuelve cada uno."],
+            "explanation": "Las filas 2 y 4 del tablero están bloqueadas en el centro, así que para llegar a la recogida (centro) hay que entrar por un lateral: salida → bajar dos casillas por la columna izquierda → dos a la derecha = 4 movimientos. Desde el centro, salir por un lateral y bajar hasta la meta: otros 4. Total: 8 movimientos.",
+            "solution_steps": [
+                "Tramo 1: salida → recogida rodeando por un lateral, 4 movimientos.",
+                "Tramo 2: recogida → meta, 4 movimientos.",
+                "Total mínimo: 8."
+            ],
+            "common_mistakes": [
+                "Ir directo a la meta sin pasar por los puntos obligatorios.",
+                "Visitar los puntos en otro orden."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "working_memory",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra orientación espacial en una cuadrícula, planificación (dividir la ruta en tramos entre puntos obligatorios) y memoria de trabajo para sostener el orden de los puntos y los rodeos necesarios.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-02",
+            "family": "l4.spatial-planning-f01",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 3,
+            "estimated_seconds": 240,
+            "learning_objective": "Encadenar tramos mínimos entre varios puntos obligatorios en orden dentro de un laberinto.",
+            "instructions": "Traza el camino casilla a casilla (solo movimientos horizontales o verticales). Debe pasar por los puntos obligatorios en el orden indicado y no atravesar muros. Se valora que sea el más corto.",
+            "prompt": "Un robot de limpieza debe ir de la salida a la meta pasando, en este orden, por los dos puntos marcados. Las casillas oscuras son obstáculos. Traza la ruta más corta que respete el orden.",
+            "payload": {
+                "task": "grid_path",
+                "rows": 6,
+                "cols": 6,
+                "start": [5, 0],
+                "goal": [0, 5],
+                "walls": [
+                    [4, 1],
+                    [4, 2],
+                    [4, 3],
+                    [2, 2],
+                    [2, 3],
+                    [2, 4],
+                    [1, 1],
+                    [3, 4],
+                    [0, 3]
+                ],
+                "must_visit": [
+                    [3, 3],
+                    [0, 0]
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Resuelve cada tramo por separado: el camino más corto total es la suma de los tramos más cortos.",
+                "Busca los huecos entre los obstáculos antes de trazar."
+            ],
+            "explanation": "La ruta óptima se calcula por tramos: salida → primer punto, 5 movimientos; primer punto → segundo punto (esquina superior izquierda), 6; segundo punto → meta (esquina superior derecha), 7. Total: 18 movimientos. Sin la obligación del orden, el camino directo serían solo 10: el orden impuesto obliga a rodeos.",
+            "solution_steps": [
+                "Tramo 1: 5 movimientos.",
+                "Tramo 2: 6 movimientos.",
+                "Tramo 3: 7 movimientos → total 18."
+            ],
+            "common_mistakes": [
+                "Ir directo a la meta sin pasar por los puntos obligatorios.",
+                "Visitar los puntos en otro orden."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "working_memory",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra orientación espacial en una cuadrícula, planificación (dividir la ruta en tramos entre puntos obligatorios) y memoria de trabajo para sostener el orden de los puntos y los rodeos necesarios.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-03",
+            "family": "l4.spatial-planning-f01",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 4,
+            "estimated_seconds": 330,
+            "learning_objective": "Planificar una ruta mínima en un laberinto grande con varios puntos obligatorios y rodeos largos.",
+            "instructions": "Traza el camino casilla a casilla (solo movimientos horizontales o verticales). Debe pasar por los puntos obligatorios en el orden indicado y no atravesar muros. Se valora que sea el más corto.",
+            "prompt": "Un dron de inventario recorre un almacén de 8 × 8 casillas. Debe ir de la salida a la meta pasando, en este orden, por los dos puntos marcados. Las casillas oscuras son estanterías. Traza la ruta más corta.",
+            "payload": {
+                "task": "grid_path",
+                "rows": 8,
+                "cols": 8,
+                "start": [0, 0],
+                "goal": [7, 7],
+                "walls": [
+                    [0, 2],
+                    [1, 2],
+                    [2, 2],
+                    [3, 2],
+                    [5, 1],
+                    [5, 2],
+                    [5, 3],
+                    [5, 4],
+                    [2, 4],
+                    [2, 5],
+                    [2, 6],
+                    [3, 6],
+                    [4, 6],
+                    [6, 6],
+                    [7, 5],
+                    [1, 5]
+                ],
+                "must_visit": [
+                    [4, 4],
+                    [0, 7]
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Localiza primero los huecos de cada estantería larga.",
+                "Comprueba en cada tramo si hay un rodeo más corto por el otro lado."
+            ],
+            "explanation": "Por tramos: salida → primer punto (centro), 8 movimientos rodeando la estantería vertical; primer punto → segundo punto (esquina superior derecha), 9 movimientos, porque la estantería horizontal obliga a subir por un hueco; segundo punto → meta (esquina inferior derecha), 7 movimientos bajando en línea recta por la columna derecha. Total mínimo: 24.",
+            "solution_steps": [
+                "Tramo 1: 8 movimientos.",
+                "Tramo 2: 9 movimientos.",
+                "Tramo 3: 7 movimientos → total 24."
+            ],
+            "common_mistakes": [
+                "Ir directo a la meta sin pasar por los puntos obligatorios.",
+                "Visitar los puntos en otro orden."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "working_memory",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra orientación espacial en una cuadrícula, planificación (dividir la ruta en tramos entre puntos obligatorios) y memoria de trabajo para sostener el orden de los puntos y los rodeos necesarios.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-04",
+            "family": "l4.spatial-planning-f02",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Identificar la rotación de una pieza de cuatro casillas que encaja en un hueco.",
+            "instructions": "Gira la pieza (0°, 90°, 180° o 270°, en sentido horario) y colócala en el tablero de modo que rellene exactamente el hueco.",
+            "prompt": "El tablero de 3 × 3 tiene un hueco en forma de L. Gira la pieza y colócala para rellenarlo exactamente.",
+            "payload": {
+                "task": "rotate_fit",
+                "board": {
+                    "rows": 3,
+                    "cols": 3,
+                    "filled": [
+                        [0, 0],
+                        [0, 1],
+                        [0, 2],
+                        [1, 0],
+                        [1, 1]
+                    ]
+                },
+                "piece": [
+                    [0, 0],
+                    [1, 0],
+                    [2, 0],
+                    [2, 1]
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Fíjate dónde está la casilla que sobresale en el hueco y en la pieza."
+            ],
+            "explanation": "El hueco es una fila de tres casillas abajo con una casilla extra encima del extremo derecho. La pieza es una columna de tres con una casilla a la derecha del extremo inferior. Girándola 270° en sentido horario (es decir, 90° antihorario), la columna se tumba y la casilla extra queda arriba a la derecha: encaja en las dos filas inferiores del tablero.",
+            "solution_steps": [
+                "Describe el hueco: fila de 3 con una casilla encima del extremo derecho.",
+                "Gira la pieza 270° horario (90° antihorario).",
+                "Colócala en las dos filas inferiores."
+            ],
+            "common_mistakes": [
+                "Girar en sentido contrario al indicado.",
+                "Confundir una rotación con un reflejo (la pieza no se puede voltear)."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "visual_memory",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra rotación mental (comparar la forma de la pieza con la del hueco), memoria visual para retener la forma al girarla y resolución de problemas al probar orientaciones de forma sistemática.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-05",
+            "family": "l4.spatial-planning-f02",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Encajar una pieza de cinco casillas asimétrica probando rotaciones de forma ordenada.",
+            "instructions": "Gira la pieza (0°, 90°, 180° o 270°, en sentido horario) y colócala en el tablero de modo que rellene exactamente el hueco.",
+            "prompt": "El tablero de 4 × 4 tiene un hueco de cinco casillas. Gira la pieza y colócala de forma que lo rellene exactamente.",
+            "payload": {
+                "task": "rotate_fit",
+                "board": {
+                    "rows": 4,
+                    "cols": 4,
+                    "filled": [
+                        [0, 0],
+                        [0, 1],
+                        [0, 2],
+                        [0, 3],
+                        [1, 0],
+                        [1, 3],
+                        [2, 2],
+                        [2, 3],
+                        [3, 0],
+                        [3, 2],
+                        [3, 3]
+                    ]
+                },
+                "piece": [
+                    [0, 1],
+                    [1, 0],
+                    [1, 1],
+                    [1, 2],
+                    [2, 2]
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Compara solo los salientes: la parte central suele coincidir en varias rotaciones."
+            ],
+            "explanation": "El hueco tiene una columna central de tres casillas con dos salientes: uno a la derecha de la casilla superior y otro a la izquierda de la casilla del medio. La pieza, girada 270° en sentido horario (90° antihorario), reproduce esa forma. Las demás orientaciones dejan una casilla fuera.",
+            "solution_steps": [
+                "Localiza las casillas del hueco y su «esqueleto» central.",
+                "Prueba las cuatro rotaciones comparando dónde quedan los salientes.",
+                "La rotación de 270° encaja; colócala ocupando el hueco."
+            ],
+            "common_mistakes": [
+                "Girar en sentido contrario al indicado.",
+                "Confundir una rotación con un reflejo (la pieza no se puede voltear)."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "visual_memory",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra rotación mental (comparar la forma de la pieza con la del hueco), memoria visual para retener la forma al girarla y resolución de problemas al probar orientaciones de forma sistemática.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-06",
+            "family": "l4.spatial-planning-f02",
+            "context": "everyday",
+            "type": "diagram",
+            "format": "diagram",
+            "difficulty": 4,
+            "estimated_seconds": 240,
+            "learning_objective": "Rotar mentalmente una pieza de seis casillas para encajarla en un hueco irregular.",
+            "instructions": "Gira la pieza (0°, 90°, 180° o 270°, en sentido horario) y colócala en el tablero de modo que rellene exactamente el hueco.",
+            "prompt": "El tablero de 4 × 5 tiene un hueco de seis casillas con forma irregular. Gira la pieza y colócala de modo que lo rellene exactamente.",
+            "payload": {
+                "task": "rotate_fit",
+                "board": {
+                    "rows": 4,
+                    "cols": 5,
+                    "filled": [
+                        [0, 0],
+                        [0, 1],
+                        [0, 2],
+                        [0, 4],
+                        [1, 0],
+                        [1, 4],
+                        [2, 0],
+                        [2, 2],
+                        [2, 3],
+                        [2, 4],
+                        [3, 0],
+                        [3, 2],
+                        [3, 3],
+                        [3, 4]
+                    ]
+                },
+                "piece": [
+                    [0, 0],
+                    [0, 1],
+                    [1, 1],
+                    [2, 1],
+                    [2, 2],
+                    [2, 3]
+                ]
+            },
+            "answer_key": {},
+            "options": [],
+            "hints": [
+                "Empieza por alinear la parte más larga de la pieza con la del hueco.",
+                "Después comprueba los salientes."
+            ],
+            "explanation": "El hueco tiene una columna larga a la izquierda (tres casillas), un tramo horizontal en la segunda fila y una casilla saliente arriba a la derecha. La pieza tiene un tramo horizontal arriba, otro abajo y una columna central. Girada 90° en sentido horario, su columna queda como tramo horizontal y los extremos coinciden con los salientes del hueco.",
+            "solution_steps": [
+                "Identifica la parte más larga del hueco y la de la pieza.",
+                "Girar 90° horario convierte las filas de la pieza en columnas.",
+                "Comprueba que los dos salientes coinciden antes de colocarla."
+            ],
+            "common_mistakes": [
+                "Girar en sentido contrario al indicado.",
+                "Confundir una rotación con un reflejo (la pieza no se puede voltear)."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "visual_memory",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "problem_solving",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra rotación mental (comparar la forma de la pieza con la del hueco), memoria visual para retener la forma al girarla y resolución de problemas al probar orientaciones de forma sistemática.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-07",
+            "family": "l4.spatial-planning-f03",
+            "context": "abstract",
+            "type": "single_choice",
+            "format": "matrix",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Componer una rotación y un reflejo y localizar el resultado sobre una cuadrícula.",
+            "instructions": "Aplica las transformaciones en orden. Puedes dibujar la cuadrícula. Elige una opción.",
+            "prompt": "Una cuadrícula de 3 × 3 tiene una marca en la casilla de la esquina superior izquierda. Primero se gira la cuadrícula 90° en sentido horario. Después se refleja respecto a su eje vertical central (lo que está a la izquierda pasa a la derecha y viceversa). ¿Dónde queda la marca?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Esquina superior izquierda",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Esquina superior derecha",
+                    "correct": false,
+                    "feedback": "Esa es la posición tras el giro; falta aplicar el reflejo.",
+                    "mistake_tag": "step_skipped",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "C",
+                    "label": "Esquina inferior izquierda",
+                    "correct": false,
+                    "feedback": "Revisa el sentido del giro: en sentido horario la esquina superior izquierda va arriba a la derecha.",
+                    "mistake_tag": "rotation_direction",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "D",
+                    "label": "Esquina inferior derecha",
+                    "correct": false,
+                    "feedback": "Corresponde a girar 180°, no a girar 90° y reflejar.",
+                    "mistake_tag": "wrong_transformation",
+                    "error_category": "procedural"
+                }
+            ],
+            "hints": ["Haz las transformaciones de una en una."],
+            "explanation": "Al girar 90° en sentido horario, la esquina superior izquierda pasa a la esquina superior derecha. Al reflejar respecto al eje vertical, la derecha pasa a la izquierda: la marca vuelve a la esquina superior izquierda. Esta combinación equivale a reflejar respecto a la diagonal principal, que deja fija esa esquina.",
+            "solution_steps": [
+                "Giro 90° horario: superior izquierda → superior derecha.",
+                "Reflejo vertical: superior derecha → superior izquierda."
+            ],
+            "common_mistakes": ["Aplicar solo la primera transformación."],
+            "secondary_skills": [
+                {
+                    "skill": "working_memory",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "visual_memory",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra rotación y reflexión en 2D con memoria de trabajo para encadenar dos transformaciones sin perder la posición.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-08",
+            "family": "l4.spatial-planning-f03",
+            "context": "abstract",
+            "type": "single_choice",
+            "format": "matrix",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Simplificar una secuencia de rotaciones a una sola y aplicarla a una casilla con coordenadas.",
+            "instructions": "Las filas se cuentan de arriba abajo y las columnas de izquierda a derecha, empezando en 1. Elige una opción.",
+            "prompt": "En una cuadrícula de 4 × 4 hay una marca en la fila 1, columna 2. Se gira la cuadrícula 90° en sentido antihorario y, después, 180°. ¿En qué casilla queda la marca?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Fila 2, columna 4",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Fila 3, columna 1",
+                    "correct": false,
+                    "feedback": "Es la posición tras el primer giro; falta el de 180°.",
+                    "mistake_tag": "step_skipped",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "C",
+                    "label": "Fila 4, columna 3",
+                    "correct": false,
+                    "feedback": "Corresponde solo al giro de 180°.",
+                    "mistake_tag": "step_skipped",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "D",
+                    "label": "Fila 2, columna 1",
+                    "correct": false,
+                    "feedback": "Revisa el sentido: el giro resultante es horario.",
+                    "mistake_tag": "rotation_direction",
+                    "error_category": "procedural"
+                }
+            ],
+            "hints": ["Combina primero los dos giros en uno solo."],
+            "explanation": "90° antihorario + 180° equivalen a 270° antihorario, es decir, 90° en sentido horario. Con un giro de 90° horario en una cuadrícula de 4 × 4, la casilla (fila f, columna c) pasa a (fila c, columna 5 − f): (1, 2) → (2, 4). Comprobación por pasos: antihorario (1, 2) → (3, 1); 180° (3, 1) → (2, 4).",
+            "solution_steps": [
+                "Suma de giros: 90° antihorario + 180° = 90° horario.",
+                "Giro horario: (f, c) → (c, 5 − f).",
+                "(1, 2) → (2, 4)."
+            ],
+            "common_mistakes": [
+                "Confundir el sentido horario con el antihorario."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "working_memory",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "visual_memory",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Combina rotación mental, simplificación de transformaciones compuestas y memoria de trabajo para seguir coordenadas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-09",
+            "family": "l4.spatial-planning-f03",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "matrix",
+            "difficulty": 5,
+            "estimated_seconds": 210,
+            "learning_objective": "Aplicar una transformación compuesta a dos elementos de un plano a la vez y comprobar el resultado.",
+            "instructions": "Las filas se cuentan de arriba abajo y las columnas de izquierda a derecha, empezando en 1. Elige una opción.",
+            "prompt": "El plano de una sala es una cuadrícula de 5 × 5. La puerta está en la fila 1, columna 4, y la ventana en la fila 3, columna 5. Se gira el plano 90° en sentido horario y, después, se refleja respecto a su eje horizontal central (lo de arriba pasa abajo). ¿Dónde quedan la puerta y la ventana?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Puerta en fila 2, columna 5; ventana en fila 1, columna 3",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Puerta en fila 4, columna 1; ventana en fila 5, columna 3",
+                    "correct": false,
+                    "feedback": "Corresponde a reflejar respecto a la diagonal principal, no a esta secuencia.",
+                    "mistake_tag": "wrong_transformation",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "C",
+                    "label": "Puerta en fila 4, columna 5; ventana en fila 5, columna 3",
+                    "correct": false,
+                    "feedback": "Es el resultado tras el giro; falta el reflejo.",
+                    "mistake_tag": "step_skipped",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "D",
+                    "label": "Puerta en fila 5, columna 2; ventana en fila 3, columna 1",
+                    "correct": false,
+                    "feedback": "Revisa el sentido del giro y el eje del reflejo.",
+                    "mistake_tag": "rotation_direction",
+                    "error_category": "procedural"
+                }
+            ],
+            "hints": [
+                "Transforma cada elemento por separado y anota el resultado intermedio."
+            ],
+            "explanation": "Giro horario en 5 × 5: (f, c) → (c, 6 − f). Puerta (1, 4) → (4, 5); ventana (3, 5) → (5, 3). Reflejo horizontal: (f, c) → (6 − f, c). Puerta (4, 5) → (2, 5); ventana (5, 3) → (1, 3). En conjunto la transformación equivale a reflejar respecto a la diagonal secundaria: (f, c) → (6 − c, 6 − f).",
+            "solution_steps": [
+                "Giro horario: puerta → (4, 5); ventana → (5, 3).",
+                "Reflejo horizontal: puerta → (2, 5); ventana → (1, 3)."
+            ],
+            "common_mistakes": [
+                "Aplicar el reflejo sobre el eje vertical en lugar del horizontal."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "working_memory",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "visual_memory",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Exige rotación y reflexión encadenadas sobre dos elementos, memoria de trabajo para no mezclar sus coordenadas y comprobación sistemática.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-10",
+            "family": "l4.spatial-planning-f04",
+            "context": "abstract",
+            "type": "numeric",
+            "format": "sequence",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Seguir instrucciones de movimiento con giros relativos y calcular el desplazamiento final.",
+            "instructions": "Los giros son relativos a hacia dónde mira el robot en ese momento. La distancia se mide en pasos de cuadrícula: desplazamiento este-oeste más norte-sur.",
+            "prompt": "Un robot empieza en una casilla mirando al norte. Instrucciones: avanza 3, gira a la derecha, avanza 2, gira a la derecha, avanza 5, gira a la izquierda, avanza 4. ¿A cuántos pasos de cuadrícula termina del punto de partida?",
+            "payload": {},
+            "answer_key": {
+                "value": 8
+            },
+            "options": [],
+            "hints": ["Anota la dirección actual tras cada giro."],
+            "explanation": "Avanza 3 al norte: (0, 3). Gira a la derecha → este; avanza 2: (2, 3). Gira a la derecha → sur; avanza 5: (2, −2). Gira a la izquierda → este; avanza 4: (6, −2). Distancia: 6 + 2 = 8 pasos.",
+            "solution_steps": [
+                "Norte 3 → (0, 3); este 2 → (2, 3).",
+                "Sur 5 → (2, −2); este 4 → (6, −2).",
+                "|6| + |−2| = 8."
+            ],
+            "common_mistakes": [
+                "Interpretar «gira a la izquierda» respecto al norte fijo."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "working_memory",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra orientación espacial con giros relativos, memoria de trabajo para mantener la dirección y la posición, y comprensión de instrucciones encadenadas.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-11",
+            "family": "l4.spatial-planning-f04",
+            "context": "abstract",
+            "type": "numeric",
+            "format": "sequence",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Mantener la orientación tras giros relativos y medias vueltas para calcular la posición final.",
+            "instructions": "Los giros son relativos a la dirección actual. La distancia se mide en pasos de cuadrícula (este-oeste más norte-sur).",
+            "prompt": "Un robot empieza mirando al este. Instrucciones: avanza 4, gira a la izquierda, avanza 3, da media vuelta, avanza 7, gira a la derecha, avanza 2, gira a la derecha, avanza 1. ¿A cuántos pasos de cuadrícula termina del punto de partida?",
+            "payload": {},
+            "answer_key": {
+                "value": 5
+            },
+            "options": [],
+            "hints": ["Mirando al sur, girar a la derecha lleva al oeste."],
+            "explanation": "Este 4: (4, 0). Izquierda → norte; avanza 3: (4, 3). Media vuelta → sur; avanza 7: (4, −4). Derecha (mirando al sur) → oeste; avanza 2: (2, −4). Derecha (mirando al oeste) → norte; avanza 1: (2, −3). Distancia: 2 + 3 = 5.",
+            "solution_steps": [
+                "(4, 0) → norte 3 → (4, 3).",
+                "Media vuelta → sur 7 → (4, −4).",
+                "Oeste 2 → (2, −4); norte 1 → (2, −3) → 5 pasos."
+            ],
+            "common_mistakes": [
+                "Equivocar el giro a la derecha cuando el robot mira al sur."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "working_memory",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Combina orientación espacial (giros relativos desde direcciones distintas del norte), memoria de trabajo y seguimiento de instrucciones.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-spatial-12",
+            "family": "l4.spatial-planning-f04",
+            "context": "everyday",
+            "type": "numeric",
+            "format": "sequence",
+            "difficulty": 5,
+            "estimated_seconds": 210,
+            "learning_objective": "Seguir un recorrido en tres dimensiones con giros relativos y calcular el desplazamiento total.",
+            "instructions": "Los giros son relativos a la dirección horizontal actual; subir y bajar no cambian esa dirección. La distancia es la suma de los desplazamientos este-oeste, norte-sur y vertical.",
+            "prompt": "Un dron empieza en el suelo mirando al norte. Instrucciones: sube 3, avanza 4, gira a la derecha, avanza 2, baja 1, gira a la derecha, avanza 6, sube 2, gira a la izquierda, avanza 1. ¿A cuántos pasos (sumando las tres direcciones) termina del punto de partida?",
+            "payload": {},
+            "answer_key": {
+                "value": 9
+            },
+            "options": [],
+            "hints": ["Lleva por separado la altura y la posición horizontal."],
+            "explanation": "Sube 3 (altura 3). Norte 4: (0, 4). Derecha → este; avanza 2: (2, 4). Baja 1 (altura 2). Derecha → sur; avanza 6: (2, −2). Sube 2 (altura 4). Izquierda (mirando al sur) → este; avanza 1: (3, −2). Posición final: 3 al este, 2 al sur y 4 de altura. Total: 3 + 2 + 4 = 9.",
+            "solution_steps": [
+                "Altura: +3 −1 +2 = 4.",
+                "Horizontal: norte 4, este 2, sur 6, este 1 → (3, −2).",
+                "3 + 2 + 4 = 9."
+            ],
+            "common_mistakes": [
+                "Olvidar que subir y bajar no cambian la dirección."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "working_memory",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "spatial_3d",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra orientación en 3D, memoria de trabajo (dirección, posición y altura a la vez) y planificación del cálculo separando ejes.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        }
+    ]
+}

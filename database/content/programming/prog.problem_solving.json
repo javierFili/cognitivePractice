@@ -1,0 +1,269 @@
+{
+    "topic": "prog.problem_solving",
+    "exercises": [
+        {
+            "code": "prog-ps-001",
+            "type": "short_programming",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Contar frecuencias con un objeto/mapa usando un valor por defecto.",
+            "instructions": "Completa el hueco con una expresión.",
+            "prompt": "Completa la función que cuenta cuántas veces aparece cada palabra.",
+            "payload": {
+                "language": "javascript",
+                "template": "function contar(palabras) {\n  const conteo = {};\n  for (const p of palabras) {\n    conteo[p] = ___1___;\n  }\n  return conteo;\n}",
+                "description": "contar([\"get\", \"post\", \"get\"]) → { get: 2, post: 1 }"
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": [
+                        "(conteo[p] || 0) + 1",
+                        "(conteo[p] ?? 0) + 1",
+                        "1 + (conteo[p] || 0)",
+                        "1 + (conteo[p] ?? 0)",
+                        "conteo[p] ? conteo[p] + 1 : 1",
+                        "conteo[p] === undefined ? 1 : conteo[p] + 1",
+                        "p in conteo ? conteo[p] + 1 : 1"
+                    ]
+                }
+            },
+            "options": [],
+            "hints": [
+                "La primera vez que aparece una palabra, conteo[p] es undefined.",
+                "Necesitas tomar 0 cuando no existe y sumar 1."
+            ],
+            "explanation": "conteo[p] es undefined la primera vez; (conteo[p] || 0) lo convierte en 0, y + 1 suma la aparición actual. Las siguientes veces se toma el valor existente.",
+            "solution_steps": [
+                "Primera aparición: (undefined || 0) + 1 = 1.",
+                "Siguientes: valor anterior + 1."
+            ],
+            "common_mistakes": [
+                "Escribir conteo[p] + 1 sin valor por defecto (undefined + 1 = NaN).",
+                "Olvidar los paréntesis: conteo[p] || 0 + 1 se evalúa como conteo[p] || 1."
+            ],
+            "tags": ["resolución de problemas", "frecuencias", "javascript"]
+        },
+        {
+            "code": "prog-ps-002",
+            "type": "short_programming",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Implementar la comprobación de palíndromo con dos índices.",
+            "instructions": "Completa los huecos.",
+            "prompt": "Completa la función PHP que comprueba si una cadena es un palíndromo (se lee igual al derecho y al revés).",
+            "payload": {
+                "language": "php",
+                "template": "function esPalindromo(string $s): bool {\n    $i = 0;\n    $j = strlen($s) - 1;\n    while (___1___) {\n        if ($s[$i] !== $s[$j]) {\n            return ___2___;\n        }\n        $i++;\n        ___3___;\n    }\n    return true;\n}",
+                "description": "esPalindromo(\"reconocer\") → true; esPalindromo(\"server\") → false."
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["$i < $j", "$j > $i", "$i <= $j", "$j >= $i"],
+                    "2": ["false"],
+                    "3": ["$j--", "--$j", "$j -= 1", "$j = $j - 1"]
+                }
+            },
+            "options": [],
+            "hints": [
+                "Un índice avanza desde el principio y otro retrocede desde el final.",
+                "En cuanto dos letras no coincidan ya conoces la respuesta.",
+                "Se para cuando los índices se cruzan."
+            ],
+            "explanation": "Se comparan los extremos y se avanza hacia el centro. Si alguna pareja no coincide, no es palíndromo (false). Si los índices se cruzan sin fallos, sí lo es.",
+            "solution_steps": [
+                "Condición: $i < $j.",
+                "Si difieren → return false.",
+                "Avanzar $i y retroceder $j."
+            ],
+            "common_mistakes": [
+                "Incrementar $j en vez de decrementarlo.",
+                "Devolver true dentro del bucle tras la primera coincidencia."
+            ],
+            "tags": ["resolución de problemas", "dos punteros", "php"]
+        },
+        {
+            "code": "prog-ps-003",
+            "type": "algorithm_design",
+            "difficulty": 5,
+            "estimated_seconds": 150,
+            "learning_objective": "Diseñar el algoritmo «dos números que suman un objetivo» en un solo recorrido con un mapa.",
+            "instructions": "Ordena los pasos del algoritmo.",
+            "prompt": "Dado un array de importes y un objetivo, encuentra los índices de dos importes DISTINTOS que sumen el objetivo, recorriendo el array una sola vez. Ordena los pasos.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "…si no, guardar vistos[x] = i y seguir"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Crear un mapa vacío «vistos» (valor → índice)"
+                    },
+                    {
+                        "id": "c",
+                        "label": "…calcular complemento = objetivo − x"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Recorrer el array: para cada índice i con valor x…"
+                    },
+                    {
+                        "id": "e",
+                        "label": "…si complemento está en «vistos», devolver [vistos[complemento], i]"
+                    },
+                    {
+                        "id": "f",
+                        "label": "Si el recorrido termina, devolver «no encontrado»"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "d", "c", "e", "a", "f"]
+            },
+            "options": [],
+            "hints": [
+                "Para cada x, el número que falta es objetivo − x.",
+                "Comprueba si el complemento ya apareció ANTES de guardar x: así no emparejas un elemento consigo mismo."
+            ],
+            "explanation": "El mapa recuerda los valores ya vistos. Para cada x se calcula el complemento y se busca en el mapa; si está, hay solución. Solo después se guarda x. Si se guardara antes, con objetivo 10 y x = 5 el algoritmo devolvería el mismo 5 dos veces.",
+            "solution_steps": [
+                "Crear el mapa.",
+                "Recorrer.",
+                "Calcular el complemento.",
+                "Buscarlo en el mapa.",
+                "Si no, guardar x.",
+                "Al final, no encontrado."
+            ],
+            "common_mistakes": [
+                "Guardar x antes de buscar el complemento.",
+                "Usar dos bucles anidados (funciona, pero es O(n²))."
+            ],
+            "tags": ["resolución de problemas", "mapa", "algoritmo"]
+        },
+        {
+            "code": "prog-ps-004",
+            "type": "short_programming",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Eliminar duplicados manteniendo el orden con un Set en Java.",
+            "instructions": "Completa el hueco con una condición.",
+            "prompt": "Completa el método Java que elimina duplicados conservando el orden de la primera aparición.",
+            "payload": {
+                "language": "java",
+                "template": "public static List<Integer> sinDuplicados(List<Integer> nums) {\n    Set<Integer> vistos = new HashSet<>();\n    List<Integer> res = new ArrayList<>();\n    for (int n : nums) {\n        if (___1___) {\n            vistos.add(n);\n            res.add(n);\n        }\n    }\n    return res;\n}",
+                "description": "sinDuplicados([3, 1, 3, 2, 1]) → [3, 1, 2]"
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": [
+                        "!vistos.contains(n)",
+                        "vistos.contains(n) == false",
+                        "false == vistos.contains(n)"
+                    ]
+                }
+            },
+            "options": [],
+            "hints": [
+                "Solo se añade a res la primera vez que aparece cada número.",
+                "Set tiene un método para saber si ya contiene un valor."
+            ],
+            "explanation": "El Set guarda los números ya vistos; contains es muy rápido (O(1) de media). Si n no se ha visto, se marca y se añade al resultado, que conserva el orden.",
+            "solution_steps": [
+                "Condición: el número no se ha visto → !vistos.contains(n).",
+                "Dentro: marcar como visto y añadir al resultado."
+            ],
+            "common_mistakes": [
+                "Escribir vistos.contains(n) sin negar (el resultado quedaría vacío).",
+                "Buscar en res con un bucle (O(n²))."
+            ],
+            "tags": ["resolución de problemas", "set", "java"]
+        },
+        {
+            "code": "prog-ps-005",
+            "type": "code_tracing",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Trazar un algoritmo de contador para validar paréntesis balanceados.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código?",
+            "payload": {
+                "language": "javascript",
+                "code": "function balanceado(s) {\n  let n = 0;\n  for (const c of s) {\n    if (c === \"(\") n++;\n    else if (c === \")\") n--;\n    if (n < 0) return false;\n  }\n  return n === 0;\n}\nconsole.log([balanceado(\"(()())\"), balanceado(\"())(\"), balanceado(\"((\")].join(\" \"));"
+            },
+            "answer_key": {
+                "output": "true false false",
+                "accepted": ["true false false"]
+            },
+            "options": [],
+            "hints": [
+                "n sube con ( y baja con ).",
+                "Si n se vuelve negativo, hay un ) sin pareja.",
+                "Al final n debe ser 0."
+            ],
+            "explanation": "\"(()())\": n = 1,2,1,2,1,0 → true. \"())(\": n = 1,0,-1 → false inmediatamente. \"((\": termina con n = 2 → false.",
+            "solution_steps": [
+                "(()()) → acaba en 0 sin negativos → true.",
+                "())( → llega a -1 → false.",
+                "(( → acaba en 2 → false."
+            ],
+            "common_mistakes": [
+                "Pensar que \"())(\" está balanceado porque tiene el mismo número de ( que de )."
+            ],
+            "tags": ["resolución de problemas", "paréntesis", "javascript"]
+        },
+        {
+            "code": "prog-ps-006",
+            "type": "algorithm_design",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Diseñar la mezcla (merge) de dos listas ordenadas.",
+            "instructions": "Ordena los pasos del algoritmo.",
+            "prompt": "Tienes dos listas de timestamps ya ordenadas, A y B, de dos servidores. Quieres una sola lista ordenada sin volver a ordenar desde cero. Ordena los pasos.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Añadir a resultado los elementos que queden de A (desde i) y de B (desde j)"
+                    },
+                    {
+                        "id": "b",
+                        "label": "i ← 0, j ← 0, resultado ← lista vacía"
+                    },
+                    {
+                        "id": "c",
+                        "label": "…si A[i] <= B[j], añadir A[i] a resultado e incrementar i; si no, añadir B[j] e incrementar j"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Mientras i < longitud(A) y j < longitud(B):"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Devolver resultado"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "d", "c", "a", "e"]
+            },
+            "options": [],
+            "hints": [
+                "Necesitas un índice para cada lista.",
+                "Cuando una lista se acaba, la otra puede tener elementos pendientes."
+            ],
+            "explanation": "Se avanza con un índice en cada lista tomando siempre el menor de los dos elementos actuales. Cuando una se agota, se copian los restantes de la otra (ya ordenados). Coste O(n + m).",
+            "solution_steps": [
+                "Inicializar índices y resultado.",
+                "Bucle mientras queden elementos en ambas.",
+                "Tomar el menor y avanzar su índice.",
+                "Copiar los restantes.",
+                "Devolver."
+            ],
+            "common_mistakes": [
+                "Olvidar copiar los elementos restantes.",
+                "Concatenar y ordenar todo de nuevo (más lento)."
+            ],
+            "tags": ["resolución de problemas", "merge", "algoritmo"]
+        }
+    ]
+}

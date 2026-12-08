@@ -1,0 +1,452 @@
+{
+    "topic": "instr.multistep",
+    "exercises": [
+        {
+            "code": "instr-multistep-01",
+            "family": "instr-multistep-f01",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Ejecutar una secuencia de operaciones en el orden indicado, anotando el valor intermedio de cada paso.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Sigue las instrucciones en orden y anota el resultado de cada paso:\n1. Empieza con 7.\n2. Multiplícalo por 3.\n3. Súmale 5.\n4. Divide el resultado entre 2.\n5. Réstale 4.\n¿Qué número obtienes al final?",
+            "payload": {},
+            "answer_key": {
+                "value": 9,
+                "tolerance": 0.001,
+                "expression": "((7*3+5)/2)-4"
+            },
+            "options": [],
+            "hints": [
+                "Escribe el valor después de cada instrucción; no intentes hacerlo todo de cabeza.",
+                "Comprueba que aplicas cada operación al resultado del paso anterior."
+            ],
+            "explanation": "Método: tabla de una columna con el valor tras cada paso. 7 → 21 → 26 → 13 → 9. Resultado: 9.",
+            "solution_steps": [
+                "Paso 1: escribe el número inicial.",
+                "Paso 2: aplica cada instrucción al resultado anterior: 7 → 21 → 26 → 13 → 9.",
+                "Paso 3: el último valor es 9."
+            ],
+            "common_mistakes": [
+                "Aplicar una operación al número inicial en lugar de al resultado del paso anterior."
+            ],
+            "tags": ["instrucciones", "secuencia"]
+        },
+        {
+            "code": "instr-multistep-02",
+            "family": "instr-multistep-f01",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Ejecutar una secuencia de operaciones en el orden indicado, anotando el valor intermedio de cada paso.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Sigue las instrucciones en orden y anota el resultado de cada paso:\n1. Empieza con 12.\n2. Réstale 4.\n3. Multiplica por 5.\n4. Divide entre 10.\n5. Súmale 6.\n¿Qué número obtienes al final?",
+            "payload": {},
+            "answer_key": {
+                "value": 10,
+                "tolerance": 0.001,
+                "expression": "((12-4)*5/10)+6"
+            },
+            "options": [],
+            "hints": [
+                "Escribe el valor después de cada instrucción; no intentes hacerlo todo de cabeza.",
+                "Comprueba que aplicas cada operación al resultado del paso anterior."
+            ],
+            "explanation": "Método: tabla de una columna con el valor tras cada paso. 12 → 8 → 40 → 4 → 10. Resultado: 10.",
+            "solution_steps": [
+                "Paso 1: escribe el número inicial.",
+                "Paso 2: aplica cada instrucción al resultado anterior: 12 → 8 → 40 → 4 → 10.",
+                "Paso 3: el último valor es 10."
+            ],
+            "common_mistakes": [
+                "Aplicar una operación al número inicial en lugar de al resultado del paso anterior."
+            ],
+            "tags": ["instrucciones", "secuencia"]
+        },
+        {
+            "code": "instr-multistep-03",
+            "family": "instr-multistep-f01",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Ejecutar una secuencia de operaciones en el orden indicado, anotando el valor intermedio de cada paso.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Sigue las instrucciones en orden y anota el resultado de cada paso:\n1. Empieza con 14.\n2. Duplícalo.\n3. Réstale 3.\n4. Divide entre 5.\n5. Eleva el resultado al cuadrado.\n¿Qué número obtienes al final?",
+            "payload": {},
+            "answer_key": {
+                "value": 25,
+                "tolerance": 0.001,
+                "expression": "((14*2-3)/5)^2"
+            },
+            "options": [],
+            "hints": [
+                "Escribe el valor después de cada instrucción; no intentes hacerlo todo de cabeza.",
+                "Comprueba que aplicas cada operación al resultado del paso anterior."
+            ],
+            "explanation": "Método: tabla de una columna con el valor tras cada paso. 14 → 28 → 25 → 5 → 25. Resultado: 25.",
+            "solution_steps": [
+                "Paso 1: escribe el número inicial.",
+                "Paso 2: aplica cada instrucción al resultado anterior: 14 → 28 → 25 → 5 → 25.",
+                "Paso 3: el último valor es 25."
+            ],
+            "common_mistakes": [
+                "Aplicar una operación al número inicial en lugar de al resultado del paso anterior."
+            ],
+            "tags": ["instrucciones", "secuencia"]
+        },
+        {
+            "code": "instr-multistep-04",
+            "family": "instr-multistep-f02",
+            "context": "abstract",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Aplicar varias transformaciones a una palabra en el orden indicado y predecir el resultado.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Toma la palabra CASA y aplica en orden:\n1. Escríbela al revés.\n2. Cambia cada A por E.\n3. Añade una S al final.\n¿Qué palabra obtienes?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "ASACS",
+                    "correct": false,
+                    "mistake_tag": "step_skipped",
+                    "error_category": "incomplete",
+                    "feedback": "Te has saltado el paso 2: quedan letras A que debían cambiarse por E."
+                },
+                {
+                    "key": "B",
+                    "label": "ESECS",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "ESEC",
+                    "correct": false,
+                    "mistake_tag": "step_skipped",
+                    "error_category": "incomplete",
+                    "feedback": "Falta el paso 3: añadir la S final."
+                },
+                {
+                    "key": "D",
+                    "label": "SESEC",
+                    "correct": false,
+                    "mistake_tag": "step_misapplied",
+                    "error_category": "attention",
+                    "feedback": "La S debe ir al final, no al principio."
+                }
+            ],
+            "hints": [
+                "Escribe la palabra que resulta tras cada paso.",
+                "Paso 1: CASA al revés es ASAC."
+            ],
+            "explanation": "Método: anota el estado tras cada paso. CASA → (al revés) ASAC → (A por E) ESEC → (S al final) ESECS.",
+            "solution_steps": [
+                "Paso 1: CASA → ASAC.",
+                "Paso 2: ASAC → ESEC.",
+                "Paso 3: ESEC → ESECS."
+            ],
+            "common_mistakes": ["Saltarse un paso al hacerlo de memoria."],
+            "tags": ["instrucciones", "palabras"]
+        },
+        {
+            "code": "instr-multistep-05",
+            "family": "instr-multistep-f02",
+            "context": "abstract",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Aplicar varias transformaciones a una palabra en el orden indicado y predecir el resultado.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Toma la palabra LIBRO y aplica en orden:\n1. Quita la primera letra.\n2. Mueve la última letra al principio.\n3. Duplica la letra que quede en segunda posición.\n¿Qué palabra obtienes?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "OIBR",
+                    "correct": false,
+                    "mistake_tag": "step_skipped",
+                    "error_category": "incomplete",
+                    "feedback": "Falta el paso 3: duplicar la letra de la segunda posición."
+                },
+                {
+                    "key": "B",
+                    "label": "OLLIBR",
+                    "correct": false,
+                    "mistake_tag": "step_skipped",
+                    "error_category": "incomplete",
+                    "feedback": "Te has saltado el paso 1: la L inicial debía desaparecer."
+                },
+                {
+                    "key": "C",
+                    "label": "OIBBR",
+                    "correct": false,
+                    "mistake_tag": "step_misapplied",
+                    "error_category": "attention",
+                    "feedback": "Has duplicado la tercera letra (B). La segunda letra de OIBR es la I."
+                },
+                {
+                    "key": "D",
+                    "label": "OIIBR",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Escribe la palabra tras cada paso.",
+                "Tras el paso 1 tienes IBRO."
+            ],
+            "explanation": "Método: anota el estado tras cada paso. LIBRO → (quitar la primera) IBRO → (última al principio) OIBR → (duplicar la segunda letra, I) OIIBR.",
+            "solution_steps": [
+                "Paso 1: LIBRO → IBRO.",
+                "Paso 2: IBRO → OIBR.",
+                "Paso 3: la segunda letra es I → OIIBR."
+            ],
+            "common_mistakes": [
+                "Aplicar el paso 3 sobre la palabra original en lugar de sobre la ya transformada."
+            ],
+            "tags": ["instrucciones", "palabras"]
+        },
+        {
+            "code": "instr-multistep-06",
+            "family": "instr-multistep-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Aplicar varias transformaciones a una lista en el orden indicado y predecir el resultado.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Tienes la lista [3, 8, 1, 6]. Aplica en orden:\n1. Ordénala de menor a mayor.\n2. Elimina el primer elemento.\n3. Añade 5 al final.\n4. Invierte la lista.\n¿Cómo queda?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "[5, 8, 6, 3]",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "[8, 6, 3, 5]",
+                    "correct": false,
+                    "mistake_tag": "steps_reordered",
+                    "error_category": "procedural",
+                    "feedback": "Has invertido antes de añadir el 5: el orden de los pasos 3 y 4 importa."
+                },
+                {
+                    "key": "C",
+                    "label": "[5, 6, 1, 8]",
+                    "correct": false,
+                    "mistake_tag": "step_skipped",
+                    "error_category": "incomplete",
+                    "feedback": "Te has saltado el paso 1: la lista no se ordenó antes de eliminar."
+                },
+                {
+                    "key": "D",
+                    "label": "[5, 6, 3, 1]",
+                    "correct": false,
+                    "mistake_tag": "step_misapplied",
+                    "error_category": "attention",
+                    "feedback": "En el paso 2 había que eliminar el primer elemento, no el último."
+                }
+            ],
+            "hints": [
+                "Escribe la lista completa después de cada paso.",
+                "Tras el paso 1: [1, 3, 6, 8]."
+            ],
+            "explanation": "Método: tabla de estados de la lista. [3, 8, 1, 6] → ordenar [1, 3, 6, 8] → quitar el primero [3, 6, 8] → añadir 5 [3, 6, 8, 5] → invertir [5, 8, 6, 3].",
+            "solution_steps": [
+                "Paso 1: [1, 3, 6, 8].",
+                "Paso 2: [3, 6, 8].",
+                "Paso 3: [3, 6, 8, 5].",
+                "Paso 4: [5, 8, 6, 3]."
+            ],
+            "common_mistakes": ["Cambiar el orden de los pasos."],
+            "tags": ["instrucciones", "listas"]
+        },
+        {
+            "code": "instr-multistep-07",
+            "family": "instr-multistep-f03",
+            "context": "abstract",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Detectar qué paso de una secuencia de instrucciones se aplicó mal revisando cada transición.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Instrucciones: empieza con 6. (1) Suma 4. (2) Multiplica por 3. (3) Resta 6. (4) Divide entre 4.\nMarta anotó los resultados: 10 → 30 → 26 → 6,5.\n¿En qué paso se equivocó?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En el paso 3.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "En el paso 4.",
+                    "correct": false,
+                    "mistake_tag": "error_propagation_confused",
+                    "error_category": "reasoning",
+                    "feedback": "26 ÷ 4 = 6,5: el paso 4 se aplicó bien a lo que tenía. El resultado final es incorrecto porque arrastra un error anterior."
+                },
+                {
+                    "key": "C",
+                    "label": "En el paso 2.",
+                    "correct": false,
+                    "mistake_tag": "wrong_step_located",
+                    "error_category": "attention",
+                    "feedback": "10 × 3 = 30: ese paso es correcto."
+                },
+                {
+                    "key": "D",
+                    "label": "En ninguno.",
+                    "correct": false,
+                    "mistake_tag": "no_error_seen",
+                    "error_category": "haste",
+                    "feedback": "Revisa cada transición: 30 − 6 no es 26."
+                }
+            ],
+            "hints": [
+                "Comprueba cada flecha por separado: ¿el número de la derecha sale de aplicar la instrucción al de la izquierda?",
+                "Distingue el paso donde nace el error de los pasos que solo lo arrastran."
+            ],
+            "explanation": "Método: verifica transición a transición. 6 + 4 = 10 ✓. 10 × 3 = 30 ✓. 30 − 6 = 24, pero anotó 26 ✗. 26 ÷ 4 = 6,5 (aplicado bien, pero sobre un valor erróneo). El error está en el paso 3; el resultado correcto sería 24 ÷ 4 = 6.",
+            "solution_steps": [
+                "Paso 1: revisa 6 → 10 y 10 → 30: correctos.",
+                "Paso 2: 30 − 6 = 24 ≠ 26: aquí está el error.",
+                "Paso 3: el paso 4 solo arrastra el error."
+            ],
+            "common_mistakes": [
+                "Señalar el último paso porque el resultado final es incorrecto."
+            ],
+            "tags": ["instrucciones", "detectar-error"]
+        },
+        {
+            "code": "instr-multistep-08",
+            "family": "instr-multistep-f03",
+            "context": "abstract",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Detectar qué paso de una secuencia de instrucciones se aplicó mal revisando cada transición.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Instrucciones: empieza con 50. (1) Resta 10. (2) Divide entre 4. (3) Suma 5. (4) Multiplica por 2.\nPablo anotó los resultados: 40 → 8 → 13 → 26.\n¿En qué paso se equivocó?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En el paso 4.",
+                    "correct": false,
+                    "mistake_tag": "error_propagation_confused",
+                    "error_category": "reasoning",
+                    "feedback": "13 × 2 = 26: el paso 4 está bien aplicado; solo arrastra un error anterior."
+                },
+                {
+                    "key": "B",
+                    "label": "En el paso 3.",
+                    "correct": false,
+                    "mistake_tag": "error_propagation_confused",
+                    "error_category": "reasoning",
+                    "feedback": "8 + 5 = 13: ese paso se aplicó bien a su entrada."
+                },
+                {
+                    "key": "C",
+                    "label": "En el paso 2.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "En el paso 1.",
+                    "correct": false,
+                    "mistake_tag": "wrong_step_located",
+                    "error_category": "attention",
+                    "feedback": "50 − 10 = 40: correcto."
+                }
+            ],
+            "hints": [
+                "Comprueba cada flecha por separado.",
+                "¿40 dividido entre 4 da 8?"
+            ],
+            "explanation": "Método: verifica transición a transición. 50 − 10 = 40 ✓. 40 ÷ 4 = 10, pero anotó 8 ✗ (dividió entre 5). 8 + 5 = 13 y 13 × 2 = 26 están bien aplicados, pero arrastran el error. El resultado correcto sería (10 + 5) × 2 = 30.",
+            "solution_steps": [
+                "Paso 1: 50 → 40 correcto.",
+                "Paso 2: 40 ÷ 4 = 10 ≠ 8: error.",
+                "Paso 3: los pasos siguientes solo lo propagan."
+            ],
+            "common_mistakes": [
+                "Confundir el paso donde aparece el error con los que lo arrastran."
+            ],
+            "tags": ["instrucciones", "detectar-error"]
+        },
+        {
+            "code": "instr-multistep-09",
+            "family": "instr-multistep-f04",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Ejecutar una instrucción condicional repetida varias veces, decidiendo en cada vuelta qué rama aplicar.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Empieza con 5. Repite 4 veces la siguiente instrucción:\n- Si el número es par, divídelo entre 2.\n- Si es impar, multiplícalo por 3 y súmale 1.\n¿Qué número tienes al final?",
+            "payload": {},
+            "answer_key": {
+                "value": 2,
+                "tolerance": 0.001,
+                "expression": "2"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con columnas: vuelta, número, ¿par o impar?, resultado.",
+                "En la vuelta 1, 5 es impar."
+            ],
+            "explanation": "Método: tabla de estados con la condición evaluada en cada vuelta. Vuelta 1: 5 impar → 16. Vuelta 2: 16 par → 8. Vuelta 3: 8 par → 4. Vuelta 4: 4 par → 2. Resultado: 2.",
+            "solution_steps": [
+                "Paso 1: tabla vuelta / valor / condición.",
+                "Paso 2: 5 → 16 → 8 → 4 → 2.",
+                "Paso 3: tras 4 vueltas, 2."
+            ],
+            "common_mistakes": [
+                "Hacer una vuelta de más o de menos al no anotar el contador."
+            ],
+            "tags": ["instrucciones", "condicionales"]
+        },
+        {
+            "code": "instr-multistep-10",
+            "family": "instr-multistep-f04",
+            "context": "abstract",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Ejecutar una instrucción condicional repetida varias veces, decidiendo en cada vuelta qué rama aplicar.",
+            "instructions": "Escribe el resultado como número.",
+            "prompt": "Empieza con 7. Repite 4 veces la siguiente instrucción:\n- Si el número es múltiplo de 3, divídelo entre 3.\n- Si no lo es, súmale 2.\n¿Qué número tienes al final?",
+            "payload": {},
+            "answer_key": {
+                "value": 3,
+                "tolerance": 0.001,
+                "expression": "3"
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con columnas: vuelta, número, ¿múltiplo de 3?, resultado.",
+                "En la vuelta 1, 7 no es múltiplo de 3."
+            ],
+            "explanation": "Método: tabla de estados. Vuelta 1: 7 no es múltiplo de 3 → 9. Vuelta 2: 9 sí → 3. Vuelta 3: 3 sí → 1. Vuelta 4: 1 no → 3. Resultado: 3.",
+            "solution_steps": [
+                "Paso 1: tabla vuelta / valor / condición.",
+                "Paso 2: 7 → 9 → 3 → 1 → 3.",
+                "Paso 3: tras 4 vueltas, 3."
+            ],
+            "common_mistakes": [
+                "Detenerse al llegar a 1 aunque falten vueltas."
+            ],
+            "tags": ["instrucciones", "condicionales"]
+        }
+    ]
+}

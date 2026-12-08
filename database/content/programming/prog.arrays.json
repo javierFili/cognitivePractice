@@ -1,0 +1,264 @@
+{
+    "topic": "prog.arrays",
+    "exercises": [
+        {
+            "code": "prog-arr-001",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Encadenar filter y map en JavaScript.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código?",
+            "payload": {
+                "language": "javascript",
+                "code": "const precios = [10, 25, 40, 5];\nconst r = precios.filter(p => p > 9).map(p => p * 2);\nconsole.log(r.join(\",\"));"
+            },
+            "answer_key": {
+                "output": "20,50,80",
+                "accepted": ["20,50,80"]
+            },
+            "options": [],
+            "hints": [
+                "Primero se filtra, luego se transforma lo que queda.",
+                "join(\",\") une con comas sin espacios."
+            ],
+            "explanation": "filter deja [10, 25, 40] (5 no es > 9). map duplica: [20, 50, 80]. join produce \"20,50,80\".",
+            "solution_steps": [
+                "filter(p > 9) → [10, 25, 40].",
+                "map(p * 2) → [20, 50, 80].",
+                "join(\",\") → 20,50,80."
+            ],
+            "common_mistakes": [
+                "Aplicar map antes del filter (incluiría el 5 → 10).",
+                "Excluir el 10 por confundir > 9 con > 10."
+            ],
+            "tags": ["arrays", "map", "filter", "javascript"]
+        },
+        {
+            "code": "prog-arr-002",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Seguir un array_reduce en PHP con acumulador inicial.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP?",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$pedidos = [3, 7, 2];\n$total = array_reduce($pedidos, fn($acc, $x) => $acc + $x * 10, 0);\necho $total;"
+            },
+            "answer_key": {
+                "output": "120",
+                "accepted": ["120"]
+            },
+            "options": [],
+            "hints": [
+                "El tercer argumento (0) es el valor inicial de $acc.",
+                "En cada paso: nuevo acumulador = acumulador + elemento * 10."
+            ],
+            "explanation": "$acc: 0 → 30 → 100 → 120. reduce condensa un array en un solo valor.",
+            "solution_steps": [
+                "0 + 3·10 = 30.",
+                "30 + 7·10 = 100.",
+                "100 + 2·10 = 120."
+            ],
+            "common_mistakes": ["Multiplicar también el acumulador por 10."],
+            "tags": ["arrays", "reduce", "php"]
+        },
+        {
+            "code": "prog-arr-003",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Acceder al último elemento de un array con length - 1.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "const dias = [\"lun\", \"mar\", \"mié\", \"jue\", \"vie\"];\nconsole.log(dias[dias.length - 1]);\n\n¿Qué se imprime?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "vie",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "undefined",
+                    "correct": false,
+                    "mistake_tag": "index_equals_length",
+                    "feedback": "Eso pasaría con dias[dias.length]: el índice 5 no existe."
+                },
+                {
+                    "key": "C",
+                    "label": "jue",
+                    "correct": false,
+                    "mistake_tag": "off_by_one_under",
+                    "feedback": "length - 1 = 4, que es el índice de \"vie\"."
+                },
+                {
+                    "key": "D",
+                    "label": "lun",
+                    "correct": false,
+                    "mistake_tag": "confuses_first_last",
+                    "feedback": "\"lun\" está en el índice 0."
+                }
+            ],
+            "hints": [
+                "¿Cuánto vale dias.length?",
+                "Los índices empiezan en 0."
+            ],
+            "explanation": "length es 5 y los índices van de 0 a 4. dias[4] es \"vie\", el último.",
+            "solution_steps": [
+                "dias.length = 5.",
+                "5 - 1 = 4.",
+                "dias[4] = \"vie\"."
+            ],
+            "common_mistakes": ["Olvidar que los índices empiezan en 0."],
+            "tags": ["arrays", "índices"]
+        },
+        {
+            "code": "prog-arr-004",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Comprender que los arrays de Java tienen tamaño fijo, a diferencia de PHP.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "En PHP puedes hacer $a[] = 5 para añadir elementos. En Java:\n\nint[] a = new int[3];\na[3] = 5;\n\n¿Qué ocurre?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Se lanza ArrayIndexOutOfBoundsException al ejecutar",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El array crece a 4 elementos, como en PHP",
+                    "correct": false,
+                    "mistake_tag": "php_dynamic_array_habit",
+                    "feedback": "Los arrays de Java tienen tamaño fijo; para crecer se usa ArrayList."
+                },
+                {
+                    "key": "C",
+                    "label": "Error de compilación",
+                    "correct": false,
+                    "mistake_tag": "compile_vs_runtime",
+                    "feedback": "El compilador no comprueba el índice; el error aparece al ejecutar."
+                },
+                {
+                    "key": "D",
+                    "label": "La asignación se ignora sin error",
+                    "correct": false,
+                    "mistake_tag": "silent_failure_assumption",
+                    "feedback": "Java no ignora accesos fuera de rango: lanza una excepción."
+                }
+            ],
+            "hints": [
+                "new int[3] tiene índices 0, 1 y 2.",
+                "¿Puede crecer un array de Java?"
+            ],
+            "explanation": "Un int[3] tiene posiciones 0–2 y su tamaño no cambia. Escribir en a[3] lanza ArrayIndexOutOfBoundsException en tiempo de ejecución. Para listas que crecen se usa ArrayList.",
+            "solution_steps": [
+                "Índices válidos: 0, 1, 2.",
+                "a[3] está fuera de rango.",
+                "Java lanza la excepción al ejecutar."
+            ],
+            "common_mistakes": [
+                "Trasladar el comportamiento de los arrays de PHP a Java."
+            ],
+            "tags": ["arrays", "java", "php vs java"]
+        },
+        {
+            "code": "prog-arr-005",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Distinguir métodos de array que devuelven uno nuevo de los que modifican el original.",
+            "instructions": "Marca todas las opciones correctas.",
+            "prompt": "En JavaScript, ¿qué métodos devuelven un array NUEVO sin modificar el original?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "map",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "filter",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "slice",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "push",
+                    "correct": false,
+                    "mistake_tag": "mutating_method",
+                    "feedback": "push modifica el array original y devuelve la nueva longitud."
+                },
+                {
+                    "key": "E",
+                    "label": "sort",
+                    "correct": false,
+                    "mistake_tag": "mutating_method",
+                    "feedback": "sort ordena el propio array (in-place)."
+                },
+                {
+                    "key": "F",
+                    "label": "splice",
+                    "correct": false,
+                    "mistake_tag": "slice_splice_confusion",
+                    "feedback": "splice modifica el original (elimina o inserta elementos)."
+                }
+            ],
+            "hints": [
+                "Piensa en qué devuelve cada método.",
+                "slice y splice se parecen en el nombre, pero no en el comportamiento."
+            ],
+            "explanation": "map, filter y slice crean un array nuevo. push, sort y splice mutan el original. Esto importa, por ejemplo, en el estado de React o Vue.",
+            "solution_steps": [
+                "Clasifica cada método: ¿devuelve un array nuevo o cambia el existente?",
+                "map/filter/slice → nuevo; push/sort/splice → mutan."
+            ],
+            "common_mistakes": [
+                "Usar sort sobre un array del estado esperando que no cambie el original."
+            ],
+            "tags": ["arrays", "inmutabilidad", "javascript"]
+        },
+        {
+            "code": "prog-arr-006",
+            "type": "code_tracing",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Comprender que asignar un array en Java copia la referencia, no los datos.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este programa Java?",
+            "payload": {
+                "language": "java",
+                "code": "public class Main {\n    public static void main(String[] args) {\n        int[] notas = {7, 4, 9, 6};\n        int[] copia = notas;\n        copia[1] = 10;\n        int suma = 0;\n        for (int n : notas) {\n            suma += n;\n        }\n        System.out.println(notas[1] + \" \" + suma);\n    }\n}"
+            },
+            "answer_key": {
+                "output": "10 32",
+                "accepted": ["10 32"]
+            },
+            "options": [],
+            "hints": [
+                "copia = notas no crea un array nuevo.",
+                "Ambas variables apuntan al mismo array en memoria."
+            ],
+            "explanation": "copia y notas son dos nombres para el mismo array. Cambiar copia[1] cambia notas[1] a 10. Suma: 7 + 10 + 9 + 6 = 32.",
+            "solution_steps": [
+                "copia apunta al mismo array que notas.",
+                "copia[1] = 10 → notas = {7, 10, 9, 6}.",
+                "suma = 32 → imprime 10 32."
+            ],
+            "common_mistakes": ["Pensar que copia es independiente (4 26)."],
+            "tags": ["arrays", "referencias", "java"]
+        }
+    ]
+}

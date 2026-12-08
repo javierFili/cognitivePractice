@@ -1,0 +1,847 @@
+{
+    "topic": "l4.memory_processing",
+    "exercises": [
+        {
+            "code": "l4-memory-01",
+            "family": "l4.memory-processing-f01",
+            "context": "abstract",
+            "type": "numeric",
+            "format": "sequence",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Mantener y actualizar varios valores a la vez siguiendo instrucciones en orden.",
+            "instructions": "Haz las operaciones en el orden indicado. Si te ayuda, anota el valor de cada contador después de cada paso.",
+            "prompt": "Tres contadores empiezan así: A = 4, B = 7, C = 2. Ejecuta en orden: (1) A pasa a valer A + B. (2) C pasa a valer C × 3. (3) B pasa a valer A − C. (4) A pasa a valer B × 2. ¿Cuál es el valor final de A?",
+            "payload": {},
+            "answer_key": {
+                "value": 10
+            },
+            "options": [],
+            "hints": ["En el paso 3, A ya no vale 4."],
+            "explanation": "Paso a paso: (1) A = 4 + 7 = 11. (2) C = 2 × 3 = 6. (3) B = 11 − 6 = 5 (con el A ya actualizado). (4) A = 5 × 2 = 10. El valor final de A es 10.",
+            "solution_steps": [
+                "(1) A = 11; (2) C = 6.",
+                "(3) B = A − C = 11 − 6 = 5.",
+                "(4) A = B × 2 = 10."
+            ],
+            "common_mistakes": [
+                "Usar el valor inicial de A en el paso 3.",
+                "Responder el valor de B."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra memoria de trabajo (tres valores que cambian), comprensión de instrucciones secuenciales (usar siempre el valor actualizado) y aritmética básica.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-02",
+            "family": "l4.memory-processing-f01",
+            "context": "abstract",
+            "type": "numeric",
+            "format": "sequence",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Actualizar valores con condiciones e intercambios sin perder la pista de cada variable.",
+            "instructions": "Ejecuta los pasos en orden; las condiciones se evalúan con los valores de ese momento.",
+            "prompt": "Empieza con X = 5, Y = 12, Z = 0. (1) Si X < Y, Z pasa a valer Y − X; si no, Z pasa a valer X − Y. (2) Intercambia los valores de X y Z. (3) Y pasa a valer Y − X. (4) Si Y es par, X pasa a valer X + Y; si no, X pasa a valer X − 1. (5) Z pasa a valer Z + X. ¿Cuál es el valor final de Z?",
+            "payload": {},
+            "answer_key": {
+                "value": 11
+            },
+            "options": [],
+            "hints": [
+                "Tras el intercambio, Z vale lo que valía X.",
+                "Evalúa la condición del paso 4 con el nuevo Y."
+            ],
+            "explanation": "(1) 5 < 12, así que Z = 12 − 5 = 7. (2) Intercambio: X = 7, Z = 5. (3) Y = 12 − 7 = 5. (4) Y = 5 es impar, así que X = 7 − 1 = 6. (5) Z = 5 + 6 = 11.",
+            "solution_steps": [
+                "(1) Z = 7.",
+                "(2) X = 7, Z = 5.",
+                "(3) Y = 5; (4) Y impar → X = 6.",
+                "(5) Z = 5 + 6 = 11."
+            ],
+            "common_mistakes": [
+                "Olvidar el intercambio del paso 2.",
+                "Evaluar la paridad de Y con su valor inicial (12)."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina memoria de trabajo (tres variables y un intercambio), comprensión de instrucciones condicionales y cálculo, evaluando cada condición con el estado actual.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-03",
+            "family": "l4.memory-processing-f01",
+            "context": "abstract",
+            "type": "numeric",
+            "format": "sequence",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Seguir una serie de operaciones sobre una lista manteniendo su estado completo en mente.",
+            "instructions": "Aplica las operaciones en orden sobre la lista. Puedes escribir la lista tras cada paso.",
+            "prompt": "Una lista empieza siendo [3, 8, 1]. Operaciones en orden: (1) añade 5 al final; (2) quita el primer elemento; (3) añade al final el doble del último elemento; (4) invierte el orden de la lista; (5) quita el último elemento. ¿Cuánto suman los elementos de la lista final?",
+            "payload": {},
+            "answer_key": {
+                "value": 16
+            },
+            "options": [],
+            "hints": [
+                "Tras invertir, el que era el primero pasa a ser el último."
+            ],
+            "explanation": "(1) [3, 8, 1, 5]. (2) [8, 1, 5]. (3) El último es 5, su doble 10: [8, 1, 5, 10]. (4) Invertida: [10, 5, 1, 8]. (5) Sin el último: [10, 5, 1]. Suma: 10 + 5 + 1 = 16.",
+            "solution_steps": [
+                "(1) [3, 8, 1, 5] → (2) [8, 1, 5].",
+                "(3) [8, 1, 5, 10] → (4) [10, 5, 1, 8].",
+                "(5) [10, 5, 1] → suma 16."
+            ],
+            "common_mistakes": [
+                "Quitar el último elemento antes de invertir.",
+                "Doblar el primer elemento en lugar del último."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra memoria de trabajo (estado de una lista que cambia de forma y orden), comprensión de instrucciones y una operación final de cálculo.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-04",
+            "family": "l4.memory-processing-f02",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 3,
+            "estimated_seconds": 240,
+            "learning_objective": "Aplicar una regla de cálculo, adaptarla cuando cambia y recordar el resultado anterior para compararlo.",
+            "instructions": "Responde los pasos en orden. Un paso cambia la regla: aplícala desde ese momento.",
+            "prompt": "Calcula costes de envío antes y después de un cambio de tarifa.",
+            "payload": {
+                "context": "Una tienda calcula el envío así: 4 € fijos más 0,50 € por cada kilo. Hay dos paquetes: P1 pesa 6 kg y P2 pesa 9 kg.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Cuánto cuesta enviar P1?",
+                        "unit": "€"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Cuánto cuesta enviar P2?",
+                        "unit": "€",
+                        "constraint_change": "Desde hoy, además, cada kilo por encima de 5 kg paga 1 € extra."
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "Con la regla nueva, ¿cuántos euros más cuesta ahora enviar P1 que con la regla inicial?",
+                        "unit": "€"
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 7,
+                        "tolerance": 0.01
+                    },
+                    "s2": {
+                        "value": 12.5,
+                        "tolerance": 0.01
+                    },
+                    "s3": {
+                        "value": 1,
+                        "tolerance": 0.01
+                    }
+                }
+            },
+            "options": [],
+            "hints": ["El recargo solo se aplica a los kilos que pasan de 5."],
+            "explanation": "Regla inicial: P1 = 4 + 6 × 0,50 = 7 €. Con la regla nueva, P2 (9 kg) paga 4 + 9 × 0,50 + 4 × 1 = 12,50 € (4 kilos por encima de 5). P1 con la regla nueva: 4 + 3 + 1 × 1 = 8 €, es decir, 1 € más que antes.",
+            "solution_steps": [
+                "P1 (regla inicial): 4 + 3 = 7 €.",
+                "P2 (regla nueva): 4 + 4,50 + 4 = 12,50 €.",
+                "P1 (regla nueva): 8 € → 1 € más."
+            ],
+            "common_mistakes": [
+                "Aplicar el recargo a todos los kilos.",
+                "Olvidar el coste fijo de 4 €."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Combina memoria de trabajo (retener la regla y el primer resultado), comprensión de un cambio de instrucciones y aritmética con decimales.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-05",
+            "family": "l4.memory-processing-f02",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 4,
+            "estimated_seconds": 300,
+            "learning_objective": "Rehacer un registro de movimientos tras una corrección y aplicar una regla de reposición al estado resultante.",
+            "instructions": "Responde en orden. Un paso corrige un dato anterior: recalcula a partir del estado inicial.",
+            "prompt": "Lleva el inventario de un almacén durante un día.",
+            "payload": {
+                "context": "Un almacén empieza el día con 120 tornillos, 80 tuercas y 50 arandelas. Movimientos en orden: (1) salen 30 tornillos; (2) entran 40 tuercas; (3) salen 25 arandelas; (4) salen 25 tuercas.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántas tuercas quedan al final del día?",
+                        "unit": "unidades"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántas tuercas quedan ahora?",
+                        "unit": "unidades",
+                        "constraint_change": "Corrección: el movimiento (2) estaba mal registrado. Fueron 40 tuercas que salieron, no que entraron."
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "Con la corrección, ¿cuántas piezas hay en total sumando los tres productos?",
+                        "unit": "unidades"
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "choice",
+                        "prompt": "Se repone todo producto que tenga menos de 30 unidades. ¿Qué hay que reponer?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Tuercas y arandelas"
+                            },
+                            {
+                                "key": "b",
+                                "label": "Solo tuercas"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Solo arandelas"
+                            },
+                            {
+                                "key": "d",
+                                "label": "Nada"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 95
+                    },
+                    "s2": {
+                        "value": 15
+                    },
+                    "s3": {
+                        "value": 130
+                    },
+                    "s4": {
+                        "choice": "a"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Tras la corrección, vuelve a partir de las 80 tuercas iniciales."
+            ],
+            "explanation": "Tuercas al principio: 80 + 40 − 25 = 95. Con la corrección, el movimiento (2) es una salida: 80 − 40 − 25 = 15. Estado corregido: tornillos 120 − 30 = 90, tuercas 15, arandelas 50 − 25 = 25; total 130. Por debajo de 30 están las tuercas (15) y las arandelas (25).",
+            "solution_steps": [
+                "Tuercas: 80 + 40 − 25 = 95.",
+                "Corrección: 80 − 40 − 25 = 15.",
+                "Total: 90 + 15 + 25 = 130.",
+                "Bajo 30: tuercas y arandelas."
+            ],
+            "common_mistakes": [
+                "Restar 40 a las 95 en lugar de rehacer el cálculo (resultado 55).",
+                "Olvidar los movimientos de tornillos y arandelas en el total."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Exige memoria de trabajo (tres existencias y cuatro movimientos), comprensión de una corrección de instrucciones y aritmética, más aplicar una regla de decisión final.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-06",
+            "family": "l4.memory-processing-f02",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 5,
+            "estimated_seconds": 360,
+            "learning_objective": "Recalcular una secuencia completa con reglas nuevas y atribuir la diferencia entre resultados a cada cambio.",
+            "instructions": "Responde en orden. Redondea siempre hacia abajo los porcentajes. Un paso cambia las reglas.",
+            "prompt": "Simula el saldo de puntos de un programa de fidelidad con dos juegos de reglas.",
+            "payload": {
+                "context": "Un programa de fidelidad empieza con 50 puntos. Acciones en orden: compra de 12 puntos, bonificación, devolución de 5 puntos, compra de 20 puntos. Reglas: una compra resta su precio; una devolución suma su importe; una bonificación suma el 10 % del saldo actual, redondeado hacia abajo.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Cuál es el saldo final con estas reglas?",
+                        "unit": "puntos"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "Repite la misma secuencia desde 50 puntos con las reglas nuevas. ¿Cuál es el saldo final?",
+                        "unit": "puntos",
+                        "constraint_change": "Reglas nuevas: la bonificación pasa a ser del 20 % (redondeado hacia abajo) y las compras de más de 15 puntos tienen un descuento de 5 puntos."
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántos puntos de diferencia hay entre los dos saldos finales?",
+                        "unit": "puntos"
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "choice",
+                        "prompt": "¿Qué cambio de regla aporta más a esa diferencia?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "El descuento en la compra grande"
+                            },
+                            {
+                                "key": "b",
+                                "label": "La bonificación mayor"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Aportan exactamente lo mismo"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 26
+                    },
+                    "s2": {
+                        "value": 35
+                    },
+                    "s3": {
+                        "value": 9
+                    },
+                    "s4": {
+                        "choice": "a"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Calcula cada bonificación sobre el saldo de ese momento.",
+                "Compara la bonificación de cada versión y el descuento por separado."
+            ],
+            "explanation": "Reglas iniciales: 50 − 12 = 38; bonificación 10 % de 38 = 3 (redondeo hacia abajo) → 41; + 5 = 46; − 20 = 26. Reglas nuevas: 50 − 12 = 38; 20 % de 38 = 7 → 45; + 5 = 50; la compra de 20 supera 15 y tiene 5 de descuento, se restan 15 → 35. Diferencia: 35 − 26 = 9, de los que 4 vienen de la bonificación (7 frente a 3) y 5 del descuento.",
+            "solution_steps": [
+                "Reglas iniciales → saldo 26.",
+                "Reglas nuevas → saldo 35.",
+                "Diferencia 9 = 4 (bonificación) + 5 (descuento)."
+            ],
+            "common_mistakes": [
+                "Redondear 3,8 a 4 en lugar de hacia abajo.",
+                "Aplicar el descuento también a la compra de 12."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.4
+                }
+            ],
+            "rationale": "Integra memoria de trabajo (una secuencia de cuatro acciones con dos juegos de reglas), comprensión de instrucciones con excepciones y aritmética con porcentajes y redondeo.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-07",
+            "family": "l4.memory-processing-f03",
+            "context": "everyday",
+            "type": "ordering",
+            "format": "table",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Ordenar registros con una clave principal y una de desempate.",
+            "instructions": "Arrastra los elementos hasta dejarlos en el orden pedido.",
+            "prompt": "Ordena las solicitudes de soporte: primero por prioridad (alta, luego media, luego baja); a igual prioridad, la recibida antes va primero.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "N.º 31 · prioridad media · recibida 9:40"
+                    },
+                    {
+                        "id": "b",
+                        "label": "N.º 27 · prioridad alta · recibida 10:15"
+                    },
+                    {
+                        "id": "c",
+                        "label": "N.º 35 · prioridad baja · recibida 8:05"
+                    },
+                    {
+                        "id": "d",
+                        "label": "N.º 29 · prioridad alta · recibida 9:50"
+                    },
+                    {
+                        "id": "e",
+                        "label": "N.º 33 · prioridad media · recibida 9:10"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["d", "b", "e", "a", "c"]
+            },
+            "options": [],
+            "hints": ["La hora solo decide dentro de la misma prioridad."],
+            "explanation": "Prioridad alta: n.º 29 (9:50) y n.º 27 (10:15). Media: n.º 33 (9:10) y n.º 31 (9:40). Baja: n.º 35. Orden: 29, 27, 33, 31, 35.",
+            "solution_steps": [
+                "Agrupa por prioridad: alta (27, 29), media (31, 33), baja (35).",
+                "Dentro de cada grupo, por hora de llegada.",
+                "Resultado: 29, 27, 33, 31, 35."
+            ],
+            "common_mistakes": [
+                "Ordenar solo por hora.",
+                "Ordenar por número de solicitud."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina memoria de trabajo (mantener dos criterios a la vez), comprensión de instrucciones de ordenación y lectura de datos tabulares.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-08",
+            "family": "l4.memory-processing-f03",
+            "context": "everyday",
+            "type": "ordering",
+            "format": "table",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Ordenar con tres criterios jerárquicos sin mezclar sus niveles.",
+            "instructions": "Arrastra los elementos hasta dejarlos en el orden pedido.",
+            "prompt": "Ordena a los candidatos para una entrevista: primero los que cumplen el requisito de idioma; dentro de cada grupo, de más a menos años de experiencia; a igual experiencia, por orden alfabético del apellido.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Ruiz · idioma: sí · 4 años"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Moreno · idioma: no · 7 años"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Alonso · idioma: sí · 4 años"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Vega · idioma: sí · 6 años"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Gil · idioma: no · 7 años"
+                    },
+                    {
+                        "id": "f",
+                        "label": "Pardo · idioma: no · 2 años"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["d", "c", "a", "e", "b", "f"]
+            },
+            "options": [],
+            "hints": ["Primero separa en dos grupos según el idioma."],
+            "explanation": "Cumplen el idioma: Vega (6 años), y con 4 años Alonso y Ruiz (alfabético). No lo cumplen: con 7 años Gil y Moreno (alfabético), y Pardo (2 años). Orden: Vega, Alonso, Ruiz, Gil, Moreno, Pardo.",
+            "solution_steps": [
+                "Grupo con idioma: Vega 6, Alonso 4, Ruiz 4.",
+                "Grupo sin idioma: Gil 7, Moreno 7, Pardo 2.",
+                "Desempates alfabéticos: Alonso antes que Ruiz; Gil antes que Moreno."
+            ],
+            "common_mistakes": [
+                "Poner a Gil o Moreno arriba por tener más experiencia."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Exige retener tres criterios con jerarquía (memoria de trabajo), comprender bien la instrucción y leer cada registro con atención.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-09",
+            "family": "l4.memory-processing-f03",
+            "context": "everyday",
+            "type": "ordering",
+            "format": "table",
+            "difficulty": 4,
+            "estimated_seconds": 210,
+            "learning_objective": "Aplicar una ordenación con varias claves y una excepción que prevalece sobre ellas.",
+            "instructions": "Arrastra los elementos. Lee primero todas las reglas: la excepción cambia el lugar de algún pedido.",
+            "prompt": "Ordena los pedidos para prepararlos. Reglas: (1) los URGENTES van siempre primero y, entre ellos, el de menor peso antes. (2) Después, los internacionales antes que los nacionales y, dentro de cada grupo, por hora de entrada. (3) Excepción: un pedido no urgente de más de 20 kg va siempre al final.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "P-01 · nacional · 08:30 · 5 kg"
+                    },
+                    {
+                        "id": "b",
+                        "label": "P-02 · URGENTE · nacional · 09:10 · 12 kg"
+                    },
+                    {
+                        "id": "c",
+                        "label": "P-03 · internacional · 09:00 · 25 kg"
+                    },
+                    {
+                        "id": "d",
+                        "label": "P-04 · internacional · 08:45 · 3 kg"
+                    },
+                    {
+                        "id": "e",
+                        "label": "P-05 · URGENTE · internacional · 08:50 · 4 kg"
+                    },
+                    {
+                        "id": "f",
+                        "label": "P-06 · nacional · 08:15 · 8 kg"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["e", "b", "d", "f", "a", "c"]
+            },
+            "options": [],
+            "hints": [
+                "¿Qué pedido no urgente pesa más de 20 kg?",
+                "Entre los urgentes no importa la hora, sino el peso."
+            ],
+            "explanation": "Urgentes por peso: P-05 (4 kg), P-02 (12 kg). P-03 es internacional pero pesa 25 kg y no es urgente: va al final. Internacionales restantes: P-04. Nacionales por hora: P-06 (08:15), P-01 (08:30). Orden: P-05, P-02, P-04, P-06, P-01, P-03.",
+            "solution_steps": [
+                "Urgentes por peso: P-05, P-02.",
+                "Aparta P-03 (no urgente, 25 kg) para el final.",
+                "Internacional: P-04; nacionales por hora: P-06, P-01; al final P-03."
+            ],
+            "common_mistakes": [
+                "Colocar P-03 con los internacionales.",
+                "Ordenar los urgentes por hora."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra memoria de trabajo (tres reglas con prioridad entre ellas), comprensión de una excepción y lectura atenta de cinco atributos por pedido.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-10",
+            "family": "l4.memory-processing-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "text",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Aplicar una norma con regla general, caso especial y excepción a un caso concreto.",
+            "instructions": "Lee la norma completa y comprueba qué parte se aplica al caso. Elige una opción.",
+            "prompt": "Política de devoluciones: «Se aceptan devoluciones hasta 30 días después de la compra. Los productos comprados en oferta, solo hasta 15 días. Excepción: si el producto llegó defectuoso, se acepta hasta 60 días, esté o no en oferta». Una clienta compró una lámpara en oferta hace 20 días. Funciona bien, pero no le gusta. ¿Qué ocurre con su devolución?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Se acepta, porque no han pasado 30 días.",
+                    "correct": false,
+                    "feedback": "El plazo de 30 días no rige para productos en oferta.",
+                    "mistake_tag": "rule_exception_missed",
+                    "error_category": "interpretation"
+                },
+                {
+                    "key": "B",
+                    "label": "No se acepta.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Se acepta por la excepción de 60 días.",
+                    "correct": false,
+                    "feedback": "La excepción solo cubre productos defectuosos.",
+                    "mistake_tag": "rule_exception_misapplied",
+                    "error_category": "interpretation"
+                },
+                {
+                    "key": "D",
+                    "label": "Depende de si conserva el tique.",
+                    "correct": false,
+                    "feedback": "La norma no menciona el tique; con los datos dados se puede decidir.",
+                    "mistake_tag": "unsupported_condition",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "Identifica primero qué plazo corresponde a un producto en oferta."
+            ],
+            "explanation": "La lámpara se compró en oferta, así que el plazo es de 15 días, no de 30. Han pasado 20 días. La excepción de 60 días solo vale para productos defectuosos, y la lámpara funciona. Por tanto la devolución no se acepta.",
+            "solution_steps": [
+                "¿Oferta? Sí → plazo de 15 días.",
+                "¿Defectuoso? No → la excepción no se aplica.",
+                "20 > 15 → no se acepta."
+            ],
+            "common_mistakes": [
+                "Aplicar la regla general sin mirar el caso especial."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.5
+                },
+                {
+                    "skill": "critical_thinking",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra memoria de trabajo (tres plazos con condiciones), comprensión de instrucciones con excepciones y razonamiento crítico para aplicar solo la parte pertinente.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-11",
+            "family": "l4.memory-processing-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "text",
+            "difficulty": 4,
+            "estimated_seconds": 150,
+            "learning_objective": "Comprobar todas las condiciones de un reglamento de acceso para un caso que combina varias.",
+            "instructions": "Comprueba una a una las condiciones que afectan al caso. Elige una opción.",
+            "prompt": "Normas del laboratorio: «De lunes a viernes, de 8:00 a 20:00, se entra con tarjeta. Fuera de ese horario, hace falta tarjeta y autorización del responsable. Los visitantes deben ir siempre acompañados por personal con acceso. Los sábados y domingos el laboratorio está cerrado, salvo mantenimiento autorizado». Un visitante quiere entrar el martes a las 21:00 acompañado por una investigadora que tiene tarjeta pero no autorización del responsable. ¿Puede entrar?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Sí, porque va acompañado por personal con tarjeta.",
+                    "correct": false,
+                    "feedback": "A esa hora la tarjeta no basta: falta la autorización.",
+                    "mistake_tag": "condition_missed",
+                    "error_category": "interpretation"
+                },
+                {
+                    "key": "B",
+                    "label": "Sí, porque es un día laborable.",
+                    "correct": false,
+                    "feedback": "El día es laborable, pero la hora está fuera del horario.",
+                    "mistake_tag": "condition_missed",
+                    "error_category": "attention"
+                },
+                {
+                    "key": "C",
+                    "label": "No, porque fuera de horario falta la autorización del responsable.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "No, porque los visitantes nunca pueden entrar.",
+                    "correct": false,
+                    "feedback": "Los visitantes pueden entrar si van acompañados por personal con acceso.",
+                    "mistake_tag": "overgeneralization",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": ["¿Qué hace falta a las 21:00 de un día laborable?"],
+            "explanation": "Martes a las 21:00 está fuera del horario de 8:00 a 20:00. Fuera de horario se necesita tarjeta y autorización. La investigadora tiene tarjeta, pero no autorización, así que ella misma no tiene acceso en ese momento y no puede acompañar al visitante. No pueden entrar.",
+            "solution_steps": [
+                "Martes 21:00 → fuera de horario.",
+                "Fuera de horario → tarjeta y autorización.",
+                "Sin autorización, la acompañante no tiene acceso → no pueden entrar."
+            ],
+            "common_mistakes": ["Comprobar el día y olvidar la hora."],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.5
+                },
+                {
+                    "skill": "critical_thinking",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Combina memoria de trabajo (cuatro normas), comprensión de condiciones encadenadas (el acompañante también debe tener acceso) y razonamiento crítico.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-memory-12",
+            "family": "l4.memory-processing-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "text",
+            "difficulty": 5,
+            "estimated_seconds": 210,
+            "learning_objective": "Aplicar una tarifa con fracciones, descuento y tope, en el orden que indica la norma.",
+            "instructions": "Calcula siguiendo la norma al pie de la letra. Elige una opción.",
+            "prompt": "Tarifa de un aparcamiento: «La primera hora cuesta 2 €; cada hora siguiente o fracción, 1,50 €. Máximo diario: 12 €. Con tique de compra superior a 30 €, las dos primeras horas son gratis y las siguientes se cobran a 1,50 € cada una (también por fracción). El máximo diario se aplica después de los descuentos». Un cliente con un tique de 45 € aparca de 10:20 a 15:05. ¿Cuánto paga?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "4,50 €",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "3,00 €",
+                    "correct": false,
+                    "feedback": "La fracción de 45 minutos cuenta como una hora completa.",
+                    "mistake_tag": "fraction_ignored",
+                    "error_category": "attention"
+                },
+                {
+                    "key": "C",
+                    "label": "8,00 €",
+                    "correct": false,
+                    "feedback": "El tique de más de 30 € da dos horas gratis.",
+                    "mistake_tag": "discount_missed",
+                    "error_category": "interpretation"
+                },
+                {
+                    "key": "D",
+                    "label": "5,00 €",
+                    "correct": false,
+                    "feedback": "Tras las horas gratis, todas se cobran a 1,50 €; no se vuelve a cobrar la «primera hora».",
+                    "mistake_tag": "rule_misapplied",
+                    "error_category": "procedural"
+                }
+            ],
+            "hints": [
+                "Calcula primero cuántas horas se cobran.",
+                "Con el descuento, ¿qué precio tiene la tercera hora?"
+            ],
+            "explanation": "De 10:20 a 15:05 hay 4 h 45 min; como las fracciones cuentan como hora, se cobran 5 horas. Con tique de 45 € las dos primeras son gratis y las horas 3.ª, 4.ª y 5.ª cuestan 1,50 € cada una: 3 × 1,50 = 4,50 €. No se llega al máximo diario.",
+            "solution_steps": [
+                "Duración: 4 h 45 min → 5 horas (la fracción cuenta).",
+                "Descuento: horas 1 y 2 gratis.",
+                "Horas 3 a 5: 3 × 1,50 = 4,50 €."
+            ],
+            "common_mistakes": [
+                "No contar la fracción como hora.",
+                "Cobrar 2 € a la primera hora de pago."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "instruction_comprehension",
+                    "weight": 0.5
+                },
+                {
+                    "skill": "critical_thinking",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Exige retener varias cláusulas (memoria de trabajo), comprender el orden de aplicación y calcular con fracciones de hora.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        }
+    ]
+}

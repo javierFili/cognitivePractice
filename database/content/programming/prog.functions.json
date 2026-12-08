@@ -1,0 +1,267 @@
+{
+    "topic": "prog.functions",
+    "exercises": [
+        {
+            "code": "prog-func-001",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Comprender el paso por valor de tipos primitivos y el uso del valor de retorno.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código?",
+            "payload": {
+                "language": "javascript",
+                "code": "function doble(n) {\n  n = n * 2;\n  return n;\n}\nlet x = 5;\nlet y = doble(x);\nconsole.log(x + \" \" + y);"
+            },
+            "answer_key": {
+                "output": "5 10",
+                "accepted": ["5 10"]
+            },
+            "options": [],
+            "hints": [
+                "n es una copia del valor de x.",
+                "Cambiar n dentro de la función, ¿cambia x?"
+            ],
+            "explanation": "Al llamar doble(x), n recibe una copia de 5. La función modifica su copia y devuelve 10, que se guarda en y. x sigue valiendo 5.",
+            "solution_steps": [
+                "doble(5): n = 10, devuelve 10.",
+                "y = 10; x no cambia (5).",
+                "Imprime 5 10."
+            ],
+            "common_mistakes": [
+                "Pensar que modificar el parámetro modifica la variable original (10 10)."
+            ],
+            "tags": ["funciones", "parámetros", "paso por valor", "javascript"]
+        },
+        {
+            "code": "prog-func-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Reconocer que una función sin return devuelve undefined en JavaScript.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "function suma(a, b) {\n  const r = a + b;\n}\n\nconsole.log(suma(2, 3));\n\n¿Qué se imprime?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "undefined",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "5",
+                    "correct": false,
+                    "mistake_tag": "assumes_implicit_return",
+                    "feedback": "La función calcula r pero no lo devuelve: falta return."
+                },
+                {
+                    "key": "C",
+                    "label": "r",
+                    "correct": false,
+                    "mistake_tag": "confuses_name_value",
+                    "feedback": "Ni siquiera se devuelve r; además se imprimiría su valor, no su nombre."
+                },
+                {
+                    "key": "D",
+                    "label": "null",
+                    "correct": false,
+                    "mistake_tag": "undefined_vs_null",
+                    "feedback": "Sin return, JavaScript devuelve undefined, no null."
+                }
+            ],
+            "hints": [
+                "¿Hay alguna instrucción return?",
+                "Calcular un valor no es lo mismo que devolverlo."
+            ],
+            "explanation": "Sin return, la función termina y devuelve undefined. El valor 5 se calcula en r, pero r es local y se pierde.",
+            "solution_steps": [
+                "suma(2, 3) calcula r = 5.",
+                "No hay return → devuelve undefined.",
+                "console.log(undefined)."
+            ],
+            "common_mistakes": [
+                "Creer que la última expresión se devuelve automáticamente (como en otros lenguajes o en arrow functions sin llaves)."
+            ],
+            "tags": ["funciones", "return", "javascript"]
+        },
+        {
+            "code": "prog-func-003",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Distinguir el ámbito local de una función del ámbito global en PHP.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP?",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$total = 10;\nfunction sumar($n) {\n    $total = 0;\n    $total += $n;\n    return $total;\n}\necho sumar(5) . \" \" . $total;"
+            },
+            "answer_key": {
+                "output": "5 10",
+                "accepted": ["5 10"]
+            },
+            "options": [],
+            "hints": [
+                "En PHP, una función no ve las variables de fuera salvo que se pasen como parámetro.",
+                "El $total de dentro es otra variable distinta."
+            ],
+            "explanation": "Dentro de la función, $total es una variable local que empieza en 0 y llega a 5. La variable global $total no se toca y sigue en 10.",
+            "solution_steps": [
+                "sumar(5): $total local = 0 + 5 = 5 → devuelve 5.",
+                "$total global sigue en 10.",
+                "Imprime 5 10."
+            ],
+            "common_mistakes": [
+                "Pensar que la función modifica el $total global (5 5 o 15 15)."
+            ],
+            "tags": ["funciones", "ámbito", "php"]
+        },
+        {
+            "code": "prog-func-004",
+            "type": "code_tracing",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Distinguir entre modificar un objeto recibido y reasignar el parámetro.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código?",
+            "payload": {
+                "language": "javascript",
+                "code": "function agregar(lista, item) {\n  lista.push(item);\n  lista = [];\n  return lista.length;\n}\nconst tareas = [\"a\"];\nconst r = agregar(tareas, \"b\");\nconsole.log(r + \" \" + tareas.length);"
+            },
+            "answer_key": {
+                "output": "0 2",
+                "accepted": ["0 2"]
+            },
+            "options": [],
+            "hints": [
+                "lista y tareas apuntan al mismo array al principio.",
+                "Reasignar lista = [] solo cambia a qué apunta el parámetro."
+            ],
+            "explanation": "push modifica el array compartido: tareas pasa a [\"a\", \"b\"]. Después lista = [] hace que el parámetro apunte a un array nuevo vacío, sin afectar a tareas. Se devuelve 0.",
+            "solution_steps": [
+                "lista.push(\"b\") → tareas = [\"a\",\"b\"].",
+                "lista = [] → solo el parámetro cambia.",
+                "return 0; tareas.length = 2 → imprime 0 2."
+            ],
+            "common_mistakes": [
+                "Pensar que lista = [] vacía tareas (0 0).",
+                "Pensar que push no afecta al array original (0 1)."
+            ],
+            "tags": ["funciones", "referencias", "javascript"]
+        },
+        {
+            "code": "prog-func-005",
+            "type": "short_programming",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Escribir la firma y el return de un método Java con tipo de retorno.",
+            "instructions": "Completa los huecos.",
+            "prompt": "Completa el método Java que indica si un número es par.",
+            "payload": {
+                "language": "java",
+                "template": "public static ___1___ esPar(int n) {\n    return ___2___;\n}",
+                "description": "esPar(4) devuelve true; esPar(7) devuelve false."
+            },
+            "answer_key": {
+                "blanks": {
+                    "1": ["boolean"],
+                    "2": [
+                        "n % 2 == 0",
+                        "0 == n % 2",
+                        "(n % 2) == 0",
+                        "n % 2 != 1"
+                    ]
+                }
+            },
+            "options": [],
+            "hints": [
+                "¿Qué tipo de dato es true o false en Java?",
+                "Usa el resto de dividir entre 2."
+            ],
+            "explanation": "En Java hay que declarar el tipo de retorno: boolean. La expresión n % 2 == 0 ya es un boolean, así que se puede devolver directamente sin if.",
+            "solution_steps": [
+                "Tipo de retorno: boolean.",
+                "return n % 2 == 0;"
+            ],
+            "common_mistakes": [
+                "Escribir bool (C#) o Boolean sin necesidad.",
+                "Usar === (no existe en Java)."
+            ],
+            "tags": ["funciones", "java", "tipos"]
+        },
+        {
+            "code": "prog-func-006",
+            "type": "matching",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Diferenciar parámetro, argumento, valor de retorno y ámbito local.",
+            "instructions": "Relaciona cada concepto con su ejemplo. Sobra una opción.",
+            "prompt": "Código de referencia:\n\nfunction iva(precio) {\n  const tasa = 0.21;\n  return precio * tasa;\n}\nconst x = iva(100);",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "Parámetro"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "Argumento"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "Valor de retorno"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "Variable local"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "precio"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "100"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "precio * tasa (21)"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "tasa"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "iva"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4"
+                }
+            },
+            "options": [],
+            "hints": [
+                "El parámetro aparece en la definición; el argumento, en la llamada.",
+                "Una variable local solo existe dentro de la función."
+            ],
+            "explanation": "precio es el parámetro (nombre en la definición); 100 es el argumento (valor en la llamada); la función devuelve precio * tasa = 21; tasa es local. iva es el nombre de la función.",
+            "solution_steps": [
+                "Mira la definición: parámetros entre paréntesis.",
+                "Mira la llamada: argumentos.",
+                "return → valor de retorno; const dentro → local."
+            ],
+            "common_mistakes": ["Usar parámetro y argumento como sinónimos."],
+            "tags": ["funciones", "conceptos"]
+        }
+    ]
+}

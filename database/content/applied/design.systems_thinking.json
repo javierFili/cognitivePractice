@@ -1,0 +1,537 @@
+{
+    "topic": "design.systems_thinking",
+    "exercises": [
+        {
+            "code": "design-sys-01",
+            "family": "design.systems-thinking-f01",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Calcular el rendimiento de un proceso en cadena identificando su cuello de botella.",
+            "instructions": "Calcula la capacidad real de cada etapa y escribe solo el número.",
+            "prompt": "En la cocina de un restaurante cada plato pasa por tres etapas, en este orden:\n- Preparación: 30 platos por hora.\n- Cocción: 2 cocineros, cada uno 12 platos por hora.\n- Emplatado: 18 platos por hora.\n\n¿Cuántos platos por hora pueden salir de la cocina como máximo?",
+            "payload": {
+                "unit": "platos/h"
+            },
+            "answer_key": {
+                "value": 18,
+                "tolerance": 0.0001,
+                "expression": "min(30, 2*12, 18)"
+            },
+            "options": [],
+            "hints": [
+                "Una cadena no puede ir más rápido que su etapa más lenta.",
+                "Primero calcula la capacidad total de la etapa con dos cocineros."
+            ],
+            "explanation": "Método: haz una tabla con la capacidad real de cada etapa (multiplica por el número de personas o máquinas) y quédate con la menor: esa etapa es el cuello de botella y limita todo el proceso. Preparación 30; cocción 2 · 12 = 24; emplatado 18. El mínimo es 18 platos/h (emplatado).",
+            "solution_steps": [
+                "Paso 1: tabla de etapas y capacidad.",
+                "Paso 2: cocción = 2 × 12 = 24.",
+                "Paso 3: mínimo de 30, 24 y 18 → 18.",
+                "Paso 4: el emplatado es el cuello de botella."
+            ],
+            "common_mistakes": [
+                "Tomar 12 (un solo cocinero) como capacidad de la cocción.",
+                "Sumar o promediar capacidades en lugar de tomar el mínimo."
+            ],
+            "tags": ["cuello de botella", "rendimiento", "procesos"]
+        },
+        {
+            "code": "design-sys-02",
+            "family": "design.systems-thinking-f01",
+            "context": "programming",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Calcular el rendimiento de una cadena de servicios identificando su cuello de botella.",
+            "instructions": "Calcula la capacidad real de cada etapa y escribe solo el número.",
+            "prompt": "Cada petición a una API pasa por tres etapas:\n- Servidor web: 500 peticiones por segundo.\n- Aplicación: 3 instancias, cada una 100 peticiones por segundo.\n- Base de datos: 150 peticiones por segundo.\n\nSi todas las peticiones pasan por las tres etapas, ¿cuántas peticiones por segundo puede atender el sistema como máximo?",
+            "payload": {
+                "unit": "peticiones/s"
+            },
+            "answer_key": {
+                "value": 150,
+                "tolerance": 0.0001,
+                "expression": "min(500, 3*100, 150)"
+            },
+            "options": [],
+            "hints": [
+                "El sistema va al ritmo de su etapa más lenta.",
+                "Calcula la capacidad conjunta de las 3 instancias."
+            ],
+            "explanation": "Método: tabla con la capacidad real de cada etapa y quédate con la menor. Web 500; aplicación 3 · 100 = 300; base de datos 150. El mínimo es 150 peticiones/s: la base de datos es el cuello de botella.",
+            "solution_steps": [
+                "Paso 1: tabla de etapas.",
+                "Paso 2: aplicación = 3 × 100 = 300.",
+                "Paso 3: mínimo de 500, 300, 150 → 150."
+            ],
+            "common_mistakes": [
+                "Tomar 100 (una instancia) como límite.",
+                "Pensar que añadir instancias de aplicación sube el total por encima de lo que aguanta la BD."
+            ],
+            "tags": ["cuello de botella", "rendimiento", "api"]
+        },
+        {
+            "code": "design-sys-03",
+            "family": "design.systems-thinking-f01",
+            "context": "everyday",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Calcular el rendimiento de un proceso en cadena identificando su cuello de botella.",
+            "instructions": "Calcula la capacidad real de cada etapa y escribe solo el número.",
+            "prompt": "En un túnel de lavado cada coche pasa por tres etapas, en este orden:\n- Lavado: 12 coches por hora.\n- Secado: 2 máquinas, cada una 8 coches por hora.\n- Aspirado: 10 coches por hora.\n\n¿Cuántos coches por hora pueden salir terminados como máximo?",
+            "payload": {
+                "unit": "coches/h"
+            },
+            "answer_key": {
+                "value": 10,
+                "tolerance": 0.0001,
+                "expression": "min(12, 2*8, 10)"
+            },
+            "options": [],
+            "hints": [
+                "No te quedes con el número más pequeño que veas sin calcular antes cada etapa.",
+                "¿Cuál es la capacidad conjunta de las dos secadoras?"
+            ],
+            "explanation": "Método: tabla con la capacidad real de cada etapa y quédate con la menor. Lavado 12; secado 2 · 8 = 16; aspirado 10. El mínimo es 10 coches/h: el aspirado es el cuello de botella (el secado, con dos máquinas, no lo es).",
+            "solution_steps": [
+                "Paso 1: tabla de etapas.",
+                "Paso 2: secado = 2 × 8 = 16.",
+                "Paso 3: mínimo de 12, 16, 10 → 10."
+            ],
+            "common_mistakes": [
+                "Elegir 8 (una secadora) como cuello de botella.",
+                "Promediar las tres etapas."
+            ],
+            "tags": ["cuello de botella", "rendimiento", "procesos"]
+        },
+        {
+            "code": "design-sys-04",
+            "family": "design.systems-thinking-f02",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Predecir el efecto de un bucle de refuerzo (tormenta de reintentos) en un sistema lento.",
+            "instructions": "Dibuja la cadena causa → efecto → nueva causa y elige la consecuencia más probable a medio plazo.",
+            "prompt": "Un servicio de pagos va lento (responde en unos 3 s). Para «no hacer esperar» a los usuarios, el equipo reduce el timeout de los clientes de 10 s a 2 s y mantiene 3 reintentos inmediatos ante timeout. ¿Qué es lo más probable?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Los usuarios esperan menos y el servicio se recupera porque se liberan antes las conexiones",
+                    "correct": false,
+                    "mistake_tag": "systems_first_order_only",
+                    "error_category": "reasoning",
+                    "feedback": "Solo miras el efecto inmediato. Las peticiones abandonadas se reintentan, así que el servicio recibe más trabajo, no menos."
+                },
+                {
+                    "key": "B",
+                    "label": "Casi todas las peticiones fallan por timeout y se reintentan; la carga se multiplica y el servicio se vuelve aún más lento",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "No cambia nada, porque el número de usuarios es el mismo",
+                    "correct": false,
+                    "mistake_tag": "systems_ignores_feedback",
+                    "error_category": "reasoning",
+                    "feedback": "El número de usuarios es el mismo, pero cada uno genera hasta 4 peticiones: la carga real sí cambia."
+                },
+                {
+                    "key": "D",
+                    "label": "La carga se estabiliza sola: cuando el servicio va lento, los clientes envían menos",
+                    "correct": false,
+                    "mistake_tag": "systems_loop_type_confused",
+                    "error_category": "conceptual",
+                    "feedback": "Eso sería un bucle de equilibrio. Aquí los reintentos hacen lo contrario: más lentitud provoca más peticiones."
+                }
+            ],
+            "hints": [
+                "Si el servicio tarda 3 s y el cliente espera 2 s, ¿qué pasa con casi todas las peticiones?",
+                "¿Cada reintento reduce o aumenta la carga del servicio?"
+            ],
+            "explanation": "Método: dibuja el bucle. Servicio lento → más peticiones superan 2 s → los clientes abandonan y reintentan al instante → llegan más peticiones (hasta 4 por operación) → el servicio se carga más → va aún más lento → más timeouts. Cada vuelta refuerza la anterior: es un bucle de refuerzo y la situación empeora. Se rompe con reintentos limitados, con espera exponencial y algo de aleatoriedad, y no bajando el timeout por debajo del tiempo normal de respuesta.",
+            "solution_steps": [
+                "Paso 1: cadena → lento → timeout → reintento → más carga → más lento.",
+                "Paso 2: el efecto vuelve a alimentar la causa → bucle de refuerzo.",
+                "Paso 3: consecuencia → la carga crece y el servicio empeora."
+            ],
+            "common_mistakes": [
+                "Pensar que un timeout más corto hace el sistema más rápido.",
+                "Ignorar que los reintentos son carga adicional."
+            ],
+            "tags": [
+                "bucle de refuerzo",
+                "reintentos",
+                "efectos de segundo orden"
+            ]
+        },
+        {
+            "code": "design-sys-05",
+            "family": "design.systems-thinking-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Predecir el efecto de segundo orden de una intervención (demanda inducida) en el tráfico.",
+            "instructions": "Dibuja la cadena causa → efecto → nueva causa y elige la consecuencia más probable a medio plazo.",
+            "prompt": "Una avenida se atasca cada mañana. El ayuntamiento añade un carril más en cada sentido. Al principio el tráfico fluye mucho mejor. ¿Qué es lo más probable a medio plazo?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El atasco desaparece para siempre, porque hay el doble de carriles",
+                    "correct": false,
+                    "mistake_tag": "systems_first_order_only",
+                    "error_category": "reasoning",
+                    "feedback": "Supones que la cantidad de coches no cambia. Una vía más rápida atrae a más conductores."
+                },
+                {
+                    "key": "B",
+                    "label": "El tráfico empeora de inmediato respecto a antes de la obra",
+                    "correct": false,
+                    "mistake_tag": "systems_wrong_timing",
+                    "error_category": "interpretation",
+                    "feedback": "El enunciado dice que al principio mejora; el cambio llega después, cuando la gente adapta sus hábitos."
+                },
+                {
+                    "key": "C",
+                    "label": "Los conductores dejan de usar la avenida porque ya no tiene atascos",
+                    "correct": false,
+                    "mistake_tag": "systems_reversed_effect",
+                    "error_category": "reasoning",
+                    "feedback": "Es al revés: menos atasco hace la avenida más atractiva, no menos."
+                },
+                {
+                    "key": "D",
+                    "label": "La avenida atrae más coches (gente que antes iba en transporte público o por otra ruta) y el atasco vuelve en buena parte",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "¿Cómo reaccionan los conductores cuando una ruta se vuelve rápida?",
+                "Piensa en quién no usaba esa avenida antes y ahora sí."
+            ],
+            "explanation": "Método: dibuja el bucle. Menos atasco → ir en coche se vuelve más cómodo → más gente cambia el autobús por el coche o elige esa avenida → más coches → vuelve el atasco. El efecto (menos atasco) modifica el comportamiento que lo causaba: es un efecto de segundo orden. Lo probable es que el atasco vuelva en buena parte, aunque con más coches circulando.",
+            "solution_steps": [
+                "Paso 1: efecto inmediato → menos atasco.",
+                "Paso 2: respuesta de las personas → más gente usa el coche y esa ruta.",
+                "Paso 3: consecuencia → el tráfico aumenta y el atasco vuelve en gran parte."
+            ],
+            "common_mistakes": [
+                "Suponer que el comportamiento de la gente no cambia tras la mejora.",
+                "Pensar que el efecto inicial se mantiene para siempre."
+            ],
+            "tags": ["efectos de segundo orden", "demanda inducida", "tráfico"]
+        },
+        {
+            "code": "design-sys-06",
+            "family": "design.systems-thinking-f02",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Predecir el efecto de un bucle de equilibrio cuando la demanda supera una capacidad fija.",
+            "instructions": "Dibuja la cadena causa → efecto → nueva causa y elige la consecuencia más probable a medio plazo.",
+            "prompt": "Un restaurante con una cocina que solo puede servir 40 comidas por hora baja sus precios un 30 % para atraer clientes. Ahora llegan unos 70 clientes por hora en las horas punta. ¿Qué es lo más probable a medio plazo?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "La cocina se satura, las esperas y las malas reseñas espantan a parte de los clientes y la afluencia acaba ajustándose a lo que la cocina puede servir",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "El restaurante sirve 70 comidas por hora y sus ingresos crecen en proporción",
+                    "correct": false,
+                    "mistake_tag": "systems_ignores_bottleneck",
+                    "error_category": "reasoning",
+                    "feedback": "La cocina solo puede servir 40 por hora; los 30 clientes de más no se convierten en comidas servidas."
+                },
+                {
+                    "key": "C",
+                    "label": "La cola crece sin parar indefinidamente, porque siempre llegarán 70 clientes por hora",
+                    "correct": false,
+                    "mistake_tag": "systems_ignores_feedback",
+                    "error_category": "reasoning",
+                    "feedback": "Supones que los clientes no reaccionan. Las esperas largas y las reseñas reducen la llegada: el sistema se autorregula."
+                },
+                {
+                    "key": "D",
+                    "label": "No pasa nada distinto, porque el precio no afecta al número de clientes",
+                    "correct": false,
+                    "mistake_tag": "systems_misreads_data",
+                    "error_category": "interpretation",
+                    "feedback": "El enunciado dice que la afluencia sube a unos 70 por hora: el precio sí ha cambiado la demanda."
+                }
+            ],
+            "hints": [
+                "¿Cuántas comidas por hora puede servir realmente el restaurante?",
+                "¿Qué hacen los clientes cuando la espera es muy larga?"
+            ],
+            "explanation": "Método: dibuja el bucle. Precios bajos → más clientes → la cocina (40/h) se satura → esperas largas → malas reseñas y clientes que se van → llegan menos clientes. El sistema tiende a equilibrarse alrededor de lo que la cocina puede servir, pero con peor reputación y menos ingreso por plato. Es un bucle de equilibrio limitado por el cuello de botella (la cocina).",
+            "solution_steps": [
+                "Paso 1: efecto inmediato → llegan 70 clientes/h.",
+                "Paso 2: límite → la cocina solo sirve 40/h; se forma cola.",
+                "Paso 3: respuesta → esperas y malas reseñas reducen la llegada de clientes.",
+                "Paso 4: el sistema se equilibra cerca de la capacidad, con peor reputación."
+            ],
+            "common_mistakes": [
+                "Calcular ingresos con 70 clientes/h servidos, ignorando la capacidad de la cocina.",
+                "Pensar que la cola crece sin límite para siempre."
+            ],
+            "tags": [
+                "bucle de equilibrio",
+                "capacidad",
+                "efectos de segundo orden"
+            ]
+        },
+        {
+            "code": "design-sys-07",
+            "family": "design.systems-thinking-f03",
+            "context": "programming",
+            "type": "ordering",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Reconstruir la cadena causal de un fallo en cascada en un sistema web.",
+            "instructions": "Ordena los sucesos de la causa inicial a la consecuencia final. Cada suceso es provocado por el anterior.",
+            "prompt": "Un sistema web con 3 instancias detrás de un balanceador se cae por completo. Ordena los sucesos.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Las peticiones nuevas esperan una conexión libre y acaban en timeout"
+                    },
+                    {
+                        "id": "b",
+                        "label": "La base de datos empieza a responder lento por una consulta pesada"
+                    },
+                    {
+                        "id": "c",
+                        "label": "El balanceador marca la instancia como no sana y envía su tráfico a las otras"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Las consultas tardan más y cada una retiene su conexión durante más tiempo"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Las instancias restantes, con más tráfico, también se saturan y el sistema cae"
+                    },
+                    {
+                        "id": "f",
+                        "label": "El pool de conexiones de la instancia se agota"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "d", "f", "a", "c", "e"]
+            },
+            "options": [],
+            "hints": [
+                "Empieza por el suceso que no necesita ningún otro para ocurrir.",
+                "Pregunta en cada paso: «¿y esto qué provoca?»."
+            ],
+            "explanation": "Método: busca el único suceso que no necesita otro antes (la causa raíz) y después pregunta «¿qué provoca esto?» hasta llegar al final. La BD se ralentiza → cada consulta tarda más y retiene su conexión → el pool de conexiones se agota → las peticiones nuevas esperan y hacen timeout → el balanceador marca esa instancia como no sana y manda su tráfico a las otras → las instancias restantes, con más carga, se saturan igual y el sistema cae entero.",
+            "solution_steps": [
+                "Paso 1: causa raíz → la BD se ralentiza.",
+                "Paso 2: consultas lentas retienen conexiones → pool agotado.",
+                "Paso 3: peticiones en espera → timeouts.",
+                "Paso 4: el balanceador retira la instancia y redirige tráfico.",
+                "Paso 5: las demás se sobrecargan → caída total."
+            ],
+            "common_mistakes": [
+                "Poner la caída total antes de la redistribución del tráfico.",
+                "Confundir la causa raíz (BD) con el síntoma visible (timeouts)."
+            ],
+            "tags": ["fallo en cascada", "causalidad", "sistemas distribuidos"]
+        },
+        {
+            "code": "design-sys-08",
+            "family": "design.systems-thinking-f03",
+            "context": "everyday",
+            "type": "ordering",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Reconstruir la cadena causal de un fallo en cascada en un proceso cotidiano.",
+            "instructions": "Ordena los sucesos de la causa inicial a la consecuencia final. Cada suceso es provocado por el anterior.",
+            "prompt": "En plena hora punta, el servicio de un restaurante se colapsa. Ordena los sucesos.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Los platos ya cocinados esperan en el pase y se enfrían"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Se acaban los platos limpios"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Las mesas esperan, se quejan y algunas se van"
+                    },
+                    {
+                        "id": "d",
+                        "label": "El lavavajillas se avería"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Los cocineros dejan de sacar comandas nuevas porque no hay dónde servirlas"
+                    },
+                    {
+                        "id": "f",
+                        "label": "El emplatado se detiene"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["d", "b", "f", "a", "e", "c"]
+            },
+            "options": [],
+            "hints": [
+                "¿Qué suceso puede ocurrir sin que haya pasado ningún otro?",
+                "Encadena: sin X no se puede hacer Y."
+            ],
+            "explanation": "Método: busca la causa raíz (el suceso que no necesita otro antes) y pregunta «¿qué provoca esto?» en cada paso. El lavavajillas se avería → se acaban los platos limpios → el emplatado se detiene → los platos cocinados esperan y se enfrían → los cocineros dejan de sacar comandas nuevas porque no hay dónde servirlas → las mesas esperan, se quejan y algunas se van sin pagar.",
+            "solution_steps": [
+                "Paso 1: causa raíz → avería del lavavajillas.",
+                "Paso 2: sin platos limpios → el emplatado se para.",
+                "Paso 3: la comida espera y se enfría.",
+                "Paso 4: la cocina deja de sacar comandas.",
+                "Paso 5: quejas y mesas que se van."
+            ],
+            "common_mistakes": [
+                "Empezar por el síntoma visible (clientes quejándose).",
+                "Poner la parada de la cocina antes de que falten platos."
+            ],
+            "tags": ["fallo en cascada", "causalidad", "restaurante"]
+        },
+        {
+            "code": "design-sys-09",
+            "family": "design.systems-thinking-f04",
+            "context": "everyday",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Evaluar si una inversión en una etapa que no es el cuello de botella mejora el sistema.",
+            "instructions": "Calcula la carga y la capacidad de cada etapa antes y después del cambio, y elige la conclusión correcta.",
+            "prompt": "Un servicio de soporte recibe 40 incidencias al día.\n- Nivel 1 clasifica hasta 60 al día y resuelve el 30 % de las que recibe.\n- El 70 % restante pasa a nivel 2, que puede resolver 25 al día.\n\nLa responsable contrata a 2 personas más para el nivel 1. ¿Cuál es la conclusión correcta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Mejora el sistema, porque ahora el nivel 1 procesa más incidencias al día",
+                    "correct": false,
+                    "mistake_tag": "systems_optimize_non_bottleneck",
+                    "error_category": "reasoning",
+                    "feedback": "El nivel 1 ya tenía holgura (40 de 60). Procesar más rápido no cambia lo que llega al nivel 2."
+                },
+                {
+                    "key": "B",
+                    "label": "La cola del nivel 2 crece 15 al día y la contratación no lo cambia",
+                    "correct": false,
+                    "mistake_tag": "systems_partial_flow",
+                    "error_category": "incomplete",
+                    "feedback": "Has usado las 40 incidencias como carga del nivel 2, pero solo pasa el 70 %."
+                },
+                {
+                    "key": "C",
+                    "label": "La cola del nivel 2 crece 3 incidencias al día y seguirá creciendo igual; hay que actuar sobre el nivel 2 o sobre lo que le llega",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "No hay ningún cuello de botella, porque el nivel 1 tiene más capacidad (60) que incidencias (40)",
+                    "correct": false,
+                    "mistake_tag": "systems_check_one_stage",
+                    "error_category": "incomplete",
+                    "feedback": "Solo has revisado la primera etapa. Comprueba también carga y capacidad del nivel 2."
+                }
+            ],
+            "hints": [
+                "Calcula cuántas incidencias llegan realmente al nivel 2.",
+                "Mejorar una etapa con holgura, ¿cambia lo que pasa en la etapa saturada?"
+            ],
+            "explanation": "Método: tabla de carga y capacidad por etapa. Nivel 1: carga 40, capacidad 60 → no es el límite. Nivel 2: carga 0,7 · 40 = 28, capacidad 25 → la cola crece 28 − 25 = 3 al día: es el cuello de botella. Reforzar el nivel 1 no cambia lo que llega al nivel 2 (siguen siendo 28): la cola sigue creciendo 3 al día. Hay que aumentar la capacidad del nivel 2 o reducir lo que le llega (p. ej. que el nivel 1 resuelva más casos).",
+            "solution_steps": [
+                "Paso 1: nivel 1 → carga 40, capacidad 60: holgura.",
+                "Paso 2: nivel 2 → carga 0,7 × 40 = 28, capacidad 25.",
+                "Paso 3: cola del nivel 2 crece 28 − 25 = 3/día.",
+                "Paso 4: más personal en nivel 1 no cambia esos 28 → la cola sigue creciendo 3/día."
+            ],
+            "common_mistakes": [
+                "Calcular la cola del nivel 2 con las 40 incidencias en lugar del 70 %.",
+                "Pensar que más capacidad en cualquier etapa mejora el sistema."
+            ],
+            "tags": ["cuello de botella", "capacidad", "toma de decisiones"]
+        },
+        {
+            "code": "design-sys-10",
+            "family": "design.systems-thinking-f04",
+            "context": "programming",
+            "type": "single_choice",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Evaluar si escalar una capa que no es el cuello de botella mejora un sistema con caché.",
+            "instructions": "Calcula la carga y la capacidad de cada etapa antes y después del cambio, y elige la conclusión correcta.",
+            "prompt": "Una API recibe 200 peticiones por segundo. Una caché responde directamente el 60 % de ellas; el resto va a la base de datos, que aguanta como máximo 70 peticiones por segundo. Los servidores de aplicación están al 50 % de uso. Para resolver los errores por sobrecarga, el equipo duplica los servidores de aplicación. ¿Cuál es la conclusión correcta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Se resuelve, porque la carga se reparte entre el doble de servidores",
+                    "correct": false,
+                    "mistake_tag": "systems_optimize_non_bottleneck",
+                    "error_category": "reasoning",
+                    "feedback": "Los servidores ya tenían holgura. Todas las peticiones sin caché siguen llegando a la misma base de datos."
+                },
+                {
+                    "key": "B",
+                    "label": "La base de datos recibe 120 peticiones por segundo, así que hay que triplicar los servidores",
+                    "correct": false,
+                    "mistake_tag": "systems_hit_miss_confused",
+                    "error_category": "procedural",
+                    "feedback": "120 son las peticiones que responde la caché (60 %). A la BD llegan las que fallan en caché, el 40 %."
+                },
+                {
+                    "key": "C",
+                    "label": "La carga de la base de datos baja a la mitad (40 peticiones por segundo) gracias a los nuevos servidores",
+                    "correct": false,
+                    "mistake_tag": "systems_load_wrong_layer",
+                    "error_category": "conceptual",
+                    "feedback": "Duplicar servidores de aplicación no divide las consultas: cada petición sin caché sigue necesitando la BD."
+                },
+                {
+                    "key": "D",
+                    "label": "La BD sigue recibiendo 80 peticiones por segundo con capacidad para 70; ayudaría subir el acierto de caché al menos al 65 % o ampliar la BD",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Calcula cuántas peticiones llegan a la base de datos.",
+                "¿Duplicar servidores cambia el porcentaje de aciertos de caché?"
+            ],
+            "explanation": "Método: tabla de carga y capacidad por capa. Aplicación: al 50 %, con holgura. BD: recibe el 40 % de 200 = 80 peticiones/s y aguanta 70 → sobrecarga de 10/s: es el cuello de botella. Duplicar servidores no cambia lo que llega a la BD. Ayudaría subir el acierto de la caché al menos al 65 % (35 % de 200 = 70 peticiones/s) o ampliar la BD.",
+            "solution_steps": [
+                "Paso 1: aplicación → 50 % de uso: no es el límite.",
+                "Paso 2: BD → 40 % × 200 = 80 frente a 70 de capacidad.",
+                "Paso 3: duplicar servidores no cambia esas 80.",
+                "Paso 4: alternativa → acierto de caché ≥ 65 % (fallos ≤ 35 % × 200 = 70) o más capacidad en la BD."
+            ],
+            "common_mistakes": [
+                "Calcular la carga de la BD con el 60 % (aciertos) en vez del 40 % (fallos).",
+                "Pensar que más servidores reparten también la carga de la BD."
+            ],
+            "tags": ["cuello de botella", "caché", "escalado"]
+        }
+    ]
+}

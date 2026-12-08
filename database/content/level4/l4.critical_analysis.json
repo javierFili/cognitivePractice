@@ -1,0 +1,954 @@
+{
+    "topic": "l4.critical_analysis",
+    "exercises": [
+        {
+            "code": "l4-critical-01",
+            "family": "l4.critical-analysis-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "chart",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Evaluar una conclusión basada en totales comparándolos con el tamaño de cada grupo.",
+            "instructions": "Antes de aceptar la conclusión, calcula la tasa relativa de cada equipo. Elige una opción.",
+            "prompt": "Gráfico de barras «Incidencias del trimestre por equipo»: Equipo A, 40; Equipo B, 25; Equipo C, 10. Nota bajo el gráfico: el equipo A mantiene 400 servicios, el B 100 y el C 50. El responsable concluye: «El equipo A es el que peor trabaja». ¿Qué afirmación apoyan mejor los datos?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "A trabaja peor, porque tiene el mayor número de incidencias.",
+                    "correct": false,
+                    "feedback": "El total depende de cuántos servicios mantiene cada equipo.",
+                    "mistake_tag": "base_size_ignored",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "B",
+                    "label": "En proporción a los servicios que mantiene, A tiene la menor tasa de incidencias.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "B y C tienen un rendimiento parecido y mejor que A.",
+                    "correct": false,
+                    "feedback": "B tiene un 25 % y C un 20 %, ambos peor que el 10 % de A.",
+                    "mistake_tag": "ratio_miscalculated",
+                    "error_category": "procedural"
+                },
+                {
+                    "key": "D",
+                    "label": "No se puede comparar nada sin más datos.",
+                    "correct": false,
+                    "feedback": "La nota da el número de servicios: con eso se calcula la tasa.",
+                    "mistake_tag": "overcautious",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "Divide las incidencias de cada equipo entre sus servicios."
+            ],
+            "explanation": "El gráfico muestra totales, pero los equipos mantienen cantidades muy distintas de servicios. Por servicio: A tiene 40 / 400 = 10 %, B 25 / 100 = 25 % y C 10 / 50 = 20 %. En proporción, A es el que menos incidencias tiene. La conclusión del responsable confunde volumen con tasa.",
+            "solution_steps": [
+                "Tasa = incidencias / servicios.",
+                "A: 10 %; B: 25 %; C: 20 %.",
+                "A tiene la menor tasa, aunque el mayor total."
+            ],
+            "common_mistakes": [
+                "Comparar totales de grupos de tamaño distinto."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.5
+                },
+                {
+                    "skill": "fractions_ratios",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra pensamiento crítico (detectar una comparación injusta) con interpretación de un gráfico y su nota, y un cálculo de proporciones.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-02",
+            "family": "l4.critical-analysis-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "chart",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Detectar cuándo la escala de un gráfico exagera un cambio y cuantificarlo correctamente.",
+            "instructions": "Calcula el cambio real y compáralo con la impresión visual. Elige una opción.",
+            "prompt": "Gráfico de líneas «Tiempo medio de respuesta (ms)»: enero 212, febrero 214, marzo 213, abril 228. El eje vertical empieza en 210 y termina en 230. El titular dice: «El tiempo de respuesta se dispara en abril». ¿Qué descripción es la más precisa?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Se ha multiplicado casi por diez respecto a marzo.",
+                    "correct": false,
+                    "feedback": "Esa es la impresión visual del eje recortado; los valores pasan de 213 a 228.",
+                    "mistake_tag": "visual_scale_misread",
+                    "error_category": "interpretation"
+                },
+                {
+                    "key": "B",
+                    "label": "No ha cambiado de forma apreciable.",
+                    "correct": false,
+                    "feedback": "Una subida de 15 ms, un 7 %, es un cambio real.",
+                    "mistake_tag": "change_ignored",
+                    "error_category": "interpretation"
+                },
+                {
+                    "key": "C",
+                    "label": "Ha subido unos 15 ms (cerca de un 7 %); el eje recortado exagera la subida.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Ha subido un 15 %.",
+                    "correct": false,
+                    "feedback": "15 son milisegundos, no puntos porcentuales: 15 / 213 ≈ 7 %.",
+                    "mistake_tag": "units_confused",
+                    "error_category": "procedural"
+                }
+            ],
+            "hints": [
+                "Mira dónde empieza el eje vertical.",
+                "Calcula el cambio en porcentaje respecto a marzo."
+            ],
+            "explanation": "De marzo a abril el tiempo pasa de 213 a 228 ms: sube 15 ms, alrededor de un 7 % (15 / 213 ≈ 0,07). Como el eje empieza en 210, la línea parece multiplicarse, pero el cambio relativo es moderado. Es un aumento real que merece revisión, no una explosión.",
+            "solution_steps": [
+                "Cambio absoluto: 228 − 213 = 15 ms.",
+                "Cambio relativo: 15 / 213 ≈ 7 %.",
+                "El eje recortado amplifica visualmente la subida."
+            ],
+            "common_mistakes": ["Juzgar el cambio por la pendiente visual."],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.5
+                },
+                {
+                    "skill": "fractions_ratios",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Combina pensamiento crítico ante un titular, lectura atenta de la escala de un gráfico y cálculo de un cambio porcentual.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-03",
+            "family": "l4.critical-analysis-f01",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "chart",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Reconocer un sesgo de selección en datos que solo recogen a una parte de la población.",
+            "instructions": "Fíjate en quién responde la encuesta. Elige la crítica más sólida.",
+            "prompt": "Gráfico «Valoración media de los cursos (1 a 5)»: Curso P 4,6; Curso Q 4,5; Curso R 4,1. Nota: la encuesta solo se envía a quienes terminan el curso. Porcentaje de alumnos que terminan: P 20 %, Q 70 %, R 75 %. Un folleto afirma: «P es el curso que más gusta». ¿Cuál es la crítica más sólida?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "En P solo responde el 20 % que termina, probablemente los más satisfechos; su media puede estar sesgada.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Las diferencias son pequeñas y no hay curso que guste más.",
+                    "correct": false,
+                    "feedback": "La diferencia no es el problema principal; lo es quién responde.",
+                    "mistake_tag": "misses_selection_bias",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "C",
+                    "label": "R es el que más gusta, porque más gente lo termina.",
+                    "correct": false,
+                    "feedback": "Terminar más no equivale a valorarlo mejor; es otra medida.",
+                    "mistake_tag": "metric_confusion",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "D",
+                    "label": "La afirmación es correcta: P tiene la media más alta.",
+                    "correct": false,
+                    "feedback": "Ignora que la muestra de P está muy seleccionada.",
+                    "mistake_tag": "accepts_claim",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": ["¿Quién no aparece en la encuesta de P?"],
+            "explanation": "La valoración solo recoge a quienes terminan. En P termina solo el 20 %: es probable que quienes siguen hasta el final sean los más satisfechos, mientras que el 80 % que abandonó (quizá descontento) no opina. En Q y R la muestra representa a casi todos. La media alta de P puede deberse a esa selección, así que no prueba que guste más.",
+            "solution_steps": [
+                "Solo valoran quienes terminan.",
+                "En P termina el 20 %: la muestra es pequeña y seleccionada.",
+                "La media de P puede estar inflada por la selección."
+            ],
+            "common_mistakes": ["Comparar medias sin mirar quién responde."],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.5
+                },
+                {
+                    "skill": "probability",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra pensamiento crítico (sesgo de selección), interpretación de un gráfico con su nota y razonamiento probabilístico sobre qué parte de la población representa cada media.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-04",
+            "family": "l4.critical-analysis-f02",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 3,
+            "estimated_seconds": 300,
+            "learning_objective": "Calcular tasas para comprobar una afirmación y evaluar una variable de confusión revelada después.",
+            "instructions": "Responde los pasos en orden. Un paso revela un dato nuevo que afecta a la conclusión.",
+            "prompt": "Evalúa la afirmación publicitaria de una aplicación de idiomas.",
+            "payload": {
+                "context": "Una aplicación de idiomas anuncia: «Quien usa nuestra función de repaso aprueba más». Datos: de 200 usuarios que usan el repaso, 120 aprobaron el examen; de 300 que no lo usan, aprobaron 135.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Qué porcentaje de los usuarios con repaso aprobó?",
+                        "unit": "%"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Qué porcentaje de los usuarios sin repaso aprobó?",
+                        "unit": "%"
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "¿Cuántos puntos porcentuales de diferencia hay?",
+                        "unit": "puntos",
+                        "reveal": "Dato adicional: quienes usan el repaso estudian de media 5 horas a la semana; los demás, 2 horas."
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "choice",
+                        "prompt": "¿Qué conclusión es más prudente?",
+                        "weight": 2,
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "El repaso causa la mejora de 15 puntos"
+                            },
+                            {
+                                "key": "b",
+                                "label": "La diferencia puede deberse al tiempo de estudio; habría que comparar usuarios con horas parecidas"
+                            },
+                            {
+                                "key": "c",
+                                "label": "El repaso empeora los resultados"
+                            },
+                            {
+                                "key": "d",
+                                "label": "No hay diferencia entre los grupos"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 60,
+                        "tolerance": 0.5
+                    },
+                    "s2": {
+                        "value": 45,
+                        "tolerance": 0.5
+                    },
+                    "s3": {
+                        "value": 15,
+                        "tolerance": 0.5
+                    },
+                    "s4": {
+                        "choice": "b"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Compara porcentajes, no números absolutos de aprobados.",
+                "¿Qué otra diferencia hay entre los dos grupos?"
+            ],
+            "explanation": "Con repaso aprueban 120 de 200 (60 %); sin repaso, 135 de 300 (45 %): 15 puntos de diferencia. Pero quienes usan el repaso estudian 5 horas semanales frente a 2: el tiempo de estudio puede explicar la diferencia. Antes de atribuirla al repaso hay que comparar usuarios con horas parecidas.",
+            "solution_steps": [
+                "Con repaso: 120 / 200 = 60 %.",
+                "Sin repaso: 135 / 300 = 45 % → 15 puntos.",
+                "Dato revelado: más horas de estudio → posible variable de confusión."
+            ],
+            "common_mistakes": [
+                "Comparar 120 con 135 directamente.",
+                "Atribuir toda la diferencia al repaso."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "fractions_ratios",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina pensamiento crítico (correlación frente a causa, variables de confusión), interpretación de datos y cálculo de proporciones.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-05",
+            "family": "l4.critical-analysis-f02",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 4,
+            "estimated_seconds": 360,
+            "learning_objective": "Detectar que una comparación global se invierte al separar por subgrupos (paradoja de Simpson).",
+            "instructions": "Responde en orden. Tras el segundo paso se revelan datos desglosados.",
+            "prompt": "Compara dos servicios técnicos según su tasa de reparaciones con éxito.",
+            "payload": {
+                "context": "Dos servicios técnicos publican sus resultados del año. A resolvió con éxito 190 de 300 averías; B resolvió 170 de 300.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Qué porcentaje de éxito tiene A? (un decimal)",
+                        "unit": "%"
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "choice",
+                        "prompt": "Solo con estos datos, ¿qué servicio parece mejor?",
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "A"
+                            },
+                            {
+                                "key": "b",
+                                "label": "B"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Iguales"
+                            }
+                        ],
+                        "reveal": "Desglose. A: simples 160 de 200, complejas 30 de 100. B: simples 90 de 100, complejas 80 de 200."
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "numeric",
+                        "prompt": "¿Qué porcentaje de éxito tiene B en las averías complejas?",
+                        "unit": "%"
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "choice",
+                        "prompt": "¿Qué conclusión es correcta?",
+                        "weight": 2,
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "A es mejor en todo"
+                            },
+                            {
+                                "key": "b",
+                                "label": "B es mejor en cada tipo; A solo parece mejor porque recibe más averías simples"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Los datos se contradicen y no sirven"
+                            },
+                            {
+                                "key": "d",
+                                "label": "B es mejor solo en las complejas"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 63.3,
+                        "tolerance": 0.1
+                    },
+                    "s2": {
+                        "choice": "a"
+                    },
+                    "s3": {
+                        "value": 40,
+                        "tolerance": 0.5
+                    },
+                    "s4": {
+                        "choice": "b"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Calcula el porcentaje de cada servicio en cada tipo de avería.",
+                "¿Qué proporción de averías simples recibe cada uno?"
+            ],
+            "explanation": "En global, A resuelve 190 de 300 (63,3 %) y B 170 de 300 (56,7 %): A parece mejor. Desglosado, B es mejor en simples (90 % frente a 80 %) y en complejas (40 % frente a 30 %). A solo gana en el global porque dos tercios de sus casos son simples, que se resuelven más a menudo, mientras que B recibe sobre todo complejas. La comparación justa es por tipo de avería.",
+            "solution_steps": [
+                "Global: A 63,3 %, B 56,7 %.",
+                "Por tipo: B gana en simples (90 frente a 80) y en complejas (40 frente a 30).",
+                "La mezcla de casos explica la inversión."
+            ],
+            "common_mistakes": [
+                "Quedarse con la comparación global.",
+                "Pensar que los datos se contradicen."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "fractions_ratios",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra pensamiento crítico (paradoja de Simpson), interpretación de datos agregados y desglosados, y cálculo de porcentajes.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-06",
+            "family": "l4.critical-analysis-f02",
+            "context": "everyday",
+            "type": "case_study",
+            "format": "case",
+            "difficulty": 5,
+            "estimated_seconds": 420,
+            "learning_objective": "Separar el efecto de una intervención de la regresión a la media usando un grupo de comparación.",
+            "instructions": "Responde en orden. Un paso revela un grupo de comparación; el último paso pide una respuesta breve escrita.",
+            "prompt": "Evalúa si unos radares han reducido los accidentes.",
+            "payload": {
+                "context": "Una ciudad instaló radares en los 10 cruces que más accidentes tuvieron el año pasado. Este año, en esos cruces los accidentes han bajado de 150 a 105.",
+                "steps": [
+                    {
+                        "id": "s1",
+                        "kind": "numeric",
+                        "prompt": "¿Qué porcentaje de reducción hubo en los cruces con radar?",
+                        "unit": "%",
+                        "reveal": "En otros 10 cruces que también estaban entre los peores el año pasado, pero donde no se puso radar, los accidentes bajaron de 140 a 112."
+                    },
+                    {
+                        "id": "s2",
+                        "kind": "numeric",
+                        "prompt": "¿Qué porcentaje de reducción hubo en los cruces sin radar?",
+                        "unit": "%"
+                    },
+                    {
+                        "id": "s3",
+                        "kind": "choice",
+                        "prompt": "¿Qué parte de la bajada se puede atribuir mejor a los radares?",
+                        "weight": 2,
+                        "options": [
+                            {
+                                "key": "a",
+                                "label": "Unos 10 puntos: la diferencia con los cruces comparables"
+                            },
+                            {
+                                "key": "b",
+                                "label": "Todo el 30 %"
+                            },
+                            {
+                                "key": "c",
+                                "label": "Nada, porque los cruces sin radar también mejoraron"
+                            },
+                            {
+                                "key": "d",
+                                "label": "Más del 30 %, porque sin radar habría subido"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "s4",
+                        "kind": "text",
+                        "prompt": "¿Cómo se llama el fenómeno por el que los casos elegidos por ser extremos tienden a acercarse a lo habitual aunque no se haga nada?"
+                    }
+                ]
+            },
+            "answer_key": {
+                "steps": {
+                    "s1": {
+                        "value": 30,
+                        "tolerance": 0.5
+                    },
+                    "s2": {
+                        "value": 20,
+                        "tolerance": 0.5
+                    },
+                    "s3": {
+                        "choice": "a"
+                    },
+                    "s4": {
+                        "any_of": [
+                            "regresion",
+                            "vuelta a la media",
+                            "hacia la media"
+                        ],
+                        "reference": "Regresión a la media."
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Compara con cruces que eran igual de malos pero no tuvieron radar."
+            ],
+            "explanation": "En los cruces con radar los accidentes bajan de 150 a 105: un 30 %. Pero en cruces igual de malos sin radar bajan de 140 a 112: un 20 %. Los cruces elegidos por haber tenido un año muy malo tienden a mejorar aunque no se haga nada: es la regresión a la media. La mejor estimación del efecto del radar es la diferencia: unos 10 puntos porcentuales.",
+            "solution_steps": [
+                "Con radar: (150 − 105) / 150 = 30 %.",
+                "Sin radar: (140 − 112) / 140 = 20 %.",
+                "Efecto atribuible ≈ 30 − 20 = 10 puntos; el resto es regresión a la media."
+            ],
+            "common_mistakes": [
+                "Atribuir toda la bajada a la intervención.",
+                "Concluir que no tuvo ningún efecto porque el grupo sin radar también mejoró."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.4
+                },
+                {
+                    "skill": "fractions_ratios",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina pensamiento crítico (regresión a la media, grupo de control), interpretación de datos y cálculo de porcentajes de reducción.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-07",
+            "family": "l4.critical-analysis-f03",
+            "context": "everyday",
+            "type": "multiple_choice",
+            "format": "argument",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "learning_objective": "Generar y reconocer explicaciones alternativas a una relación causal: terceras variables y causalidad inversa.",
+            "instructions": "Marca todas las opciones que son explicaciones alternativas plausibles (distintas de que las plantas reduzcan las bajas).",
+            "prompt": "Un informe observa que en las oficinas con más plantas los empleados se dan menos de baja, y concluye que las plantas reducen las bajas. ¿Qué explicaciones alternativas podrían dar cuenta de la misma relación?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Las empresas que ponen plantas también suelen ofrecer mejores condiciones laborales.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Las plantas mejoran la calidad del aire.",
+                    "correct": false,
+                    "feedback": "Es un posible mecanismo de la misma conclusión, no una explicación alternativa.",
+                    "mistake_tag": "supports_same_claim",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "C",
+                    "label": "Las oficinas nuevas y luminosas tienen más plantas y también mejor ventilación.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Quien falta menos pasa más tiempo en la oficina y se ocupa más de las plantas.",
+                    "correct": true
+                },
+                {
+                    "key": "E",
+                    "label": "Las bajas solo se registran en días laborables.",
+                    "correct": false,
+                    "feedback": "No explica por qué las oficinas con plantas tendrían menos bajas.",
+                    "mistake_tag": "irrelevant_option",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "Una alternativa explica la relación sin que las plantas causen nada."
+            ],
+            "explanation": "Son alternativas: que las empresas que invierten en plantas también ofrezcan mejores condiciones (tercera variable); que las oficinas nuevas y luminosas tengan a la vez más plantas y mejor ventilación (tercera variable); y que quienes faltan menos estén más presentes y cuiden más las plantas (causalidad inversa). «Las plantas mejoran el aire» no es una alternativa: es un mecanismo a favor de la misma conclusión. Lo de los días laborables es irrelevante.",
+            "solution_steps": [
+                "Busca factores que causen a la vez más plantas y menos bajas.",
+                "Considera si la flecha puede ir al revés.",
+                "Descarta lo que apoya la misma causa o no tiene relación."
+            ],
+            "common_mistakes": [
+                "Marcar un argumento que refuerza la conclusión original."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "verbal_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra pensamiento crítico (alternativas a una inferencia causal), comprensión verbal de cada opción e interpretación de qué relación describe un dato.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-08",
+            "family": "l4.critical-analysis-f03",
+            "context": "everyday",
+            "type": "single_choice",
+            "format": "argument",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Elegir el dato que mejor separa una causa propuesta de explicaciones alternativas.",
+            "instructions": "Piensa qué comparación eliminaría las otras explicaciones. Elige una opción.",
+            "prompt": "Desde que una empresa permite el teletrabajo, las ventas por empleado han subido un 12 %. Ese mismo año la empresa bajó sus precios un 10 % y entró en un mercado nuevo. ¿Qué información ayudaría más a saber si el teletrabajo contribuyó a la subida?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Una encuesta sobre si a los empleados les gusta teletrabajar.",
+                    "correct": false,
+                    "feedback": "La satisfacción no indica si cambió el rendimiento.",
+                    "mistake_tag": "irrelevant_evidence",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "B",
+                    "label": "Las ventas por empleado de hace dos años.",
+                    "correct": false,
+                    "feedback": "Comparar con otro año mantiene mezclados los cambios de precios y mercado.",
+                    "mistake_tag": "confounded_comparison",
+                    "error_category": "reasoning"
+                },
+                {
+                    "key": "C",
+                    "label": "La evolución, en el mismo periodo, de equipos similares con y sin teletrabajo.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "El número de empleados que teletrabajan.",
+                    "correct": false,
+                    "feedback": "Saber cuántos son no dice si rinden más.",
+                    "mistake_tag": "irrelevant_evidence",
+                    "error_category": "reasoning"
+                }
+            ],
+            "hints": [
+                "¿Qué comparación mantiene igual los precios y el mercado?"
+            ],
+            "explanation": "La bajada de precios y el mercado nuevo afectan a toda la empresa por igual. Si en el mismo periodo los equipos que teletrabajan mejoraron más que equipos similares que no lo hacen, esa diferencia no se explica por precios ni mercado. Las opiniones o el número de teletrabajadores no separan las causas, y comparar con otro año no elimina las demás novedades de este.",
+            "solution_steps": [
+                "Hay tres cambios a la vez: teletrabajo, precios y mercado.",
+                "Precios y mercado afectan a todos los equipos.",
+                "Comparar equipos similares con y sin teletrabajo aísla su efecto."
+            ],
+            "common_mistakes": ["Elegir datos que no separan las causas."],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "verbal_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Combina pensamiento crítico (diseñar una comparación que descarte alternativas), comprensión verbal y razonamiento sobre qué datos son informativos.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-09",
+            "family": "l4.critical-analysis-f03",
+            "context": "everyday",
+            "type": "open_response",
+            "format": "explanation",
+            "difficulty": 4,
+            "estimated_seconds": 480,
+            "learning_objective": "Redactar un análisis crítico breve que distinga correlación de causa, proponga una alternativa y una forma de comprobarla.",
+            "instructions": "Escribe entre 4 y 6 frases. Después marca qué criterios crees que cumple tu respuesta; algunos se comprueban automáticamente.",
+            "prompt": "Un colegio comprueba que el alumnado que desayuna en el comedor escolar saca mejores notas que el que no lo hace. La dirección propone hacer obligatorio el desayuno en el comedor para mejorar las notas. Analiza si el dato justifica la propuesta.",
+            "payload": {
+                "criteria": [
+                    {
+                        "id": "c1",
+                        "description": "Distingue entre correlación y causa."
+                    },
+                    {
+                        "id": "c2",
+                        "description": "Propone al menos una explicación alternativa concreta."
+                    },
+                    {
+                        "id": "c3",
+                        "description": "Propone una forma de comprobarlo (comparación, prueba piloto, grupo de control…)."
+                    },
+                    {
+                        "id": "c4",
+                        "description": "Señala algún límite o riesgo de la medida propuesta."
+                    }
+                ]
+            },
+            "answer_key": {
+                "rubric": [
+                    {
+                        "id": "c1",
+                        "points": 2,
+                        "check": {
+                            "any_of": [
+                                "correlacion",
+                                "causa",
+                                "causal",
+                                "relacion no implica"
+                            ]
+                        }
+                    },
+                    {
+                        "id": "c2",
+                        "points": 2,
+                        "check": {
+                            "any_of": [
+                                "familia",
+                                "horario",
+                                "puntual",
+                                "llegan antes",
+                                "recursos",
+                                "ingresos",
+                                "habitos",
+                                "otra variable",
+                                "tercera variable",
+                                "motivacion"
+                            ]
+                        }
+                    },
+                    {
+                        "id": "c3",
+                        "points": 2,
+                        "check": {
+                            "any_of": [
+                                "comparar",
+                                "compare",
+                                "grupo de control",
+                                "experimento",
+                                "prueba piloto",
+                                "aleatori",
+                                "antes y despues"
+                            ]
+                        }
+                    },
+                    {
+                        "id": "c4",
+                        "points": 1
+                    }
+                ],
+                "exemplars": {
+                    "good": "El dato muestra una correlación, no prueba que el desayuno sea la causa de las mejores notas. Puede haber otra variable: las familias que llevan antes a sus hijos al comedor quizá tengan más recursos u otros hábitos de estudio que también influyen. Para comprobarlo haría una prueba piloto que compare grupos parecidos con y sin desayuno durante un trimestre. Además, la medida tiene un coste y podría no servir si la causa real es otra."
+                }
+            },
+            "options": [],
+            "hints": [
+                "¿El dato muestra que una cosa causa la otra, o solo que van juntas?",
+                "¿Qué tipo de familias puede llevar a sus hijos al comedor temprano?"
+            ],
+            "explanation": "Un buen análisis señala que el dato muestra una correlación, no una causa demostrada. Propone una explicación alternativa concreta (por ejemplo, las familias que pueden llevar antes a sus hijos al colegio pueden tener otros recursos o hábitos que influyen en las notas, o quienes desayunan allí llegan puntuales a la primera clase). Sugiere cómo comprobarlo, por ejemplo con una prueba piloto que compare grupos parecidos con y sin desayuno, y menciona algún límite de la medida, como su coste o que no ataca la causa real.",
+            "solution_steps": [
+                "Identifica el tipo de dato: relación observada entre dos variables.",
+                "Propón otra variable que explique ambas.",
+                "Diseña una comparación que separe las causas y valora límites."
+            ],
+            "common_mistakes": [
+                "Aceptar la propuesta sin cuestionar la causalidad.",
+                "Criticar sin proponer cómo comprobarlo."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "information_interpretation",
+                    "weight": 0.3
+                },
+                {
+                    "skill": "verbal_reasoning",
+                    "weight": 0.3
+                }
+            ],
+            "rationale": "Integra pensamiento crítico (correlación frente a causa), razonamiento verbal para argumentar por escrito y la interpretación de un dato observacional, con una rúbrica que comprueba los elementos clave.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-10",
+            "family": "l4.critical-analysis-f04",
+            "context": "everyday",
+            "type": "numeric",
+            "format": "calculation",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Tener en cuenta la frecuencia de base al interpretar las alarmas de un clasificador, usando frecuencias naturales.",
+            "instructions": "Imagina 1000 correos y reparte los casos en una tabla. Escribe un número entero.",
+            "prompt": "Un filtro marca como spam el 90 % de los correos que realmente son spam y, por error, el 5 % de los correos legítimos. El 20 % del correo que llega es spam. De cada 1000 correos, ¿cuántos de los marcados como spam son en realidad legítimos?",
+            "payload": {},
+            "answer_key": {
+                "value": 40
+            },
+            "options": [],
+            "hints": ["¿Cuántos legítimos hay de cada 1000?"],
+            "explanation": "De 1000 correos, 200 son spam y 800 legítimos. El filtro marca 0,90 × 200 = 180 spam y 0,05 × 800 = 40 legítimos. Hay 40 legítimos marcados por error, que son el 18 % de los 220 marcados: aunque el porcentaje de error parezca pequeño, los legítimos son muchos más.",
+            "solution_steps": [
+                "Spam: 200; legítimos: 800.",
+                "Legítimos marcados: 5 % de 800 = 40.",
+                "(Marcados en total: 180 + 40 = 220.)"
+            ],
+            "common_mistakes": [
+                "Calcular el 5 % de 1000 en lugar de 800.",
+                "Confundir el porcentaje de spam detectado con el de legítimos marcados."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "probability",
+                    "weight": 0.5
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Combina pensamiento crítico (no fiarse de un porcentaje de acierto aislado) con razonamiento probabilístico mediante frecuencias naturales y aritmética.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-11",
+            "family": "l4.critical-analysis-f04",
+            "context": "everyday",
+            "type": "numeric",
+            "format": "calculation",
+            "difficulty": 4,
+            "estimated_seconds": 240,
+            "learning_objective": "Calcular la probabilidad de que una alarma sea cierta cuando el defecto es poco frecuente.",
+            "instructions": "Imagina 10 000 piezas y reparte los casos. Responde en porcentaje, redondeado al entero más cercano.",
+            "prompt": "Una prueba de control de calidad detecta el 95 % de las piezas defectuosas y da falsa alarma en el 4 % de las piezas correctas. El 2 % de las piezas fabricadas son defectuosas. Si una pieza hace saltar la alarma, ¿qué probabilidad hay de que sea realmente defectuosa?",
+            "payload": {},
+            "answer_key": {
+                "value": 33,
+                "tolerance": 1
+            },
+            "options": [],
+            "hints": [
+                "Cuenta las alarmas verdaderas y las falsas por separado."
+            ],
+            "explanation": "De 10 000 piezas, 200 son defectuosas y 9800 correctas. Alarmas verdaderas: 0,95 × 200 = 190. Falsas alarmas: 0,04 × 9800 = 392. De 582 alarmas, solo 190 son defectuosas: 190 / 582 ≈ 0,326, es decir, un 33 %. La prueba parece fiable, pero como los defectos son raros la mayoría de alarmas son falsas.",
+            "solution_steps": [
+                "Defectuosas: 200; correctas: 9800.",
+                "Alarmas: 190 verdaderas y 392 falsas.",
+                "190 / 582 ≈ 33 %."
+            ],
+            "common_mistakes": [
+                "Responder 95 %, que es la sensibilidad de la prueba.",
+                "Olvidar las falsas alarmas."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "probability",
+                    "weight": 0.5
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Integra pensamiento crítico frente a la intuición de «95 % de acierto», razonamiento probabilístico (frecuencia de base) y cálculo con frecuencias naturales.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        },
+        {
+            "code": "l4-critical-12",
+            "family": "l4.critical-analysis-f04",
+            "context": "everyday",
+            "type": "numeric",
+            "format": "calculation",
+            "difficulty": 5,
+            "estimated_seconds": 300,
+            "learning_objective": "Actualizar una probabilidad tras dos indicios independientes encadenando el razonamiento con frecuencias.",
+            "instructions": "Imagina 10 000 tramos de tubería y sigue los casos a través de las dos revisiones. Responde en porcentaje, redondeado al entero.",
+            "prompt": "Un sensor detecta el 95 % de las fugas reales de un tramo de tubería y da falsa alarma en el 4 % de los tramos sin fuga. El 2 % de los tramos tiene fuga. Cada tramo que da alarma se revisa con una segunda medición independiente, con las mismas tasas. De los tramos que dan alarma en las dos mediciones, ¿qué porcentaje tiene realmente una fuga?",
+            "payload": {},
+            "answer_key": {
+                "value": 92,
+                "tolerance": 1
+            },
+            "options": [],
+            "hints": [
+                "Aplica las mismas tasas a los grupos que salen de la primera alarma."
+            ],
+            "explanation": "De 10 000 tramos: 200 con fuga y 9800 sin fuga. Primera alarma: 190 con fuga y 392 sin fuga. Segunda alarma: 0,95 × 190 = 180,5 con fuga y 0,04 × 392 = 15,68 sin fuga. Proporción: 180,5 / (180,5 + 15,68) = 180,5 / 196,18 ≈ 0,92, es decir, un 92 %. La segunda medición filtra la mayoría de las falsas alarmas.",
+            "solution_steps": [
+                "Primera medición: 190 verdaderas, 392 falsas.",
+                "Segunda medición: 180,5 verdaderas, 15,68 falsas.",
+                "180,5 / 196,18 ≈ 92 %."
+            ],
+            "common_mistakes": [
+                "Aplicar la segunda prueba a los 10 000 tramos.",
+                "Multiplicar 95 % × 95 % y responder 90 %."
+            ],
+            "secondary_skills": [
+                {
+                    "skill": "probability",
+                    "weight": 0.5
+                },
+                {
+                    "skill": "arithmetic",
+                    "weight": 0.2
+                }
+            ],
+            "rationale": "Exige razonamiento probabilístico en dos etapas, pensamiento crítico sobre el valor de una confirmación independiente y cálculo cuidadoso con decimales.",
+            "quality": {
+                "review": "pending_sample",
+                "author": "seed-l4"
+            }
+        }
+    ]
+}

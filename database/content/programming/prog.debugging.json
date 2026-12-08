@@ -1,0 +1,405 @@
+{
+    "topic": "prog.debugging",
+    "exercises": [
+        {
+            "code": "prog-dbg-001",
+            "type": "debugging",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Detectar un bucle que se salta el primer elemento.",
+            "instructions": "Indica la línea con el error (la primera línea es la 1) y elige la corrección.",
+            "prompt": "sumar([5, 1, 2]) devuelve 3 en lugar de 8. Encuentra el error.",
+            "payload": {
+                "language": "javascript",
+                "code": "function sumar(arr) {\n  let total = 0;\n  for (let i = 1; i < arr.length; i++) {\n    total += arr[i];\n  }\n  return total;\n}"
+            },
+            "answer_key": {
+                "line": 3
+            },
+            "options": [
+                {
+                    "key": "A",
+                    "label": "for (let i = 0; i < arr.length; i++) {",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "for (let i = 1; i <= arr.length; i++) {",
+                    "correct": false,
+                    "mistake_tag": "off_by_one_over",
+                    "feedback": "Sigue saltando arr[0] y además lee arr[3], que es undefined (total sería NaN)."
+                },
+                {
+                    "key": "C",
+                    "label": "total = arr[i];",
+                    "correct": false,
+                    "mistake_tag": "accumulator_overwrite",
+                    "feedback": "Eso guardaría solo el último elemento."
+                },
+                {
+                    "key": "D",
+                    "label": "return total + arr.length;",
+                    "correct": false,
+                    "mistake_tag": "patch_symptom",
+                    "feedback": "Sumar la longitud no tiene sentido: oculta el error para un caso concreto."
+                }
+            ],
+            "hints": [
+                "¿Cuánto falta? 8 − 3 = 5. ¿Qué elemento es 5?",
+                "¿Desde qué índice empieza el bucle?"
+            ],
+            "explanation": "Falta exactamente arr[0] = 5: el bucle empieza en 1. Los índices empiezan en 0.",
+            "solution_steps": [
+                "Diferencia: 8 − 3 = 5 = arr[0].",
+                "La línea 3 empieza en i = 1.",
+                "Corrección: let i = 0."
+            ],
+            "common_mistakes": [
+                "Cambiar la condición de fin en vez del inicio."
+            ],
+            "tags": ["depuración", "off-by-one", "javascript"]
+        },
+        {
+            "code": "prog-dbg-002",
+            "type": "debugging",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Detectar una asignación usada por error como comparación.",
+            "instructions": "Indica la línea con el error (la primera línea es la 1) y elige la corrección.",
+            "prompt": "esAdmin devuelve true para todos los usuarios, incluso para los de rol 'editor'. Encuentra el error.",
+            "payload": {
+                "language": "php",
+                "code": "<?php\nfunction esAdmin(array $user): bool {\n    if ($user['rol'] = 'admin') {\n        return true;\n    }\n    return false;\n}"
+            },
+            "answer_key": {
+                "line": 3
+            },
+            "options": [
+                {
+                    "key": "A",
+                    "label": "if ($user['rol'] === 'admin') {",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "if ($user['rol'] => 'admin') {",
+                    "correct": false,
+                    "mistake_tag": "array_arrow_confusion",
+                    "feedback": "=> es para arrays y fn, no compara."
+                },
+                {
+                    "key": "C",
+                    "label": "return false; (en la línea 4)",
+                    "correct": false,
+                    "mistake_tag": "wrong_line_fix",
+                    "feedback": "El problema está en la condición, no en lo que se devuelve."
+                },
+                {
+                    "key": "D",
+                    "label": "if (!$user['rol'] = 'admin') {",
+                    "correct": false,
+                    "mistake_tag": "negation_patch",
+                    "feedback": "Seguiría siendo una asignación y negaría todo."
+                }
+            ],
+            "hints": [
+                "¿Qué diferencia hay entre = y ===?",
+                "Una asignación dentro de un if devuelve el valor asignado."
+            ],
+            "explanation": "= asigna 'admin' a $user['rol'] y la expresión vale 'admin', que es verdadero: siempre entra en el if. Para comparar se usa === (o ==).",
+            "solution_steps": [
+                "La línea 3 usa = (asignación).",
+                "'admin' es truthy → siempre true.",
+                "Corrección: ===."
+            ],
+            "common_mistakes": [
+                "No ver la diferencia entre = y == al leer rápido."
+            ],
+            "tags": ["depuración", "asignación vs comparación", "php"]
+        },
+        {
+            "code": "prog-dbg-003",
+            "type": "debugging",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Comparar cadenas en Java con equals en lugar de ==.",
+            "instructions": "Indica la línea con el error (la primera línea es la 1) y elige la corrección.",
+            "prompt": "Cuando rol llega desde una petición HTTP con el valor \"admin\", el método devuelve \"Panel básico\". Encuentra el error.",
+            "payload": {
+                "language": "java",
+                "code": "public static String panel(String rol) {\n    if (rol == \"admin\") {\n        return \"Panel completo\";\n    }\n    return \"Panel básico\";\n}"
+            },
+            "answer_key": {
+                "line": 2
+            },
+            "options": [
+                {
+                    "key": "A",
+                    "label": "if (\"admin\".equals(rol)) {",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "if (rol === \"admin\") {",
+                    "correct": false,
+                    "mistake_tag": "js_operator_in_java",
+                    "feedback": "=== no existe en Java."
+                },
+                {
+                    "key": "C",
+                    "label": "if (rol = \"admin\") {",
+                    "correct": false,
+                    "mistake_tag": "assignment_in_condition",
+                    "feedback": "Es una asignación y no compila: un if de Java necesita un boolean."
+                },
+                {
+                    "key": "D",
+                    "label": "if (rol.equals('admin')) {",
+                    "correct": false,
+                    "mistake_tag": "char_vs_string",
+                    "feedback": "'admin' con comillas simples no es un String en Java (no compila)."
+                }
+            ],
+            "hints": [
+                "En Java, == con objetos compara si son el mismo objeto en memoria.",
+                "¿Qué método compara el contenido de dos String?"
+            ],
+            "explanation": "== compara referencias. Un String creado al leer la petición es otro objeto aunque tenga el mismo texto, así que == da false. equals compara el contenido; ponerlo sobre el literal evita además el NullPointerException.",
+            "solution_steps": [
+                "La comparación está en la línea 2.",
+                "== compara referencias, no texto.",
+                "Corrección: \"admin\".equals(rol)."
+            ],
+            "common_mistakes": [
+                "Llevar a Java la costumbre de PHP/JS de comparar cadenas con ==/===."
+            ],
+            "tags": ["depuración", "equals", "java"]
+        },
+        {
+            "code": "prog-dbg-004",
+            "type": "debugging",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Detectar un return olvidado dentro de una arrow function con llaves.",
+            "instructions": "Indica la línea con el error (la primera línea es la 1) y elige la corrección.",
+            "prompt": "totalesConIva([100, 200]) devuelve [undefined, undefined] en lugar de [121, 242]. Encuentra el error.",
+            "payload": {
+                "language": "javascript",
+                "code": "function totalesConIva(precios) {\n  return precios.map(p => {\n    const conIva = p * 1.21;\n    conIva;\n  });\n}"
+            },
+            "answer_key": {
+                "line": 4
+            },
+            "options": [
+                {
+                    "key": "A",
+                    "label": "return conIva;",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "const conIva = p * 21; (en la línea 3)",
+                    "correct": false,
+                    "mistake_tag": "wrong_formula",
+                    "feedback": "El cálculo era correcto; además 21 no es el 21 %."
+                },
+                {
+                    "key": "C",
+                    "label": "return precios.forEach(p => {",
+                    "correct": false,
+                    "mistake_tag": "foreach_returns_undefined",
+                    "feedback": "forEach siempre devuelve undefined."
+                },
+                {
+                    "key": "D",
+                    "label": "console.log(conIva);",
+                    "correct": false,
+                    "mistake_tag": "print_vs_return",
+                    "feedback": "Imprimir no es devolver: map seguiría recibiendo undefined."
+                }
+            ],
+            "hints": [
+                "¿Qué devuelve una arrow function con llaves si no tiene return?",
+                "map usa lo que devuelve la función para cada elemento."
+            ],
+            "explanation": "Con llaves, la arrow function necesita return explícito; si no, devuelve undefined. Sin llaves (p => p * 1.21) el return es implícito.",
+            "solution_steps": [
+                "map construye el array con los valores devueltos.",
+                "La línea 4 evalúa conIva pero no lo devuelve.",
+                "Corrección: return conIva;."
+            ],
+            "common_mistakes": ["Confundir imprimir con devolver."],
+            "tags": ["depuración", "arrow functions", "map", "javascript"]
+        },
+        {
+            "code": "prog-dbg-005",
+            "type": "debugging",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Usar el operador de concatenación correcto en PHP.",
+            "instructions": "Indica la línea con el error (la primera línea es la 1) y elige la corrección.",
+            "prompt": "nombreCompleto(\"Ana\", \"López\") lanza TypeError: Unsupported operand types: string + string. Encuentra el error.",
+            "payload": {
+                "language": "php",
+                "code": "<?php\nfunction nombreCompleto(string $nombre, string $apellido): string {\n    return $nombre + \" \" + $apellido;\n}"
+            },
+            "answer_key": {
+                "line": 3
+            },
+            "options": [
+                {
+                    "key": "A",
+                    "label": "return $nombre . \" \" . $apellido;",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "return $nombre , \" \" , $apellido;",
+                    "correct": false,
+                    "mistake_tag": "comma_concat",
+                    "feedback": "La coma no concatena en un return (solo separa argumentos en echo)."
+                },
+                {
+                    "key": "C",
+                    "label": "function nombreCompleto($nombre, $apellido): string { (en la línea 2)",
+                    "correct": false,
+                    "mistake_tag": "remove_types_patch",
+                    "feedback": "Quitar los tipos no arregla nada: + sigue siendo suma."
+                },
+                {
+                    "key": "D",
+                    "label": "return (int)$nombre + \" \" + (int)$apellido;",
+                    "correct": false,
+                    "mistake_tag": "cast_patch",
+                    "feedback": "Convertir a número destruye el texto y sigue sin concatenar."
+                }
+            ],
+            "hints": [
+                "En PHP, + siempre es una suma numérica.",
+                "¿Qué operador une cadenas en PHP?"
+            ],
+            "explanation": "En PHP se concatena con el punto (.). El + es aritmético; con textos no numéricos PHP 8 lanza TypeError. Es un error típico al alternar entre JavaScript y PHP.",
+            "solution_steps": [
+                "El error ocurre en la línea 3.",
+                "+ es suma numérica en PHP.",
+                "Corrección: usar . para concatenar."
+            ],
+            "common_mistakes": ["Usar la sintaxis de JavaScript en PHP."],
+            "tags": ["depuración", "concatenación", "php"]
+        },
+        {
+            "code": "prog-dbg-006",
+            "type": "debugging",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Detectar la división entera de Java al calcular una media.",
+            "instructions": "Indica la línea con el error (la primera línea es la 1) y elige la corrección.",
+            "prompt": "media(new int[]{1, 2}) devuelve 1.0 en lugar de 1.5. Encuentra el error.",
+            "payload": {
+                "language": "java",
+                "code": "public static double media(int[] nums) {\n    int suma = 0;\n    for (int n : nums) {\n        suma += n;\n    }\n    return suma / nums.length;\n}"
+            },
+            "answer_key": {
+                "line": 6
+            },
+            "options": [
+                {
+                    "key": "A",
+                    "label": "return (double) suma / nums.length;",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "return (double) (suma / nums.length);",
+                    "correct": false,
+                    "mistake_tag": "cast_after_division",
+                    "feedback": "El paréntesis hace primero la división entera (1) y luego convierte: 1.0."
+                },
+                {
+                    "key": "C",
+                    "label": "return suma / nums.length + 0.5;",
+                    "correct": false,
+                    "mistake_tag": "patch_symptom",
+                    "feedback": "Funciona por casualidad con {1, 2}, pero falla con otros datos."
+                },
+                {
+                    "key": "D",
+                    "label": "return Math.round(suma / nums.length);",
+                    "correct": false,
+                    "mistake_tag": "rounding_not_fix",
+                    "feedback": "La división ya es entera antes de redondear."
+                }
+            ],
+            "hints": [
+                "¿De qué tipo son suma y nums.length?",
+                "int / int en Java da un int: se pierden los decimales."
+            ],
+            "explanation": "En Java, int / int es división entera: 3 / 2 = 1, y luego se convierte a 1.0 al devolver un double. Hay que convertir uno de los operandos ANTES de dividir.",
+            "solution_steps": [
+                "suma = 3, nums.length = 2 (ambos int).",
+                "3 / 2 = 1 (entera) → 1.0.",
+                "Corrección: (double) suma / nums.length = 1.5."
+            ],
+            "common_mistakes": ["Poner el cast después de la división."],
+            "tags": ["depuración", "división entera", "java"]
+        },
+        {
+            "code": "prog-dbg-007",
+            "type": "debugging",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Detectar que sort() sin comparador ordena como texto en JavaScript.",
+            "instructions": "Indica la línea con el error (la primera línea es la 1) y elige la corrección.",
+            "prompt": "top3([9, 100, 25, 40]) devuelve [9, 40, 25] en lugar de [100, 40, 25]. Encuentra el error.",
+            "payload": {
+                "language": "javascript",
+                "code": "function top3(puntuaciones) {\n  const copia = [...puntuaciones];\n  copia.sort();\n  copia.reverse();\n  return copia.slice(0, 3);\n}"
+            },
+            "answer_key": {
+                "line": 3
+            },
+            "options": [
+                {
+                    "key": "A",
+                    "label": "copia.sort((a, b) => a - b);",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "copia.sort((a, b) => b - a);",
+                    "correct": false,
+                    "mistake_tag": "double_reversal",
+                    "feedback": "Ordenaría de mayor a menor y luego reverse lo invertiría: obtendrías los 3 menores."
+                },
+                {
+                    "key": "C",
+                    "label": "const copia = puntuaciones; (en la línea 2)",
+                    "correct": false,
+                    "mistake_tag": "wrong_line_fix",
+                    "feedback": "Copiar el array era correcto; el problema es cómo se ordena."
+                },
+                {
+                    "key": "D",
+                    "label": "return copia.slice(0, 2);",
+                    "correct": false,
+                    "mistake_tag": "patch_symptom",
+                    "feedback": "Cambiar cuántos se devuelven no corrige el orden."
+                }
+            ],
+            "hints": [
+                "¿Cómo compara sort() los elementos si no le pasas una función?",
+                "Como texto, \"100\" va antes que \"25\" porque \"1\" < \"2\"."
+            ],
+            "explanation": "Sin comparador, sort convierte los números a texto: [\"100\", \"25\", \"40\", \"9\"]. Al invertir queda [9, 40, 25, 100]. Con (a, b) => a - b se ordena numéricamente de menor a mayor y reverse deja [100, 40, 25, 9].",
+            "solution_steps": [
+                "sort() → [100, 25, 40, 9] (orden de texto).",
+                "reverse() → [9, 40, 25, 100].",
+                "Corrección en la línea 3: sort((a, b) => a - b)."
+            ],
+            "common_mistakes": [
+                "Suponer que sort() ordena números numéricamente."
+            ],
+            "tags": ["depuración", "sort", "javascript"]
+        }
+    ]
+}

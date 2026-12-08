@@ -1,0 +1,150 @@
+{
+    "topic": "sp2.paths",
+    "exercises": [
+        {
+            "code": "sp2-path-001",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Encontrar la longitud del camino más corto en una cuadrícula con obstáculos.",
+            "instructions": "Escribe el número mínimo de pasos.",
+            "prompt": "Un técnico debe ir de S a E en la planta de un centro de datos. Cada paso mueve a una casilla vecina (arriba, abajo, izquierda o derecha, sin diagonales). ■ = rack (no se puede atravesar), □ = pasillo.\n\n   A B C D E\n1  S □ ■ □ □\n2  □ □ ■ □ ■\n3  ■ □ ■ □ □\n4  □ □ □ ■ □\n5  □ ■ □ □ E\n\n¿Cuántos pasos tiene el camino más corto de S (A1) a E (E5)?",
+            "payload": {},
+            "answer_key": {
+                "value": 8,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "La columna C está casi toda bloqueada: busca por dónde se puede cruzar.",
+                "Cuenta los pasos del recorrido que cruza por esa abertura y comprueba que no hay otro más corto."
+            ],
+            "explanation": "La columna C solo se puede cruzar por C4 y C5. Un camino más corto: A1 → B1 → B2 → B3 → B4 → C4 → C5 → D5 → E5 = 8 pasos. Como hay que avanzar 4 columnas y 4 filas, ningún camino puede bajar de 8 pasos.",
+            "solution_steps": [
+                "Identifica el paso obligado por la columna C (C4 o C5).",
+                "Traza un camino por la columna B hasta la fila 4 y luego hacia E5.",
+                "Cuenta los pasos: 8, que es además el mínimo posible (4 + 4)."
+            ],
+            "common_mistakes": [
+                "Contar las casillas incluyendo la de salida.",
+                "Usar movimientos diagonales."
+            ],
+            "tags": ["caminos", "camino más corto", "obstáculos"]
+        },
+        {
+            "code": "sp2-path-002",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 180,
+            "learning_objective": "Contar caminos más cortos en una red de calles con una intersección cerrada.",
+            "instructions": "Escribe el número de rutas distintas.",
+            "prompt": "Un repartidor recorre una red de calles con forma de cuadrícula: 4 intersecciones de ancho y 3 de alto. Sale de la esquina superior izquierda (P) y debe llegar a la inferior derecha (Q) moviéndose solo hacia la derecha (→) o hacia abajo (↓). La intersección X está cerrada por obras.\n\nP - o - o - o\n|   |   |   |\no - X - o - o\n|   |   |   |\no - o - o - Q\n\n¿Cuántas rutas distintas puede seguir?",
+            "payload": {},
+            "answer_key": {
+                "value": 4,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Escribe en cada intersección el número de formas de llegar a ella: es la suma de la de arriba y la de la izquierda.",
+                "La intersección cerrada vale 0."
+            ],
+            "explanation": "Sin obras habría 10 rutas (3 → y 2 ↓ en cualquier orden). Rellenando la tabla con X = 0: fila superior 1, 1, 1, 1; fila central 1, 0, 1, 2; fila inferior 1, 1, 2, 4. Hay 4 rutas.",
+            "solution_steps": [
+                "Fila superior: 1, 1, 1, 1 (solo se llega yendo a la derecha).",
+                "Fila central: 1, 0 (X), 0 + 1 = 1, 1 + 1 = 2.",
+                "Fila inferior: 1, 1 + 0 = 1, 1 + 1 = 2, 2 + 2 = 4."
+            ],
+            "common_mistakes": [
+                "Restar solo 1 ruta por la intersección cerrada (dar 9), cuando en realidad pasan por X varias rutas.",
+                "Olvidar poner a 0 la intersección cerrada."
+            ],
+            "tags": ["caminos", "combinatoria", "programación dinámica"]
+        },
+        {
+            "code": "sp2-path-003",
+            "type": "text_answer",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Seguir una secuencia de giros relativos para determinar la orientación final.",
+            "instructions": "Escribe un punto cardinal: norte, sur, este u oeste.",
+            "prompt": "Un robot mira al norte y ejecuta, en orden: gira a la derecha, gira a la derecha, gira a la izquierda, media vuelta, gira a la derecha. (Cada giro es de 90°; media vuelta es 180°.) ¿Hacia dónde mira al final?",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": ["norte", "Norte", "NORTE", "N"]
+            },
+            "options": [],
+            "hints": [
+                "Ve actualizando la orientación tras cada giro.",
+                "Puedes contar los giros a la derecha como +1, a la izquierda como −1 y la media vuelta como +2."
+            ],
+            "explanation": "Norte → derecha: este → derecha: sur → izquierda: este → media vuelta: oeste → derecha: norte. En la cuenta: +1 +1 −1 +2 +1 = +4, una vuelta completa: vuelve a mirar al norte.",
+            "solution_steps": [
+                "Sigue la orientación: este, sur, este, oeste, norte.",
+                "Comprueba con la suma de giros: +4 cuartos de vuelta = 360°."
+            ],
+            "common_mistakes": [
+                "Tomar «derecha» como dirección absoluta (este) en vez de como giro.",
+                "Contar la media vuelta como un giro de 90°."
+            ],
+            "tags": ["caminos", "orientación", "giros"]
+        },
+        {
+            "code": "sp2-path-004",
+            "type": "single_choice",
+            "difficulty": 5,
+            "estimated_seconds": 150,
+            "learning_objective": "Verificar mentalmente qué secuencia de instrucciones lleva al destino sin chocar.",
+            "instructions": "Elige la única secuencia válida.",
+            "prompt": "Un robot de limpieza va de S (A1) a E (E5). ■ = obstáculo. Cada instrucción indica dirección y número de casillas (→ derecha, ↓ abajo). Si en algún momento entra en un ■, la secuencia falla.\n\n   A B C D E\n1  S □ □ ■ □\n2  ■ ■ □ ■ □\n3  □ □ □ □ □\n4  □ ■ ■ ■ □\n5  □ □ □ □ E\n\n¿Qué secuencia lleva a E sin chocar?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "↓2, →4, ↓2",
+                    "correct": false,
+                    "mistake_tag": "intermediate_cell_not_checked",
+                    "feedback": "El primer paso hacia abajo entra en A2, que es un obstáculo."
+                },
+                {
+                    "key": "B",
+                    "label": "→2, ↓2, →2, ↓2",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "→4, ↓4",
+                    "correct": false,
+                    "mistake_tag": "intermediate_cell_not_checked",
+                    "feedback": "Al avanzar 4 a la derecha por la fila 1 atraviesa D1, que es un obstáculo."
+                },
+                {
+                    "key": "D",
+                    "label": "→2, ↓4, →2",
+                    "correct": false,
+                    "mistake_tag": "intermediate_cell_not_checked",
+                    "feedback": "Bajando por la columna C entra en C4, que es un obstáculo."
+                }
+            ],
+            "hints": [
+                "Simula cada secuencia casilla a casilla y descarta la opción en cuanto choque.",
+                "Comprueba especialmente la fila 2 y la fila 4: tienen varios obstáculos."
+            ],
+            "explanation": "B funciona: A1 → 2 → llega a C1; ↓2 pasa por C2 (libre) y llega a C3; →2 llega a E3; ↓2 pasa por E4 y llega a E5. A choca en A2, C choca en D1 y D choca en C4.",
+            "solution_steps": [
+                "Opción A: ↓ desde A1 entra en A2 (■) → falla.",
+                "Opción C: →4 desde A1 pasa por D1 (■) → falla.",
+                "Opción D: tras →2 y ↓4, pasa de C3 a C4 (■) → falla.",
+                "Opción B llega a E5 sin chocar."
+            ],
+            "common_mistakes": [
+                "Comprobar solo la casilla final de cada tramo y no las intermedias.",
+                "Confundir columnas y filas al leer el tablero."
+            ],
+            "tags": ["caminos", "simulación", "instrucciones"]
+        }
+    ]
+}

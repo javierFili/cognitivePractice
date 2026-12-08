@@ -1,0 +1,206 @@
+{
+    "topic": "vm.visualization",
+    "exercises": [
+        {
+            "code": "vm-vis-001",
+            "type": "text_answer",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Seguir mentalmente el movimiento de una ficha en una cuadrícula.",
+            "instructions": "Escribe la coordenada final (por ejemplo, C3).",
+            "prompt": "Columnas A-E de izquierda a derecha; filas 1-5 de arriba abajo («arriba» resta 1 a la fila).\n\n   A B C D E\n1  ● □ □ □ □\n2  □ □ □ □ □\n3  □ □ □ □ □\n4  □ □ □ □ □\n5  □ □ □ □ □\n\nLa ficha ● está en A1. Muévela: 2 a la derecha, 3 abajo, 1 a la izquierda. ¿Dónde termina?",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": ["B4", "b4"]
+            },
+            "options": [],
+            "hints": [
+                "Los movimientos horizontales cambian la letra y los verticales cambian el número.",
+                "Separa el cálculo: primero la columna final, luego la fila final."
+            ],
+            "explanation": "Columna: A + 2 = C, luego − 1 = B. Fila: 1 + 3 = 4. La ficha termina en B4.",
+            "solution_steps": [
+                "A1 → 2 a la derecha → C1.",
+                "C1 → 3 abajo → C4.",
+                "C4 → 1 a la izquierda → B4."
+            ],
+            "common_mistakes": [
+                "Interpretar «abajo» como restar fila.",
+                "Mover en la dirección opuesta en el último paso."
+            ],
+            "tags": ["visualización", "cuadrícula", "movimiento"]
+        },
+        {
+            "code": "vm-vis-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Visualizar una trayectoria de cuatro movimientos y su punto final.",
+            "instructions": "Elige la casilla final.",
+            "prompt": "Columnas A-E de izquierda a derecha; filas 1-5 de arriba abajo («arriba» resta 1 a la fila).\n\nUn robot de almacén está en A5. Recibe: 3 arriba, 4 a la derecha, 1 abajo, 2 a la izquierda. ¿En qué casilla queda?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "C3",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "C1",
+                    "correct": false,
+                    "mistake_tag": "inverted_last_vertical_move",
+                    "feedback": "Tras subir a la fila 2, el robot baja 1: fila 3, no fila 1."
+                },
+                {
+                    "key": "C",
+                    "label": "A3",
+                    "correct": false,
+                    "mistake_tag": "ignored_horizontal_moves",
+                    "feedback": "Los movimientos horizontales dejan una diferencia neta de +2 columnas."
+                },
+                {
+                    "key": "D",
+                    "label": "E3",
+                    "correct": false,
+                    "mistake_tag": "ignored_last_move",
+                    "feedback": "Falta aplicar el último movimiento: 2 a la izquierda."
+                }
+            ],
+            "hints": [
+                "Lleva la cuenta de la columna y de la fila por separado.",
+                "Arriba resta a la fila; abajo suma."
+            ],
+            "explanation": "Fila: 5 − 3 + 1 = 3. Columna: A + 4 = E, luego − 2 = C. Casilla final: C3.",
+            "solution_steps": [
+                "A5 → 3 arriba → A2.",
+                "A2 → 4 a la derecha → E2.",
+                "E2 → 1 abajo → E3.",
+                "E3 → 2 a la izquierda → C3."
+            ],
+            "common_mistakes": [
+                "Invertir el sentido de arriba/abajo.",
+                "Olvidar el último movimiento."
+            ],
+            "tags": ["visualización", "cuadrícula", "movimiento"]
+        },
+        {
+            "code": "vm-vis-003",
+            "type": "text_answer",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Visualizar un recorrido con obstáculos que detienen el movimiento.",
+            "instructions": "Escribe la coordenada final (por ejemplo, C3).",
+            "prompt": "Columnas A-E de izquierda a derecha; filas 1-5 de arriba abajo («arriba» resta 1 a la fila).\nLas casillas ■ son paredes: si un movimiento choca con una pared, la ficha se detiene en la casilla anterior y se pierden los pasos restantes de ese movimiento.\n\n   A B C D E\n1  □ □ □ □ □\n2  ● □ ■ □ □\n3  □ □ ■ □ □\n4  □ □ □ □ □\n5  □ □ □ □ □\n\nLa ficha ● está en A2. Movimientos: 3 a la derecha, 2 abajo, 1 a la derecha. ¿Dónde termina?",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": ["C4", "c4"]
+            },
+            "options": [],
+            "hints": [
+                "En el primer movimiento comprueba qué casilla hay justo antes de la pared.",
+                "Tras chocar, el siguiente movimiento empieza desde donde la ficha se detuvo."
+            ],
+            "explanation": "Desde A2, al ir 3 a la derecha la ficha pasa a B2 y choca con la pared de C2, así que se queda en B2. Baja 2: B4. Va 1 a la derecha: C4 (libre).",
+            "solution_steps": [
+                "Movimiento 1: A2 → B2 (C2 es pared).",
+                "Movimiento 2: B2 → B4.",
+                "Movimiento 3: B4 → C4."
+            ],
+            "common_mistakes": [
+                "Ignorar la pared y avanzar hasta D2.",
+                "Atravesar la pared en lugar de detenerse antes."
+            ],
+            "tags": ["visualización", "cuadrícula", "obstáculos"]
+        },
+        {
+            "code": "vm-vis-004",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Visualizar giros relativos (derecha/izquierda) según la orientación actual.",
+            "instructions": "Elige la casilla final.",
+            "prompt": "Columnas A-E de izquierda a derecha; filas 1-5 de arriba abajo («arriba» resta 1 a la fila).\nNorte = hacia la fila 1.\n\nUn dron está en C5 mirando al norte. Instrucciones:\n1) Avanza 2.\n2) Gira 90° a la derecha.\n3) Avanza 2.\n4) Gira 90° a la izquierda.\n5) Avanza 1.\n6) Gira 90° a la izquierda.\n7) Avanza 3.\n\n¿Dónde termina?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "B2",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "B4",
+                    "correct": false,
+                    "mistake_tag": "turns_as_absolute_directions",
+                    "feedback": "Los giros cambian la orientación; no son movimientos absolutos."
+                },
+                {
+                    "key": "C",
+                    "label": "E5",
+                    "correct": false,
+                    "mistake_tag": "misread_north",
+                    "feedback": "El norte es hacia la fila 1, así que avanzar al norte resta a la fila."
+                },
+                {
+                    "key": "D",
+                    "label": "C2",
+                    "correct": false,
+                    "mistake_tag": "lost_orientation",
+                    "feedback": "Revisa la orientación después del último giro a la izquierda (debe ser oeste)."
+                }
+            ],
+            "hints": [
+                "Lleva dos datos: posición y hacia dónde mira el dron.",
+                "Los giros son relativos a la orientación actual: girar a la derecha mirando al norte deja al dron mirando al este."
+            ],
+            "explanation": "C5 mirando N → avanza 2 → C3. Gira derecha → mira E → avanza 2 → E3. Gira izquierda → mira N → avanza 1 → E2. Gira izquierda → mira O → avanza 3 → B2.",
+            "solution_steps": [
+                "C5 (N) → C3.",
+                "Gira a E → E3.",
+                "Gira a N → E2.",
+                "Gira a O → avanza 3 → B2."
+            ],
+            "common_mistakes": [
+                "Tratar «izquierda» como una dirección absoluta (oeste) en vez de un giro.",
+                "Olvidar actualizar la orientación tras cada giro."
+            ],
+            "tags": ["visualización", "orientación", "giros"]
+        },
+        {
+            "code": "vm-vis-005",
+            "type": "true_false",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Visualizar dos trayectorias independientes y comparar sus posiciones finales.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Columnas A-E de izquierda a derecha; filas 1-5 de arriba abajo («arriba» resta 1 a la fila).\n\n   A B C D E\n1  ● □ □ □ □\n2  □ □ □ □ □\n3  □ □ □ □ □\n4  □ □ □ □ □\n5  □ □ □ □ ▲\n\nLa ficha ● va 3 a la derecha y luego 2 abajo. La ficha ▲ va 2 arriba y luego 1 a la izquierda.\n\nAfirmación: al final, las dos fichas ocupan la misma casilla.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "Calcula la posición final de cada ficha por separado.",
+                "Para ▲, «arriba» resta a la fila y «izquierda» resta a la columna."
+            ],
+            "explanation": "● : A1 → D1 → D3. ▲ : E5 → E3 → D3. Ambas terminan en D3, así que la afirmación es verdadera.",
+            "solution_steps": [
+                "Ficha ●: A1 → 3 derecha → D1 → 2 abajo → D3.",
+                "Ficha ▲: E5 → 2 arriba → E3 → 1 izquierda → D3.",
+                "Compara: D3 = D3."
+            ],
+            "common_mistakes": [
+                "Mover ▲ hacia abajo al interpretar «arriba» como sumar fila.",
+                "Mezclar los movimientos de una ficha con los de la otra."
+            ],
+            "tags": ["visualización", "cuadrícula", "doble trayectoria"]
+        }
+    ]
+}

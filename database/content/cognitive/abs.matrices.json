@@ -1,0 +1,258 @@
+{
+    "topic": "abs.matrices",
+    "exercises": [
+        {
+            "code": "abs-mat-001",
+            "type": "pattern_recognition",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Descubrir la regla que relaciona las columnas de una matriz numérica.",
+            "instructions": "Elige el número que sustituye a «?».",
+            "prompt": "2   4   6\n3   6   9\n4   8   ?",
+            "payload": {
+                "pattern": ["2", "4", "6", "3", "6", "9", "4", "8", "?"]
+            },
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "10",
+                    "correct": false,
+                    "mistake_tag": "constant_difference_assumed",
+                    "feedback": "La diferencia dentro de cada fila no es siempre 2; depende del primer número."
+                },
+                {
+                    "key": "B",
+                    "label": "16",
+                    "correct": false,
+                    "mistake_tag": "doubling_assumed",
+                    "feedback": "Duplicar el segundo número no reproduce las filas 1 y 2 (4 × 2 ≠ 6)."
+                },
+                {
+                    "key": "C",
+                    "label": "12",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "11",
+                    "correct": false,
+                    "mistake_tag": "arithmetic_slip",
+                    "feedback": "Revisa la operación: 4 × 3 o 4 + 8."
+                }
+            ],
+            "hints": [
+                "Compara la segunda y la tercera columna con la primera en cada fila.",
+                "Comprueba que la regla funciona en las dos primeras filas antes de aplicarla."
+            ],
+            "explanation": "En cada fila, la 2.ª columna es el doble de la 1.ª y la 3.ª es el triple: 4 × 3 = 12. (También: la 3.ª es la suma de las otras dos: 4 + 8 = 12.)",
+            "solution_steps": [
+                "Fila 1: 2, 2×2, 2×3. Fila 2: 3, 3×2, 3×3.",
+                "Fila 3: 4 × 3 = 12."
+            ],
+            "common_mistakes": [
+                "Suponer una diferencia constante dentro de la fila (+2) en lugar de una relación multiplicativa.",
+                "Duplicar el segundo número sin comprobar que la regla funciona en las otras filas."
+            ],
+            "tags": ["matrices", "reglas por fila"]
+        },
+        {
+            "code": "abs-mat-002",
+            "type": "pattern_recognition",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Aplicar la regla de que cada fila y columna contiene cada símbolo una vez.",
+            "instructions": "Elige el símbolo que sustituye a «?».",
+            "prompt": "▲  ■  ●\n■  ●  ▲\n●  ▲  ?",
+            "payload": {
+                "pattern": ["▲", "■", "●", "■", "●", "▲", "●", "▲", "?"]
+            },
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "●",
+                    "correct": false,
+                    "mistake_tag": "diagonal_repeated",
+                    "feedback": "● ya está en la última fila."
+                },
+                {
+                    "key": "B",
+                    "label": "▲",
+                    "correct": false,
+                    "mistake_tag": "row_not_checked",
+                    "feedback": "▲ ya está en la última fila y en la última columna."
+                },
+                {
+                    "key": "C",
+                    "label": "■",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Mira qué símbolos ya aparecen en la última fila.",
+                "Comprueba también la última columna."
+            ],
+            "explanation": "Cada fila y cada columna contiene ▲, ■ y ● exactamente una vez. En la última fila faltan ■; en la última columna (●, ▲) también falta ■.",
+            "solution_steps": [
+                "Última fila: ● y ▲ → falta ■.",
+                "Última columna: ● y ▲ → falta ■ (confirma)."
+            ],
+            "common_mistakes": [
+                "Repetir el símbolo de la diagonal sin comprobar fila y columna."
+            ],
+            "tags": ["matrices", "cuadrado latino"]
+        },
+        {
+            "code": "abs-mat-003",
+            "type": "pattern_recognition",
+            "difficulty": 4,
+            "estimated_seconds": 90,
+            "learning_objective": "Combinar dos reglas en una matriz: tipo de símbolo y cantidad.",
+            "instructions": "Elige la celda que sustituye a «?».",
+            "prompt": "▲     ■■     ●●●\n■     ●●     ▲▲▲\n●     ▲▲     ?",
+            "payload": {
+                "pattern": ["▲", "■■", "●●●", "■", "●●", "▲▲▲", "●", "▲▲", "?"]
+            },
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "■■■",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "●●●",
+                    "correct": false,
+                    "mistake_tag": "symbol_rule_ignored",
+                    "feedback": "● ya aparece en la fila 3."
+                },
+                {
+                    "key": "C",
+                    "label": "■■",
+                    "correct": false,
+                    "mistake_tag": "quantity_rule_ignored",
+                    "feedback": "En la 3.ª columna siempre hay 3 símbolos."
+                },
+                {
+                    "key": "D",
+                    "label": "▲▲▲",
+                    "correct": false,
+                    "mistake_tag": "column_copied",
+                    "feedback": "▲ ya aparece en la fila 3."
+                }
+            ],
+            "hints": [
+                "Analiza por separado qué símbolo aparece y cuántas veces.",
+                "La cantidad depende de la columna; el símbolo sigue la regla de «uno de cada en cada fila»."
+            ],
+            "explanation": "Cantidad: columna 1 → 1, columna 2 → 2, columna 3 → 3. Símbolo: cada fila contiene ▲, ■ y ● una vez; en la fila 3 ya están ● y ▲, así que falta ■. Celda: ■■■.",
+            "solution_steps": [
+                "Cantidad en la 3.ª columna: 3.",
+                "Símbolo que falta en la fila 3: ■.",
+                "Combinado: ■■■."
+            ],
+            "common_mistakes": [
+                "Acertar la cantidad pero no el símbolo.",
+                "Acertar el símbolo pero no la cantidad."
+            ],
+            "tags": ["matrices", "dos reglas"]
+        },
+        {
+            "code": "abs-mat-004",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Inferir una regla compuesta (dos operaciones) a partir de varias filas.",
+            "instructions": "Escribe el número que sustituye a «?».",
+            "prompt": "2   3   5\n4   2   7\n3   5   ?\n\nLa misma regla relaciona los tres números de cada fila.",
+            "payload": {},
+            "answer_key": {
+                "value": 14,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Prueba reglas sencillas (suma, producto) en la primera fila y comprueba si funcionan en la segunda.",
+                "La suma funciona en la fila 1 pero no en la 2; prueba a combinar una multiplicación con un ajuste pequeño."
+            ],
+            "explanation": "Regla: 3.ª = 1.ª × 2.ª − 1. Fila 1: 2 × 3 − 1 = 5. Fila 2: 4 × 2 − 1 = 7. Fila 3: 3 × 5 − 1 = 14. La suma (2 + 3 = 5) falla en la fila 2 (4 + 2 = 6 ≠ 7).",
+            "solution_steps": [
+                "Descarta la suma: falla en la fila 2.",
+                "Prueba producto − 1: funciona en las filas 1 y 2.",
+                "Aplica a la fila 3: 15 − 1 = 14."
+            ],
+            "common_mistakes": [
+                "Quedarse con la primera regla que encaja en la fila 1 (suma → 8) sin comprobar la fila 2."
+            ],
+            "tags": ["matrices", "reglas compuestas"]
+        },
+        {
+            "code": "abs-mat-005",
+            "type": "pattern_recognition",
+            "difficulty": 5,
+            "estimated_seconds": 180,
+            "learning_objective": "Descubrir una regla de combinación posición a posición (o exclusivo) entre columnas.",
+            "instructions": "Elige la celda que sustituye a «?».",
+            "prompt": "Cada celda es una tira de 4 LEDs (■ = encendido, □ = apagado). La tercera columna se obtiene combinando las dos primeras posición a posición, con la misma regla en todas las filas.\n\n■■□□   □■■□   ■□■□\n■□□■   ■■□□   □■□■\n□■■□   ■□■□   ?",
+            "payload": {
+                "pattern": [
+                    "■■□□",
+                    "□■■□",
+                    "■□■□",
+                    "■□□■",
+                    "■■□□",
+                    "□■□■",
+                    "□■■□",
+                    "■□■□",
+                    "?"
+                ]
+            },
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "■■■□",
+                    "correct": false,
+                    "mistake_tag": "inclusive_or_rule",
+                    "feedback": "Con la regla OR, en la fila 1 la posición 2 estaría encendida, y no lo está."
+                },
+                {
+                    "key": "B",
+                    "label": "□□■□",
+                    "correct": false,
+                    "mistake_tag": "and_rule",
+                    "feedback": "Con la regla AND, en la fila 1 la posición 1 estaría apagada, y está encendida."
+                },
+                {
+                    "key": "C",
+                    "label": "■■□□",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "□□■■",
+                    "correct": false,
+                    "mistake_tag": "inverted_rule",
+                    "feedback": "Esa es justo la regla contraria: enciende cuando los dos coinciden."
+                }
+            ],
+            "hints": [
+                "Compara las tres celdas de una fila LED a LED: ¿cuándo queda encendido el LED de la tercera columna?",
+                "Fíjate en qué pasa cuando los dos LEDs de entrada están encendidos a la vez."
+            ],
+            "explanation": "Un LED de la 3.ª columna está encendido solo si está encendido en exactamente una de las dos primeras (o exclusivo, XOR). Si está encendido en ambas o en ninguna, queda apagado. Fila 3: □■■□ XOR ■□■□ = ■■□□.",
+            "solution_steps": [
+                "Fila 1, posición 2: ■ y ■ → □. Posición 1: ■ y □ → ■. Así se descarta la regla «o» (OR).",
+                "Regla: encendido si exactamente uno de los dos está encendido.",
+                "Aplica a la fila 3 posición a posición: ■■□□."
+            ],
+            "common_mistakes": [
+                "Usar «o» inclusivo (OR): encender cuando ambos están encendidos.",
+                "Usar «y» (AND): encender solo cuando ambos están encendidos."
+            ],
+            "tags": ["matrices", "XOR", "superposición"]
+        }
+    ]
+}

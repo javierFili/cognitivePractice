@@ -1,0 +1,172 @@
+{
+    "topic": "sp3.cube_counting",
+    "exercises": [
+        {
+            "code": "sp3-cube-001",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Contar cubos a partir de una descripción por capas.",
+            "instructions": "Escribe el número total de cubos.",
+            "prompt": "Una pila de cajas cúbicas iguales se construye así:\n• Capa inferior: un cuadrado de 3 × 3 cajas.\n• Capa central: un cuadrado de 2 × 2 cajas.\n• Capa superior: 1 caja.\n\n¿Cuántas cajas hay en total?",
+            "payload": {},
+            "answer_key": {
+                "value": 14,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Calcula cuántas cajas hay en cada capa por separado.",
+                "Un cuadrado de n × n tiene n · n cajas."
+            ],
+            "explanation": "Capa inferior: 3 × 3 = 9. Capa central: 2 × 2 = 4. Capa superior: 1. Total: 9 + 4 + 1 = 14.",
+            "solution_steps": ["Cuenta cada capa: 9, 4, 1.", "Suma: 14."],
+            "common_mistakes": [
+                "Sumar los lados (3 + 2 + 1 = 6) en lugar de las áreas."
+            ],
+            "tags": ["cubos", "conteo por capas"]
+        },
+        {
+            "code": "sp3-cube-002",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Reconstruir un volumen a partir de un mapa de alturas visto desde arriba.",
+            "instructions": "Escribe el número total de cubos.",
+            "prompt": "Vista desde arriba de una estructura de cubos. Cada número indica cuántos cubos hay apilados en esa posición:\n\n2 1 3\n1 0 2\n3 1 1\n\n¿Cuántos cubos hay en total?",
+            "payload": {},
+            "answer_key": {
+                "value": 14,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Cada número es una columna de cubos: no cuentes posiciones, cuenta cubos.",
+                "Suma fila por fila."
+            ],
+            "explanation": "Fila 1: 2 + 1 + 3 = 6. Fila 2: 1 + 0 + 2 = 3. Fila 3: 3 + 1 + 1 = 5. Total: 6 + 3 + 5 = 14.",
+            "solution_steps": [
+                "Suma cada fila: 6, 3, 5.",
+                "Suma los subtotales: 14."
+            ],
+            "common_mistakes": [
+                "Contar posiciones ocupadas (8) en lugar de cubos.",
+                "Contar el 0 como un cubo."
+            ],
+            "tags": ["cubos", "mapa de alturas", "vista superior"]
+        },
+        {
+            "code": "sp3-cube-003",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Razonar sobre la posición de los cubos pequeños dentro de un cubo grande pintado.",
+            "instructions": "Escribe el número de cubos pequeños.",
+            "prompt": "Un cubo grande de 3 × 3 × 3 está formado por 27 cubos pequeños. Se pinta toda la superficie exterior del cubo grande y después se separan los cubos pequeños. ¿Cuántos cubos pequeños tienen exactamente 2 caras pintadas?",
+            "payload": {},
+            "answer_key": {
+                "value": 12,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Piensa en qué posición está un cubo pequeño con 2 caras pintadas: no es una esquina ni el centro de una cara.",
+                "Están en las aristas del cubo grande, sin contar las esquinas."
+            ],
+            "explanation": "Las esquinas tienen 3 caras pintadas; los centros de las caras, 1; el cubo central, 0. Los cubos con 2 caras son los del medio de cada arista: un cubo grande tiene 12 aristas y en un cubo de 3 cada arista tiene 3 − 2 = 1 cubo intermedio. Total: 12 × 1 = 12.",
+            "solution_steps": [
+                "Identifica la posición: centro de las aristas.",
+                "Cubos por arista sin esquinas: 3 − 2 = 1.",
+                "Aristas de un cubo: 12 → 12 cubos."
+            ],
+            "common_mistakes": [
+                "Contar las esquinas (8), que tienen 3 caras pintadas.",
+                "Pensar que un cubo tiene 6 o 8 aristas."
+            ],
+            "tags": ["cubos", "cubo pintado", "visualización 3D"]
+        },
+        {
+            "code": "sp3-cube-004",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Generalizar el conteo de caras pintadas a un cubo más grande.",
+            "instructions": "Elige la respuesta correcta.",
+            "prompt": "Un cubo de 4 × 4 × 4 (64 cubos pequeños) se pinta por fuera y se desmonta. ¿Cuántos cubos pequeños tienen exactamente 1 cara pintada?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "8",
+                    "correct": false,
+                    "mistake_tag": "counted_unpainted_core",
+                    "feedback": "8 son los cubos interiores sin ninguna cara pintada (2 × 2 × 2)."
+                },
+                {
+                    "key": "B",
+                    "label": "24",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "54",
+                    "correct": false,
+                    "mistake_tag": "inner_square_miscounted",
+                    "feedback": "El cuadrado interior de una cara de 4 × 4 es de 2 × 2 (se quita el borde por los dos lados), no de 3 × 3."
+                },
+                {
+                    "key": "D",
+                    "label": "96",
+                    "correct": false,
+                    "mistake_tag": "counted_whole_faces",
+                    "feedback": "6 × 16 cuenta varias veces los cubos de aristas y esquinas, que tienen más de una cara pintada."
+                }
+            ],
+            "hints": [
+                "Los cubos con una sola cara pintada están en el interior de cada cara, lejos de los bordes.",
+                "En cada cara de 4 × 4, quita el borde: ¿qué cuadrado queda?"
+            ],
+            "explanation": "En cada cara de 4 × 4, los cubos con una sola cara pintada son los del cuadrado interior de 2 × 2 = 4 (los del borde pertenecen a aristas o esquinas). Hay 6 caras: 6 × 4 = 24.",
+            "solution_steps": [
+                "Cuadrado interior de cada cara: (4 − 2) × (4 − 2) = 4.",
+                "Multiplica por las 6 caras: 24."
+            ],
+            "common_mistakes": [
+                "Contar todos los cubos de cada cara (6 × 16 = 96), incluidos los de los bordes.",
+                "Calcular los cubos interiores sin pintar (8)."
+            ],
+            "tags": ["cubos", "cubo pintado", "generalización"]
+        },
+        {
+            "code": "sp3-cube-005",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Calcular cuántos cubos faltan para completar un bloque.",
+            "instructions": "Escribe cuántos cubos hay que añadir.",
+            "prompt": "Vista desde arriba de una estructura (cada número = cubos apilados en esa posición):\n\n3 2 1\n2 1 1\n1 1 0\n\nSe quiere convertir en un bloque macizo de 3 × 3 × 3 sin mover los cubos existentes. ¿Cuántos cubos hay que añadir?",
+            "payload": {},
+            "answer_key": {
+                "value": 15,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Calcula cuántos cubos tiene el bloque completo y cuántos hay ya.",
+                "También puedes calcular, posición a posición, cuánto falta hasta 3."
+            ],
+            "explanation": "El bloque completo tiene 27 cubos. Ya hay 3 + 2 + 1 + 2 + 1 + 1 + 1 + 1 + 0 = 12. Faltan 27 − 12 = 15. Comprobación por posiciones: 0 + 1 + 2 + 1 + 2 + 2 + 2 + 2 + 3 = 15.",
+            "solution_steps": [
+                "Total del bloque: 3 × 3 × 3 = 27.",
+                "Cubos existentes: 12.",
+                "Faltan: 27 − 12 = 15."
+            ],
+            "common_mistakes": [
+                "Dar los cubos que ya hay (12) en lugar de los que faltan.",
+                "Usar 9 como total (solo una capa)."
+            ],
+            "tags": ["cubos", "complemento", "volumen"]
+        }
+    ]
+}

@@ -1,0 +1,301 @@
+{
+    "topic": "math.probability",
+    "exercises": [
+        {
+            "code": "math-prob-v2-01",
+            "family": "math.probability-v2-f01",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular una probabilidad con dos dados enumerando los 36 resultados equiprobables en una tabla.",
+            "prompt": "Se lanzan dos dados normales de seis caras (uno rojo y uno azul). ¿Cuál es la probabilidad de que la suma sea 7? Puedes responder con una fracción (por ejemplo 1/12) o con un decimal de tres cifras.",
+            "hints": [
+                "Haz una tabla de 6 × 6: filas para el dado rojo, columnas para el azul.",
+                "Cuenta las casillas cuya suma es 7. (3,4) y (4,3) son casillas distintas."
+            ],
+            "explanation": "Método: enumerar el espacio muestral. Con dos dados distinguibles hay 6 × 6 = 36 resultados igual de probables. Casos con suma 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6 casos. P = 6/36 = 1/6 ≈ 0,167.",
+            "solution_steps": [
+                "Espacio muestral: 6 × 6 = 36 pares (rojo, azul).",
+                "Favorables: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6.",
+                "P = 6/36 = 1/6."
+            ],
+            "common_mistakes": [
+                "Tomar las 11 sumas posibles (2 a 12) como igual de probables y responder 1/11.",
+                "Contar (a,b) y (b,a) como un solo caso."
+            ],
+            "tags": [
+                "probabilidad",
+                "espacio muestral",
+                "dos dados",
+                "enumeración"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {},
+            "answer_key": {
+                "value": 0.16666666666666666,
+                "tolerance": 0.001,
+                "expression": "6/36"
+            },
+            "options": []
+        },
+        {
+            "code": "math-prob-v2-02",
+            "family": "math.probability-v2-f01",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular una probabilidad con dos dados enumerando los 36 resultados equiprobables en una tabla.",
+            "prompt": "Se lanzan dos dados normales de seis caras (uno rojo y uno azul). ¿Cuál es la probabilidad de que la suma sea 9? Puedes responder con una fracción (por ejemplo 1/12) o con un decimal de tres cifras.",
+            "hints": [
+                "Haz una tabla de 6 × 6: filas para el dado rojo, columnas para el azul.",
+                "Cuenta las casillas cuya suma es 9. (3,4) y (4,3) son casillas distintas."
+            ],
+            "explanation": "Método: enumerar el espacio muestral. Con dos dados distinguibles hay 6 × 6 = 36 resultados igual de probables. Casos con suma 9: (3,6), (4,5), (5,4), (6,3) → 4 casos. P = 4/36 = 1/9 ≈ 0,111.",
+            "solution_steps": [
+                "Espacio muestral: 6 × 6 = 36 pares (rojo, azul).",
+                "Favorables: (3,6), (4,5), (5,4), (6,3) → 4.",
+                "P = 4/36 = 1/9."
+            ],
+            "common_mistakes": [
+                "Tomar las 11 sumas posibles (2 a 12) como igual de probables y responder 1/11.",
+                "Contar (a,b) y (b,a) como un solo caso."
+            ],
+            "tags": [
+                "probabilidad",
+                "espacio muestral",
+                "dos dados",
+                "enumeración"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {},
+            "answer_key": {
+                "value": 0.1111111111111111,
+                "tolerance": 0.001,
+                "expression": "4/36"
+            },
+            "options": []
+        },
+        {
+            "code": "math-prob-v2-03",
+            "family": "math.probability-v2-f01",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular una probabilidad con dos dados enumerando los 36 resultados equiprobables en una tabla.",
+            "prompt": "Se lanzan dos dados normales de seis caras (uno rojo y uno azul). ¿Cuál es la probabilidad de que la suma sea 8? Puedes responder con una fracción (por ejemplo 1/12) o con un decimal de tres cifras.",
+            "hints": [
+                "Haz una tabla de 6 × 6: filas para el dado rojo, columnas para el azul.",
+                "Cuenta las casillas cuya suma es 8. (3,4) y (4,3) son casillas distintas."
+            ],
+            "explanation": "Método: enumerar el espacio muestral. Con dos dados distinguibles hay 6 × 6 = 36 resultados igual de probables. Casos con suma 8: (2,6), (3,5), (4,4), (5,3), (6,2) → 5 casos. P = 5/36 ≈ 0,139.",
+            "solution_steps": [
+                "Espacio muestral: 6 × 6 = 36 pares (rojo, azul).",
+                "Favorables: (2,6), (3,5), (4,4), (5,3), (6,2) → 5.",
+                "P = 5/36."
+            ],
+            "common_mistakes": [
+                "Tomar las 11 sumas posibles (2 a 12) como igual de probables y responder 1/11.",
+                "Contar (a,b) y (b,a) como un solo caso."
+            ],
+            "tags": [
+                "probabilidad",
+                "espacio muestral",
+                "dos dados",
+                "enumeración"
+            ],
+            "type": "numeric",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "payload": {},
+            "answer_key": {
+                "value": 0.1388888888888889,
+                "tolerance": 0.001,
+                "expression": "5/36"
+            },
+            "options": []
+        },
+        {
+            "code": "math-prob-v2-04",
+            "family": "math.probability-v2-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular la probabilidad de «exactamente k» resultados enumerando todas las secuencias equiprobables.",
+            "prompt": "Se lanzan tres monedas al aire. ¿Cuál es la probabilidad de obtener exactamente dos caras?",
+            "hints": [
+                "Escribe todas las secuencias posibles con C (cara) y X (cruz).",
+                "Hay 2 × 2 × 2 = 8 secuencias; marca las que tienen exactamente dos C."
+            ],
+            "explanation": "Método: enumerar el espacio muestral. Secuencias: CCC, CCX, CXC, CXX, XCC, XCX, XXC, XXX (8, igual de probables). Con exactamente dos caras: CCX, CXC, XCC → 3. P = 3/8.",
+            "solution_steps": [
+                "Espacio muestral: 8 secuencias.",
+                "Favorables: CCX, CXC, XCC.",
+                "P = 3/8."
+            ],
+            "common_mistakes": [
+                "Tratar «0, 1, 2, 3 caras» como resultados igual de probables.",
+                "Confundir «exactamente» con «al menos»."
+            ],
+            "tags": [
+                "probabilidad",
+                "espacio muestral",
+                "monedas",
+                "enumeración"
+            ],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "3/8",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "1/4",
+                    "correct": false,
+                    "mistake_tag": "outcome_counts_as_equiprobable",
+                    "error_category": "conceptual",
+                    "feedback": "Los cuatro recuentos (0, 1, 2 o 3 caras) no son igual de probables: hay que contar secuencias, no recuentos."
+                },
+                {
+                    "key": "C",
+                    "label": "1/8",
+                    "correct": false,
+                    "mistake_tag": "single_ordering_only",
+                    "error_category": "procedural",
+                    "feedback": "Contaste solo una ordenación (por ejemplo C C X); dos caras pueden salir en varias posiciones."
+                },
+                {
+                    "key": "D",
+                    "label": "1/2",
+                    "correct": false,
+                    "mistake_tag": "exactly_read_as_at_least",
+                    "error_category": "interpretation",
+                    "feedback": "Eso es «al menos dos caras» (4/8); el enunciado dice exactamente dos."
+                }
+            ]
+        },
+        {
+            "code": "math-prob-v2-05",
+            "family": "math.probability-v2-f02",
+            "context": "everyday",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "learning_objective": "Calcular la probabilidad de «exactamente k» resultados enumerando todas las secuencias equiprobables.",
+            "prompt": "Una familia tiene 4 hijos. Suponiendo que cada hijo es niño o niña con la misma probabilidad y de forma independiente, ¿cuál es la probabilidad de que haya exactamente una niña?",
+            "hints": [
+                "Representa cada familia como una secuencia de 4 letras (A = niña, O = niño).",
+                "Hay 2⁴ = 16 secuencias. ¿En cuántas aparece una sola A?"
+            ],
+            "explanation": "Método: enumerar el espacio muestral. Hay 2 × 2 × 2 × 2 = 16 secuencias igual de probables. Con exactamente una niña: AOOO, OAOO, OOAO, OOOA → 4. P = 4/16 = 1/4.",
+            "solution_steps": [
+                "Espacio muestral: 16 secuencias.",
+                "Favorables: AOOO, OAOO, OOAO, OOOA → 4.",
+                "P = 4/16 = 1/4."
+            ],
+            "common_mistakes": [
+                "Tratar los recuentos como igual de probables.",
+                "Confundir «exactamente» con «como mucho»."
+            ],
+            "tags": ["probabilidad", "espacio muestral", "enumeración"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "1/4",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "1/5",
+                    "correct": false,
+                    "mistake_tag": "outcome_counts_as_equiprobable",
+                    "error_category": "conceptual",
+                    "feedback": "Los cinco recuentos (0 a 4 niñas) no son igual de probables: hay que contar secuencias."
+                },
+                {
+                    "key": "C",
+                    "label": "1/16",
+                    "correct": false,
+                    "mistake_tag": "single_ordering_only",
+                    "error_category": "procedural",
+                    "feedback": "Contaste solo una ordenación; la niña puede ser la 1.ª, 2.ª, 3.ª o 4.ª."
+                },
+                {
+                    "key": "D",
+                    "label": "5/16",
+                    "correct": false,
+                    "mistake_tag": "exactly_read_as_at_most",
+                    "error_category": "interpretation",
+                    "feedback": "Eso es «como mucho una niña» (1 + 4 casos); el enunciado dice exactamente una."
+                }
+            ]
+        },
+        {
+            "code": "math-prob-v2-06",
+            "family": "math.probability-v2-f02",
+            "context": "programming",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular la probabilidad de «exactamente k» resultados enumerando todas las secuencias equiprobables.",
+            "prompt": "Un programa genera una cadena de 3 bits al azar (cada bit es 0 o 1 con la misma probabilidad, de forma independiente). ¿Cuál es la probabilidad de que la cadena tenga exactamente un 1?",
+            "hints": [
+                "Escribe las 8 cadenas posibles, de 000 a 111.",
+                "Marca las que tienen un único 1."
+            ],
+            "explanation": "Método: enumerar el espacio muestral. Cadenas: 000, 001, 010, 011, 100, 101, 110, 111 (8, igual de probables). Con exactamente un 1: 001, 010, 100 → 3. P = 3/8.",
+            "solution_steps": [
+                "Espacio muestral: 2³ = 8 cadenas.",
+                "Favorables: 001, 010, 100.",
+                "P = 3/8."
+            ],
+            "common_mistakes": [
+                "Tratar los recuentos como igual de probables.",
+                "Confundir «exactamente» con «como mucho»."
+            ],
+            "tags": ["probabilidad", "espacio muestral", "enumeración", "bits"],
+            "type": "single_choice",
+            "instructions": "Elige la opción correcta.",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "3/8",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "1/4",
+                    "correct": false,
+                    "mistake_tag": "outcome_counts_as_equiprobable",
+                    "error_category": "conceptual",
+                    "feedback": "Los cuatro recuentos (0, 1, 2 o 3 unos) no son igual de probables: hay que contar cadenas."
+                },
+                {
+                    "key": "C",
+                    "label": "1/8",
+                    "correct": false,
+                    "mistake_tag": "single_ordering_only",
+                    "error_category": "procedural",
+                    "feedback": "Contaste solo una cadena (por ejemplo 100); el 1 puede estar en tres posiciones."
+                },
+                {
+                    "key": "D",
+                    "label": "1/2",
+                    "correct": false,
+                    "mistake_tag": "exactly_read_as_at_most",
+                    "error_category": "interpretation",
+                    "feedback": "Eso es «como mucho un 1» (000 más tres cadenas = 4/8); el enunciado dice exactamente uno."
+                }
+            ]
+        }
+    ]
+}

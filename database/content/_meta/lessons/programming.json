@@ -1,0 +1,278 @@
+{
+    "lessons": [
+        {
+            "topic": "prog.functions",
+            "title": "Funciones: parámetros, valor de retorno y llamadas anidadas",
+            "summary": "Qué recibe una función, qué devuelve y cómo trazar llamadas anidadas resolviendo primero los argumentos.",
+            "body": "Una función recibe valores (parámetros), hace un trabajo y devuelve un resultado con return. Si no hay return, en JavaScript devuelve undefined y en PHP null: calcular un valor dentro de la función no basta, hay que devolverlo.\n\nLos parámetros son variables locales: reciben una copia del valor que se pasa (en tipos simples) y las variables creadas dentro de la función no existen fuera de ella.\n\nCuando una llamada aparece como argumento de otra, por ejemplo sumaDobles(3, doble(2)), primero se evalúan los argumentos de dentro hacia fuera y después se ejecuta la función externa.\n\nPara trazar, usa una pila de llamadas: anota cada llamada con sus parámetros, resuélvela hasta su return y sustituye la llamada por el valor devuelto.\n\nError típico: imprimir dentro de la función en lugar de devolver, o pensar que modificar un parámetro de tipo simple cambia la variable original.",
+            "method": {
+                "name": "Sustituir cada llamada por su return",
+                "steps": [
+                    "Evalúa los argumentos de dentro hacia fuera.",
+                    "Para cada llamada, anota los valores de sus parámetros.",
+                    "Ejecuta el cuerpo hasta el return y anota el valor devuelto.",
+                    "Sustituye la llamada por ese valor y continúa."
+                ]
+            },
+            "worked_example": {
+                "problem": "function doble(x) { return x * 2; }\nfunction sumaDobles(a, b) { return doble(a) + doble(b); }\nconsole.log(sumaDobles(3, doble(2)));",
+                "steps": [
+                    "Argumento interno: doble(2) → x = 2 → devuelve 4.",
+                    "Llamada externa: sumaDobles(3, 4) → a = 3, b = 4.",
+                    "doble(3) = 6 y doble(4) = 8 → devuelve 6 + 8 = 14.",
+                    "console.log imprime 14."
+                ],
+                "answer": "14"
+            },
+            "key_ideas": [
+                "Sin return, la función devuelve undefined o null.",
+                "Los argumentos se evalúan antes de llamar.",
+                "Las variables locales no existen fuera."
+            ],
+            "common_pitfalls": [
+                "Confundir imprimir con devolver.",
+                "Usar una variable local fuera de su función."
+            ]
+        },
+        {
+            "topic": "prog.arrays",
+            "title": "Arreglos: índices, longitud y recorridos",
+            "summary": "Acceder a elementos por índice, evitar salirse de los límites y recorrer arreglos con un paso distinto de 1.",
+            "body": "Un arreglo guarda varios valores en orden. Los índices empiezan en 0, así que en un arreglo de longitud n el último índice es n − 1. El último elemento es a[a.length - 1] en Java o JavaScript y $a[count($a) - 1] en PHP.\n\nSalirse de los límites tiene consecuencias distintas según el lenguaje: en Java, a[3] en un int[3] lanza ArrayIndexOutOfBoundsException; en JavaScript devuelve undefined; en PHP da un aviso y null. Además, en Java el tamaño es fijo: no puedes añadir con a[] = 5 como en PHP; para eso existe ArrayList.\n\nDistingue entre métodos que modifican el arreglo original (push, sort, splice en JavaScript) y los que devuelven uno nuevo (map, filter, slice).\n\nPara trazar un recorrido, haz una tabla con el índice, el elemento y el acumulador. Comprueba la condición de parada: i < a.length es correcto; i <= a.length se sale una posición.",
+            "method": {
+                "name": "Tabla índice / elemento / acumulador",
+                "steps": [
+                    "Escribe el arreglo con sus índices debajo.",
+                    "Anota el índice inicial, el paso y la condición de parada.",
+                    "En cada vuelta, anota índice, elemento y acumulador.",
+                    "Detente cuando la condición sea falsa y verifica que no te saliste de los límites."
+                ]
+            },
+            "worked_example": {
+                "problem": "int[] a = {4, 7, 1, 9};\nint s = 0;\nfor (int i = 0; i < a.length; i += 2) {\n    s += a[i];\n}\nSystem.out.println(s);",
+                "steps": [
+                    "Índices: a[0] = 4, a[1] = 7, a[2] = 1, a[3] = 9; a.length = 4.",
+                    "i = 0: 0 < 4 → s = 4.",
+                    "i = 2: 2 < 4 → s = 4 + 1 = 5.",
+                    "i = 4: 4 < 4 falso → fin. Imprime 5."
+                ],
+                "answer": "5"
+            },
+            "key_ideas": [
+                "Los índices van de 0 a n − 1.",
+                "Usa i < longitud, no i <= longitud.",
+                "Algunos métodos modifican el original y otros devuelven una copia."
+            ],
+            "common_pitfalls": [
+                "Acceder a a[a.length].",
+                "Creer que en Java un arreglo crece como en PHP."
+            ]
+        },
+        {
+            "topic": "prog.strings",
+            "title": "Cadenas: índices, métodos y normalización",
+            "summary": "Trabajar con cadenas como secuencias de caracteres: longitud, subcadenas, separar, unir y normalizar antes de comparar.",
+            "body": "Una cadena es una secuencia de caracteres con índices desde 0, como un arreglo. \"backend\" tiene longitud 7; su carácter 0 es \"b\" y el último es el de índice 6.\n\nOperaciones frecuentes: longitud (length, strlen), subcadena (substring(0, 4) o substr($s, 0, 4) → \"back\"), mayúsculas y minúsculas (toLowerCase, strtolower), quitar espacios de los extremos (trim), separar (split, explode) y unir (join, implode). En muchos lenguajes las cadenas son inmutables: los métodos devuelven una cadena nueva, no cambian la original.\n\nConcatenación frente a suma: en JavaScript \"5\" + 3 da \"53\" (cadena), en PHP la concatenación es el punto (\"5\" . 3) y + intenta sumar números.\n\nAntes de comparar textos introducidos por usuarios, normaliza: \" Ana@X.com \" y \"ana@x.com\" son el mismo email tras trim y minúsculas.\n\nError típico: llamar a trim o toLowerCase sin guardar el resultado.",
+            "method": {
+                "name": "Transformar paso a paso guardando cada resultado",
+                "steps": [
+                    "Escribe la cadena inicial con sus índices si hacen falta.",
+                    "Aplica una operación cada vez y escribe la cadena resultante.",
+                    "Cuando separes, escribe la lista de trozos.",
+                    "Comprueba el resultado final con el formato pedido."
+                ]
+            },
+            "worked_example": {
+                "problem": "Escribe las iniciales en mayúscula de \"ana maria lopez\" (resultado esperado: tres letras).",
+                "steps": [
+                    "Separar por espacios: [\"ana\", \"maria\", \"lopez\"].",
+                    "Primer carácter (índice 0) de cada trozo: \"a\", \"m\", \"l\".",
+                    "Pasar a mayúsculas: \"A\", \"M\", \"L\".",
+                    "Unir sin separador: \"AML\"."
+                ],
+                "answer": "\"AML\""
+            },
+            "key_ideas": [
+                "Las cadenas tienen índices desde 0.",
+                "Los métodos devuelven una cadena nueva.",
+                "Normaliza (trim y minúsculas) antes de comparar."
+            ],
+            "common_pitfalls": [
+                "Esperar que trim modifique la variable original.",
+                "Confundir concatenar con sumar números."
+            ]
+        },
+        {
+            "topic": "prog.data_structures",
+            "title": "Estructuras de datos: lista, mapa, conjunto, pila y cola",
+            "summary": "Elegir la estructura según la operación que más se repite y trazar el comportamiento de pilas (LIFO) y colas (FIFO).",
+            "body": "Cada estructura de datos hace muy bien unas operaciones concretas. Elegir bien empieza por preguntar: ¿qué operación voy a repetir más?\n\nLista o arreglo: elementos en orden, acceso por posición. Mapa (array asociativo en PHP, HashMap en Java): pares clave → valor; búsqueda rápida por clave, ideal para contar ocurrencias o buscar un usuario por id. Conjunto (Set): elementos sin repetir; comprobar si algo ya está es rápido, ideal para detectar duplicados.\n\nPila (stack): el último en entrar es el primero en salir (LIFO). Se usa para deshacer acciones o para las llamadas a funciones. Cola (queue): el primero en entrar es el primero en salir (FIFO). Se usa para procesar trabajos o peticiones en orden de llegada.\n\nPara trazar una pila o una cola, escribe su contenido completo después de cada operación, indicando por dónde se sacan los elementos.\n\nError típico: usar una lista y buscar con un bucle cada vez (lento) cuando un mapa o un conjunto resolverían la búsqueda directamente.",
+            "method": {
+                "name": "Elegir por la operación dominante",
+                "steps": [
+                    "Escribe la operación que más se repite (buscar por clave, evitar duplicados, sacar el último, sacar el primero).",
+                    "Asocia la estructura: mapa, conjunto, pila o cola.",
+                    "Si hay que trazar, escribe el contenido completo tras cada operación.",
+                    "Comprueba con un ejemplo pequeño que el orden de salida es el esperado."
+                ]
+            },
+            "worked_example": {
+                "problem": "Pila vacía. Operaciones: push 1, push 2, pop, push 3, push 4, pop, pop. ¿Qué valores salen y en qué orden? ¿Qué queda en la pila?",
+                "steps": [
+                    "push 1 → [1]; push 2 → [1, 2].",
+                    "pop → sale 2 → [1].",
+                    "push 3 → [1, 3]; push 4 → [1, 3, 4].",
+                    "pop → sale 4 → [1, 3]; pop → sale 3 → [1]."
+                ],
+                "answer": "Salen 2, 4, 3 en ese orden; queda [1]."
+            },
+            "key_ideas": [
+                "Mapa: buscar por clave. Conjunto: sin repetidos.",
+                "Pila: LIFO. Cola: FIFO.",
+                "Elige según la operación que más se repite."
+            ],
+            "common_pitfalls": [
+                "Confundir LIFO con FIFO.",
+                "Buscar en una lista lo que un mapa o un conjunto haría directo."
+            ]
+        },
+        {
+            "topic": "prog.debugging",
+            "title": "Depuración: reproducir, aislar y corregir",
+            "summary": "Un método ordenado para encontrar errores: reproducir el fallo, comparar lo esperado con lo obtenido, trazar hasta la primera discrepancia y corregir.",
+            "body": "Depurar no es cambiar cosas hasta que funcione, sino encontrar el punto exacto donde el programa deja de hacer lo esperado.\n\n1) Reproduce el fallo con una entrada concreta y anota el resultado esperado y el obtenido. 2) Lee el mensaje de error completo si lo hay: tipo de error, mensaje y línea. 3) Formula una hipótesis concreta. 4) Traza el código (o añade trazas temporales) y busca la primera línea donde un valor deja de coincidir con lo esperado. 5) Corrige solo esa causa. 6) Vuelve a probar con la entrada original y con casos límite.\n\nSospechosos habituales: índices que empiezan en 1 en vez de 0, < frente a <=, = en lugar de == o ===, comparar cadenas con == en Java (usa equals), acumuladores que se reinician dentro del bucle, variables que no se devuelven.\n\nError típico: corregir el síntoma (por ejemplo, sumar 1 al resultado) en lugar de la causa.",
+            "method": {
+                "name": "Esperado frente a obtenido",
+                "steps": [
+                    "Reproduce el fallo con una entrada concreta.",
+                    "Escribe el resultado esperado y el obtenido.",
+                    "Traza el código y localiza la primera discrepancia.",
+                    "Corrige la causa, no el síntoma.",
+                    "Prueba de nuevo con la entrada original y con casos límite."
+                ]
+            },
+            "worked_example": {
+                "problem": "function contarPositivos(arr) {\n  let c = 0;\n  for (let i = 1; i < arr.length; i++) {\n    if (arr[i] > 0) c++;\n  }\n  return c;\n}\ncontarPositivos([4, -1, 3]) devuelve 1 en lugar de 2. Encuentra el error.",
+                "steps": [
+                    "Esperado: 2 (el 4 y el 3). Obtenido: 1.",
+                    "Traza: c = 0; i = 1 → arr[1] = -1, no suma; i = 2 → arr[2] = 3, c = 1; i = 3 → fin.",
+                    "Primera discrepancia: el 4 (índice 0) nunca se revisa porque i empieza en 1.",
+                    "Corrección: for (let i = 0; ...). Nueva traza: 4 → c = 1; -1 no; 3 → c = 2."
+                ],
+                "answer": "El bucle empieza en i = 1 y se salta el índice 0; debe empezar en i = 0."
+            },
+            "key_ideas": [
+                "Reproduce antes de corregir.",
+                "Busca la primera discrepancia, no la última.",
+                "Corrige la causa y vuelve a probar."
+            ],
+            "common_pitfalls": [
+                "Cambiar código al azar.",
+                "Parchear el síntoma en lugar de la causa."
+            ]
+        },
+        {
+            "topic": "prog.problem_solving",
+            "title": "Resolución de problemas de programación: de ejemplos a código",
+            "summary": "Un método en cinco pasos: entender con ejemplos, buscar el patrón, planificar en pseudocódigo, programar y probar casos límite.",
+            "body": "Ante un problema nuevo, empezar a programar de inmediato suele llevar a código que funciona con un ejemplo y falla con otros. Es más rápido seguir un método.\n\n1) Entiende: reformula el problema con tus palabras y escribe dos o tres ejemplos con su salida esperada, incluido un caso límite. 2) Busca el patrón: ¿es contar (mapa de frecuencias), buscar parejas, recorrer con dos índices, filtrar? 3) Planifica en pseudocódigo. 4) Programa traduciendo el plan línea a línea. 5) Prueba con los ejemplos del paso 1.\n\nUn patrón muy útil es el mapa de frecuencias: un primer recorrido cuenta cuántas veces aparece cada elemento y un segundo recorrido usa esos conteos. Resuelve duplicados, anagramas o el primer elemento no repetido sin bucles anidados.\n\nError típico: saltarse los ejemplos y descubrir tarde que no se había entendido el enunciado.",
+            "method": {
+                "name": "Ejemplos, patrón, plan, código, prueba",
+                "steps": [
+                    "Reformula el problema y escribe ejemplos con su salida esperada.",
+                    "Identifica el patrón (contar, buscar, dos índices, filtrar).",
+                    "Escribe el plan en pseudocódigo.",
+                    "Tradúcelo a código línea a línea.",
+                    "Prueba con los ejemplos, incluido el caso límite."
+                ]
+            },
+            "worked_example": {
+                "problem": "Encuentra el primer carácter que no se repite en \"aabcbd\".",
+                "steps": [
+                    "Ejemplos: \"aabcbd\" → c; \"aabb\" → ninguno; \"x\" → x.",
+                    "Patrón: mapa de frecuencias, dos recorridos.",
+                    "Recorrido 1 (contar): a → 2, b → 2, c → 1, d → 1.",
+                    "Recorrido 2 (en orden original): a (2) no, a no, b (2) no, c (1) sí → c."
+                ],
+                "answer": "c"
+            },
+            "key_ideas": [
+                "Escribe ejemplos antes de programar.",
+                "Mapa de frecuencias: contar y luego consultar.",
+                "Prueba siempre un caso límite."
+            ],
+            "common_pitfalls": [
+                "Programar sin haber entendido el enunciado.",
+                "Recorrer el mapa en lugar de la cadena original y perder el orden."
+            ]
+        },
+        {
+            "topic": "prog.java_basics",
+            "title": "Fundamentos de Java: tipos, división entera y concatenación",
+            "summary": "Las diferencias de Java que más sorprenden a quien viene de PHP: tipado estático, división entera, orden de evaluación con + y comparación de String.",
+            "body": "Java es de tipado estático: cada variable se declara con un tipo (int, double, String, boolean) y no puede cambiarlo. int edad = 30; edad = \"treinta\"; no compila. En PHP sería válido.\n\nDivisión entera: si los dos operandos son int, el resultado es int y se descartan los decimales. 7 / 2 da 3. Para obtener 3.5, al menos un operando debe ser double: (double) 7 / 2 o 7.0 / 2.\n\nEl operador + se evalúa de izquierda a derecha y, en cuanto uno de los operandos es String, concatena. \"Total: \" + 7 + 2 da \"Total: 72\", pero 7 + 2 + \" total\" da \"9 total\". Usa paréntesis: \"Total: \" + (7 + 2).\n\nPara comparar el contenido de dos String usa equals, no ==: == compara si son el mismo objeto en memoria. Y si el valor puede ser null, escribe \"admin\".equals(rol).\n\nError típico: calcular un porcentaje como errores / total * 100 con int y obtener 0.",
+            "method": {
+                "name": "Tipo de cada operación, de izquierda a derecha",
+                "steps": [
+                    "Anota el tipo de cada variable.",
+                    "Evalúa la expresión de izquierda a derecha, operación a operación.",
+                    "En cada operación, decide el tipo del resultado (int / int → int; String + algo → String).",
+                    "Escribe el valor resultante con su tipo."
+                ]
+            },
+            "worked_example": {
+                "problem": "int a = 7, b = 2;\nSystem.out.println(a / b);\nSystem.out.println((double) a / b);\nSystem.out.println(\"Total: \" + a + b);\nSystem.out.println(a + b + \" total\");",
+                "steps": [
+                    "a / b: int / int → 3.",
+                    "(double) a / b: 7.0 / 2 → 3.5.",
+                    "\"Total: \" + a → \"Total: 7\"; + b → \"Total: 72\".",
+                    "a + b → 9 (int); 9 + \" total\" → \"9 total\"."
+                ],
+                "answer": "3, 3.5, Total: 72 y 9 total."
+            },
+            "key_ideas": [
+                "int / int descarta decimales.",
+                "+ concatena en cuanto aparece un String, de izquierda a derecha.",
+                "Compara String con equals."
+            ],
+            "common_pitfalls": [
+                "Esperar 3.5 de 7 / 2 con enteros.",
+                "Comparar cadenas con ==."
+            ]
+        },
+        {
+            "topic": "prog.backend",
+            "title": "Fundamentos de backend: recursos REST, métodos y códigos de estado",
+            "summary": "Elegir la ruta, el método HTTP y el código de respuesta adecuados para cada operación de una API.",
+            "body": "Una API REST organiza la información en recursos con rutas en plural: /pedidos (la colección) y /pedidos/42 (un pedido). La acción la indica el método HTTP, no la ruta: evita rutas como /cambiarEstadoPedido.\n\nMétodos: GET lee sin modificar. POST crea un recurso nuevo. PUT reemplaza el recurso completo. PATCH modifica solo algunos campos. DELETE lo elimina. GET, PUT y DELETE son idempotentes: repetir la misma petición deja el servidor igual que hacerla una vez; POST no lo es.\n\nCódigos de estado: 200 OK, 201 creado, 204 sin contenido, 400 petición mal formada, 401 no autenticado, 403 autenticado pero sin permiso, 404 no existe, 422 datos con formato correcto pero que no pasan la validación (habitual en Laravel), 500 error del servidor.\n\nEn la base de datos, recuerda el orden de una consulta SQL: SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.\n\nError típico: confundir 401 con 403, o usar POST para todo.",
+            "method": {
+                "name": "Recurso, método, códigos",
+                "steps": [
+                    "Identifica el recurso y escribe su ruta (colección o elemento).",
+                    "Elige el método según la acción: leer, crear, reemplazar, modificar parte o borrar.",
+                    "Escribe el código de éxito.",
+                    "Escribe los códigos de error previsibles (no existe, no autorizado, datos inválidos)."
+                ]
+            },
+            "worked_example": {
+                "problem": "Quieres cambiar solo el estado del pedido 42 a \"enviado\". ¿Qué petición haces y qué códigos de respuesta esperas?",
+                "steps": [
+                    "Recurso: un pedido concreto → /pedidos/42.",
+                    "Acción: modificar un solo campo → PATCH con cuerpo {\"estado\": \"enviado\"}.",
+                    "Éxito: 200 con el pedido actualizado (o 204 sin cuerpo).",
+                    "Errores: 404 si el pedido no existe; 401 sin sesión; 403 sin permiso; 422 si el estado no es válido."
+                ],
+                "answer": "PATCH /pedidos/42 con {\"estado\": \"enviado\"}; 200 si va bien; 404, 401, 403 o 422 según el error."
+            },
+            "key_ideas": [
+                "La ruta nombra el recurso; el método, la acción.",
+                "PATCH modifica parte; PUT reemplaza todo.",
+                "401 = no autenticado; 403 = sin permiso."
+            ],
+            "common_pitfalls": [
+                "Poner verbos en la ruta.",
+                "Confundir 401 y 403."
+            ]
+        }
+    ]
+}

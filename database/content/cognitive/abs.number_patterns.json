@@ -1,0 +1,264 @@
+{
+    "topic": "abs.number_patterns",
+    "exercises": [
+        {
+            "code": "abs-num-001",
+            "type": "sequence_completion",
+            "difficulty": 1,
+            "estimated_seconds": 30,
+            "learning_objective": "Reconocer una progresión aritmética (diferencia constante).",
+            "instructions": "Completa los huecos de la secuencia.",
+            "prompt": "¿Qué número continúa la serie?",
+            "payload": {
+                "sequence": ["3", "7", "11", "15", null]
+            },
+            "answer_key": {
+                "values": ["19"]
+            },
+            "options": [],
+            "hints": [
+                "Calcula la diferencia entre cada número y el anterior.",
+                "¿Es siempre la misma diferencia?"
+            ],
+            "explanation": "Cada término suma 4 al anterior: 3, 7, 11, 15 → 15 + 4 = 19.",
+            "solution_steps": [
+                "Diferencias: 4, 4, 4.",
+                "Siguiente: 15 + 4 = 19."
+            ],
+            "common_mistakes": [
+                "Sumar la diferencia equivocada al último término."
+            ],
+            "tags": ["series numéricas", "progresión aritmética"]
+        },
+        {
+            "code": "abs-num-002",
+            "type": "sequence_completion",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "learning_objective": "Reconocer una progresión geométrica en un contexto técnico.",
+            "instructions": "Completa los huecos de la secuencia.",
+            "prompt": "Un cliente HTTP reintenta una petición fallida con espera exponencial (backoff). Tiempos de espera en milisegundos:",
+            "payload": {
+                "sequence": ["250", "500", "1000", "2000", null]
+            },
+            "answer_key": {
+                "values": ["4000"]
+            },
+            "options": [],
+            "hints": [
+                "Compara cada término con el anterior: ¿se suma o se multiplica?",
+                "Divide cada término entre el anterior."
+            ],
+            "explanation": "Cada espera es el doble de la anterior (×2): 250, 500, 1000, 2000 → 4000. Es el patrón típico de backoff exponencial.",
+            "solution_steps": [
+                "Cocientes: 500/250 = 2, 1000/500 = 2, 2000/1000 = 2.",
+                "Siguiente: 2000 × 2 = 4000."
+            ],
+            "common_mistakes": [
+                "Pensar que se suma una cantidad fija (daría 3000)."
+            ],
+            "tags": ["series numéricas", "progresión geométrica", "backoff"]
+        },
+        {
+            "code": "abs-num-003",
+            "type": "sequence_completion",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Reconocer la serie de cuadrados perfectos.",
+            "instructions": "Completa los huecos de la secuencia.",
+            "prompt": "Completa el hueco de la serie:",
+            "payload": {
+                "sequence": ["1", "4", "9", "16", null, "36"]
+            },
+            "answer_key": {
+                "values": ["25"]
+            },
+            "options": [],
+            "hints": [
+                "Las diferencias no son constantes; mira cómo cambian.",
+                "Prueba a relacionar cada término con su posición (1.º, 2.º, 3.º…)."
+            ],
+            "explanation": "Son los cuadrados de 1, 2, 3, 4, 5, 6: 1, 4, 9, 16, 25, 36. También se ve en las diferencias: 3, 5, 7, 9, 11 (impares consecutivos).",
+            "solution_steps": [
+                "Término n = n².",
+                "Quinto término: 5² = 25 (y 25 + 11 = 36 lo confirma)."
+            ],
+            "common_mistakes": [
+                "Sumar una diferencia constante.",
+                "No usar el término final (36) para comprobar."
+            ],
+            "tags": ["series numéricas", "cuadrados"]
+        },
+        {
+            "code": "abs-num-004",
+            "type": "sequence_completion",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "learning_objective": "Reconocer una serie en la que cada término es la suma de los dos anteriores.",
+            "instructions": "Completa los huecos de la secuencia.",
+            "prompt": "Completa los dos huecos:",
+            "payload": {
+                "sequence": ["1", "1", "2", "3", "5", "8", null, null]
+            },
+            "answer_key": {
+                "values": ["13", "21"]
+            },
+            "options": [],
+            "hints": [
+                "Fíjate en tres términos seguidos: ¿qué relación tiene el tercero con los dos primeros?",
+                "2 = 1 + 1 y 3 = 1 + 2."
+            ],
+            "explanation": "Cada término es la suma de los dos anteriores (serie de Fibonacci): 5 + 8 = 13 y 8 + 13 = 21.",
+            "solution_steps": [
+                "Regla: a(n) = a(n−1) + a(n−2).",
+                "5 + 8 = 13; 8 + 13 = 21."
+            ],
+            "common_mistakes": [
+                "Calcular el segundo hueco con 8 + 8 en lugar de 8 + 13."
+            ],
+            "tags": ["series numéricas", "recurrencia", "Fibonacci"]
+        },
+        {
+            "code": "abs-num-005",
+            "type": "sequence_completion",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Detectar un patrón en las diferencias de segundo nivel.",
+            "instructions": "Completa los huecos de la secuencia.",
+            "prompt": "Completa el hueco:",
+            "payload": {
+                "sequence": ["2", "3", "5", "9", "17", null]
+            },
+            "answer_key": {
+                "values": ["33"]
+            },
+            "options": [],
+            "hints": [
+                "Escribe las diferencias entre términos consecutivos.",
+                "Las diferencias forman a su vez una serie conocida."
+            ],
+            "explanation": "Diferencias: 1, 2, 4, 8 (se duplican), así que la siguiente es 16: 17 + 16 = 33. Equivale a la regla a(n) = 2·a(n−1) − 1.",
+            "solution_steps": [
+                "Diferencias: 1, 2, 4, 8.",
+                "Siguiente diferencia: 16.",
+                "17 + 16 = 33."
+            ],
+            "common_mistakes": [
+                "Suponer diferencia constante de 8 (daría 25).",
+                "Duplicar el último término (daría 34)."
+            ],
+            "tags": ["series numéricas", "diferencias"]
+        },
+        {
+            "code": "abs-num-006",
+            "type": "pattern_recognition",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Reconocer una serie con dos operaciones que se alternan.",
+            "instructions": "Elige el número que sustituye a «?».",
+            "prompt": "¿Qué número sigue?\n\n10, 8, 16, 14, 28, ?",
+            "payload": {
+                "pattern": ["10", "8", "16", "14", "28", "?"]
+            },
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "56",
+                    "correct": false,
+                    "mistake_tag": "ignored_alternation",
+                    "feedback": "La operación que toca ahora es −2, no ×2."
+                },
+                {
+                    "key": "B",
+                    "label": "26",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "24",
+                    "correct": false,
+                    "mistake_tag": "wrong_operation_value",
+                    "feedback": "La resta del ciclo es siempre 2, no 4."
+                },
+                {
+                    "key": "D",
+                    "label": "30",
+                    "correct": false,
+                    "mistake_tag": "sign_error",
+                    "feedback": "Toca restar 2, no sumar."
+                }
+            ],
+            "hints": [
+                "Mira las operaciones de un término al siguiente: no siempre es la misma.",
+                "Las operaciones se alternan en un ciclo de dos."
+            ],
+            "explanation": "Se alternan «−2» y «×2»: 10 −2 → 8, ×2 → 16, −2 → 14, ×2 → 28, −2 → 26.",
+            "solution_steps": [
+                "Operaciones: −2, ×2, −2, ×2.",
+                "La siguiente es −2: 28 − 2 = 26."
+            ],
+            "common_mistakes": [
+                "Aplicar ×2 porque el último salto fue grande.",
+                "Ignorar la alternancia."
+            ],
+            "tags": ["series numéricas", "alternancia"]
+        },
+        {
+            "code": "abs-num-007",
+            "type": "pattern_recognition",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Separar dos series intercaladas.",
+            "instructions": "Elige el número que sustituye a «?».",
+            "prompt": "¿Qué número sigue?\n\n1, 20, 2, 18, 3, 16, ?",
+            "payload": {
+                "pattern": ["1", "20", "2", "18", "3", "16", "?"]
+            },
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "14",
+                    "correct": false,
+                    "mistake_tag": "continued_wrong_subseries",
+                    "feedback": "14 sería el siguiente de la serie 20, 18, 16, pero ahora le toca a la otra serie."
+                },
+                {
+                    "key": "B",
+                    "label": "4",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "15",
+                    "correct": false,
+                    "mistake_tag": "single_series_assumed",
+                    "feedback": "No hay una regla única que lleve de 16 a 15 coherente con el resto."
+                },
+                {
+                    "key": "D",
+                    "label": "5",
+                    "correct": false,
+                    "mistake_tag": "off_by_one",
+                    "feedback": "La serie 1, 2, 3 suma 1: después de 3 viene 4."
+                }
+            ],
+            "hints": [
+                "Mira los términos en posiciones impares por un lado y en posiciones pares por otro.",
+                "¿A cuál de las dos series le toca el siguiente término?"
+            ],
+            "explanation": "Hay dos series intercaladas: posiciones impares 1, 2, 3 (suma 1) y posiciones pares 20, 18, 16 (resta 2). El 7.º término es impar, así que toca la primera serie: 4.",
+            "solution_steps": [
+                "Serie A (posiciones 1, 3, 5): 1, 2, 3.",
+                "Serie B (posiciones 2, 4, 6): 20, 18, 16.",
+                "La posición 7 pertenece a la serie A: 4."
+            ],
+            "common_mistakes": [
+                "Continuar la serie B (daría 14).",
+                "Tratar todos los números como una sola serie."
+            ],
+            "tags": ["series numéricas", "series intercaladas"]
+        }
+    ]
+}

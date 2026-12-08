@@ -1,0 +1,463 @@
+{
+    "topic": "ct.claims_evidence",
+    "exercises": [
+        {
+            "code": "ct-claims-evidence-v2-01",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.claims-evidence-f01",
+            "context": "everyday",
+            "learning_objective": "Distinguir la evidencia de la afirmación (conclusión) en un argumento breve.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Texto: «El barrio necesita un semáforo en el cruce de la calle Mayor. El mes pasado hubo tres atropellos en ese cruce.»\n¿Cuál es la evidencia que se aporta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El barrio necesita un semáforo en el cruce de la calle Mayor.",
+                    "correct": false,
+                    "mistake_tag": "claim_as_evidence",
+                    "error_category": "interpretation",
+                    "feedback": "Esto es lo que se quiere demostrar (la afirmación), no la prueba que se aporta."
+                },
+                {
+                    "key": "B",
+                    "label": "El mes pasado hubo tres atropellos en ese cruce.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Los semáforos reducen los atropellos.",
+                    "correct": false,
+                    "mistake_tag": "unstated_as_evidence",
+                    "error_category": "reasoning",
+                    "feedback": "Puede ser un supuesto que conecta las partes, pero el texto no lo dice: no es la evidencia aportada."
+                },
+                {
+                    "key": "D",
+                    "label": "El cruce de la calle Mayor necesita más control.",
+                    "correct": false,
+                    "mistake_tag": "restated_claim",
+                    "error_category": "interpretation",
+                    "feedback": "Es la afirmación dicha con otras palabras, no un dato que la apoye."
+                }
+            ],
+            "hints": [
+                "Separa el texto en dos partes: lo que se quiere demostrar y lo que se da como prueba.",
+                "La evidencia responde a «¿por qué debería creerlo?» y suele ser un dato comprobable."
+            ],
+            "explanation": "Paso 1: marca la estructura «afirmación ← evidencia». Afirmación: «el barrio necesita un semáforo». Evidencia: «hubo tres atropellos el mes pasado» (un dato comprobable). Paso 2: «los semáforos reducen atropellos» es un supuesto no dicho y «necesita más control» repite la afirmación.",
+            "solution_steps": [
+                "Afirmación: se necesita un semáforo.",
+                "Evidencia: tres atropellos el mes pasado.",
+                "Descarta supuestos no escritos y reformulaciones."
+            ],
+            "common_mistakes": ["Confundir la conclusión con la evidencia."],
+            "tags": ["afirmación", "evidencia"]
+        },
+        {
+            "code": "ct-claims-evidence-v2-02",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.claims-evidence-f01",
+            "context": "everyday",
+            "learning_objective": "Distinguir la evidencia de la afirmación (conclusión) en un argumento breve.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Texto: «Deberías llevar paraguas esta tarde: el pronóstico da un 90 % de probabilidad de lluvia.»\n¿Cuál es la evidencia que se aporta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Es buena idea salir con paraguas hoy.",
+                    "correct": false,
+                    "mistake_tag": "restated_claim",
+                    "error_category": "interpretation",
+                    "feedback": "Es la afirmación dicha con otras palabras, no un dato que la apoye."
+                },
+                {
+                    "key": "B",
+                    "label": "Deberías llevar paraguas esta tarde.",
+                    "correct": false,
+                    "mistake_tag": "claim_as_evidence",
+                    "error_category": "interpretation",
+                    "feedback": "Esto es lo que se quiere demostrar (la afirmación), no la prueba que se aporta."
+                },
+                {
+                    "key": "C",
+                    "label": "El pronóstico da un 90 % de probabilidad de lluvia.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "El paraguas protege de la lluvia.",
+                    "correct": false,
+                    "mistake_tag": "unstated_as_evidence",
+                    "error_category": "reasoning",
+                    "feedback": "Puede ser un supuesto que conecta las partes, pero el texto no lo dice: no es la evidencia aportada."
+                }
+            ],
+            "hints": [
+                "Separa el texto en dos partes: lo que se quiere demostrar y lo que se da como prueba.",
+                "La evidencia responde a «¿por qué debería creerlo?» y suele ser un dato comprobable."
+            ],
+            "explanation": "Paso 1: marca la estructura «afirmación ← evidencia». Afirmación: «deberías llevar paraguas». Evidencia: «el pronóstico da un 90 % de lluvia». Paso 2: «el paraguas protege» es un supuesto obvio no escrito, y «es buena idea salir con paraguas» repite la afirmación.",
+            "solution_steps": [
+                "Afirmación: lleva paraguas.",
+                "Evidencia: pronóstico del 90 %.",
+                "Descarta supuestos y reformulaciones."
+            ],
+            "common_mistakes": ["Confundir la conclusión con la evidencia."],
+            "tags": ["afirmación", "evidencia"]
+        },
+        {
+            "code": "ct-claims-evidence-v2-03",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "family": "ct.claims-evidence-f01",
+            "context": "programming",
+            "learning_objective": "Distinguir la evidencia de la afirmación (conclusión) en un argumento breve.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Texto: «Tenemos que añadir un índice a la tabla de pedidos: la consulta de búsqueda tarda 8 segundos con 2 millones de filas.»\n¿Cuál es la evidencia que se aporta?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Los índices aceleran las búsquedas.",
+                    "correct": false,
+                    "mistake_tag": "unstated_as_evidence",
+                    "error_category": "reasoning",
+                    "feedback": "Puede ser un supuesto que conecta las partes, pero el texto no lo dice: no es la evidencia aportada."
+                },
+                {
+                    "key": "B",
+                    "label": "La tabla de pedidos necesita optimizarse.",
+                    "correct": false,
+                    "mistake_tag": "restated_claim",
+                    "error_category": "interpretation",
+                    "feedback": "Es la afirmación dicha con otras palabras, no un dato que la apoye."
+                },
+                {
+                    "key": "C",
+                    "label": "Tenemos que añadir un índice a la tabla de pedidos.",
+                    "correct": false,
+                    "mistake_tag": "claim_as_evidence",
+                    "error_category": "interpretation",
+                    "feedback": "Esto es lo que se quiere demostrar (la afirmación), no la prueba que se aporta."
+                },
+                {
+                    "key": "D",
+                    "label": "La consulta de búsqueda tarda 8 segundos con 2 millones de filas.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Separa el texto en dos partes: lo que se quiere demostrar y lo que se da como prueba.",
+                "La evidencia responde a «¿por qué debería creerlo?» y suele ser un dato comprobable."
+            ],
+            "explanation": "Paso 1: marca la estructura «afirmación ← evidencia». Afirmación: «hay que añadir un índice». Evidencia: la medición de 8 segundos con 2 millones de filas. Paso 2: «los índices aceleran» es un supuesto no escrito; «necesita optimizarse» repite la afirmación.",
+            "solution_steps": [
+                "Afirmación: añadir un índice.",
+                "Evidencia: 8 s con 2 millones de filas.",
+                "Descarta supuestos y reformulaciones."
+            ],
+            "common_mistakes": ["Confundir la conclusión con la evidencia."],
+            "tags": ["afirmación", "evidencia"]
+        },
+        {
+            "code": "ct-claims-evidence-v2-04",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "family": "ct.claims-evidence-f02",
+            "context": "everyday",
+            "learning_objective": "Distinguir un hecho verificable de una opinión.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Sobre un restaurante, ¿cuál de estas frases es un hecho verificable?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El restaurante abre a las 13:00.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Merece la pena ir aunque esté lejos.",
+                    "correct": false,
+                    "mistake_tag": "opinion_as_fact",
+                    "error_category": "conceptual",
+                    "feedback": "Es un juicio que depende de lo que cada uno valore; no se puede verificar."
+                },
+                {
+                    "key": "C",
+                    "label": "La comida es deliciosa.",
+                    "correct": false,
+                    "mistake_tag": "opinion_as_fact",
+                    "error_category": "conceptual",
+                    "feedback": "Es una valoración personal: otra persona podría opinar lo contrario sin equivocarse en ningún dato."
+                },
+                {
+                    "key": "D",
+                    "label": "Es el mejor restaurante de la ciudad.",
+                    "correct": false,
+                    "mistake_tag": "opinion_as_fact",
+                    "error_category": "conceptual",
+                    "feedback": "Contiene una valoración («mejor», «precioso»…) que no se puede comprobar con un dato."
+                }
+            ],
+            "hints": [
+                "Un hecho se puede comprobar (medir, contar, consultar); una opinión depende de gustos o valoraciones.",
+                "Pregúntate: ¿dos personas que miden lo mismo llegarían al mismo resultado?"
+            ],
+            "explanation": "Paso 1: aplica la prueba de verificación a cada frase. «Abre a las 13:00» se comprueba mirando el horario. Paso 2: «deliciosa», «el mejor» y «merece la pena» son valoraciones: dependen del gusto de cada persona.",
+            "solution_steps": [
+                "Para cada opción, pregunta: ¿cómo se comprobaría?",
+                "Solo una se comprueba con un dato objetivo.",
+                "Las demás contienen palabras valorativas."
+            ],
+            "common_mistakes": [
+                "Tomar una valoración dicha con seguridad por un hecho."
+            ],
+            "tags": ["hecho", "opinión"]
+        },
+        {
+            "code": "ct-claims-evidence-v2-05",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "family": "ct.claims-evidence-f02",
+            "context": "everyday",
+            "learning_objective": "Distinguir un hecho verificable de una opinión.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Sobre un teléfono móvil, ¿cuál de estas frases es un hecho verificable?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Tiene un diseño precioso.",
+                    "correct": false,
+                    "mistake_tag": "opinion_as_fact",
+                    "error_category": "conceptual",
+                    "feedback": "Contiene una valoración («mejor», «precioso»…) que no se puede comprobar con un dato."
+                },
+                {
+                    "key": "B",
+                    "label": "Este móvil pesa 180 gramos.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Es caro para lo que ofrece.",
+                    "correct": false,
+                    "mistake_tag": "opinion_as_fact",
+                    "error_category": "conceptual",
+                    "feedback": "Es un juicio que depende de lo que cada uno valore; no se puede verificar."
+                },
+                {
+                    "key": "D",
+                    "label": "Es muy cómodo de usar.",
+                    "correct": false,
+                    "mistake_tag": "opinion_as_fact",
+                    "error_category": "conceptual",
+                    "feedback": "Es una valoración personal: otra persona podría opinar lo contrario sin equivocarse en ningún dato."
+                }
+            ],
+            "hints": [
+                "Un hecho se puede comprobar (medir, contar, consultar); una opinión depende de gustos o valoraciones.",
+                "Pregúntate: ¿dos personas que miden lo mismo llegarían al mismo resultado?"
+            ],
+            "explanation": "Paso 1: aplica la prueba de verificación a cada frase. «Pesa 180 gramos» se comprueba con una báscula. Paso 2: «cómodo», «precioso» y «caro para lo que ofrece» son valoraciones personales.",
+            "solution_steps": [
+                "Para cada opción, pregunta: ¿cómo se comprobaría?",
+                "Solo una se comprueba con un dato objetivo.",
+                "Las demás contienen palabras valorativas."
+            ],
+            "common_mistakes": [
+                "Tomar una valoración dicha con seguridad por un hecho."
+            ],
+            "tags": ["hecho", "opinión"]
+        },
+        {
+            "code": "ct-claims-evidence-v2-06",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "family": "ct.claims-evidence-f03",
+            "context": "everyday",
+            "learning_objective": "Elegir la evidencia que mejor apoya una afirmación causal, prefiriendo datos con comparación frente a anécdotas.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Afirmación: «El nuevo horario de la biblioteca ha aumentado las visitas».\n¿Qué evidencia apoya mejor esta afirmación?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El nuevo horario es más largo, así que la gente tiene más oportunidades de ir.",
+                    "correct": false,
+                    "mistake_tag": "mechanism_as_evidence",
+                    "error_category": "reasoning",
+                    "feedback": "Explica por qué podría funcionar, pero no muestra que haya funcionado."
+                },
+                {
+                    "key": "B",
+                    "label": "La semana pasada hubo 450 visitas.",
+                    "correct": false,
+                    "mistake_tag": "no_baseline",
+                    "error_category": "reasoning",
+                    "feedback": "Es un dato suelto sin punto de comparación: no sabemos si antes era distinto."
+                },
+                {
+                    "key": "C",
+                    "label": "El registro de entradas muestra una media de 320 visitas semanales en los 3 meses anteriores al cambio y de 410 en los 3 meses posteriores.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Una usuaria dice que ahora va a la biblioteca más a menudo.",
+                    "correct": false,
+                    "mistake_tag": "anecdotal_evidence",
+                    "error_category": "reasoning",
+                    "feedback": "Es una anécdota de una sola persona: puede no representar lo que pasa en general."
+                }
+            ],
+            "hints": [
+                "Para saber si algo produjo un cambio, necesitas comparar: antes y después, o con un grupo que no lo tuvo.",
+                "Desconfía de las anécdotas (una persona) y de los datos sin punto de comparación."
+            ],
+            "explanation": "Paso 1: la afirmación habla de un cambio (aumento), así que necesita una comparación antes/después. Paso 2: solo el registro de entradas compara periodos iguales (3 meses antes y 3 después). La anécdota es un caso, el mecanismo no mide nada y «450 visitas» no tiene punto de comparación.",
+            "solution_steps": [
+                "Tipo de afirmación: causal (el horario aumentó las visitas).",
+                "Requisito: comparar antes y después con datos.",
+                "Solo la opción del registro de entradas lo cumple."
+            ],
+            "common_mistakes": [
+                "Aceptar una anécdota o un dato sin comparación como prueba."
+            ],
+            "tags": ["evidencia", "comparación"]
+        },
+        {
+            "code": "ct-claims-evidence-v2-07",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "family": "ct.claims-evidence-f03",
+            "context": "everyday",
+            "learning_objective": "Elegir la evidencia que mejor apoya una afirmación causal, prefiriendo datos con comparación frente a anécdotas.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Afirmación: «El curso de primeros auxilios mejora la respuesta ante emergencias».\n¿Qué evidencia apoya mejor esta afirmación?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Un participante cuenta que el curso le ayudó a atender a un vecino.",
+                    "correct": false,
+                    "mistake_tag": "anecdotal_evidence",
+                    "error_category": "reasoning",
+                    "feedback": "Es una anécdota de una sola persona: puede no representar lo que pasa en general."
+                },
+                {
+                    "key": "B",
+                    "label": "El curso dura 20 horas e incluye prácticas con maniquíes.",
+                    "correct": false,
+                    "mistake_tag": "mechanism_as_evidence",
+                    "error_category": "reasoning",
+                    "feedback": "Explica por qué podría funcionar, pero no muestra que haya funcionado."
+                },
+                {
+                    "key": "C",
+                    "label": "El 85 % de los participantes aprobó el examen final del curso.",
+                    "correct": false,
+                    "mistake_tag": "no_baseline",
+                    "error_category": "reasoning",
+                    "feedback": "Es un dato suelto sin punto de comparación: no sabemos si antes era distinto."
+                },
+                {
+                    "key": "D",
+                    "label": "En un simulacro, actuó correctamente el 85 % de quienes hicieron el curso, frente al 40 % de un grupo similar que no lo hizo.",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Para saber si algo produjo un cambio, necesitas comparar: antes y después, o con un grupo que no lo tuvo.",
+                "Desconfía de las anécdotas (una persona) y de los datos sin punto de comparación."
+            ],
+            "explanation": "Paso 1: para afirmar que el curso mejora la respuesta, hay que comparar con quien no lo hizo. Paso 2: solo el simulacro compara dos grupos similares (85 % frente a 40 %). La anécdota es un caso, la descripción del curso no mide resultados y el aprobado del examen no tiene grupo de comparación.",
+            "solution_steps": [
+                "Tipo de afirmación: causal (el curso mejora la respuesta).",
+                "Requisito: comparar con un grupo similar sin curso.",
+                "Solo el simulacro con dos grupos lo cumple."
+            ],
+            "common_mistakes": [
+                "Aceptar una anécdota o un dato sin comparación como prueba."
+            ],
+            "tags": ["evidencia", "comparación"]
+        },
+        {
+            "code": "ct-claims-evidence-v2-08",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "family": "ct.claims-evidence-f03",
+            "context": "programming",
+            "learning_objective": "Elegir la evidencia que mejor apoya una afirmación causal, prefiriendo datos con comparación frente a anécdotas.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Afirmación: «La nueva caché ha reducido el tiempo de respuesta de la API».\n¿Qué evidencia apoya mejor esta afirmación?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Con la misma carga de peticiones, el tiempo medio de respuesta pasó de 420 ms la semana anterior a 150 ms la semana posterior.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Un compañero dice que la aplicación le va más rápida.",
+                    "correct": false,
+                    "mistake_tag": "anecdotal_evidence",
+                    "error_category": "reasoning",
+                    "feedback": "Es una anécdota de una sola persona: puede no representar lo que pasa en general."
+                },
+                {
+                    "key": "C",
+                    "label": "La caché guarda las respuestas en memoria, que es más rápida que la base de datos.",
+                    "correct": false,
+                    "mistake_tag": "mechanism_as_evidence",
+                    "error_category": "reasoning",
+                    "feedback": "Explica por qué podría funcionar, pero no muestra que haya funcionado."
+                },
+                {
+                    "key": "D",
+                    "label": "Ayer el tiempo medio de respuesta fue de 150 ms.",
+                    "correct": false,
+                    "mistake_tag": "no_baseline",
+                    "error_category": "reasoning",
+                    "feedback": "Es un dato suelto sin punto de comparación: no sabemos si antes era distinto."
+                }
+            ],
+            "hints": [
+                "Para saber si algo produjo un cambio, necesitas comparar: antes y después, o con un grupo que no lo tuvo.",
+                "Desconfía de las anécdotas (una persona) y de los datos sin punto de comparación."
+            ],
+            "explanation": "Paso 1: la afirmación habla de una reducción, así que necesita comparar antes/después en condiciones parecidas. Paso 2: solo la medición con la misma carga compara las dos semanas. La opinión de un compañero es una anécdota, el mecanismo no mide nada y el dato de ayer no tiene punto de comparación.",
+            "solution_steps": [
+                "Tipo de afirmación: causal (la caché redujo el tiempo).",
+                "Requisito: comparar antes/después con la misma carga.",
+                "Solo la medición de 420 ms → 150 ms lo cumple."
+            ],
+            "common_mistakes": [
+                "Aceptar una anécdota o un dato sin comparación como prueba."
+            ],
+            "tags": ["evidencia", "comparación"]
+        }
+    ]
+}

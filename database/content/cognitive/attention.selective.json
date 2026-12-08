@@ -1,0 +1,237 @@
+{
+    "topic": "attention.selective",
+    "exercises": [
+        {
+            "code": "att-sel-001",
+            "type": "numeric",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "learning_objective": "Localizar un carácter objetivo entre caracteres visualmente parecidos.",
+            "instructions": "Cuenta con cuidado y escribe solo el número.",
+            "prompt": "Un token mal copiado mezcla la letra O con el cero (0), la Q y la D. ¿Cuántas veces aparece la letra O mayúscula en esta cadena?\n\nO0OQ0OOD0QOO0OQO0D",
+            "payload": {},
+            "answer_key": {
+                "value": 8,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Recorre la cadena de izquierda a derecha sin saltarte caracteres.",
+                "Fíjate en la forma: el cero suele ser más estrecho, la Q tiene una cola y la D tiene un lado recto."
+            ],
+            "explanation": "La cadena tiene 18 caracteres; al revisarlos uno a uno, 8 son la letra O. El resto son ceros, Q o D, que se parecen pero no son el objetivo.",
+            "solution_steps": [
+                "Divide la cadena en bloques de 3 o 4 caracteres para no perder la posición.",
+                "Cuenta solo las O de cada bloque y suma los subtotales."
+            ],
+            "common_mistakes": [
+                "Contar ceros (0) como letras O.",
+                "Contar la Q como O por su forma redonda."
+            ],
+            "tags": ["atención selectiva", "conteo", "caracteres similares"]
+        },
+        {
+            "code": "att-sel-002",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 30,
+            "learning_objective": "Detectar la línea distinta entre líneas de configuración casi idénticas.",
+            "instructions": "Elige la línea que es diferente a las demás.",
+            "prompt": "Cinco servidores deberían tener la misma configuración. Una de las líneas es distinta:\n\n1: db.host=10.0.12.45\n2: db.host=10.0.12.45\n3: db.host=10.0.21.45\n4: db.host=10.0.12.45\n5: db.host=10.0.12.45",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Línea 1",
+                    "correct": false,
+                    "mistake_tag": "picked_reference_line",
+                    "feedback": "La línea 1 coincide con la mayoría."
+                },
+                {
+                    "key": "B",
+                    "label": "Línea 2",
+                    "correct": false,
+                    "mistake_tag": "picked_identical_line",
+                    "feedback": "La línea 2 es idéntica a la 1."
+                },
+                {
+                    "key": "C",
+                    "label": "Línea 3",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Línea 4",
+                    "correct": false,
+                    "mistake_tag": "picked_identical_line",
+                    "feedback": "La línea 4 es idéntica a la 1."
+                },
+                {
+                    "key": "E",
+                    "label": "Línea 5",
+                    "correct": false,
+                    "mistake_tag": "picked_identical_line",
+                    "feedback": "La línea 5 es idéntica a la 1."
+                }
+            ],
+            "hints": [
+                "Compara cada línea con la primera, segmento a segmento (separados por puntos).",
+                "Céntrate en el tercer número de la IP."
+            ],
+            "explanation": "La línea 3 dice 10.0.21.45 en lugar de 10.0.12.45: los dígitos 1 y 2 del tercer octeto están intercambiados.",
+            "solution_steps": [
+                "Toma la línea 1 como referencia.",
+                "Compara cada octeto de la IP de las demás líneas con la referencia; solo la línea 3 cambia (21 en vez de 12)."
+            ],
+            "common_mistakes": [
+                "No detectar transposiciones de dígitos porque los mismos dígitos aparecen en ambas líneas."
+            ],
+            "tags": ["atención selectiva", "configuración", "comparación"]
+        },
+        {
+            "code": "att-sel-003",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 40,
+            "learning_objective": "Comparar dos identificadores largos carácter a carácter.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Pedido en la base de datos: 550e8400-e29b-41d4-a716-446655440000\nPedido en el log:            550e8400-e29b-41d4-a716-446655404000\n\nAfirmación: los dos identificadores son idénticos.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "Compara los identificadores por bloques separados por guiones.",
+                "Los cuatro primeros bloques coinciden; revisa el último con calma."
+            ],
+            "explanation": "Son distintos: el último bloque es 446655440000 en la base de datos y 446655404000 en el log (los dígitos 4 y 0 cambian de posición).",
+            "solution_steps": [
+                "Divide ambos UUID en sus 5 bloques.",
+                "Compara bloque a bloque; el quinto bloque difiere en las posiciones 9-10 (40 frente a 04)."
+            ],
+            "common_mistakes": [
+                "Mirar solo el principio y el final de la cadena y asumir que el resto coincide."
+            ],
+            "tags": ["atención selectiva", "identificadores", "UUID"]
+        },
+        {
+            "code": "att-sel-004",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Contar elementos objetivo en una cuadrícula sin perder la posición.",
+            "instructions": "Escribe el número total.",
+            "prompt": "Un panel de monitorización muestra servidores activos (■) e inactivos (□). ¿Cuántos servidores están activos?\n\n■ □ ■ ■ □ ■\n□ ■ □ ■ ■ □\n■ ■ □ □ ■ ■\n□ ■ ■ □ □ ■",
+            "payload": {},
+            "answer_key": {
+                "value": 14,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Cuenta fila por fila y anota cada subtotal.",
+                "Comprueba que cada fila tiene 6 casillas: activos + inactivos = 6."
+            ],
+            "explanation": "Por filas hay 4, 3, 4, 3 casillas ■, que suman 14.",
+            "solution_steps": [
+                "Cuenta los ■ de cada fila por separado.",
+                "Suma los subtotales y verifica con los □ (total 24 casillas)."
+            ],
+            "common_mistakes": [
+                "Saltarse una fila o contar dos veces la misma.",
+                "Contar los □ en lugar de los ■."
+            ],
+            "tags": ["atención selectiva", "conteo", "cuadrícula"]
+        },
+        {
+            "code": "att-sel-005",
+            "type": "multiple_choice",
+            "difficulty": 2,
+            "estimated_seconds": 45,
+            "learning_objective": "Identificar copias exactas de un código entre variantes con errores sutiles.",
+            "instructions": "Selecciona todas las opciones que coinciden exactamente con la referencia.",
+            "prompt": "Referencia del ticket: TX-4471-QB\n\n¿Qué entradas del sistema corresponden exactamente a ese ticket?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "TX-4471-QB",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "TX-4417-QB",
+                    "correct": false,
+                    "mistake_tag": "transposed_digits",
+                    "feedback": "El número es 4417, no 4471."
+                },
+                {
+                    "key": "C",
+                    "label": "TX-4471-QB",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "TX-447l-QB",
+                    "correct": false,
+                    "mistake_tag": "similar_character_confusion",
+                    "feedback": "El último carácter del número es una l minúscula, no un 1."
+                },
+                {
+                    "key": "E",
+                    "label": "TK-4471-QB",
+                    "correct": false,
+                    "mistake_tag": "prefix_not_checked",
+                    "feedback": "El prefijo es TK, no TX."
+                }
+            ],
+            "hints": [
+                "Compara cada opción en tres partes: prefijo, número y sufijo.",
+                "Cuidado con la letra l minúscula frente al dígito 1, y con dígitos que cambian de orden."
+            ],
+            "explanation": "Solo A y C son copias exactas. B intercambia 71 por 17, D usa una l minúscula en lugar de 1 y E cambia la X del prefijo por K.",
+            "solution_steps": [
+                "Divide la referencia en TX / 4471 / QB.",
+                "Descarta cualquier opción en la que una de las tres partes no coincida carácter a carácter."
+            ],
+            "common_mistakes": [
+                "Aceptar una transposición de dígitos.",
+                "Confundir l (ele) con 1 (uno)."
+            ],
+            "tags": ["atención selectiva", "identificadores"]
+        },
+        {
+            "code": "att-sel-006",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 50,
+            "learning_objective": "Localizar la posición exacta de una diferencia entre dos cadenas.",
+            "instructions": "Escribe la posición (contando desde 1) del único carácter distinto.",
+            "prompt": "Hash esperado: 8f3a9c1e7b2d\nHash recibido: 8f3a9c1e7d2d\n\n¿En qué posición está el carácter que no coincide?",
+            "payload": {},
+            "answer_key": {
+                "value": 10,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Compara en grupos de 4 caracteres: 8f3a / 9c1e / 7b2d.",
+                "Cuando encuentres el grupo distinto, cuenta su posición dentro del grupo y súmale los caracteres de los grupos anteriores."
+            ],
+            "explanation": "Los dos primeros grupos (8 caracteres) coinciden. En el tercero, 7b2d frente a 7d2d, el segundo carácter cambia (b → d). La posición es 8 + 2 = 10.",
+            "solution_steps": [
+                "Agrupa los 12 caracteres en 3 bloques de 4.",
+                "Encuentra el bloque distinto (el tercero) y la posición dentro de él (la 2.ª).",
+                "Posición global = 8 + 2 = 10."
+            ],
+            "common_mistakes": [
+                "Contar desde 0 en lugar de desde 1.",
+                "Dar la posición dentro del bloque en lugar de la posición global."
+            ],
+            "tags": ["atención selectiva", "hash", "posición"]
+        }
+    ]
+}

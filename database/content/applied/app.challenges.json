@@ -1,0 +1,323 @@
+{
+    "topic": "app.challenges",
+    "exercises": [
+        {
+            "code": "app-chal-001",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 120,
+            "learning_objective": "Leer un extracto de log en inglés y calcular una tasa de error del servidor.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Este es un extracto del log de una API (en inglés). Cada línea es una petición.\n\n[09:00:01] INFO  GET  /api/users        200 45ms\n[09:00:02] INFO  GET  /api/orders       200 61ms\n[09:00:02] WARN  GET  /api/orders/77    404 12ms\n[09:00:03] INFO  POST /api/login        200 88ms\n[09:00:04] ERROR POST /api/payments     500 1203ms\n[09:00:05] INFO  GET  /api/products     200 39ms\n[09:00:05] INFO  GET  /api/products/9   200 41ms\n[09:00:06] INFO  GET  /api/cart         200 57ms\n[09:00:07] WARN  GET  /api/coupons/XYZ  404 10ms\n[09:00:08] INFO  POST /api/cart/items   200 73ms\n[09:00:09] ERROR POST /api/payments     503 3001ms\n[09:00:10] INFO  GET  /api/users/me     200 35ms\n[09:00:11] INFO  GET  /api/orders       200 66ms\n[09:00:12] INFO  POST /api/logout       200 20ms\n[09:00:13] INFO  GET  /api/products     200 44ms\n[09:00:14] ERROR GET  /api/reports      500 950ms\n[09:00:15] INFO  GET  /api/cart         200 52ms\n[09:00:16] INFO  GET  /api/users        200 47ms\n[09:00:17] INFO  POST /api/login        200 91ms\n[09:00:18] INFO  GET  /api/orders/12    200 58ms\n\n¿Qué porcentaje de las peticiones terminó con un error del servidor (nivel ERROR, códigos 5xx)? Los 404 (WARN) son errores del cliente y no cuentan.",
+            "payload": {
+                "unit": "%"
+            },
+            "answer_key": {
+                "value": 15,
+                "tolerance": 0.001,
+                "expression": "3/20*100"
+            },
+            "options": [],
+            "hints": [
+                "Cuenta el total de líneas y cuántas tienen nivel ERROR.",
+                "Tasa = errores ÷ total × 100. No incluyas las líneas WARN."
+            ],
+            "explanation": "Hay 20 peticiones y 3 líneas ERROR (500, 503, 500). Tasa: 3 ÷ 20 = 0,15 → 15 %. Si se incluyeran los 404 saldría 25 %, pero son errores del cliente.",
+            "solution_steps": [
+                "Total de líneas: 20.",
+                "Líneas ERROR (5xx): 3.",
+                "3/20 × 100 = 15 %."
+            ],
+            "common_mistakes": [
+                "Contar también los WARN 404 (5/20 = 25 %).",
+                "Dividir entre las peticiones correctas (3/15 = 20 %)."
+            ],
+            "tags": ["logs", "porcentajes", "inglés técnico", "HTTP"]
+        },
+        {
+            "code": "app-chal-002",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Seguir un bucle que calcula una media y un contador a la vez.",
+            "instructions": "Escribe exactamente la salida que imprime el código.",
+            "prompt": "Este código JavaScript analiza tiempos de respuesta en milisegundos. ¿Qué imprime?",
+            "payload": {
+                "language": "javascript",
+                "code": "const times = [120, 340, 95, 410, 235];\nlet slow = 0;\nlet total = 0;\nfor (const t of times) {\n  total += t;\n  if (t > 300) slow++;\n}\nconsole.log(\"avg: \" + total / times.length);\nconsole.log(\"slow: \" + slow);"
+            },
+            "answer_key": {
+                "output": "avg: 240\nslow: 2",
+                "accepted": ["avg: 240\nslow: 2", "avg:240\nslow:2"]
+            },
+            "options": [],
+            "hints": [
+                "Suma los cinco tiempos y divide entre cuántos hay.",
+                "Cuenta cuántos tiempos son estrictamente mayores que 300."
+            ],
+            "explanation": "total = 120 + 340 + 95 + 410 + 235 = 1200; 1200 / 5 = 240. Los tiempos mayores que 300 son 340 y 410: slow = 2.",
+            "solution_steps": [
+                "Suma: 1200.",
+                "Media: 1200 / 5 = 240.",
+                "Tiempos > 300: 340 y 410 → 2."
+            ],
+            "common_mistakes": [
+                "Contar también tiempos iguales a 300 o confundir > con >=.",
+                "Dividir entre 4 en lugar de entre times.length."
+            ],
+            "tags": ["javascript", "media", "bucles", "rendimiento"]
+        },
+        {
+            "code": "app-chal-003",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Aplicar una regla condicional escrita en inglés a un caso concreto.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Política de despliegue del equipo (en inglés):\n\n\"Deploys are allowed on weekdays only if all tests pass and at least two reviewers approve the change. On Fridays, a deploy also needs approval from the team lead.\"\n\nHoy es viernes. Todos los tests pasan, 3 revisores han aprobado el cambio y el team lead no ha respondido. ¿Se puede desplegar?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Sí, porque los tests pasan y hay más de dos aprobaciones.",
+                    "correct": false,
+                    "mistake_tag": "ignored_extra_condition",
+                    "feedback": "Te falta la condición extra de los viernes: «also needs approval from the team lead»."
+                },
+                {
+                    "key": "B",
+                    "label": "No, porque los viernes falta la aprobación del team lead.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "No, porque los viernes no se puede desplegar nunca.",
+                    "correct": false,
+                    "mistake_tag": "overgeneralization",
+                    "feedback": "La política no prohíbe desplegar los viernes; solo exige una aprobación más."
+                },
+                {
+                    "key": "D",
+                    "label": "Sí, porque tres revisores compensan la falta del team lead.",
+                    "correct": false,
+                    "mistake_tag": "conditions_as_compensable",
+                    "feedback": "Las condiciones se unen con «and»: todas son obligatorias, no se compensan."
+                }
+            ],
+            "hints": [
+                "Separa las condiciones generales y la condición extra del viernes.",
+                "Comprueba cada condición una por una: ¿se cumplen todas?"
+            ],
+            "explanation": "Las condiciones generales (tests y ≥ 2 revisores) se cumplen, pero los viernes se necesita además la aprobación del team lead, que falta. Por tanto, no se puede desplegar. La política no prohíbe los viernes: solo añade un requisito.",
+            "solution_steps": [
+                "Condiciones generales: tests OK, 3 ≥ 2 revisores → se cumplen.",
+                "Condición extra del viernes: aprobación del team lead → no se cumple.",
+                "Todas deben cumplirse → no se puede desplegar."
+            ],
+            "common_mistakes": [
+                "Olvidar la condición adicional del viernes.",
+                "Interpretar «also needs» como una prohibición total."
+            ],
+            "tags": ["lógica condicional", "inglés técnico", "políticas"]
+        },
+        {
+            "code": "app-chal-004",
+            "type": "reading_comprehension",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Extraer datos numéricos de un informe de incidente en inglés y operar con ellos.",
+            "instructions": "Lee el texto en inglés y responde a las preguntas.",
+            "prompt": "Lee el informe de incidente y responde.",
+            "payload": {
+                "passage": "Incident report: checkout outage\n\nOn March 3, the checkout service was down from 14:10 to 15:25 UTC. During this time, about 1,800 of our 24,000 active users tried to pay and saw an error message. No payments were charged twice. The root cause was an expired TLS certificate on the payment gateway. The on-call engineer renewed the certificate, and the service recovered immediately. To prevent this problem in the future, the team added an alert that fires 14 days before any certificate expires.",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "prompt": "How long was the checkout service down?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "1 hour and 15 minutes"
+                            },
+                            {
+                                "key": "B",
+                                "label": "1 hour and 25 minutes"
+                            },
+                            {
+                                "key": "C",
+                                "label": "1 hour and 15 seconds"
+                            },
+                            {
+                                "key": "D",
+                                "label": "55 minutes"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q2",
+                        "prompt": "What percentage of active users saw an error?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "18 %"
+                            },
+                            {
+                                "key": "B",
+                                "label": "13.3 %"
+                            },
+                            {
+                                "key": "C",
+                                "label": "7.5 %"
+                            },
+                            {
+                                "key": "D",
+                                "label": "75 %"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "q3",
+                        "prompt": "What did the team do to prevent the problem in the future?",
+                        "options": [
+                            {
+                                "key": "A",
+                                "label": "They refunded all payments."
+                            },
+                            {
+                                "key": "B",
+                                "label": "They added an alert 14 days before a certificate expires."
+                            },
+                            {
+                                "key": "C",
+                                "label": "They moved the payment gateway to a new server."
+                            },
+                            {
+                                "key": "D",
+                                "label": "They renewed the certificate every day."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "answer_key": {
+                "answers": {
+                    "q1": "A",
+                    "q2": "C",
+                    "q3": "B"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Para la duración, resta las horas de inicio y fin con cuidado con los minutos.",
+                "Para el porcentaje, divide los usuarios afectados entre los usuarios activos."
+            ],
+            "explanation": "Duración: de 14:10 a 15:25 son 1 h 15 min (75 min). Afectados: 1.800 / 24.000 = 0,075 = 7,5 %. Para evitar que se repita, el equipo añadió una alerta 14 días antes de que caduque el certificado.",
+            "solution_steps": [
+                "14:10 → 15:10 es 1 h; hasta 15:25, 15 min más.",
+                "1.800 ÷ 24.000 = 7,5 %.",
+                "La medida preventiva es la alerta de 14 días."
+            ],
+            "common_mistakes": [
+                "Restar las horas como decimales (15,25 − 14,10 = 1,15).",
+                "Dividir al revés (24.000/1.800).",
+                "Confundir la causa con la medida preventiva."
+            ],
+            "tags": ["inglés técnico", "incidentes", "porcentajes", "tiempo"]
+        },
+        {
+            "code": "app-chal-005",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Calcular una media ponderada a partir de una nota técnica en inglés sobre caché.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Nota del equipo (en inglés):\n\n\"Yesterday the cache served 4,500 of 6,000 requests. A cache hit takes 2 ms. A cache miss goes to the database and takes 50 ms.\"\n\n¿Cuál fue el tiempo medio de respuesta por petición, en milisegundos?",
+            "payload": {
+                "unit": "ms"
+            },
+            "answer_key": {
+                "value": 14,
+                "tolerance": 0.001,
+                "expression": "(4500*2+1500*50)/6000"
+            },
+            "options": [],
+            "hints": [
+                "Calcula cuántas peticiones fueron «miss» (no servidas por la caché).",
+                "Media ponderada: (hits × 2 + misses × 50) ÷ total."
+            ],
+            "explanation": "Hits: 4.500; misses: 6.000 − 4.500 = 1.500. Tiempo total: 4.500 · 2 + 1.500 · 50 = 9.000 + 75.000 = 84.000 ms. Media: 84.000 ÷ 6.000 = 14 ms.",
+            "solution_steps": [
+                "Misses = 1.500.",
+                "Total = 9.000 + 75.000 = 84.000 ms.",
+                "Media = 84.000 / 6.000 = 14 ms."
+            ],
+            "common_mistakes": [
+                "Hacer la media simple (2 + 50)/2 = 26 ms sin ponderar.",
+                "Usar 4.500 como número de misses."
+            ],
+            "tags": ["media ponderada", "caché", "inglés técnico"]
+        },
+        {
+            "code": "app-chal-006",
+            "type": "logic_grid",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Combinar deducción lógica con relaciones aritméticas entre valores.",
+            "instructions": "Usa las pistas para completar la tabla. Solo hay una solución.",
+            "prompt": "Tres microservicios (auth, billing, search) están escritos en lenguajes distintos (Java, PHP, Python) y tienen costes mensuales distintos (100 €, 200 €, 300 €). Usa las pistas para averiguar el lenguaje y el coste de cada uno.",
+            "payload": {
+                "entities": ["auth", "billing", "search"],
+                "attributes": [
+                    {
+                        "key": "language",
+                        "label": "Lenguaje",
+                        "values": ["Java", "PHP", "Python"]
+                    },
+                    {
+                        "key": "cost",
+                        "label": "Coste mensual",
+                        "values": ["100 €", "200 €", "300 €"]
+                    }
+                ],
+                "clues": [
+                    "El servicio escrito en Java cuesta exactamente el doble que el escrito en PHP.",
+                    "billing no está escrito en PHP.",
+                    "search cuesta 100 € más que auth."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "auth": {
+                        "language": "PHP",
+                        "cost": "100 €"
+                    },
+                    "billing": {
+                        "language": "Python",
+                        "cost": "300 €"
+                    },
+                    "search": {
+                        "language": "Java",
+                        "cost": "200 €"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Empieza por la pista del doble: ¿qué parejas de costes cumplen que uno es el doble del otro?",
+                "Después usa «search cuesta 100 € más que auth» y descarta la opción que deja billing en PHP."
+            ],
+            "explanation": "La única pareja «doble» es 200 y 100, así que Java = 200 € y PHP = 100 €, y Python = 300 €. search = auth + 100 permite (auth 100, search 200) o (auth 200, search 300). En el segundo caso billing costaría 100 € y sería PHP, lo que prohíbe la pista 2. Por tanto auth = 100 € (PHP), search = 200 € (Java), billing = 300 € (Python).",
+            "solution_steps": [
+                "Java = 200 €, PHP = 100 €, Python = 300 €.",
+                "search − auth = 100: dos casos posibles.",
+                "Descarta el caso en que billing sería PHP: auth PHP 100 €, search Java 200 €, billing Python 300 €."
+            ],
+            "common_mistakes": [
+                "Asignar costes sin usar la relación del doble.",
+                "Olvidar comprobar la pista de billing en cada caso."
+            ],
+            "tags": ["deducción", "tablas lógicas", "aritmética"]
+        }
+    ]
+}

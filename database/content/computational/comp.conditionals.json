@@ -1,0 +1,310 @@
+{
+    "topic": "comp.conditionals",
+    "exercises": [
+        {
+            "code": "comp-cond-001",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Seguir una cadena if / else if / else y ver qué rama se ejecuta.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "Un monitor de temperatura de un servidor. ¿Qué imprime?",
+            "payload": {
+                "language": "javascript",
+                "code": "let temp = 28;\nif (temp > 30) {\n  console.log(\"alerta\");\n} else if (temp > 25) {\n  console.log(\"aviso\");\n} else {\n  console.log(\"normal\");\n}"
+            },
+            "answer_key": {
+                "output": "aviso",
+                "accepted": ["aviso"]
+            },
+            "options": [],
+            "hints": [
+                "Evalúa las condiciones de arriba abajo.",
+                "Solo se ejecuta la primera rama cuya condición es verdadera."
+            ],
+            "explanation": "28 > 30 es falso, así que se pasa a else if: 28 > 25 es verdadero, se imprime «aviso» y el resto se ignora.",
+            "solution_steps": [
+                "temp > 30 → 28 > 30 → falso.",
+                "temp > 25 → 28 > 25 → verdadero → imprime aviso."
+            ],
+            "common_mistakes": ["Pensar que el else también se ejecuta."],
+            "tags": ["condicionales", "if-else", "javascript"]
+        },
+        {
+            "code": "comp-cond-002",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Comprender que el orden de las condiciones en un else if determina el resultado.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Regla de descuentos de una tienda:\n\nif (total >= 100) descuento = 10;\nelse if (total >= 500) descuento = 25;\nelse descuento = 0;\n\n¿Qué descuento recibe un pedido de 600 €?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "10",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "25",
+                    "correct": false,
+                    "mistake_tag": "ignores_first_match",
+                    "feedback": "La primera condición (600 >= 100) ya es verdadera, así que nunca se llega a la segunda."
+                },
+                {
+                    "key": "C",
+                    "label": "35",
+                    "correct": false,
+                    "mistake_tag": "sums_all_branches",
+                    "feedback": "En un else if solo se ejecuta una rama, no se suman."
+                },
+                {
+                    "key": "D",
+                    "label": "0",
+                    "correct": false,
+                    "mistake_tag": "misreads_comparison",
+                    "feedback": "600 >= 100 es verdadero: no se llega al else."
+                }
+            ],
+            "hints": [
+                "¿Cuál es la primera condición verdadera para 600?",
+                "Cuando una rama se cumple, las siguientes ya no se comprueban."
+            ],
+            "explanation": "Se evalúa de arriba abajo: 600 >= 100 es verdadero y se asigna 10. La rama de 25 es inalcanzable: cualquier total >= 500 también es >= 100. La condición más restrictiva debe ir primero.",
+            "solution_steps": [
+                "600 >= 100 → verdadero → descuento = 10.",
+                "Las ramas siguientes no se evalúan."
+            ],
+            "common_mistakes": [
+                "Asumir que el programa elige la condición «más adecuada» en vez de la primera verdadera."
+            ],
+            "tags": ["condicionales", "orden de condiciones"]
+        },
+        {
+            "code": "comp-cond-003",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Aplicar las leyes de De Morgan a una condición de código.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "La condición !(a > 5 && b < 3) es equivalente a (a <= 5 || b >= 3) para cualquier valor numérico de a y b.",
+            "payload": {},
+            "answer_key": {
+                "value": true
+            },
+            "options": [],
+            "hints": [
+                "Negar un «y» produce un «o».",
+                "La negación de a > 5 es a <= 5."
+            ],
+            "explanation": "Por De Morgan, no(P y Q) = (no P) o (no Q). La negación de a > 5 es a <= 5 y la de b < 3 es b >= 3.",
+            "solution_steps": [
+                "!(P && Q) ≡ !P || !Q.",
+                "!(a > 5) ≡ a <= 5; !(b < 3) ≡ b >= 3.",
+                "Resultado: a <= 5 || b >= 3 → verdadera."
+            ],
+            "common_mistakes": [
+                "Mantener && al negar.",
+                "Negar a > 5 como a < 5, olvidando el caso igual."
+            ],
+            "tags": ["condicionales", "de morgan", "lógica booleana"]
+        },
+        {
+            "code": "comp-cond-004",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Evaluar condiciones compuestas con && dentro de una cadena if / elseif.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP?",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$edad = 17;\n$permiso = true;\nif ($edad >= 18 && $permiso) {\n    echo \"A\";\n} elseif ($permiso) {\n    echo \"B\";\n} else {\n    echo \"C\";\n}"
+            },
+            "answer_key": {
+                "output": "B",
+                "accepted": ["B"]
+            },
+            "options": [],
+            "hints": [
+                "Para que && sea verdadero, las dos partes deben serlo.",
+                "17 >= 18 es falso."
+            ],
+            "explanation": "La primera condición necesita edad >= 18 y permiso; como 17 >= 18 es falso, toda la condición es falsa. La segunda, $permiso, es verdadera: imprime B.",
+            "solution_steps": [
+                "$edad >= 18 → falso, así que (falso && true) = falso.",
+                "elseif ($permiso) → true → echo \"B\"."
+            ],
+            "common_mistakes": ["Tratar && como || y responder A."],
+            "tags": ["condicionales", "operadores lógicos", "php"]
+        },
+        {
+            "code": "comp-cond-005",
+            "type": "matching",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Aplicar una cadena de condiciones por rangos a varios valores de entrada.",
+            "instructions": "Relaciona cada código HTTP con lo que devuelve la función. Sobra una opción de la derecha.",
+            "prompt": "function clasificar(code) {\n  if (code < 300) return \"ok\";\n  else if (code < 400) return \"redirección\";\n  else if (code < 500) return \"error cliente\";\n  else return \"error servidor\";\n}",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "clasificar(204)"
+                    },
+                    {
+                        "id": "l2",
+                        "label": "clasificar(301)"
+                    },
+                    {
+                        "id": "l3",
+                        "label": "clasificar(404)"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "clasificar(503)"
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "\"ok\""
+                    },
+                    {
+                        "id": "r2",
+                        "label": "\"redirección\""
+                    },
+                    {
+                        "id": "r3",
+                        "label": "\"error cliente\""
+                    },
+                    {
+                        "id": "r4",
+                        "label": "\"error servidor\""
+                    },
+                    {
+                        "id": "r5",
+                        "label": "\"desconocido\""
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Para cada valor, prueba las condiciones en orden y quédate con la primera verdadera.",
+                "301 no es < 300, pero sí es < 400."
+            ],
+            "explanation": "Cada else if solo se alcanza si las anteriores fallaron, así que funciona como rangos: <300, 300–399, 400–499 y ≥500. Ninguna entrada devuelve «desconocido».",
+            "solution_steps": [
+                "204 < 300 → ok.",
+                "301: no < 300, sí < 400 → redirección.",
+                "404: < 500 → error cliente.",
+                "503: ninguna anterior → error servidor."
+            ],
+            "common_mistakes": [
+                "Pensar que 404 cumple code < 300 por comparar solo el primer dígito."
+            ],
+            "tags": ["condicionales", "rangos", "http"]
+        },
+        {
+            "code": "comp-cond-006",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Distinguir entre dos if independientes y una cadena if / elif.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código Python?",
+            "payload": {
+                "language": "python",
+                "code": "x = 15\nr = \"\"\nif x > 10:\n    r += \"a\"\nif x > 12:\n    r += \"b\"\nelif x > 5:\n    r += \"c\"\nelse:\n    r += \"d\"\nprint(r)"
+            },
+            "answer_key": {
+                "output": "ab",
+                "accepted": ["ab"]
+            },
+            "options": [],
+            "hints": [
+                "Hay dos bloques: el primer if es independiente del segundo.",
+                "Dentro del segundo bloque (if / elif / else) solo se ejecuta una rama."
+            ],
+            "explanation": "El primer if se evalúa por su cuenta (15 > 10 → añade «a»). Luego empieza un bloque nuevo: 15 > 12 es verdadero → añade «b»; el elif y el else se saltan.",
+            "solution_steps": [
+                "Bloque 1: 15 > 10 → r = \"a\".",
+                "Bloque 2: 15 > 12 → r = \"ab\"; elif/else no se evalúan.",
+                "print(r) → ab."
+            ],
+            "common_mistakes": [
+                "Pensar que, como el primer if fue verdadero, el resto se salta (respuesta «a»).",
+                "Ejecutar también el elif porque 15 > 5 (respuesta «abc»)."
+            ],
+            "tags": ["condicionales", "if-elif", "python"]
+        },
+        {
+            "code": "comp-cond-007",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Evaluar una condición compuesta con módulo y comparación para varios valores, incluidos límites y negativos.",
+            "instructions": "Marca todas las opciones correctas.",
+            "prompt": "¿Para qué valores de n se imprime «par grande»?\n\nif (n % 2 == 0 && n > 10) {\n  print(\"par grande\");\n}",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "12",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "11",
+                    "correct": false,
+                    "mistake_tag": "ignores_parity",
+                    "feedback": "11 % 2 es 1: no es par."
+                },
+                {
+                    "key": "C",
+                    "label": "10",
+                    "correct": false,
+                    "mistake_tag": "boundary_inclusive",
+                    "feedback": "10 > 10 es falso: el límite no está incluido."
+                },
+                {
+                    "key": "D",
+                    "label": "20",
+                    "correct": true
+                },
+                {
+                    "key": "E",
+                    "label": "-14",
+                    "correct": false,
+                    "mistake_tag": "ignores_sign",
+                    "feedback": "-14 es par, pero -14 > 10 es falso."
+                }
+            ],
+            "hints": [
+                "Deben cumplirse las dos condiciones a la vez.",
+                "Fíjate en si el operador es > o >=."
+            ],
+            "explanation": "Se necesita que n sea par (n % 2 == 0) y estrictamente mayor que 10. Solo 12 y 20 cumplen ambas.",
+            "solution_steps": [
+                "Comprueba la paridad: 12, 10, 20 y -14 son pares.",
+                "Comprueba n > 10: de ellos solo 12 y 20."
+            ],
+            "common_mistakes": [
+                "Incluir 10 al confundir > con >=.",
+                "Olvidar que un número negativo nunca es mayor que 10."
+            ],
+            "tags": ["condicionales", "módulo", "casos límite"]
+        }
+    ]
+}

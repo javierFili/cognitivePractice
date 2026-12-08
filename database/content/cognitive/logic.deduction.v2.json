@@ -1,0 +1,460 @@
+{
+    "topic": "logic.deduction",
+    "exercises": [
+        {
+            "code": "logic-deduction-v2-01",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 50,
+            "family": "logic.deduction-f01",
+            "context": "everyday",
+            "learning_objective": "Reconocer que afirmar el consecuente no permite concluir el antecedente.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Si llueve, el suelo de la calle está mojado.\n2. El suelo de la calle está mojado.\n¿Qué se puede concluir sobre si ha llovido?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Ha llovido.",
+                    "correct": false,
+                    "mistake_tag": "affirming_consequent",
+                    "error_category": "reasoning",
+                    "feedback": "Afirmas el consecuente: el suelo pudo mojarse por otra causa (un camión de limpieza, una manguera)."
+                },
+                {
+                    "key": "B",
+                    "label": "No ha llovido.",
+                    "correct": false,
+                    "mistake_tag": "invents_negation",
+                    "error_category": "reasoning",
+                    "feedback": "Nada en las premisas dice que no lloviera."
+                },
+                {
+                    "key": "C",
+                    "label": "Nada seguro: el suelo pudo mojarse por otra causa.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "El suelo seguirá mojado mañana.",
+                    "correct": false,
+                    "mistake_tag": "adds_information",
+                    "error_category": "interpretation",
+                    "feedback": "Las premisas no hablan de mañana."
+                }
+            ],
+            "hints": [
+                "Escribe la forma: «si p, entonces q» y luego qué parte se afirma.",
+                "Saber que q ocurrió, ¿obliga a que p haya ocurrido? Piensa en otra causa posible de q."
+            ],
+            "explanation": "Paso 1: tabla de p → q con p = «llueve», q = «suelo mojado». Las filas compatibles con q = V son (V, V) y (F, V). Paso 2: como p puede ser V o F en esas filas, no se puede concluir nada sobre p. Concluir «ha llovido» es la falacia de afirmar el consecuente.",
+            "solution_steps": [
+                "p = «llueve», q = «el suelo está mojado».",
+                "Premisas: p → q y q (se afirma el consecuente).",
+                "Contraejemplo: q puede ser V con p F (otra causa). No se concluye p."
+            ],
+            "common_mistakes": [
+                "Afirmar el consecuente: de p → q y q concluir p."
+            ],
+            "tags": ["deducción", "afirmar_el_consecuente"]
+        },
+        {
+            "code": "logic-deduction-v2-02",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 50,
+            "family": "logic.deduction-f01",
+            "context": "everyday",
+            "learning_objective": "Reconocer que afirmar el consecuente no permite concluir el antecedente.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Si Marta tiene fiebre, se queda en casa.\n2. Hoy Marta se ha quedado en casa.\n¿Qué se puede concluir sobre si Marta tiene fiebre?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Marta mañana también se quedará en casa.",
+                    "correct": false,
+                    "mistake_tag": "adds_information",
+                    "error_category": "interpretation",
+                    "feedback": "Las premisas no dicen nada sobre mañana."
+                },
+                {
+                    "key": "B",
+                    "label": "Marta tiene fiebre.",
+                    "correct": false,
+                    "mistake_tag": "affirming_consequent",
+                    "error_category": "reasoning",
+                    "feedback": "Afirmas el consecuente: Marta pudo quedarse en casa por otros motivos (teletrabajo, vacaciones)."
+                },
+                {
+                    "key": "C",
+                    "label": "Nada seguro: pudo quedarse en casa por otro motivo.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Marta no tiene fiebre.",
+                    "correct": false,
+                    "mistake_tag": "invents_negation",
+                    "error_category": "reasoning",
+                    "feedback": "Las premisas tampoco permiten descartar la fiebre."
+                }
+            ],
+            "hints": [
+                "Escribe la forma: «si p, entonces q» y luego qué parte se afirma.",
+                "Saber que q ocurrió, ¿obliga a que p haya ocurrido? Piensa en otra causa posible de q."
+            ],
+            "explanation": "Paso 1: tabla de p → q con p = «tiene fiebre», q = «se queda en casa». Con q = V son posibles (V, V) y (F, V). Paso 2: p queda sin determinar. Concluir «tiene fiebre» sería afirmar el consecuente.",
+            "solution_steps": [
+                "p = «Marta tiene fiebre», q = «se queda en casa».",
+                "Premisas: p → q y q (se afirma el consecuente).",
+                "Contraejemplo: q puede ser V con p F (otra causa). No se concluye p."
+            ],
+            "common_mistakes": ["Afirmar el consecuente."],
+            "tags": ["deducción", "afirmar_el_consecuente"]
+        },
+        {
+            "code": "logic-deduction-v2-03",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 50,
+            "family": "logic.deduction-f01",
+            "context": "abstract",
+            "learning_objective": "Reconocer que afirmar el consecuente no permite concluir el antecedente.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Si una figura es un cuadrado, tiene cuatro lados.\n2. La figura F tiene cuatro lados.\n¿Qué se puede concluir sobre si F es un cuadrado?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "F es un rectángulo.",
+                    "correct": false,
+                    "mistake_tag": "picks_one_alternative",
+                    "error_category": "reasoning",
+                    "feedback": "Es solo una de las posibilidades; las premisas no la garantizan."
+                },
+                {
+                    "key": "B",
+                    "label": "Nada seguro: hay figuras de cuatro lados que no son cuadrados.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "F es un cuadrado.",
+                    "correct": false,
+                    "mistake_tag": "affirming_consequent",
+                    "error_category": "reasoning",
+                    "feedback": "Afirmas el consecuente: un rectángulo o un rombo también tienen cuatro lados."
+                },
+                {
+                    "key": "D",
+                    "label": "F no es un cuadrado.",
+                    "correct": false,
+                    "mistake_tag": "invents_negation",
+                    "error_category": "reasoning",
+                    "feedback": "Las premisas no lo descartan: F podría ser un cuadrado."
+                }
+            ],
+            "hints": [
+                "Escribe la forma: «si p, entonces q» y luego qué parte se afirma.",
+                "Saber que q ocurrió, ¿obliga a que p haya ocurrido? Piensa en otra causa posible de q."
+            ],
+            "explanation": "Paso 1: tabla de p → q con p = «es un cuadrado», q = «tiene cuatro lados». Con q = V son posibles (V, V) y (F, V) (por ejemplo, un rectángulo). Paso 2: no se puede concluir si F es un cuadrado.",
+            "solution_steps": [
+                "p = «F es un cuadrado», q = «F tiene cuatro lados».",
+                "Premisas: p → q y q (se afirma el consecuente).",
+                "Contraejemplo: q puede ser V con p F (otra causa). No se concluye p."
+            ],
+            "common_mistakes": ["Afirmar el consecuente."],
+            "tags": ["deducción", "afirmar_el_consecuente"]
+        },
+        {
+            "code": "logic-deduction-v2-04",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 50,
+            "family": "logic.deduction-f02",
+            "context": "everyday",
+            "learning_objective": "Aplicar modus tollens para concluir la negación del antecedente.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Si el perro ladra por la noche, el vecino se despierta.\n2. Anoche el vecino no se despertó.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "No se puede concluir nada.",
+                    "correct": false,
+                    "mistake_tag": "misses_modus_tollens",
+                    "error_category": "reasoning",
+                    "feedback": "Sí se puede: negar el consecuente permite negar el antecedente (modus tollens)."
+                },
+                {
+                    "key": "B",
+                    "label": "El vecino estaba de viaje.",
+                    "correct": false,
+                    "mistake_tag": "adds_information",
+                    "error_category": "interpretation",
+                    "feedback": "Eso no aparece en las premisas; te lo inventas."
+                },
+                {
+                    "key": "C",
+                    "label": "Anoche el perro no ladró.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Anoche el perro ladró.",
+                    "correct": false,
+                    "mistake_tag": "contradicts_modus_tollens",
+                    "error_category": "reasoning",
+                    "feedback": "Si hubiera ladrado, el vecino se habría despertado (premisa 1), y no fue así."
+                }
+            ],
+            "hints": [
+                "Escribe la forma: «si p, entonces q» y luego qué parte se niega.",
+                "Si p hubiera ocurrido, ¿qué tendría que haber pasado con q?"
+            ],
+            "explanation": "Paso 1: tabla de p → q con p = «el perro ladra», q = «el vecino se despierta». Con q = F, la única fila compatible con p → q es (F, F), porque (V, F) hace falso el condicional. Paso 2: por tanto p = F: el perro no ladró (modus tollens).",
+            "solution_steps": [
+                "p = «el perro ladra», q = «el vecino se despierta».",
+                "Premisas: p → q y ¬q.",
+                "Si p fuera V, q sería V: contradicción. Luego ¬p."
+            ],
+            "common_mistakes": [
+                "Creer que negar el consecuente no permite concluir nada."
+            ],
+            "tags": ["deducción", "modus_tollens"]
+        },
+        {
+            "code": "logic-deduction-v2-05",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 50,
+            "family": "logic.deduction-f02",
+            "context": "programming",
+            "learning_objective": "Aplicar modus tollens para concluir la negación del antecedente.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Si el despliegue fue correcto, la página de estado muestra «OK».\n2. La página de estado no muestra «OK».\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "No se puede concluir nada.",
+                    "correct": false,
+                    "mistake_tag": "misses_modus_tollens",
+                    "error_category": "reasoning",
+                    "feedback": "Negar el consecuente sí permite concluir algo: la negación del antecedente."
+                },
+                {
+                    "key": "B",
+                    "label": "El despliegue no fue correcto.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Hay que repetir el despliegue.",
+                    "correct": false,
+                    "mistake_tag": "adds_information",
+                    "error_category": "interpretation",
+                    "feedback": "Puede ser razonable, pero es una decisión, no una conclusión de las premisas."
+                },
+                {
+                    "key": "D",
+                    "label": "El despliegue fue correcto, pero la página falla.",
+                    "correct": false,
+                    "mistake_tag": "contradicts_modus_tollens",
+                    "error_category": "reasoning",
+                    "feedback": "Eso contradice la premisa 1: si el despliegue fuera correcto, la página mostraría «OK»."
+                }
+            ],
+            "hints": [
+                "Escribe la forma: «si p, entonces q» y luego qué parte se niega.",
+                "Si p hubiera ocurrido, ¿qué tendría que haber pasado con q?"
+            ],
+            "explanation": "Paso 1: tabla de p → q con p = «despliegue correcto», q = «muestra OK». Con q = F, la única fila que no rompe p → q es (F, F). Paso 2: p = F: el despliegue no fue correcto (modus tollens).",
+            "solution_steps": [
+                "p = «despliegue correcto», q = «muestra OK».",
+                "Premisas: p → q y ¬q.",
+                "La fila (V, F) está prohibida, así que p = F."
+            ],
+            "common_mistakes": ["No reconocer el modus tollens."],
+            "tags": ["deducción", "modus_tollens"]
+        },
+        {
+            "code": "logic-deduction-v2-06",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "family": "logic.deduction-f03",
+            "context": "everyday",
+            "learning_objective": "Encadenar varios condicionales hasta la última conclusión posible.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Si suena el despertador, Lucía se levanta.\n2. Si Lucía se levanta, prepara café.\n3. Si Lucía prepara café, la cocina huele a café.\n4. Hoy sonó el despertador.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Nada sobre la cocina, porque el hecho no la menciona.",
+                    "correct": false,
+                    "mistake_tag": "incomplete_chain",
+                    "error_category": "reasoning",
+                    "feedback": "La cocina se alcanza encadenando las premisas 1, 2 y 3; no hace falta que el hecho la nombre."
+                },
+                {
+                    "key": "B",
+                    "label": "Si la cocina huele a café, es que sonó el despertador.",
+                    "correct": false,
+                    "mistake_tag": "converse_chain",
+                    "error_category": "reasoning",
+                    "feedback": "Inviertes la cadena; las premisas no permiten ir hacia atrás."
+                },
+                {
+                    "key": "C",
+                    "label": "La cocina huele a café.",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "Solo que Lucía se levanta; no se puede ir más allá.",
+                    "correct": false,
+                    "mistake_tag": "incomplete_chain",
+                    "error_category": "reasoning",
+                    "feedback": "Te paras en el primer eslabón: «se levanta» activa la premisa 2, y esta la 3."
+                }
+            ],
+            "hints": [
+                "Ordena las premisas formando una cadena: el final de una debe ser el principio de la siguiente.",
+                "Parte del hecho conocido y avanza eslabón a eslabón hasta el final."
+            ],
+            "explanation": "Paso 1: dibuja la cadena: despertador → se levanta → café → olor a café. Paso 2: el hecho activa el primer eslabón; por modus ponens repetido, cada eslabón activa el siguiente. Conclusión final: la cocina huele a café.",
+            "solution_steps": [
+                "Cadena: A → B → C → D (A = despertador, D = olor a café).",
+                "A es V (premisa 4).",
+                "Modus ponens tres veces: B, C y D son V."
+            ],
+            "common_mistakes": ["Detenerse en el primer paso de la cadena."],
+            "tags": ["deducción", "silogismo_hipotético", "cadenas"]
+        },
+        {
+            "code": "logic-deduction-v2-07",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "family": "logic.deduction-f03",
+            "context": "everyday",
+            "learning_objective": "Encadenar varios condicionales hasta la última conclusión posible.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas (desordenadas):\n1. Si hay huelga de metro, Raúl va en coche.\n2. Si Raúl se mete en un atasco, llega tarde al trabajo.\n3. Si Raúl va en coche, se mete en un atasco.\n4. Hoy hay huelga de metro.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Raúl va en coche, pero no se sabe si llega tarde.",
+                    "correct": false,
+                    "mistake_tag": "incomplete_chain",
+                    "error_category": "reasoning",
+                    "feedback": "Te falta seguir la cadena: «va en coche» activa la premisa 3, y «atasco» activa la 2."
+                },
+                {
+                    "key": "B",
+                    "label": "Raúl llega tarde al trabajo.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Nada, porque las premisas no siguen un orden.",
+                    "correct": false,
+                    "mistake_tag": "order_confusion",
+                    "error_category": "reasoning",
+                    "feedback": "El orden en que se escriben no importa: puedes reordenarlas para formar la cadena."
+                },
+                {
+                    "key": "D",
+                    "label": "Si Raúl llega tarde, hay huelga de metro.",
+                    "correct": false,
+                    "mistake_tag": "converse_chain",
+                    "error_category": "reasoning",
+                    "feedback": "Inviertes la cadena; llegar tarde puede tener otras causas."
+                }
+            ],
+            "hints": [
+                "Ordena las premisas formando una cadena: el final de una debe ser el principio de la siguiente.",
+                "Parte del hecho conocido y avanza eslabón a eslabón hasta el final."
+            ],
+            "explanation": "Paso 1: reordena y dibuja la cadena: huelga → coche (1) → atasco (3) → llega tarde (2). Paso 2: el hecho (huelga) activa el primer eslabón; por modus ponens repetido se llega al último: Raúl llega tarde.",
+            "solution_steps": [
+                "Reordena: 1, 3, 2.",
+                "Cadena: huelga → coche → atasco → tarde.",
+                "Huelga es V; aplicando modus ponens tres veces: llega tarde."
+            ],
+            "common_mistakes": [
+                "Cortar la cadena antes de tiempo.",
+                "No reordenar premisas desordenadas."
+            ],
+            "tags": ["deducción", "silogismo_hipotético", "cadenas"]
+        },
+        {
+            "code": "logic-deduction-v2-08",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "family": "logic.deduction-f03",
+            "context": "abstract",
+            "learning_objective": "Encadenar varios condicionales hasta la última conclusión posible.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Premisas:\n1. Si A, entonces B.\n2. Si C, entonces D.\n3. Si B, entonces C.\n4. A es verdadera.\n¿Qué se concluye necesariamente?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "No se puede concluir nada sobre D, porque A y D no aparecen juntas.",
+                    "correct": false,
+                    "mistake_tag": "incomplete_chain",
+                    "error_category": "reasoning",
+                    "feedback": "No hace falta que aparezcan juntas: se conectan a través de B y C."
+                },
+                {
+                    "key": "B",
+                    "label": "D es verdadera.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Solo B es verdadera.",
+                    "correct": false,
+                    "mistake_tag": "incomplete_chain",
+                    "error_category": "reasoning",
+                    "feedback": "B activa la premisa 3 (C) y C activa la premisa 2 (D); la cadena sigue."
+                },
+                {
+                    "key": "D",
+                    "label": "C es verdadera, pero D no se puede saber.",
+                    "correct": false,
+                    "mistake_tag": "incomplete_chain",
+                    "error_category": "reasoning",
+                    "feedback": "Falta el último eslabón: la premisa 2 lleva de C a D."
+                }
+            ],
+            "hints": [
+                "Ordena las premisas formando una cadena: el final de una debe ser el principio de la siguiente.",
+                "Parte del hecho conocido y avanza eslabón a eslabón hasta el final."
+            ],
+            "explanation": "Paso 1: reordena y dibuja la cadena: A → B (1) → C (3) → D (2). Paso 2: A es V; por modus ponens, B es V; luego C es V; luego D es V.",
+            "solution_steps": [
+                "Reordena: 1, 3, 2.",
+                "Cadena: A → B → C → D.",
+                "Con A verdadera, D es verdadera."
+            ],
+            "common_mistakes": ["Parar la cadena en un eslabón intermedio."],
+            "tags": ["deducción", "silogismo_hipotético", "cadenas"]
+        }
+    ]
+}

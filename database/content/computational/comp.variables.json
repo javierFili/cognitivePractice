@@ -1,0 +1,276 @@
+{
+    "topic": "comp.variables",
+    "exercises": [
+        {
+            "code": "comp-var-001",
+            "type": "code_tracing",
+            "difficulty": 1,
+            "estimated_seconds": 45,
+            "learning_objective": "Entender que asignar una variable a otra copia el valor en ese momento.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código JavaScript?",
+            "payload": {
+                "language": "javascript",
+                "code": "let a = 5;\nlet b = a;\na = a + 3;\nconsole.log(b);"
+            },
+            "answer_key": {
+                "output": "5",
+                "accepted": ["5"]
+            },
+            "options": [],
+            "hints": [
+                "Después de la línea 2, ¿qué valor guarda b?",
+                "Cambiar a después no reescribe lo que ya se guardó en b."
+            ],
+            "explanation": "En la línea 2, b recibe una copia del valor de a (5). En la línea 3 a pasa a valer 8, pero b no se recalcula: sigue valiendo 5.",
+            "solution_steps": [
+                "Línea 1: a = 5.",
+                "Línea 2: b = 5 (copia del valor actual de a).",
+                "Línea 3: a = 8; b no cambia.",
+                "Línea 4: se imprime b → 5."
+            ],
+            "common_mistakes": [
+                "Pensar que b queda «enlazada» a a y responder 8."
+            ],
+            "tags": ["variables", "asignación", "javascript"]
+        },
+        {
+            "code": "comp-var-002",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 60,
+            "learning_objective": "Intercambiar los valores de dos variables usando una variable temporal.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Tienes x = 4 e y = 9. ¿Qué secuencia de instrucciones deja x = 9 e y = 4?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "x = y; y = x;",
+                    "correct": false,
+                    "mistake_tag": "swap_without_temp",
+                    "feedback": "Tras x = y, el 4 original se pierde: ambas variables acaban valiendo 9."
+                },
+                {
+                    "key": "B",
+                    "label": "temp = x; x = y; y = temp;",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "temp = x; y = x; x = temp;",
+                    "correct": false,
+                    "mistake_tag": "swap_wrong_order",
+                    "feedback": "y = x copia 4 en y y luego x vuelve a 4: ambas valen 4."
+                },
+                {
+                    "key": "D",
+                    "label": "y = x; x = y;",
+                    "correct": false,
+                    "mistake_tag": "swap_without_temp",
+                    "feedback": "Tras y = x, el 9 se pierde: ambas variables acaban valiendo 4."
+                }
+            ],
+            "hints": [
+                "Cada asignación borra el valor anterior de la variable de la izquierda.",
+                "Necesitas guardar uno de los valores en algún sitio antes de sobrescribirlo."
+            ],
+            "explanation": "Al asignar x = y se pierde el valor antiguo de x. Por eso primero se guarda en temp, luego x toma el valor de y, y finalmente y toma el valor guardado.",
+            "solution_steps": [
+                "temp = x → temp = 4.",
+                "x = y → x = 9.",
+                "y = temp → y = 4."
+            ],
+            "common_mistakes": [
+                "Intercambiar con dos asignaciones directas, perdiendo un valor."
+            ],
+            "tags": ["variables", "intercambio", "estado"]
+        },
+        {
+            "code": "comp-var-003",
+            "type": "sequence_completion",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Construir la tabla de estado de una variable que se actualiza varias veces.",
+            "instructions": "Completa el valor de la variable total después de cada línea.",
+            "prompt": "Código:\n1: total = 2\n2: total = total * 3\n3: total = total - 4\n4: total = total * total\n\nLa secuencia muestra el valor de total tras las líneas 1, 2, 3 y 4.",
+            "payload": {
+                "sequence": ["2", null, null, null]
+            },
+            "answer_key": {
+                "values": ["6", "2", "4"]
+            },
+            "options": [],
+            "hints": [
+                "Cada línea usa el valor que total tenía justo antes.",
+                "Calcula primero la parte derecha del = y luego guárdala en total."
+            ],
+            "explanation": "La parte derecha se evalúa con el valor actual y el resultado sustituye al anterior: 2 → 2·3 = 6 → 6 − 4 = 2 → 2·2 = 4.",
+            "solution_steps": [
+                "Tras la línea 1: total = 2.",
+                "Línea 2: 2 * 3 = 6.",
+                "Línea 3: 6 - 4 = 2.",
+                "Línea 4: 2 * 2 = 4."
+            ],
+            "common_mistakes": [
+                "Usar siempre el valor inicial 2 en lugar del valor actualizado.",
+                "Leer total = total * total como total * 2."
+            ],
+            "tags": ["variables", "tabla de estado", "traza"]
+        },
+        {
+            "code": "comp-var-004",
+            "type": "code_tracing",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Seguir el estado de dos variables a lo largo de varias asignaciones dependientes.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "¿Qué imprime este código PHP?",
+            "payload": {
+                "language": "php",
+                "code": "<?php\n$a = 3;\n$b = 7;\n$a = $a + $b;\n$b = $a - $b;\n$a = $a - $b;\necho $a . \",\" . $b;"
+            },
+            "answer_key": {
+                "output": "7,3",
+                "accepted": ["7,3"]
+            },
+            "options": [],
+            "hints": [
+                "Haz una tabla con dos columnas: $a y $b, y una fila por línea.",
+                "En la línea 5 $a ya no vale 3."
+            ],
+            "explanation": "Este truco intercambia dos números sin variable temporal. Tras $a = 10, $b = 10 − 7 = 3 y $a = 10 − 3 = 7.",
+            "solution_steps": [
+                "$a = 3, $b = 7.",
+                "$a = 3 + 7 = 10.",
+                "$b = 10 - 7 = 3.",
+                "$a = 10 - 3 = 7.",
+                "Se imprime 7,3."
+            ],
+            "common_mistakes": [
+                "Usar el valor original de $a (3) en las líneas 5 y 6.",
+                "Olvidar que . concatena y escribir el resultado sin la coma."
+            ],
+            "tags": ["variables", "intercambio", "php"]
+        },
+        {
+            "code": "comp-var-005",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Aplicar operadores de asignación compuesta (+=, -=, *=).",
+            "instructions": "Escribe el valor final como número.",
+            "prompt": "Un script cuenta peticiones a una API:\n\ncontador = 10\ncontador += 5\ncontador -= 3\ncontador *= 2\n\n¿Cuánto vale contador al final?",
+            "payload": {},
+            "answer_key": {
+                "value": 24,
+                "tolerance": 0.001,
+                "expression": "(10 + 5 - 3) * 2"
+            },
+            "options": [],
+            "hints": [
+                "contador += 5 significa contador = contador + 5.",
+                "Aplica las operaciones en el orden en que aparecen las líneas."
+            ],
+            "explanation": "Cada operador compuesto actualiza la variable con su valor actual: 10 → 15 → 12 → 24.",
+            "solution_steps": ["10 + 5 = 15.", "15 - 3 = 12.", "12 * 2 = 24."],
+            "common_mistakes": [
+                "Aplicar la multiplicación antes que las sumas (10 + 5 - 3·2 = 9), como si fuera una sola expresión."
+            ],
+            "tags": ["variables", "asignación compuesta"]
+        },
+        {
+            "code": "comp-var-006",
+            "type": "code_tracing",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Detectar cómo se pierde un valor al rotar variables sin variable temporal.",
+            "instructions": "Lee el código línea a línea y escribe exactamente lo que imprime.",
+            "prompt": "Se quería rotar los valores (x←y, y←z, z←x original). ¿Qué imprime realmente?",
+            "payload": {
+                "language": "javascript",
+                "code": "let x = 1;\nlet y = 2;\nlet z = 3;\nx = y;\ny = z;\nz = x;\nconsole.log(x + \" \" + y + \" \" + z);"
+            },
+            "answer_key": {
+                "output": "2 3 2",
+                "accepted": ["2 3 2"]
+            },
+            "options": [],
+            "hints": [
+                "En la línea 6, ¿qué vale x en ese momento?",
+                "El valor original de x (1) ya se sobrescribió en la línea 4."
+            ],
+            "explanation": "Tras x = y, x vale 2 y el 1 original desaparece. Luego y = 3 y z = x copia el 2 actual. Resultado: 2 3 2.",
+            "solution_steps": [
+                "Inicio: x=1, y=2, z=3.",
+                "x = y → x=2.",
+                "y = z → y=3.",
+                "z = x → z=2 (x ya vale 2).",
+                "Imprime 2 3 2."
+            ],
+            "common_mistakes": [
+                "Suponer que z recibe el 1 original y responder 2 3 1."
+            ],
+            "tags": ["variables", "estado", "javascript"]
+        },
+        {
+            "code": "comp-var-007",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 75,
+            "learning_objective": "Distinguir entre el valor guardado en una variable y la expresión que lo produjo.",
+            "instructions": "Marca todas las opciones correctas.",
+            "prompt": "Después de ejecutar en Python:\n\nprecio = 4\ntotal = precio * 2\nprecio = 10\n\n¿Qué afirmaciones son ciertas?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "total vale 8",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "total vale 20",
+                    "correct": false,
+                    "mistake_tag": "variable_as_formula",
+                    "feedback": "total se calculó una vez con precio = 4; no se recalcula al cambiar precio."
+                },
+                {
+                    "key": "C",
+                    "label": "precio vale 10",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "precio vale 4",
+                    "correct": false,
+                    "mistake_tag": "ignores_reassignment",
+                    "feedback": "La línea 3 reasigna precio a 10."
+                },
+                {
+                    "key": "E",
+                    "label": "total y precio valen lo mismo",
+                    "correct": false,
+                    "mistake_tag": "confuses_variables",
+                    "feedback": "total = 8 y precio = 10."
+                }
+            ],
+            "hints": [
+                "Una asignación guarda un resultado, no una fórmula.",
+                "Revisa cada variable por separado, línea a línea."
+            ],
+            "explanation": "total se calculó en la línea 2 con precio = 4 y guarda 8. Cambiar precio después no afecta a total, como ocurriría en una hoja de cálculo.",
+            "solution_steps": [
+                "Línea 2: total = 4 * 2 = 8.",
+                "Línea 3: precio = 10.",
+                "Estado final: precio = 10, total = 8."
+            ],
+            "common_mistakes": [
+                "Pensar en las variables como celdas de Excel que se recalculan solas."
+            ],
+            "tags": ["variables", "asignación", "python"]
+        }
+    ]
+}

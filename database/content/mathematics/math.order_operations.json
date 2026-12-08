@@ -1,0 +1,249 @@
+{
+    "topic": "math.order_operations",
+    "exercises": [
+        {
+            "code": "math-ops-001",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 30,
+            "learning_objective": "Aplicar la prioridad de la multiplicación sobre la suma.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuánto vale 8 + 4 × 3?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "36",
+                    "correct": false,
+                    "mistake_tag": "left_to_right_ignoring_precedence",
+                    "feedback": "Has sumado primero 8 + 4. La multiplicación va antes."
+                },
+                {
+                    "key": "B",
+                    "label": "20",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "15",
+                    "correct": false,
+                    "mistake_tag": "multiplication_as_addition",
+                    "feedback": "Has sumado todos los números; el signo × indica multiplicación."
+                }
+            ],
+            "hints": [
+                "¿Qué operación tiene prioridad: la suma o la multiplicación?",
+                "Resuelve primero 4 × 3."
+            ],
+            "explanation": "La multiplicación se resuelve antes que la suma: 4 × 3 = 12; después 8 + 12 = 20.",
+            "solution_steps": [
+                "Multiplicación: 4 × 3 = 12.",
+                "Suma: 8 + 12 = 20."
+            ],
+            "common_mistakes": [
+                "Operar de izquierda a derecha sin respetar la prioridad: (8 + 4) × 3 = 36."
+            ],
+            "tags": ["jerarquía de operaciones"]
+        },
+        {
+            "code": "math-ops-002",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 40,
+            "learning_objective": "Resolver multiplicaciones y divisiones del mismo nivel de izquierda a derecha.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Calcula 48 ÷ 6 × 2.",
+            "payload": {},
+            "answer_key": {
+                "value": 16,
+                "tolerance": 0.001,
+                "expression": "48/6*2"
+            },
+            "options": [],
+            "hints": [
+                "División y multiplicación tienen la misma prioridad.",
+                "Cuando tienen la misma prioridad, se opera de izquierda a derecha."
+            ],
+            "explanation": "÷ y × tienen la misma prioridad, así que se resuelven de izquierda a derecha: 48 ÷ 6 = 8; 8 × 2 = 16.",
+            "solution_steps": [
+                "Izquierda a derecha: 48 ÷ 6 = 8.",
+                "Después: 8 × 2 = 16."
+            ],
+            "common_mistakes": [
+                "Creer que la multiplicación siempre va antes que la división: 48 ÷ (6 × 2) = 4."
+            ],
+            "tags": ["jerarquía de operaciones", "izquierda a derecha"]
+        },
+        {
+            "code": "math-ops-003",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 30,
+            "learning_objective": "Reconocer que las restas encadenadas se resuelven de izquierda a derecha.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "20 − 8 − 2 = 14",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "Resuelve la primera resta antes que la segunda.",
+                "Comprueba qué pasa si haces 8 − 2 primero y compáralo con hacerlo en orden."
+            ],
+            "explanation": "Es falso. Las restas se resuelven de izquierda a derecha: 20 − 8 = 12; 12 − 2 = 10. El 14 sale de calcular 20 − (8 − 2), que cambia el significado.",
+            "solution_steps": ["20 − 8 = 12.", "12 − 2 = 10, no 14."],
+            "common_mistakes": [
+                "Agrupar la resta de la derecha como si hubiera paréntesis: 20 − (8 − 2) = 14."
+            ],
+            "tags": ["jerarquía de operaciones", "resta"]
+        },
+        {
+            "code": "math-ops-004",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Aplicar el orden completo: paréntesis, potencias, multiplicación/división y suma.",
+            "instructions": "Escribe el resultado numérico (puedes usar fracción o decimal).",
+            "prompt": "Calcula 3 + 2 × (10 − 4)² ÷ 4.",
+            "payload": {},
+            "answer_key": {
+                "value": 21,
+                "tolerance": 0.001,
+                "expression": "3+2*(10-4)**2/4"
+            },
+            "options": [],
+            "hints": [
+                "Empieza por el paréntesis y después la potencia.",
+                "Tras la potencia, resuelve × y ÷ de izquierda a derecha y deja la suma para el final."
+            ],
+            "explanation": "Paréntesis: 10 − 4 = 6. Potencia: 6² = 36. Multiplicación y división de izquierda a derecha: 2 × 36 = 72; 72 ÷ 4 = 18. Suma: 3 + 18 = 21.",
+            "solution_steps": [
+                "Paréntesis: (10 − 4) = 6.",
+                "Potencia: 6² = 36.",
+                "2 × 36 ÷ 4 = 18.",
+                "3 + 18 = 21."
+            ],
+            "common_mistakes": [
+                "Sumar 3 + 2 al principio (da 45).",
+                "Elevar al cuadrado antes de resolver el paréntesis (10² − 4²)."
+            ],
+            "tags": ["jerarquía de operaciones", "potencias", "paréntesis"]
+        },
+        {
+            "code": "math-ops-005",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 60,
+            "learning_objective": "Distinguir −3² de (−3)² al aplicar la jerarquía.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuánto vale −3² + 4 × 2?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "17",
+                    "correct": false,
+                    "mistake_tag": "negative_square_as_positive",
+                    "feedback": "Has calculado (−3)² = 9. Sin paréntesis, −3² = −9."
+                },
+                {
+                    "key": "B",
+                    "label": "−1",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "−10",
+                    "correct": false,
+                    "mistake_tag": "left_to_right_ignoring_precedence",
+                    "feedback": "Has sumado −9 + 4 antes de multiplicar."
+                },
+                {
+                    "key": "D",
+                    "label": "1",
+                    "correct": false,
+                    "mistake_tag": "sign_error",
+                    "feedback": "Revisa el signo: −9 + 8 es negativo."
+                }
+            ],
+            "hints": [
+                "Fíjate: el signo menos ¿está dentro de la potencia o fuera?",
+                "−3² significa −(3²)."
+            ],
+            "explanation": "Sin paréntesis, la potencia afecta solo al 3: −3² = −9. Luego 4 × 2 = 8. Total: −9 + 8 = −1. Así funcionan también la mayoría de lenguajes y hojas de cálculo con la notación matemática estándar.",
+            "solution_steps": [
+                "−3² = −(3 × 3) = −9.",
+                "4 × 2 = 8.",
+                "−9 + 8 = −1."
+            ],
+            "common_mistakes": [
+                "Interpretar −3² como (−3)² = 9.",
+                "Operar de izquierda a derecha: (−9 + 4) × 2 = −10."
+            ],
+            "tags": ["jerarquía de operaciones", "potencias", "signos"]
+        },
+        {
+            "code": "math-ops-006",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Evaluar varias expresiones aplicando la jerarquía y detectar errores típicos.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "Una hoja de cálculo evalúa fórmulas con la jerarquía matemática estándar. ¿Qué fórmulas dan como resultado 24?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "6 + 6 × 3",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "2 + 4 × 4",
+                    "correct": false,
+                    "mistake_tag": "left_to_right_ignoring_precedence",
+                    "feedback": "2 + 4 × 4 = 2 + 16 = 18; solo da 24 si sumas primero."
+                },
+                {
+                    "key": "C",
+                    "label": "36 ÷ 3 × 2",
+                    "correct": true
+                },
+                {
+                    "key": "D",
+                    "label": "36 ÷ (3 × 2)",
+                    "correct": false,
+                    "mistake_tag": "parentheses_ignored",
+                    "feedback": "El paréntesis obliga a calcular 3 × 2 = 6 primero: 36 ÷ 6 = 6."
+                },
+                {
+                    "key": "E",
+                    "label": "30 − 12 ÷ 2",
+                    "correct": true
+                }
+            ],
+            "hints": [
+                "Evalúa cada expresión por separado.",
+                "Recuerda: × y ÷ antes que + y −; entre × y ÷, de izquierda a derecha.",
+                "En una de ellas, operar de izquierda a derecha da 24, pero no es lo correcto."
+            ],
+            "explanation": "A: 6 + 18 = 24 ✓. B: 2 + 16 = 18 ✗ (solo da 24 si se suma primero). C: 36 ÷ 3 = 12; 12 × 2 = 24 ✓. D: el paréntesis obliga a 3 × 2 = 6; 36 ÷ 6 = 6 ✗. E: 12 ÷ 2 = 6; 30 − 6 = 24 ✓.",
+            "solution_steps": [
+                "A = 6 + 18 = 24.",
+                "B = 2 + 16 = 18.",
+                "C = 12 × 2 = 24.",
+                "D = 36 ÷ 6 = 6.",
+                "E = 30 − 6 = 24."
+            ],
+            "common_mistakes": [
+                "Operar de izquierda a derecha sin prioridad (B parecería 24).",
+                "Ignorar paréntesis (D parecería 24)."
+            ],
+            "tags": ["jerarquía de operaciones", "hoja de cálculo"]
+        }
+    ]
+}

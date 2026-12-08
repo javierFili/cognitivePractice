@@ -1,0 +1,181 @@
+{
+    "topic": "attention.sustained",
+    "exercises": [
+        {
+            "code": "att-sus-001",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 75,
+            "learning_objective": "Mantener la atención a lo largo de un log para detectar una marca de tiempo fuera de orden.",
+            "instructions": "Escribe el número de la línea cuya hora rompe el orden cronológico.",
+            "prompt": "Este log debería estar ordenado por hora, pero una línea está fuera de orden:\n\n 1: 09:14:02 GET /api/users 200\n 2: 09:14:05 GET /api/orders 200\n 3: 09:14:09 POST /api/orders 201\n 4: 09:14:11 GET /api/users/7 200\n 5: 09:14:16 GET /api/products 200\n 6: 09:14:13 GET /api/cart 200\n 7: 09:14:19 DELETE /api/cart/3 204\n 8: 09:14:22 GET /api/orders 200\n 9: 09:14:25 GET /api/users 200\n10: 09:14:31 POST /api/login 200",
+            "payload": {},
+            "answer_key": {
+                "value": 6,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Fíjate solo en los segundos: deben crecer siempre.",
+                "Busca el primer momento en que los segundos bajan respecto a la línea anterior."
+            ],
+            "explanation": "Los segundos van 02, 05, 09, 11, 16 y luego 13: la línea 6 (09:14:13) es anterior a la línea 5 (09:14:16), así que está fuera de orden.",
+            "solution_steps": [
+                "Extrae la columna de hora; horas y minutos son iguales en todas las líneas.",
+                "Compara los segundos de cada línea con la anterior; la primera bajada aparece en la línea 6."
+            ],
+            "common_mistakes": [
+                "Señalar la línea 5 en vez de la 6: la línea 5 es coherente con todas las anteriores.",
+                "Fijarse en el método o el código HTTP en lugar de la hora."
+            ],
+            "tags": ["atención sostenida", "logs", "orden temporal"]
+        },
+        {
+            "code": "att-sus-002",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Filtrar un log aplicando dos condiciones a la vez durante toda la lectura.",
+            "instructions": "Escribe solo el número.",
+            "prompt": "¿Cuántas líneas son a la vez de nivel ERROR y del servicio payments?\n\n[INFO]  auth     login ok\n[ERROR] payments card declined\n[WARN]  orders   slow query\n[ERROR] auth     token expired\n[ERROR] payments timeout\n[INFO]  payments refund ok\n[ERROR] orders   stock missing\n[ERROR] payments gateway 502\n[INFO]  auth     logout\n[WARN]  payments retry 1\n[ERROR] payments timeout\n[ERROR] auth     bad password",
+            "payload": {},
+            "answer_key": {
+                "value": 4,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Aplica primero un filtro (por ejemplo, el nivel) y después el otro sobre las líneas que queden.",
+                "No cuentes WARN ni INFO aunque sean de payments."
+            ],
+            "explanation": "Hay 7 líneas ERROR; de ellas, las del servicio payments son: card declined, timeout, gateway 502 y el segundo timeout. Total: 4.",
+            "solution_steps": [
+                "Marca las líneas que empiezan por [ERROR] (7).",
+                "De esas, quédate con las que contienen payments (4)."
+            ],
+            "common_mistakes": [
+                "Contar todas las líneas de payments (incluidas INFO y WARN).",
+                "Contar todos los ERROR sin filtrar por servicio."
+            ],
+            "tags": ["atención sostenida", "logs", "filtrado"]
+        },
+        {
+            "code": "att-sus-003",
+            "type": "multiple_choice",
+            "difficulty": 3,
+            "estimated_seconds": 120,
+            "learning_objective": "Comparar dos listas largas elemento a elemento sin perder el hilo.",
+            "instructions": "Selecciona todos los paquetes cuya versión difiere entre local y producción.",
+            "prompt": "Versiones instaladas:\n\nLOCAL                          PRODUCCIÓN\nlaravel/framework 11.9.2       laravel/framework 11.9.2\nguzzlehttp/guzzle 7.8.1        guzzlehttp/guzzle 7.8.1\nmonolog/monolog 3.6.0          monolog/monolog 3.6.0\nsymfony/console 7.1.1          symfony/console 7.1.1\nnesbot/carbon 3.5.0            nesbot/carbon 3.5.0\npredis/predis 2.2.2            predis/predis 2.2.0\nleague/flysystem 3.28.0        league/flysystem 3.27.0\nvlucas/phpdotenv 5.6.0         vlucas/phpdotenv 5.6.0",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "predis/predis",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "league/flysystem",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "guzzlehttp/guzzle",
+                    "correct": false,
+                    "mistake_tag": "assumed_difference_without_checking",
+                    "feedback": "guzzle tiene 7.8.1 en ambos entornos."
+                },
+                {
+                    "key": "D",
+                    "label": "nesbot/carbon",
+                    "correct": false,
+                    "mistake_tag": "assumed_difference_without_checking",
+                    "feedback": "carbon tiene 3.5.0 en ambos entornos."
+                },
+                {
+                    "key": "E",
+                    "label": "laravel/framework",
+                    "correct": false,
+                    "mistake_tag": "assumed_difference_without_checking",
+                    "feedback": "laravel tiene 11.9.2 en ambos entornos."
+                }
+            ],
+            "hints": [
+                "Compara cada fila de izquierda a derecha, fijándote solo en el número de versión.",
+                "Revisa los tres números de cada versión (mayor.menor.parche), no solo el primero."
+            ],
+            "explanation": "Difieren predis/predis (2.2.2 frente a 2.2.0) y league/flysystem (3.28.0 frente a 3.27.0). El resto de paquetes tiene exactamente la misma versión.",
+            "solution_steps": [
+                "Recorre las 8 filas en orden.",
+                "En cada fila compara mayor, menor y parche; anota las filas con alguna diferencia."
+            ],
+            "common_mistakes": [
+                "Dejar de revisar con atención en las últimas filas.",
+                "Mirar solo la versión mayor y pasar por alto cambios de parche."
+            ],
+            "tags": ["atención sostenida", "dependencias", "comparación"]
+        },
+        {
+            "code": "att-sus-004",
+            "type": "numeric",
+            "difficulty": 4,
+            "estimated_seconds": 120,
+            "learning_objective": "Contar todas las diferencias entre dos claves largas manteniendo la concentración.",
+            "instructions": "Escribe cuántos caracteres son distintos (compara posición a posición).",
+            "prompt": "Clave A: a91f-77c0-3be2-d4a8-90fe-12cd\nClave B: a91f-77e0-3be2-d4a3-90fe-21cd\n\n¿En cuántas posiciones no coinciden los caracteres?",
+            "payload": {},
+            "answer_key": {
+                "value": 4,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Compara bloque a bloque (están separados por guiones).",
+                "Un intercambio de dos caracteres cuenta como dos posiciones distintas."
+            ],
+            "explanation": "Diferencias: bloque 2 (77c0 frente a 77e0: 1 posición), bloque 4 (d4a8 frente a d4a3: 1 posición) y bloque 6 (12cd frente a 21cd: 2 posiciones, porque 1 y 2 se intercambian). Total: 4.",
+            "solution_steps": [
+                "Compara los 6 bloques uno a uno.",
+                "Cuenta las posiciones distintas en cada bloque: 0, 1, 0, 1, 0, 2.",
+                "Suma: 4."
+            ],
+            "common_mistakes": [
+                "Contar un intercambio (12 → 21) como una sola diferencia.",
+                "Dejar de revisar con detalle tras encontrar las primeras diferencias."
+            ],
+            "tags": ["atención sostenida", "comparación", "claves"]
+        },
+        {
+            "code": "att-sus-005",
+            "type": "text_answer",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Seguir una serie regular larga y detectar el elemento que falta.",
+            "instructions": "Escribe la hora que falta con el formato HH:MM:SS.",
+            "prompt": "Un healthcheck se registra cada 5 segundos. Falta exactamente un registro:\n\n10:00:00  health OK\n10:00:05  health OK\n10:00:10  health OK\n10:00:15  health OK\n10:00:20  health OK\n10:00:30  health OK\n10:00:35  health OK\n10:00:40  health OK\n10:00:45  health OK\n10:00:50  health OK\n10:00:55  health OK",
+            "payload": {
+                "open": false
+            },
+            "answer_key": {
+                "accepted": ["10:00:25"]
+            },
+            "options": [],
+            "hints": [
+                "Calcula la diferencia de segundos entre cada par de líneas consecutivas.",
+                "Busca el único salto que no sea de 5 segundos."
+            ],
+            "explanation": "Todos los saltos son de 5 segundos excepto entre 10:00:20 y 10:00:30 (10 segundos). Falta el registro intermedio de las 10:00:25.",
+            "solution_steps": [
+                "Recorre las líneas comparando cada hora con la anterior.",
+                "Localiza el salto de 10 s (de :20 a :30) y calcula el punto medio."
+            ],
+            "common_mistakes": [
+                "Escribir la hora siguiente al final de la lista (10:01:00) en lugar del hueco.",
+                "No notar el salto y suponer que la lista está completa."
+            ],
+            "tags": ["atención sostenida", "logs", "series temporales"]
+        }
+    ]
+}

@@ -1,0 +1,390 @@
+{
+    "topic": "logic.constraints",
+    "exercises": [
+        {
+            "code": "logic-cons-001",
+            "type": "logic_grid",
+            "difficulty": 2,
+            "estimated_seconds": 150,
+            "learning_objective": "Resolver una cuadrícula lógica sencilla combinando asignaciones directas y eliminación.",
+            "instructions": "Usa las pistas para asignar a cada elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Tres desarrolladores (Ana, Bruno y Carla) trabajan cada uno con un lenguaje distinto y en un turno distinto. Deduce quién usa cada lenguaje y en qué turno trabaja.",
+            "payload": {
+                "entities": ["Ana", "Bruno", "Carla"],
+                "attributes": [
+                    {
+                        "key": "lenguaje",
+                        "label": "Lenguaje",
+                        "values": ["Java", "PHP", "Python"]
+                    },
+                    {
+                        "key": "turno",
+                        "label": "Turno",
+                        "values": ["mañana", "tarde", "noche"]
+                    }
+                ],
+                "clues": [
+                    "Bruno programa en PHP.",
+                    "Quien programa en Java trabaja de noche.",
+                    "Ana no trabaja ni de tarde ni de noche.",
+                    "Carla no programa en Python."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "Ana": {
+                        "lenguaje": "Python",
+                        "turno": "mañana"
+                    },
+                    "Bruno": {
+                        "lenguaje": "PHP",
+                        "turno": "tarde"
+                    },
+                    "Carla": {
+                        "lenguaje": "Java",
+                        "turno": "noche"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Empieza por las pistas que asignan algo directamente.",
+                "Con el lenguaje de Bruno fijado, mira qué le queda a Carla."
+            ],
+            "explanation": "Bruno usa PHP (pista 1). Carla no usa Python (pista 4) ni PHP, así que usa Java y trabaja de noche (pista 2). Ana usa Python. Ana no trabaja de tarde ni de noche, así que trabaja de mañana (pista 3), y a Bruno le queda la tarde.",
+            "solution_steps": [
+                "Pista 1: Bruno → PHP.",
+                "Pista 4: Carla → Java (única opción); pista 2: Carla → noche.",
+                "Ana → Python; pista 3: Ana → mañana; Bruno → tarde."
+            ],
+            "common_mistakes": [
+                "No usar la eliminación: si quedan dos valores y uno está prohibido, el otro es obligatorio."
+            ],
+            "tags": ["restricciones", "cuadrícula_lógica"]
+        },
+        {
+            "code": "logic-cons-002",
+            "type": "logic_grid",
+            "difficulty": 3,
+            "estimated_seconds": 240,
+            "learning_objective": "Resolver una cuadrícula lógica de 4×2 con pistas negativas y condicionales.",
+            "instructions": "Usa las pistas para asignar a cada elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Cuatro servidores (Alfa, Beta, Gamma y Delta) están cada uno en una región distinta y alojan un servicio distinto. Deduce la región y el servicio de cada uno.",
+            "payload": {
+                "entities": ["Alfa", "Beta", "Gamma", "Delta"],
+                "attributes": [
+                    {
+                        "key": "region",
+                        "label": "Región",
+                        "values": ["Madrid", "París", "Fráncfort", "Dublín"]
+                    },
+                    {
+                        "key": "servicio",
+                        "label": "Servicio",
+                        "values": ["API", "BD", "caché", "colas"]
+                    }
+                ],
+                "clues": [
+                    "El servidor de Madrid aloja la BD.",
+                    "Alfa no está ni en Madrid ni en Dublín.",
+                    "Beta aloja la caché.",
+                    "Gamma está en Fráncfort.",
+                    "El servidor de París no aloja las colas.",
+                    "Delta no aloja la API."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "Alfa": {
+                        "region": "París",
+                        "servicio": "API"
+                    },
+                    "Beta": {
+                        "region": "Dublín",
+                        "servicio": "caché"
+                    },
+                    "Gamma": {
+                        "region": "Fráncfort",
+                        "servicio": "colas"
+                    },
+                    "Delta": {
+                        "region": "Madrid",
+                        "servicio": "BD"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Pregúntate quién puede estar en Madrid, sabiendo que ahí está la BD.",
+                "Beta tiene la caché, así que no puede estar en Madrid. Gamma ya tiene región. ¿Y Alfa?"
+            ],
+            "explanation": "Madrid aloja la BD. Beta tiene la caché (no puede estar en Madrid), Gamma está en Fráncfort y Alfa no está en Madrid: Delta está en Madrid con la BD. Alfa no está en Dublín, así que está en París, y Beta en Dublín. El de París (Alfa) no aloja colas ni caché ni BD: aloja la API. Gamma aloja las colas.",
+            "solution_steps": [
+                "Descarta candidatos para Madrid: solo queda Delta → Madrid, BD.",
+                "Alfa → París (no Madrid, no Dublín, no Fráncfort); Beta → Dublín.",
+                "Alfa (París) no tiene colas → API; Gamma → colas."
+            ],
+            "common_mistakes": [
+                "Olvidar que la pista 1 también restringe quién puede estar en Madrid."
+            ],
+            "tags": ["restricciones", "cuadrícula_lógica"]
+        },
+        {
+            "code": "logic-cons-003",
+            "type": "logic_grid",
+            "difficulty": 4,
+            "estimated_seconds": 300,
+            "learning_objective": "Resolver una cuadrícula lógica con restricciones de orden (antes/después, día siguiente).",
+            "instructions": "Usa las pistas para asignar a cada elemento un único valor de cada atributo. Cada valor se usa exactamente una vez.",
+            "prompt": "Cuatro personas (Diego, Elena, Fran y Gema) tienen cada una un rol distinto y hacen la guardia un día distinto, de lunes a jueves. Deduce el rol y el día de guardia de cada una.",
+            "payload": {
+                "entities": ["Diego", "Elena", "Fran", "Gema"],
+                "attributes": [
+                    {
+                        "key": "rol",
+                        "label": "Rol",
+                        "values": ["backend", "frontend", "QA", "DevOps"]
+                    },
+                    {
+                        "key": "dia",
+                        "label": "Día de guardia",
+                        "values": ["lunes", "martes", "miércoles", "jueves"]
+                    }
+                ],
+                "clues": [
+                    "La persona de QA hace guardia el día inmediatamente posterior a la persona de DevOps.",
+                    "Elena hace guardia el jueves.",
+                    "Diego es de backend y no hace guardia el lunes.",
+                    "Fran hace guardia antes que Gema.",
+                    "Elena no es de QA.",
+                    "Gema no es de DevOps."
+                ]
+            },
+            "answer_key": {
+                "solution": {
+                    "Diego": {
+                        "rol": "backend",
+                        "dia": "miércoles"
+                    },
+                    "Elena": {
+                        "rol": "frontend",
+                        "dia": "jueves"
+                    },
+                    "Fran": {
+                        "rol": "DevOps",
+                        "dia": "lunes"
+                    },
+                    "Gema": {
+                        "rol": "QA",
+                        "dia": "martes"
+                    }
+                }
+            },
+            "options": [],
+            "hints": [
+                "Elena tiene día fijo y no puede ser QA ni backend. Mira si puede ser DevOps.",
+                "DevOps y QA van en días consecutivos y nadie puede ir después del jueves."
+            ],
+            "explanation": "Elena (jueves) no es QA ni backend. Tampoco puede ser DevOps, porque QA tendría que ir el viernes. Luego Elena es frontend. DevOps y QA son Fran y Gema; como Gema no es DevOps, Fran es DevOps y Gema QA, en días consecutivos (Fran justo antes). Quedan lunes, martes y miércoles para Diego, Fran y Gema; Diego no va el lunes. Si Diego fuera el martes, Fran y Gema no tendrían dos días consecutivos libres. Luego Diego va el miércoles, Fran el lunes y Gema el martes.",
+            "solution_steps": [
+                "Elena: jueves; no QA, no backend, no DevOps (QA tendría que ser el viernes) → frontend.",
+                "DevOps/QA = Fran/Gema; Gema no es DevOps → Fran DevOps, Gema QA, en días consecutivos.",
+                "Diego no va el lunes; con el martes no quedan días consecutivos para Fran y Gema → Diego miércoles, Fran lunes, Gema martes."
+            ],
+            "common_mistakes": [
+                "No usar el límite de la semana (nadie puede hacer guardia después del jueves)."
+            ],
+            "tags": ["restricciones", "cuadrícula_lógica", "orden"]
+        },
+        {
+            "code": "logic-cons-004",
+            "type": "ordering",
+            "difficulty": 3,
+            "estimated_seconds": 180,
+            "learning_objective": "Encontrar el único orden que cumple un conjunto de restricciones de planificación.",
+            "instructions": "Ordena las tareas de la primera a la última.",
+            "prompt": "Un equipo debe hacer cinco tareas de una en una, con estas restricciones:\n• El anuncio a clientes es la última tarea.\n• El despliegue del frontend va inmediatamente después del despliegue del backend.\n• La migración de base de datos va antes que el despliegue del backend.\n• La revisión de seguridad no es la primera tarea.\n• La revisión de seguridad va antes que el despliegue del frontend.\nOrdena las tareas.",
+            "payload": {
+                "items": [
+                    {
+                        "id": "a",
+                        "label": "Revisión de seguridad"
+                    },
+                    {
+                        "id": "b",
+                        "label": "Migración de base de datos"
+                    },
+                    {
+                        "id": "c",
+                        "label": "Despliegue del backend"
+                    },
+                    {
+                        "id": "d",
+                        "label": "Despliegue del frontend"
+                    },
+                    {
+                        "id": "e",
+                        "label": "Anuncio a clientes"
+                    }
+                ]
+            },
+            "answer_key": {
+                "order": ["b", "a", "c", "d", "e"]
+            },
+            "options": [],
+            "hints": [
+                "Coloca primero lo fijo: la última tarea.",
+                "¿Qué tareas no pueden ser la primera? Descártalas una a una."
+            ],
+            "explanation": "El anuncio es el último. La primera no puede ser la revisión (restricción 4), ni el backend (necesita la migración antes), ni el frontend (va después del backend): es la migración. Quedan revisión y el bloque backend-frontend. Como la revisión va antes que el frontend y backend-frontend van juntos, la revisión va antes del bloque: migración, revisión, backend, frontend, anuncio.",
+            "solution_steps": [
+                "Posición 5: anuncio.",
+                "Posición 1: solo puede ser la migración.",
+                "La revisión debe ir antes del bloque backend→frontend: posiciones 2, 3, 4 = revisión, backend, frontend."
+            ],
+            "common_mistakes": [
+                "Romper el bloque «inmediatamente después» poniendo otra tarea en medio."
+            ],
+            "tags": ["restricciones", "planificación", "orden"]
+        },
+        {
+            "code": "logic-cons-005",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Deducir qué debe ser cierto en todos los órdenes que cumplen unas restricciones.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Cinco servicios se reinician de uno en uno: auth, api, worker, cron y web. Condiciones:\n• auth es el primero.\n• worker va inmediatamente después de auth.\n• web va después de api.\n• cron no es el último.\n¿Qué afirmación es necesariamente verdadera?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "web es el último.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "api es el tercero.",
+                    "correct": false,
+                    "mistake_tag": "one_solution_assumed",
+                    "feedback": "Es posible, pero también vale el orden auth, worker, cron, api, web."
+                },
+                {
+                    "key": "C",
+                    "label": "cron es el tercero.",
+                    "correct": false,
+                    "mistake_tag": "one_solution_assumed",
+                    "feedback": "Es posible, pero también vale auth, worker, api, cron, web."
+                },
+                {
+                    "key": "D",
+                    "label": "api va inmediatamente antes que web.",
+                    "correct": false,
+                    "mistake_tag": "one_solution_assumed",
+                    "feedback": "En auth, worker, api, cron, web no ocurre."
+                }
+            ],
+            "hints": [
+                "Fija las dos primeras posiciones.",
+                "Enumera los órdenes posibles de api, cron y web en las posiciones 3–5."
+            ],
+            "explanation": "Las posiciones 1 y 2 son auth y worker. Para 3–5 quedan api, cron y web con api antes que web y cron no último. Posibles: (api, cron, web) y (cron, api, web). En ambos, web es el último. Las demás opciones solo valen en uno de los dos órdenes.",
+            "solution_steps": [
+                "auth = 1, worker = 2.",
+                "Órdenes válidos para 3–5: api-cron-web y cron-api-web.",
+                "Lo común a ambos: web es el último."
+            ],
+            "common_mistakes": [
+                "Encontrar una solución y suponer que es la única."
+            ],
+            "tags": ["restricciones", "orden", "necesidad_lógica"]
+        },
+        {
+            "code": "logic-cons-006",
+            "type": "numeric",
+            "difficulty": 3,
+            "estimated_seconds": 150,
+            "learning_objective": "Contar cuántos órdenes cumplen unas restricciones.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "Un pipeline tiene cinco pasos: A, B, C, D y E, que se ejecutan uno detrás de otro. Restricciones: A debe ir antes que B (no necesariamente justo antes) y E debe ser el último. C y D pueden ir en cualquier posición libre. ¿Cuántos órdenes distintos cumplen las restricciones?",
+            "payload": {},
+            "answer_key": {
+                "value": 12,
+                "tolerance": 0.001,
+                "expression": "4!/2"
+            },
+            "options": [],
+            "hints": [
+                "Con E fijo al final, solo hay que ordenar A, B, C y D en 4 posiciones.",
+                "De todos los órdenes de esas 4 letras, ¿qué fracción tiene A antes que B?"
+            ],
+            "explanation": "E ocupa la posición 5. A, B, C y D se pueden ordenar de 4! = 24 formas. Por simetría, en la mitad A va antes que B: 24 / 2 = 12.",
+            "solution_steps": [
+                "Fija E: quedan 4 elementos → 4! = 24 órdenes.",
+                "La mitad tiene A antes que B: 12."
+            ],
+            "common_mistakes": [
+                "Contar 4! = 24 sin aplicar la restricción A antes que B.",
+                "Interpretar «antes» como «justo antes»."
+            ],
+            "tags": ["restricciones", "conteo", "orden"]
+        },
+        {
+            "code": "logic-cons-007",
+            "type": "multiple_choice",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Comprobar qué propuestas de horario cumplen todas las restricciones.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "Hay que programar tres reuniones (Planning, Retro y Demo) a las 9:00, 10:00 y 11:00, una en cada hora. Restricciones: la Demo no puede ser a las 9:00 y la Retro debe ser después de la Planning.\n¿Qué horarios cumplen las dos restricciones?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "Planning 9:00, Retro 10:00, Demo 11:00",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "Planning 9:00, Demo 10:00, Retro 11:00",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Demo 9:00, Planning 10:00, Retro 11:00",
+                    "correct": false,
+                    "mistake_tag": "ignores_one_constraint",
+                    "feedback": "La Demo está a las 9:00."
+                },
+                {
+                    "key": "D",
+                    "label": "Retro 9:00, Planning 10:00, Demo 11:00",
+                    "correct": false,
+                    "mistake_tag": "ignores_one_constraint",
+                    "feedback": "La Retro va antes que la Planning."
+                },
+                {
+                    "key": "E",
+                    "label": "Planning 10:00, Retro 11:00, Demo 9:00",
+                    "correct": false,
+                    "mistake_tag": "ignores_one_constraint",
+                    "feedback": "La Demo está a las 9:00, aunque el orden Planning-Retro sea correcto."
+                }
+            ],
+            "hints": [
+                "Comprueba cada restricción por separado en cada horario.",
+                "Un horario solo vale si cumple las dos."
+            ],
+            "explanation": "A y B cumplen ambas: la Demo no está a las 9:00 y la Planning va antes que la Retro. C y E ponen la Demo a las 9:00; D pone la Retro antes que la Planning.",
+            "solution_steps": [
+                "Descarta los horarios con la Demo a las 9:00 (C, E).",
+                "Descarta los que tienen la Retro antes de la Planning (D).",
+                "Quedan A y B."
+            ],
+            "common_mistakes": ["Comprobar solo una de las restricciones."],
+            "tags": ["restricciones", "planificación"]
+        }
+    ]
+}

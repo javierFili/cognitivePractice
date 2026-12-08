@@ -1,0 +1,385 @@
+{
+    "topic": "logic.propositions",
+    "exercises": [
+        {
+            "code": "logic-prop-001",
+            "type": "single_choice",
+            "difficulty": 1,
+            "estimated_seconds": 40,
+            "learning_objective": "Reconocer qué enunciados son proposiciones (tienen valor de verdad).",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál de estos enunciados es una proposición, es decir, una frase que es verdadera o falsa?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "¿Has reiniciado el servidor de staging?",
+                    "correct": false,
+                    "mistake_tag": "question_as_proposition",
+                    "feedback": "Una pregunta no afirma nada: no puede ser verdadera ni falsa."
+                },
+                {
+                    "key": "B",
+                    "label": "El servidor de producción tiene 16 GB de RAM.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "Reinicia el servidor de staging antes de las 18:00.",
+                    "correct": false,
+                    "mistake_tag": "command_as_proposition",
+                    "feedback": "Una orden se cumple o no se cumple, pero no es verdadera ni falsa."
+                },
+                {
+                    "key": "D",
+                    "label": "x tiene 16 GB de RAM.",
+                    "correct": false,
+                    "mistake_tag": "open_sentence_as_proposition",
+                    "feedback": "Con una variable sin valor no se puede decidir si es verdadera o falsa: es un enunciado abierto."
+                }
+            ],
+            "hints": [
+                "Pregúntate de cada frase: ¿tiene sentido decir «eso es verdad» o «eso es mentira»?",
+                "Descarta preguntas, órdenes y frases con variables sin valor."
+            ],
+            "explanation": "Una proposición es un enunciado declarativo con un valor de verdad determinado (verdadero o falso). «El servidor de producción tiene 16 GB de RAM» se puede comprobar: es verdadero o falso. Las preguntas y las órdenes no afirman nada, y «x tiene 16 GB» depende de qué sea x.",
+            "solution_steps": [
+                "Clasifica cada frase: pregunta, orden, afirmación con variable o afirmación concreta.",
+                "Solo la afirmación concreta tiene un valor de verdad fijo: es la proposición."
+            ],
+            "common_mistakes": [
+                "Pensar que una orden es una proposición porque habla de hechos.",
+                "Aceptar frases con variables libres como proposiciones."
+            ],
+            "tags": ["proposiciones", "valor_de_verdad"]
+        },
+        {
+            "code": "logic-prop-002",
+            "type": "multiple_choice",
+            "difficulty": 2,
+            "estimated_seconds": 70,
+            "learning_objective": "Distinguir proposiciones de preguntas, órdenes y enunciados abiertos, incluso cuando la proposición es falsa.",
+            "instructions": "Selecciona todas las opciones correctas.",
+            "prompt": "¿Cuáles de los siguientes enunciados son proposiciones?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El despliegue de ayer falló a las 18:05.",
+                    "correct": true
+                },
+                {
+                    "key": "B",
+                    "label": "2 + 2 = 5.",
+                    "correct": true,
+                    "feedback": "Es falsa, pero es una proposición: tiene valor de verdad."
+                },
+                {
+                    "key": "C",
+                    "label": "¿Quién aprobó este pull request?",
+                    "correct": false,
+                    "mistake_tag": "question_as_proposition",
+                    "feedback": "Una pregunta no tiene valor de verdad."
+                },
+                {
+                    "key": "D",
+                    "label": "Ejecuta las migraciones en local.",
+                    "correct": false,
+                    "mistake_tag": "command_as_proposition",
+                    "feedback": "Una orden no es verdadera ni falsa."
+                },
+                {
+                    "key": "E",
+                    "label": "x + 3 = 10.",
+                    "correct": false,
+                    "mistake_tag": "open_sentence_as_proposition",
+                    "feedback": "Depende del valor de x: es un enunciado abierto, no una proposición."
+                }
+            ],
+            "hints": [
+                "Ser proposición no significa ser verdadera.",
+                "Para cada frase, pregúntate si podrías asignarle «V» o «F» sin información extra sobre variables."
+            ],
+            "explanation": "A y B son proposiciones: A se puede comprobar en los registros y B es falsa (pero tiene valor de verdad). C es una pregunta, D una orden y E contiene una variable x sin valor, así que no se puede decidir si es verdadera.",
+            "solution_steps": [
+                "Elimina preguntas (C) y órdenes (D).",
+                "Elimina enunciados con variables libres (E).",
+                "Las restantes (A y B) tienen valor de verdad, aunque B sea falsa."
+            ],
+            "common_mistakes": [
+                "Descartar «2 + 2 = 5» por ser falsa.",
+                "Aceptar «x + 3 = 10» como proposición."
+            ],
+            "tags": ["proposiciones", "enunciados_abiertos"]
+        },
+        {
+            "code": "logic-prop-003",
+            "type": "true_false",
+            "difficulty": 1,
+            "estimated_seconds": 30,
+            "learning_objective": "Reconocer que los deseos y exclamaciones no son proposiciones.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "La frase «¡Ojalá el build pase hoy!» es una proposición.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "¿Qué afirma exactamente esa frase sobre el mundo?",
+                "Un deseo no se puede comprobar como verdadero o falso."
+            ],
+            "explanation": "Es falsa. «¡Ojalá el build pase hoy!» expresa un deseo, no afirma un hecho. No tiene sentido decir que es verdadera o falsa. En cambio, «El build ha pasado hoy» sí sería una proposición.",
+            "solution_steps": [
+                "Identifica el tipo de frase: es una exclamación de deseo.",
+                "Los deseos no tienen valor de verdad, así que no es una proposición."
+            ],
+            "common_mistakes": [
+                "Confundir el tema de la frase (el build) con lo que afirma (nada)."
+            ],
+            "tags": ["proposiciones", "tipos_de_enunciado"]
+        },
+        {
+            "code": "logic-prop-004",
+            "type": "true_false",
+            "difficulty": 2,
+            "estimated_seconds": 30,
+            "learning_objective": "Comprender que una proposición puede ser verdadera o falsa; lo importante es que tenga valor de verdad.",
+            "instructions": "Indica si la afirmación es verdadera o falsa.",
+            "prompt": "Una frase falsa, como «PHP es un lenguaje compilado a bytecode de la JVM», no puede ser una proposición.",
+            "payload": {},
+            "answer_key": {
+                "value": false
+            },
+            "options": [],
+            "hints": [
+                "Recuerda la definición: una proposición tiene un valor de verdad.",
+                "«Falso» también es un valor de verdad."
+            ],
+            "explanation": "La afirmación es falsa. Una proposición es cualquier enunciado declarativo que es verdadero o falso. La frase del ejemplo es falsa (PHP no se compila a bytecode de la JVM), pero precisamente por tener valor de verdad sí es una proposición.",
+            "solution_steps": [
+                "Recuerda: proposición = enunciado con valor de verdad (V o F).",
+                "La frase del ejemplo tiene valor F, luego es una proposición; la afirmación del enunciado es falsa."
+            ],
+            "common_mistakes": [
+                "Creer que solo las frases verdaderas son proposiciones."
+            ],
+            "tags": ["proposiciones", "valor_de_verdad"]
+        },
+        {
+            "code": "logic-prop-005",
+            "type": "single_choice",
+            "difficulty": 2,
+            "estimated_seconds": 50,
+            "learning_objective": "Distinguir proposiciones simples (atómicas) de proposiciones compuestas.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "¿Cuál de estas proposiciones es compuesta (formada por dos o más proposiciones unidas por un conector)?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "El servidor de Madrid está caído.",
+                    "correct": false,
+                    "mistake_tag": "simple_as_compound",
+                    "feedback": "Afirma un único hecho: es simple."
+                },
+                {
+                    "key": "B",
+                    "label": "La API responde en menos de 200 ms y la base de datos está replicada.",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "La versión 2.3 incluye el parche de seguridad.",
+                    "correct": false,
+                    "mistake_tag": "simple_as_compound",
+                    "feedback": "Tiene un solo verbo principal y un solo hecho: es simple."
+                },
+                {
+                    "key": "D",
+                    "label": "El equipo de backend tiene cinco personas.",
+                    "correct": false,
+                    "mistake_tag": "simple_as_compound",
+                    "feedback": "Es un único hecho, aunque mencione un número."
+                }
+            ],
+            "hints": [
+                "Busca conectores como «y», «o», «si... entonces».",
+                "Intenta partir cada frase en dos afirmaciones que podrían ser verdaderas o falsas por separado."
+            ],
+            "explanation": "B une dos proposiciones con «y»: «La API responde en menos de 200 ms» y «La base de datos está replicada». Cada una puede ser V o F por separado. Las demás expresan un solo hecho, por eso son simples.",
+            "solution_steps": [
+                "Busca conectores lógicos en cada frase.",
+                "Comprueba si la frase se puede dividir en dos afirmaciones independientes: solo B se puede."
+            ],
+            "common_mistakes": [
+                "Pensar que una frase larga o con números es compuesta."
+            ],
+            "tags": ["proposiciones", "simples_compuestas"]
+        },
+        {
+            "code": "logic-prop-006",
+            "type": "matching",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Clasificar enunciados según sean proposiciones simples, compuestas o no proposiciones.",
+            "instructions": "Relaciona cada enunciado con su clasificación.",
+            "prompt": "Relaciona cada enunciado con el tipo que le corresponde.",
+            "payload": {
+                "left": [
+                    {
+                        "id": "l1",
+                        "label": "El clúster tiene tres nodos."
+                    },
+                    {
+                        "id": "l2",
+                        "label": "El clúster tiene tres nodos y todos están sanos."
+                    },
+                    {
+                        "id": "l3",
+                        "label": "¿Cuántos nodos tiene el clúster?"
+                    },
+                    {
+                        "id": "l4",
+                        "label": "Reinicia el nodo 2."
+                    },
+                    {
+                        "id": "l5",
+                        "label": "El nodo n está caído."
+                    }
+                ],
+                "right": [
+                    {
+                        "id": "r1",
+                        "label": "Proposición simple"
+                    },
+                    {
+                        "id": "r2",
+                        "label": "Proposición compuesta"
+                    },
+                    {
+                        "id": "r3",
+                        "label": "No es proposición: pregunta"
+                    },
+                    {
+                        "id": "r4",
+                        "label": "No es proposición: orden"
+                    },
+                    {
+                        "id": "r5",
+                        "label": "No es proposición: enunciado abierto (tiene una variable)"
+                    }
+                ]
+            },
+            "answer_key": {
+                "pairs": {
+                    "l1": "r1",
+                    "l2": "r2",
+                    "l3": "r3",
+                    "l4": "r4",
+                    "l5": "r5"
+                }
+            },
+            "options": [],
+            "hints": [
+                "Primero separa lo que tiene valor de verdad de lo que no.",
+                "Entre las proposiciones, busca un conector «y»; entre las no proposiciones, fíjate en la variable n."
+            ],
+            "explanation": "«El clúster tiene tres nodos» afirma un solo hecho (simple). Añadir «y todos están sanos» crea una proposición compuesta. La pregunta y la orden no tienen valor de verdad. «El nodo n está caído» depende de qué nodo sea n: es un enunciado abierto.",
+            "solution_steps": [
+                "Decide si cada enunciado tiene valor de verdad.",
+                "Si lo tiene, mira si contiene un conector (compuesta) o no (simple).",
+                "Si no lo tiene, identifica si es pregunta, orden o enunciado con variable."
+            ],
+            "common_mistakes": [
+                "Clasificar «El nodo n está caído» como proposición simple sin notar la variable n."
+            ],
+            "tags": ["proposiciones", "clasificación"]
+        },
+        {
+            "code": "logic-prop-007",
+            "type": "numeric",
+            "difficulty": 2,
+            "estimated_seconds": 90,
+            "learning_objective": "Identificar proposiciones en una lista mixta de enunciados técnicos.",
+            "instructions": "Escribe un número entero.",
+            "prompt": "¿Cuántos de estos seis enunciados son proposiciones?\n1. Java se compila a bytecode.\n2. ¿Usamos Spring Boot en el nuevo servicio?\n3. PHP 8 se publicó en 2020.\n4. Ejecuta las migraciones.\n5. El número 7 es par.\n6. x es mayor que 10.",
+            "payload": {},
+            "answer_key": {
+                "value": 3,
+                "tolerance": 0.001
+            },
+            "options": [],
+            "hints": [
+                "Una proposición falsa sigue contando.",
+                "Descarta preguntas, órdenes y frases con variables sin valor."
+            ],
+            "explanation": "Son proposiciones 1 (verdadera), 3 (verdadera) y 5 (falsa). El 2 es una pregunta, el 4 una orden y el 6 depende del valor de x. Total: 3.",
+            "solution_steps": [
+                "Marca cada enunciado: 1 sí, 2 no (pregunta), 3 sí, 4 no (orden), 5 sí (falso), 6 no (variable).",
+                "Cuenta los «sí»: 3."
+            ],
+            "common_mistakes": [
+                "No contar «El número 7 es par» porque es falso.",
+                "Contar «x es mayor que 10» como proposición."
+            ],
+            "tags": ["proposiciones", "conteo"]
+        },
+        {
+            "code": "logic-prop-008",
+            "type": "single_choice",
+            "difficulty": 3,
+            "estimated_seconds": 90,
+            "learning_objective": "Identificar las proposiciones atómicas de un enunciado compuesto, sin contar negaciones como proposiciones nuevas.",
+            "instructions": "Elige la opción correcta.",
+            "prompt": "Regla de una tienda online: «Si el pago se confirma, se envía el pedido; y si el pago no se confirma, se cancela el pedido.»\n¿Cuántas proposiciones atómicas (simples y distintas) contiene esta regla?",
+            "payload": {},
+            "answer_key": {},
+            "options": [
+                {
+                    "key": "A",
+                    "label": "2",
+                    "correct": false,
+                    "mistake_tag": "merged_distinct_atoms",
+                    "feedback": "«Se envía el pedido» y «se cancela el pedido» son hechos distintos."
+                },
+                {
+                    "key": "B",
+                    "label": "3",
+                    "correct": true
+                },
+                {
+                    "key": "C",
+                    "label": "4",
+                    "correct": false,
+                    "mistake_tag": "negation_counted_as_new_atom",
+                    "feedback": "«El pago no se confirma» es la negación de «el pago se confirma», no una proposición nueva."
+                },
+                {
+                    "key": "D",
+                    "label": "5",
+                    "correct": false,
+                    "mistake_tag": "counted_connectives",
+                    "feedback": "Los conectores («si», «y», «no») no son proposiciones."
+                }
+            ],
+            "hints": [
+                "Escribe cada afirmación elemental sin «no», «si», «y».",
+                "Una negación reutiliza una proposición que ya tienes."
+            ],
+            "explanation": "Las proposiciones atómicas son: p = «el pago se confirma», q = «se envía el pedido», r = «se cancela el pedido». La regla es (p → q) ∧ (¬p → r). «El pago no se confirma» es ¬p, no una proposición nueva. Total: 3.",
+            "solution_steps": [
+                "Extrae las afirmaciones elementales: pago confirmado, pedido enviado, pedido cancelado.",
+                "Comprueba que «el pago no se confirma» es ¬p y no cuenta como nueva.",
+                "Formaliza: (p → q) ∧ (¬p → r); hay 3 letras distintas."
+            ],
+            "common_mistakes": [
+                "Contar la negación de una proposición como otra proposición distinta."
+            ],
+            "tags": ["proposiciones", "atómicas", "formalización"]
+        }
+    ]
+}

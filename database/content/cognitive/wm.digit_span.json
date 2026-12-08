@@ -1,0 +1,101 @@
+{
+    "topic": "wm.digit_span",
+    "exercises": [
+        {
+            "code": "wm-span-001",
+            "type": "memory_recall",
+            "difficulty": 1,
+            "estimated_seconds": 55,
+            "learning_objective": "Retener y reproducir en orden una secuencia de 5 dígitos.",
+            "instructions": "Memoriza los dígitos mientras se muestran y escríbelos después en el mismo orden.",
+            "prompt": "Vas a ver un código de verificación por SMS: 5 dígitos durante 5 segundos. Cuando desaparezcan, escríbelos en el orden en que aparecieron.",
+            "payload": {
+                "items": ["4", "8", "1", "6", "3"],
+                "display_seconds": 5,
+                "ordered": true
+            },
+            "answer_key": {
+                "items": ["4", "8", "1", "6", "3"]
+            },
+            "options": [],
+            "hints": [
+                "Agrupa los dígitos en bloques de 2 o 3 (como un número de teléfono).",
+                "Repite los bloques en voz baja mientras los ves."
+            ],
+            "explanation": "La agrupación (chunking) reduce la carga: recordar 2-3 bloques es más fácil que recordar dígitos sueltos. Repetirlos mentalmente mantiene la información activa.",
+            "solution_steps": [
+                "Divide la secuencia en bloques mientras se muestra.",
+                "Repasa los bloques mentalmente y escríbelos en orden al desaparecer."
+            ],
+            "common_mistakes": [
+                "Intercambiar dos dígitos contiguos.",
+                "Recordar los dígitos pero en otro orden."
+            ],
+            "tags": ["memoria de trabajo", "span de dígitos", "chunking"]
+        },
+        {
+            "code": "wm-span-002",
+            "type": "memory_recall",
+            "difficulty": 2,
+            "estimated_seconds": 60,
+            "learning_objective": "Retener y reproducir en orden una secuencia de 6 dígitos.",
+            "instructions": "Memoriza los dígitos mientras se muestran y escríbelos después en el mismo orden.",
+            "prompt": "Vas a ver el número de puerto y la extensión que te dicta un compañero: 6 dígitos durante 6 segundos. Cuando desaparezcan, escríbelos en el orden en que aparecieron.",
+            "payload": {
+                "items": ["7", "2", "9", "5", "0", "8"],
+                "display_seconds": 6,
+                "ordered": true
+            },
+            "answer_key": {
+                "items": ["7", "2", "9", "5", "0", "8"]
+            },
+            "options": [],
+            "hints": [
+                "Agrupa los dígitos en bloques de 2 o 3 (como un número de teléfono).",
+                "Repite los bloques en voz baja mientras los ves."
+            ],
+            "explanation": "La agrupación (chunking) reduce la carga: recordar 2-3 bloques es más fácil que recordar dígitos sueltos. Repetirlos mentalmente mantiene la información activa.",
+            "solution_steps": [
+                "Divide la secuencia en bloques mientras se muestra.",
+                "Repasa los bloques mentalmente y escríbelos en orden al desaparecer."
+            ],
+            "common_mistakes": [
+                "Intercambiar dos dígitos contiguos.",
+                "Recordar los dígitos pero en otro orden."
+            ],
+            "tags": ["memoria de trabajo", "span de dígitos", "chunking"]
+        },
+        {
+            "code": "wm-span-003",
+            "type": "memory_recall",
+            "difficulty": 3,
+            "estimated_seconds": 65,
+            "learning_objective": "Retener y reproducir en orden una secuencia de 7 dígitos.",
+            "instructions": "Memoriza los dígitos mientras se muestran y escríbelos después en el mismo orden.",
+            "prompt": "Vas a ver un PIN largo de un token físico: 7 dígitos durante 7 segundos. Cuando desaparezcan, escríbelos en el orden en que aparecieron.",
+            "payload": {
+                "items": ["3", "9", "4", "7", "1", "6", "2"],
+                "display_seconds": 7,
+                "ordered": true
+            },
+            "answer_key": {
+                "items": ["3", "9", "4", "7", "1", "6", "2"]
+            },
+            "options": [],
+            "hints": [
+                "Agrupa los dígitos en bloques de 2 o 3 (como un número de teléfono).",
+                "Repite los bloques en voz baja mientras los ves."
+            ],
+            "explanation": "La agrupación (chunking) reduce la carga: recordar 2-3 bloques es más fácil que recordar dígitos sueltos. Repetirlos mentalmente mantiene la información activa.",
+            "solution_steps": [
+                "Divide la secuencia en bloques mientras se muestra.",
+                "Repasa los bloques mentalmente y escríbelos en orden al desaparecer."
+            ],
+            "common_mistakes": [
+                "Intercambiar dos dígitos contiguos.",
+                "Recordar los dígitos pero en otro orden."
+            ],
+            "tags": ["memoria de trabajo", "span de dígitos", "chunking"]
+        }
+    ]
+}
